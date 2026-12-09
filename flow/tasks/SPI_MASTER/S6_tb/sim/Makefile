@@ -104,7 +104,7 @@ full-directed:
 	@set -o pipefail; \
 	: > $(FULL_DIRECTED_LOG); \
 	if $(MAKE) --no-print-directory sim \
-		MODULE=test_spi_full \
+		MODULE=test_spi_coverage,test_spi_full \
 		COCOTB_RANDOM_SEED=1 \
 		COCOTB_RESULTS_FILE=$(RESULTS_DIR)/full_directed.xml \
 		>>$(FULL_DIRECTED_LOG) 2>&1; then \
@@ -153,5 +153,5 @@ run:
 clean-stale:
 	@$(RM) -f $(RESULTS_DIR)/seed*_trace.xml $(RESULTS_DIR)/full_probe*.xml \
 		$(RESULTS_DIR)/full_seed*_probe.xml $(RESULTS_DIR)/full_directed_probe.xml \
-		dump.fst dump.vcd results.xml
+		$(RESULTS_DIR)/cov_probe.xml dump.fst dump.vcd results.xml
 	@$(RM) -rf sim_build_trace sim_build_trace2 sim_build_wave

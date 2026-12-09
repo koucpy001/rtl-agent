@@ -3,9 +3,9 @@ stage: S6_tb
 owner: tb-engineer
 status: in_progress
 gate: null
-version: 3
+version: 4
 created_at: '2026-12-09T02:31:55+00:00'
-updated_at: '2026-12-09T15:45:42+00:00'
+updated_at: '2026-12-09T16:05:21+00:00'
 inputs:
   - path: ../task.yaml
     sha256: 7026756b7d2c9ac04e41b5d3048f27ac67e9b9df61316331763e76026bda6a61
@@ -71,15 +71,18 @@ outputs:
   - path: tb/tb_env.py
     sha256: e2a118331af673c5788c63b4cd6023a967a7f86f4eb22a927ef98ac8d7023d02
     description: Clock/reset environment, PCLK-cycle scheduling, model-time waits, register helpers, external-MISO queue, and burst helpers.
+  - path: tb/test_spi_coverage.py
+    sha256: f59584ded2e60e17c5be1ac952c3eefafad025a740ccf6fabfbeb2c876f2926b
+    description: Phase 2b targeted coverage-closure tests for the VC-005/006/018/020/021/033 and CX-001/003/004/005/006/007/008/009/011 gaps.
   - path: tb/test_spi_full.py
-    sha256: 64f87efc2fa72d0e437558462696c9f5497201611221dd7b84809d9ae94cf6eb
+    sha256: c2ade4de4284620283b3364a4950bb31cbe1b89bf4fb52760f82dc7a61be7d4f
     description: Directed Phase 2a suite covering VS-001..VS-067 plus seeded random scenarios and the coverage registration report.
   - path: tb/test_spi_smoke.py
     sha256: 741d08ae0f3982ab0602865d52134a04e2f37fe9d45ec78936d6b448af4e52a2
     description: Phase 1 directed smoke tests retained as the smoke tier.
   - path: sim/Makefile
-    sha256: 5fa5bb6a1dcfecb59ee6ae75258a5619f1ca3268f2f9c27345800d90c7e02b41
-    description: Verilator/cocotb 2.1 Makefile with smoke, full-directed, full-seeds, full, run, and clean-stale targets; VCD-on-failure support.
+    sha256: 9bfb0d84f0d813e143b58552944b82233493efe7de408ee9c22c206c54c6e9b2
+    description: Verilator/cocotb 2.1 Makefile with smoke, full-directed (coverage + full suite), full-seeds, full, run, and clean-stale targets; VCD-on-failure support.
   - path: sim/seeds_smoke.txt
     sha256: 4c6884608917cd7f4e7197673e7323910423b5423970770d7a21760bcb1f6cf5
     description: Fixed smoke seed list 1-10, append-only.
@@ -89,15 +92,18 @@ outputs:
   - path: sim/results/smoke.log
     sha256: 3938db61ac399350a036abab439665f3c2f162222862cf55a3207432f5c8a393
     description: Final smoke log; 10 seeds, 7/7 tests per seed, 0 failures.
+  - path: coverage_waivers_proposed.md
+    sha256: 737fb2c6b78f86ffb45be0ff912bac960f597c7dd597845aba25d1def60fd3c7
+    description: Proposed waivers for the two logically unreachable CX-004 bins; pending verif-planner/G3 approval, not marked waived by the TB.
   - path: sim/results/full_directed.log
-    sha256: a195728d359d78a719cc5a2d62a97ddc3e0bfb8179ad0d1f7ccb8a5fd2f5dbba
-    description: Full directed log; 30/30 tests pass, 0 failures, coverage summary 196/217 functional and 49/104 cross basic hits.
+    sha256: 557ffd276b61e4b2ea72452bef8416c4943fbd7cb441ecee20f51a182eb83375
+    description: Full directed log; 38/38 tests pass, 0 failures, coverage summary 217/217 functional and 102/104 cross hits, with two CX-004 bins proposed for waiver.
   - path: sim/results/full_seeds.log
-    sha256: 50e84bd253a6c98f5ead9825e81d34e0555a02f4a19fc1d9f28bac2de412b3e2
+    sha256: e4479eea81733f94b37bfc47fea26bb5167c7388a777c3391619ac9b9c8d19a0
     description: Full random seed log; 120/120 seeds pass, 5/5 random tests per seed.
   - path: sim/results/full.log
-    sha256: c690fe1a311056aec1a06db79bf784e65742085f714cc527e3bd5bf7f262a079
-    description: Combined full log; 30 directed tests plus 120 seeds, final FULL PASS.
+    sha256: 738de91a9255a37761584a5e014b5ff45fe6f8b8be6dde59cf24fef73ecf1a35
+    description: Combined full log; 38 directed tests plus 120 seeds, final FULL PASS, coverage 217/217 functional and 102/104 cross.
 assumptions:
   - id: S6-A1
     text: S6 Phase 2a implements a 30-test directed suite covering every executable VS-001..VS-067 plus six seeded random scenarios. The 19 formal properties, coverage closure, and any remaining Phase 2b scenarios are not claimed by this manifest.
@@ -115,7 +121,10 @@ assumptions:
     text: WAVES=1 builds VCD tracing (FST needs unavailable lz4 headers); failure logs and best-effort waveforms are copied to S6_tb/artifacts/. Green runs produce no waveform.
     status: accepted
   - id: S6-A6
-    text: DIV=65535 is measured through CS setup and the first two SCLK edges. A complete DIV=65535 frame remains a heavy full-regression item (R-004) and is not claimed as executed in Phase 2a.
+    text: Phase 2b executed one complete DIV=65535 frame in the targeted coverage test (CX-003 div65535 setup/hold), in addition to the short DIV=65535 mode observations. This satisfies the heavy full-regression item R-004 for the final run.
+    status: accepted
+  - id: S6-A7
+    text: Functional coverage is 217/217. Cross coverage is 102/104; the two open CX-004 bins (rx_full0_discard, rx_full1_push) are logically unreachable under F-030 and the pre-cycle FIFO occupancy policy. They are proposed for G3/verif-planner approval in coverage_waivers_proposed.md and are not marked waived by the TB.
     status: accepted
 open_questions:
   - id: S6-Q1
@@ -123,6 +132,12 @@ open_questions:
     status: open
     needed_from: verif-planner
     origin: S5-Q1
+    resolution: null
+  - id: S6-Q2
+    question: "CX-004/rx_full0_discard and CX-004/rx_full1_push are logically unreachable under F-030 and the S2-A1/G2-R1 pre-cycle FIFO policy. Approve the two proposed waivers in coverage_waivers_proposed.md, or correct the CX-004 cross definition in a new G3-reviewed coverage revision."
+    status: open
+    needed_from: verif-planner
+    origin: S6 Phase 2b coverage analysis
     resolution: null
 evidence:
   - kind: command
@@ -132,7 +147,7 @@ evidence:
   - kind: command
     path: sim/results/full_directed.log
     command: scripts/tb_make.sh SPI_MASTER full-directed
-    note: 'Result: PASS. 30/30 directed tests pass, 0 fail/skip. Coverage registration report: 196/217 functional bins and 49/104 cross bins hit by basic directed hits; unknown hits 0. This is not Phase 2b closure.'
+    note: 'Result: PASS. 38/38 tests pass (8 targeted coverage tests + 30 full-suite tests), 0 fail/skip. Coverage: 217/217 functional bins, 102/104 cross bins, unknown 0; the two open CX-004 bins are proposed for waiver in coverage_waivers_proposed.md.'
   - kind: command
     path: sim/results/full_seeds.log
     command: scripts/tb_make.sh SPI_MASTER full-seeds
@@ -140,13 +155,16 @@ evidence:
   - kind: command
     path: sim/results/full.log
     command: scripts/tb_make.sh SPI_MASTER full
-    note: 'Result: PASS. 30 directed tests plus 120 seeds; final combined line FULL: PASS (directed suite + seeds).'
+    note: 'Result: PASS. 38 directed tests plus 120 seeds; final combined line FULL: PASS (directed suite + seeds); coverage 217/217 functional and 102/104 cross.'
   - kind: check
     path: tb/spi_slave.py
     note: 'External MISO status: implemented and exercised through VS-030 (all modes), VS-031/random-MISO, VS-033, and VS-067; the slave drives only spi_miso and never reads RTL internals.'
   - kind: check
     path: tb/test_spi_full.py
     note: 'VS coverage: all executable VS-001..VS-067 IDs appear in directed test docstrings; VS-023/VS-044 are source/interface analysis checks.'
+  - kind: check
+    path: coverage_waivers_proposed.md
+    note: 'Open cross bins: exactly CX-004/rx_full0_discard and CX-004/rx_full1_push. Both are logically impossible under F-030 and pre-cycle FIFO qualification; proposed waivers await verif-planner/G3, not marked waived by the TB. W-COV-001 remains approved metadata and all 24 registered CX-001 bins are hit.'
   - kind: command
     path: null
     command: python3 -m rtlctl validate SPI_MASTER

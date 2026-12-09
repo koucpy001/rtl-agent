@@ -1803,6 +1803,8 @@ async def test_random_apb_traffic(dut):
                 await tb.apb.write(addr, data)
             else:
                 await tb.apb.read(addr)
+                if addr == REG_STATUS:
+                    COVERAGE.hit("VC-021", "status_random_checkpoint")
         await tb.wait_until_idle()
         status = await tb.read_reg("STATUS")
         int_status = await tb.read_reg("INT_STATUS")
