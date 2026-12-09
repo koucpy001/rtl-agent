@@ -34,6 +34,7 @@ R = 负责产出；A = 最终批准；C = 需要评审；I = 知会。
 | `S8_signoff/evidence.md` | signoff-auditor | 人（ACCEPT） | verif-planner | 人 |
 | `deliver/<TASK>/**` | signoff-auditor | 人（ACCEPT） | 全体 | 人 |
 | `gates.yaml` | rtlctl + 人 | 人 | signoff-auditor | 全体 |
+| `reviews/<GATE>-review.md` | gate-reviewer | 人（gate） | orchestrator | stage owner |
 
 ## 2. 权限矩阵
 
@@ -50,6 +51,7 @@ R = 负责产出；A = 最终批准；C = 需要评审；I = 知会。
 | tb-engineer | 全工程 | `S6_tb/` | 禁止 | 禁止 | 禁止 |
 | debug-engineer | 全工程 | `S7_debug/` | 禁止 | 禁止 | 禁止 |
 | signoff-auditor | 全工程 | `S8_signoff/`、`deliver/` | 禁止 | 禁止 | 禁止 |
+| gate-reviewer | 全工程 | `reviews/` | 禁止 | 禁止 | 禁止 |
 
 ## 3. 变更权限
 
@@ -83,3 +85,11 @@ R = 负责产出；A = 最终批准；C = 需要评审；I = 知会。
 - RTL designer 不能给自己的 RTL 签核；
 - TB engineer 不能单方面宣布覆盖闭合；
 - orchestrator 不能代替人批 gate。
+
+## 6. 审核报告
+
+- 每次 gate 前由 `gate-reviewer` 生成 `flow/tasks/<TASK>/reviews/<GATE>-review.md`；
+- 报告包含确定性检查、开放问题/waiver、证据路径、残余风险和 `PASS/FAIL` 建议；
+- 报告是**证据**，不是批准；`FAIL` 报告禁止进入 gate；
+- 人批准 gate 时通过 `--review-report reviews/<GATE>-review.md` 把报告路径和哈希写入 `gates.yaml`；
+- gate-reviewer 不写 RTL/TB/spec，不修改 waiver，不运行 `rtlctl gate`。

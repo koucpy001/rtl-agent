@@ -18,9 +18,10 @@ S5_rtl/        rtl/core/**, hls/**, ip/**, manifest.yaml
 S6_tb/         tb/**, sim/Makefile, formal/*.sby, manifest.yaml
 S7_debug/      triage.md, failures.yaml, patches/**, manifest.yaml
 S8_signoff/    signoff.md, evidence.md, tool_report.md, manifest.yaml
+reviews/       G1-review.md, G2-review.md, G3-review.md, ACCEPT-review.md
 ```
 
-`manifest.yaml` 是机器校验的契约；`gates.yaml` 记录人工批准，只能由 `rtlctl gate` 写入。
+`manifest.yaml` 是机器校验的契约；`gates.yaml` 记录人工批准，只能由 `rtlctl gate` 写入。`reviews/` 是 gate-reviewer 的审核报告，不是批准。
 
 ## 状态流转
 
@@ -60,7 +61,15 @@ python -m rtlctl validate <TASK>
 python -m rtlctl stage <TASK> <STAGE> --set ready_for_review
 python -m rtlctl block <TASK> <STAGE> --reason "..." --owner <AGENT>
 python -m rtlctl unblock <TASK> <STAGE> --resolution "..."
+python -m rtlctl review <TASK> <GATE>
 python -m rtlctl report <TASK>
+```
+
+人工 gate 批准时带上审核报告：
+
+```bash
+python -m rtlctl gate <TASK> <GATE> --by "<reviewer>" \
+  --review-report reviews/<GATE>-review.md
 ```
 
 ## 模板

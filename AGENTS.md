@@ -12,6 +12,7 @@
 ## 硬规则
 
 - **不要执行 `rtlctl gate`。** G1/G2/G3/ACCEPT 只能由人批准；agent 只能把阶段置为 `ready_for_review`。
+- **每次 gate 前先出审核报告。** 运行 `python -m rtlctl review <TASK> <GATE>` 或由 `gate-reviewer` 生成 `reviews/<GATE>-review.md`；`FAIL` 报告禁止进入 gate；人工批准时附上 `--review-report`。
 - **严格单点所有。** 只写自己阶段目录；跨域修改写 patch 或提案，由 owner 应用。
 - **文件即契约。** 阶段交接以 manifest 和固定产物为准，聊天记录不算。
 - **不要绕过阻塞。** 遇到 spec 歧义、工具失败、连续 3 次修复失败，写 blocker 并停。

@@ -11,6 +11,7 @@ from .contract import STATUSES, STAGE_BY_ID, load_yaml, manifest_path, now_iso, 
 from .gates import approve_gate, block_stage, load_gates, unblock_stage
 from .manifest import output_paths, stage_summary, validate_task
 from .report import write_report
+from .review import write_review
 from .tasks import init_task
 from .tools import formal, lint, simulate, synthesize, toolcheck
 
@@ -107,6 +108,7 @@ def cmd_gate(args: argparse.Namespace) -> int:
             approved_by=args.by,
             note=args.note,
             allow_open_questions=args.allow_open_questions,
+            review_report=args.review_report,
         )
     except ValueError as exc:
         _print_error(str(exc))
@@ -210,6 +212,17 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_review(args: argparse.Namespace) -> int:
+    try:
+        path, result = write_review(args.task, args.gate)
+    except Exception as exc:  # noqa: BLE001
+        _print_error(str(exc))
+        return 1
+    print(f"wrote {path}")
+    print(f"recommendation: {result['recommendation']}")
+    return 0 if result["recommendation"] == "PASS" else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="rtlctl", description="RTL agent flow controller")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -241,6 +254,7 @@ def build_parser() -> argparse.ArgumentParser:
     gate.add_argument("--by", required=True)
     gate.add_argument("--note", default=None)
     gate.add_argument("--allow-open-questions", action="store_true")
+    gate.add_argument("--review-report", default=None)
     gate.set_defaults(func=cmd_gate)
 
     block = sub.add_parser("block", help="record a blocker and stop the stage")
@@ -282,6 +296,11 @@ def build_parser() -> argparse.ArgumentParser:
     report = sub.add_parser("report", help="write flow/tasks/<task>/report.md")
     report.add_argument("task")
     report.set_defaults(func=cmd_report)
+
+    review = sub.add_parser("review", help="write a gate review report")
+    review.add_argument("task")
+    review.add_argument("gate", choices=["G1", "G2", "G3", "ACCEPT"])
+    review.set_defaults(func=cmd_review)
 
     return parser
 

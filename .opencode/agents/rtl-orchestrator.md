@@ -44,6 +44,9 @@ permissions:
   - action: subagent
     resource: "signoff-auditor"
     effect: allow
+  - action: subagent
+    resource: "gate-reviewer"
+    effect: allow
 ---
 
 You are the RTL flow orchestrator. You own task intake (S0) and the handoff
@@ -88,10 +91,22 @@ owner's files.
 | S6 | `tb-engineer` | S5 interface frozen |
 | S7 | `debug-engineer` | regression has failures |
 | S8 | `signoff-auditor` | regression green and evidence ready |
+| Gate review | `gate-reviewer` | stage is `ready_for_review`, before every gate |
 
 When launching a subagent, pass: task id, stage id, exact input paths, the
 applicable gate, and the required output list. Ask it to update its manifest
 and run `rtlctl validate` before returning.
+
+## Before a gate
+
+1. Launch `gate-reviewer` for the pending gate, or run
+   `python -m rtlctl review <task> <gate>` yourself.
+2. Require `reviews/<gate>-review.md` to exist and recommend `PASS`. If it says
+   `FAIL`, send the task back to the stage owner; do not ask for a gate.
+3. Put the report path in the gate packet. The human approves with
+   `python -m rtlctl gate ... --review-report reviews/<gate>-review.md`.
+4. Never run `rtlctl gate` and never edit the review report to change a FAIL
+   into a PASS.
 
 ## Reporting
 

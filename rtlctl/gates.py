@@ -12,6 +12,7 @@ from .contract import (
     load_yaml,
     manifest_path,
     now_iso,
+    relative,
     sha256_file,
     stage_dir,
     task_dir,
@@ -39,6 +40,8 @@ def default_gates() -> dict[str, Any]:
                 "approved_at": None,
                 "note": None,
                 "manifest_sha256": None,
+                "review_report": None,
+                "review_sha256": None,
             }
             for gate in GATE_ORDER
         },
@@ -63,6 +66,8 @@ def load_gates(task: str, root: Path | None = None) -> dict[str, Any]:
                 "approved_at": None,
                 "note": None,
                 "manifest_sha256": None,
+                "review_report": None,
+                "review_sha256": None,
             },
         )
     return data
@@ -79,6 +84,7 @@ def approve_gate(
     root: Path | None = None,
     note: str | None = None,
     allow_open_questions: bool = False,
+    review_report: str | None = None,
 ) -> dict[str, Any]:
     if gate not in GATE_STAGE:
         raise ValueError(f"unknown gate: {gate}")
@@ -134,6 +140,20 @@ def approve_gate(
     if missing:
         raise ValueError("required outputs are missing: " + ", ".join(missing))
 
+    review_ref = None
+    review_hash = None
+    if review_report:
+        report_path = Path(review_report)
+        if not report_path.is_absolute():
+            report_path = task_dir(task, root) / report_path
+        if not report_path.is_file():
+            raise ValueError(f"review report not found: {report_path}")
+        report_text = report_path.read_text(encoding="utf-8")
+        if "**FAIL**" in report_text:
+            raise ValueError("review report recommends FAIL; resolve it before approval")
+        review_ref = relative(report_path, root)
+        review_hash = sha256_file(report_path)
+
     stamp = now_iso()
     data["status"] = "approved"
     data["approved_by"] = approved_by
@@ -148,6 +168,8 @@ def approve_gate(
         "approved_at": stamp,
         "note": note,
         "manifest_sha256": sha256_file(path),
+        "review_report": review_ref,
+        "review_sha256": review_hash,
     }
     save_gates(task, gates, root)
     return {
@@ -156,6 +178,8 @@ def approve_gate(
         "approved_by": approved_by,
         "approved_at": stamp,
         "manifest_sha256": gates["gates"][gate]["manifest_sha256"],
+        "review_report": review_ref,
+        "review_sha256": review_hash,
     }
 
 

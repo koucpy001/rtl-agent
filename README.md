@@ -21,7 +21,7 @@ S0 受理 -> S1 规格 -> G1 -> S2 架构 -> S3 微架构 -> G2
 | 项 | 状态 |
 |---|---|
 | 流程/契约/模板 | 已建立 |
-| Agent 定义（11 个） | 已建立 |
+| Agent 定义（12 个） | 已建立 |
 | Skills（26 个） | 已建立 |
 | `rtlctl` + 单元测试 | 已建立，7 个契约测试通过 |
 | SPI_MASTER S0 | 已批准 |
@@ -39,6 +39,7 @@ source scripts/env.sh
 python -m rtlctl toolcheck
 python -m rtlctl status SPI_MASTER
 python -m rtlctl validate SPI_MASTER
+python -m rtlctl review SPI_MASTER G3
 python -m rtlctl report SPI_MASTER
 ```
 
@@ -61,7 +62,7 @@ python -m rtlctl init MY_BLOCK --type greenfield --title "My block" --brief "...
 
 ```text
 .opencode/
-  agents/            11 个 agent 定义
+  agents/            12 个 agent 定义
   skills/            26 个 task-level skills
 docs/
   methodology.md     方法论主文档
@@ -92,6 +93,7 @@ deliver/             签核后的交付视图
 | `tb-engineer` | S6 cocotb TB、scoreboard、断言 |
 | `debug-engineer` | S7 失败分类、根因、patch、存量优化 |
 | `signoff-auditor` | S8 证据审计、签核报告、交付视图 |
+| `gate-reviewer` | 每次 gate 前独立审核，生成 `reviews/<GATE>-review.md`；不批 gate |
 
 严格单点所有：每个文件只有一个写者；调试角色只产出 patch。详见 `docs/roles-raci.md`。
 
@@ -104,13 +106,15 @@ deliver/             签核后的交付视图
 | G3 | S4 验证计划 | 人 |
 | ACCEPT | S8 签核 | 人 |
 
-Agent 只能把阶段置为 `ready_for_review`；批准命令：
+Agent 只能把阶段置为 `ready_for_review`；每次 gate 前由 `gate-reviewer` 生成审核报告，人在批准时附上：
 
 ```bash
-python -m rtlctl gate SPI_MASTER G1 --by "Your Name"
+python -m rtlctl review SPI_MASTER G1
+python -m rtlctl gate SPI_MASTER G1 --by "Your Name" \
+  --review-report reviews/G1-review.md
 ```
 
-`rtlctl gate` 不在任何 agent 的 shell 白名单中。
+`rtlctl gate` 不在任何 agent 的 shell 白名单中；`FAIL` 报告不能进入 gate。
 
 ## 工具链
 

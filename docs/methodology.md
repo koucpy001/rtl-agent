@@ -85,6 +85,14 @@ v1 中 HLS/IP 旁路只到“契约 + 方法 + 模板”，不跑真实工具；
 - 覆盖率缺口有报告，豁免有人批准；
 - `deliver/` 自包含，集成说明完整。
 
+### 每次 gate 前的审核
+
+- `gate-reviewer` 运行 `python -m rtlctl review <task> <gate>`；
+- 生成 `flow/tasks/<task>/reviews/<gate>-review.md`，含确定性检查、开放问题/waiver、证据路径、残余风险和 PASS/FAIL 建议；
+- `FAIL` 报告必须打回 owner，不能进入 gate；
+- 人批准时带上 `--review-report reviews/<gate>-review.md`，`gates.yaml` 记录报告路径和 sha256；
+- 报告是证据，不是批准；gate 仍然 human-only。
+
 ## 5. 产物与契约
 
 ### 目录
@@ -94,6 +102,7 @@ flow/tasks/<TASK>/
   task.yaml
   gates.yaml
   report.md
+  reviews/
   S0_intake/
   S1_spec/
   S2_arch/
@@ -207,6 +216,7 @@ source scripts/env.sh
 python -m rtlctl toolcheck
 python -m rtlctl status SPI_MASTER
 python -m rtlctl validate SPI_MASTER
+python -m rtlctl review SPI_MASTER G3
 python -m rtlctl report SPI_MASTER
 ```
 
@@ -242,7 +252,7 @@ PPA 作为背景记录，不作为流程效率的唯一考核，因为受工艺�
 
 ## 11. v1 范围
 
-- 全角色框架：11 个 agent（10 专业 + 1 orchestrator）；
+- 全角色框架：12 个 agent（10 专业 + 1 gate-reviewer + 1 orchestrator）；
 - 26 个 task skills；
 - `rtlctl` 状态机、manifest 校验、gate、工具入口、报告；
 - SPI Master 单模块贯通：APB3、单 CS、8-bit、4 模式、16 深 FIFO、中断、内部 loopback；

@@ -145,3 +145,10 @@
 - **决策**：S5 只实现 synthesizable SystemVerilog subset；不在同一个 task 内并行维护 Verilog 和 SV 两份 DUT。
 - **理由**：双 DUT 会让 TB 参数化、lint/synth/formal/coverage 和 signoff 证据全部翻倍，并引入行为漂移风险；当前目标是先把单模块主链跑通。
 - **后果**：`task.yaml` 的 SV 约束不变。若后续需要 Verilog-2001 交付，另立 `SPI_MASTER_VLG` task，复用 S1-S3，派生 Verilog 端口，并用同一 TB/seed 回归 + 等价性检查。
+
+## D-025 Gate 审核报告与批准权
+
+- **决策**：新增独立 `gate-reviewer`，每次 gate 前用 `rtlctl review` 生成 `reviews/<GATE>-review.md`；报告记录确定性检查、开放问题/waiver、证据路径和 PASS/FAIL 建议。人批准 gate 时用 `--review-report` 把报告路径和 sha256 记入 `gates.yaml`。
+- **理由**：把“审”自动化，减少人翻文件的时间；但保留“批”在人手里，避免 orchestrator 或产出者自审自批。
+- **后果**：`FAIL` 报告不能进入 gate；gate-reviewer 不写设计文件、不批 gate；agent shell 仍不允许 `rtlctl gate`。审核报告是证据，不是批准。
+

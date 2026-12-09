@@ -23,22 +23,43 @@ approved.
 
 1. Check gate order: G1 -> G2 -> G3 -> ACCEPT. A later gate cannot be
    approved while an earlier one is pending.
-2. Read the stage manifest. Verify status, owner, outputs, assumptions, open
+2. Generate the deterministic review report:
+
+   ```bash
+   python -m rtlctl review <task> <GATE>
+   ```
+
+   Read `flow/tasks/<task>/reviews/<GATE>-review.md`. If it says `FAIL`, send
+   the stage back; do not prepare an approval packet.
+3. Read the stage manifest. Verify status, owner, outputs, assumptions, open
    questions, and blockers.
-3. Verify every output exists and is the version being reviewed. Re-run
+4. Verify every output exists and is the version being reviewed. Re-run
    `python -m rtlctl validate <task>`.
-4. Check traceability:
+5. Check traceability:
    - G1: every requirement has an ID and source; no hidden TBD.
    - G2: every F-xxx maps to a module and a verification hook.
    - G3: every F-xxx maps to VF-xxx and at least one evidence type.
    - ACCEPT: every must-pass VF-xxx has evidence or an approved waiver.
-5. Look for the common failure modes: interface drift, test weakening,
+6. Look for the common failure modes: interface drift, test weakening,
    coverage gaming, formal over-constraining, and "passes because nothing was
    checked".
-6. Write the approval packet: scope, files, evidence, open items, waivers,
-   and a clear recommendation.
-7. Hand the packet to the human. The human runs `rtlctl gate`; the agent does
-   not.
+7. Add a short `Reviewer notes` section to the report if you found something
+   the deterministic checks cannot see. Do not change a `FAIL` to `PASS`
+   without new evidence.
+8. Hand the report and approval packet to the human. The human runs
+   `rtlctl gate ... --review-report reviews/<GATE>-review.md`; the agent does
+   not approve.
+
+## Report format
+
+The report must contain:
+
+- task, gate, stage, generated time, reviewer, recommendation;
+- deterministic checks table (PASS/FAIL with detail);
+- unresolved questions and open blockers;
+- evidence files and whether each exists;
+- the human approval command with `--review-report`;
+- a clear statement that the report is evidence, not approval.
 
 ## Checklist
 

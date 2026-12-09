@@ -16,6 +16,7 @@ from rtlctl.contract import (
 )
 from rtlctl.gates import approve_gate, load_gates
 from rtlctl.manifest import validate_task
+from rtlctl.review import write_review
 from rtlctl.tasks import init_task
 
 S1_FILES = ["spec.md", "regmap.yaml", "model.py", "open_questions.md"]
@@ -165,6 +166,41 @@ class FlowTest(unittest.TestCase):
         write_yaml(path, data)
         errors = validate_task("SPI_TEST", self.root)
         self.assertTrue(any("waived_by" in error for error in errors))
+
+    def test_review_pass_and_gate_records_report(self) -> None:
+        init_task("SPI_TEST", root=self.root)
+        self._ready("SPI_TEST", "S1_spec", S1_FILES)
+        report, result = write_review("SPI_TEST", "G1", root=self.root)
+        self.assertEqual(result["recommendation"], "PASS")
+        self.assertTrue(report.is_file())
+        approve_gate(
+            "SPI_TEST",
+            "G1",
+            approved_by="reviewer",
+            root=self.root,
+            review_report=str(report),
+        )
+        gates = load_gates("SPI_TEST", self.root)
+        self.assertEqual(gates["gates"]["G1"]["status"], "approved")
+        self.assertIsNotNone(gates["gates"]["G1"]["review_report"])
+        self.assertEqual(len(gates["gates"]["G1"]["review_sha256"]), 64)
+
+    def test_gate_refuses_fail_review(self) -> None:
+        init_task("SPI_TEST", root=self.root)
+        self._ready("SPI_TEST", "S1_spec", S1_FILES)
+        (stage_dir("SPI_TEST", "S1_spec", self.root) / "spec.md").write_text(
+            "changed after the hash was recorded\n", encoding="utf-8"
+        )
+        report, result = write_review("SPI_TEST", "G1", root=self.root)
+        self.assertEqual(result["recommendation"], "FAIL")
+        with self.assertRaisesRegex(ValueError, "recommends FAIL"):
+            approve_gate(
+                "SPI_TEST",
+                "G1",
+                approved_by="reviewer",
+                root=self.root,
+                review_report=str(report),
+            )
 
     def test_stage_command_cannot_bypass_gate(self) -> None:
         from rtlctl.cli import main

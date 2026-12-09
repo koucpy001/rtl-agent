@@ -6,7 +6,7 @@
 |---:|---|---|---|
 | 1 | `rtl-task-intake` | rtl-orchestrator | 新任务、任务类型/范围不清 |
 | 2 | `rtl-manifest-contract` | 全体 | 每阶段开始/结束、阻塞、交接 |
-| 3 | `rtl-gate-review` | rtl-orchestrator、signoff-auditor | 阶段 ready_for_review、gate 评审 |
+| 3 | `rtl-gate-review` | rtl-orchestrator、gate-reviewer、signoff-auditor | 阶段 ready_for_review、gate 评审 |
 | 4 | `rtl-spec-modeling` | spec-modeler | S1 规格建模 |
 | 5 | `rtl-register-map` | spec-modeler、rtl-designer | 寄存器接口设计 |
 | 6 | `rtl-behavioral-model` | spec-modeler、tb-engineer | 参考模型、scoreboard oracle |
