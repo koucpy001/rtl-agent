@@ -1,0 +1,40 @@
+id: SPI_MASTER_VLG
+title: Verilog-2001 port of SPI_MASTER
+type: legacy
+brief: Derived Verilog-2001 port of the signed-off SPI_MASTER SV implementation.
+  Reuse the frozen S1-S3 artifacts and the same TB/seed regression plus an
+  equivalence check. Blocked until SPI_MASTER ACCEPT.
+created_at: '2026-12-09T12:29:06+00:00'
+owner: rtl-orchestrator
+
+depends_on:
+  - task: SPI_MASTER
+    gate: ACCEPT
+    reason: "The port must be derived from a signed-off SV implementation, not from a moving target."
+
+scope:
+  in_scope:
+    - "Verilog-2001 (IEEE 1364-2001) RTL port of the SPI_MASTER microarchitecture"
+    - "Same module boundaries, interfaces, reset behavior, and register map as SPI_MASTER"
+    - "Verilator/Icarus lint, Yosys synthesis, and the same cocotb TB/seed lists"
+    - "Transaction-level equivalence plus waveform comparison against the SV DUT"
+  out_of_scope:
+    - "New features, interface changes, register-map changes, or a second spec"
+    - "A second verification plan; reuse S4_vplan must-pass scope"
+    - "Changing the G1/G2/G3-approved behavior of SPI_MASTER"
+
+constraints:
+  language: "Verilog-2001 (IEEE 1364-2001)"
+  source_task: SPI_MASTER
+  reuse: [S1_spec, S2_arch, S3_microarch, S4_vplan]
+  dut_selection: "TB build profile selects SV or Verilog DUT; one DUT per run"
+  equivalence: "Same scenarios and seeds; transaction and waveform comparison"
+  toolchain: oss-cad-suite
+  compute: "4 cores / 3 GB"
+
+dod:
+  - "SPI_MASTER ACCEPT is recorded before S1 starts."
+  - "The port passes the same S4 must-pass scenarios and seed lists."
+  - "Verilator/Icarus lint and Yosys synthesis pass with no hard errors."
+  - "Equivalence check and waveform comparison show no unexplained divergence."
+  - "S8 signoff lists the SV-vs-Verilog differences and residual risks."

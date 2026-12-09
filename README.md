@@ -26,7 +26,10 @@ S0 受理 -> S1 规格 -> G1 -> S2 架构 -> S3 微架构 -> G2
 | `rtlctl` + 单元测试 | 已建立，7 个契约测试通过 |
 | SPI_MASTER S0 | 已批准 |
 | SPI_MASTER S1 | G1 已批准（2026-12-09） |
-| SPI_MASTER S2 | 进行中（arch-explorer 架构探索） |
+| SPI_MASTER S2 | 已批准（Option A） |
+| SPI_MASTER S3 | G2 已批准（2026-12-09） |
+| SPI_MASTER S4 | G3 待批准（计划已 ready_for_review） |
+| SPI_MASTER_VLG | 预留 task，blocked on SPI_MASTER ACCEPT |
 | OSS CAD Suite | 已安装并校验（Verilator 5.055 / Icarus 14.0 / Yosys 0.71 / SBY 0.71） |
 
 ## 快速开始
