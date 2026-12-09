@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Source this file from the project root: source scripts/env.sh
-set -euo pipefail
-
+# Do not set -e/-u/-o pipefail here: a sourced file must not change the
+# caller's shell options, or a failed command can close an interactive session.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEFAULT_OSS_BIN="$(cd "$ROOT/.." && pwd)/tools/oss-cad-suite/bin"
 

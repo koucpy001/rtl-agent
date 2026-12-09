@@ -114,6 +114,14 @@ python -m rtlctl gate SPI_MASTER G1 --by "Your Name" \
   --review-report reviews/G1-review.md
 ```
 
+人工批准也可以使用 human-only helper（不要加入 agent shell 白名单）：
+
+```bash
+scripts/approve_gate.sh SPI_MASTER G3 "G3 reviewer" \
+  "SPI_MASTER-G3-20261209-01: verification plan accepted" \
+  reviews/G3-review.md
+```
+
 `rtlctl gate` 不在任何 agent 的 shell 白名单中；`FAIL` 报告不能进入 gate。
 
 ## 工具链
