@@ -137,6 +137,14 @@ class SpiMonitor:
         self.mode = mode & 0x3
         self.div = div & 0xFFFF
 
+    @property
+    def current_frame(self) -> Optional[SpiFrame]:
+        return self._frame
+
+    @property
+    def current_burst(self) -> Optional[SpiBurst]:
+        return self._burst
+
     def clear(self) -> None:
         """Discard captured history.  Call only while CS is high / after reset."""
         self.bursts.clear()

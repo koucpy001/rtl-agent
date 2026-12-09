@@ -22,6 +22,14 @@ class ApbDriver:
     def __init__(self, dut, scoreboard: Scoreboard) -> None:
         self.dut = dut
         self.scoreboard = scoreboard
+        # True when the driver has just deasserted PSEL/PENABLE at a falling
+        # edge.  A following transfer can start its setup phase at that same
+        # edge, which keeps back-to-back APB traffic cycle-exact.
+        self.at_falling = False
+
+    def invalidate_phase(self) -> None:
+        """Mark that simulation time has advanced since the last transfer."""
+        self.at_falling = False
 
     # ------------------------------------------------------------------
     # Inputs
@@ -50,37 +58,51 @@ class ApbDriver:
             await RisingEdge(self.dut.PCLK)
         await ReadOnly()
         await NextTimeStep()
+        self.at_falling = False
 
     # ------------------------------------------------------------------
     # Public transfers
     # ------------------------------------------------------------------
-    async def write(self, addr: int, data: int) -> None:
-        await self._transfer(addr, write=True, data=data)
+    async def write(self, addr: int, data: int, setup_cycles: int = 1) -> None:
+        await self._transfer(addr, write=True, data=data, setup_cycles=setup_cycles)
 
-    async def read(self, addr: int, compare_model: bool = True) -> int:
-        rdata, expected = await self._transfer(addr, write=False, data=0)
+    async def read(
+        self, addr: int, compare_model: bool = True, setup_cycles: int = 1
+    ) -> int:
+        rdata, expected, cs_n_sample = await self._transfer(
+            addr, write=False, data=0, setup_cycles=setup_cycles
+        )
         if compare_model:
-            self.scoreboard.check_read(addr, rdata, expected)
+            self.scoreboard.check_read(
+                addr, rdata, expected, cs_n_at_sample=cs_n_sample
+            )
         return rdata
 
     # ------------------------------------------------------------------
     # APB3 transfer
     # ------------------------------------------------------------------
-    async def _transfer(self, addr: int, write: bool, data: int):
+    async def _transfer(
+        self, addr: int, write: bool, data: int, setup_cycles: int = 1
+    ):
         addr &= 0xFFF
         data &= 0xFFFF_FFFF
+        if setup_cycles < 1:
+            raise ValueError("APB setup_cycles must be at least 1")
 
-        # Setup phase: PSEL=1, PENABLE=0.
-        await FallingEdge(self.dut.PCLK)
+        # Setup phase: PSEL=1, PENABLE=0, held for setup_cycles PCLK cycles.
+        if self.at_falling:
+            self.at_falling = False
+        else:
+            await FallingEdge(self.dut.PCLK)
         self.dut.PSEL.value = 1
         self.dut.PENABLE.value = 0
         self.dut.PADDR.value = addr
         self.dut.PWRITE.value = 1 if write else 0
         self.dut.PWDATA.value = data
 
-        # Setup phase is sampled at this rising edge.
-        await self._tick_rising()
-        self._check_response("setup")
+        for index in range(setup_cycles):
+            await self._tick_rising()
+            self._check_response(f"setup[{index}]")
 
         # Access phase: PENABLE=1 for exactly one PCLK cycle.
         await FallingEdge(self.dut.PCLK)
@@ -93,6 +115,7 @@ class ApbDriver:
         await ReadOnly()
         self._check_response("access")
         rdata = int(self.dut.PRDATA.value)
+        cs_n_sample = int(self.dut.spi_cs_n.value)
 
         # Access phase completes at this rising edge: side effects commit.
         await self._tick_rising(already_sampled=True)
@@ -110,8 +133,9 @@ class ApbDriver:
         self.dut.PSEL.value = 0
         self.dut.PWRITE.value = 0
         self.dut.PWDATA.value = 0
+        self.at_falling = True
 
-        return rdata, expected
+        return rdata, expected, cs_n_sample
 
     async def _tick_rising(self, already_sampled: bool = False) -> None:
         """Wait for the rising edge and advance model time."""

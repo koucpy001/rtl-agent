@@ -107,7 +107,13 @@ class Scoreboard:
     # ------------------------------------------------------------------
     # Checks
     # ------------------------------------------------------------------
-    def check_read(self, addr: int, rdata: int, expected: Optional[int] = None) -> None:
+    def check_read(
+        self,
+        addr: int,
+        rdata: int,
+        expected: Optional[int] = None,
+        cs_n_at_sample: Optional[int] = None,
+    ) -> None:
         """Check one APB read value against the model.
 
         For STATUS the S1 model's coarse BUSY/CS fields are excluded: F-023
@@ -127,7 +133,11 @@ class Scoreboard:
             expected = self.model.apb_read(addr)
 
         if reg == REG_STATUS:
-            cs_n = int(self.dut.spi_cs_n.value)
+            cs_n = (
+                cs_n_at_sample
+                if cs_n_at_sample is not None
+                else int(self.dut.spi_cs_n.value)
+            )
             busy = 1 if (rdata & STATUS_BUSY) else 0
             self._expect(
                 busy == (0 if cs_n else 1),

@@ -19,15 +19,12 @@ from .scoreboard import (
     CTRL_ENABLE,
     CTRL_LOOPBACK,
     CTRL_MODE_SHIFT,
-    INT_ALL,
-    REG_CTRL,
     REG_OFFSETS,
-    REG_RX_DATA,
-    REG_STATUS,
     RESET_VALUES,
     Scoreboard,
 )
 from .spi_monitor import SpiMonitor
+from .spi_slave import SpiSlave
 
 
 class TbEnv:
@@ -41,6 +38,7 @@ class TbEnv:
         self.model = self.scoreboard.model
         self.apb = ApbDriver(dut, self.scoreboard)
         self.monitor = SpiMonitor(dut)
+        self.slave = SpiSlave(dut)
         self.clock: Clock | None = None
 
     # ------------------------------------------------------------------
@@ -52,9 +50,11 @@ class TbEnv:
         self.clock = Clock(self.dut.PCLK, self.CLOCK_PERIOD_NS, "ns")
         self.clock.start()
         self.monitor.start()
+        self.slave.start()
         await self.reset()
 
     def finish(self) -> None:
+        self.slave.stop()
         self.monitor.stop()
         if self.clock is not None:
             self.clock.stop()
@@ -64,14 +64,21 @@ class TbEnv:
         await self.apb.reset(self.RESET_ASSERT_CYCLES, self.RESET_RELEASE_CYCLES)
         self.model.reset()
         self.monitor.clear()
+        self.slave.clear()
 
     # ------------------------------------------------------------------
     # Model-time-aware waits
     # ------------------------------------------------------------------
+    @property
+    def cycle(self) -> int:
+        """True PCLK cycle count maintained by the monitor."""
+        return self.monitor.last_cycle
+
     async def _leave_read_only(self) -> None:
         await NextTimeStep()
 
     async def wait_cycles(self, cycles: int) -> None:
+        self.apb.invalidate_phase()
         for _ in range(cycles):
             await RisingEdge(self.dut.PCLK)
             self.model.tick()
@@ -79,6 +86,12 @@ class TbEnv:
         await self._leave_read_only()
 
     async def wait_until_cs_low(self, max_cycles: int = 200_000) -> None:
+        self.apb.invalidate_phase()
+        if int(self.dut.spi_cs_n.value) == 0:
+            # The frame may already have started in the cycle that just
+            # completed an APB access (preloaded FIFO + ENABLE write).
+            await NextTimeStep()
+            return
         for _ in range(max_cycles):
             await RisingEdge(self.dut.PCLK)
             self.model.tick()
@@ -89,6 +102,7 @@ class TbEnv:
         raise TimeoutError(f"spi_cs_n did not assert within {max_cycles} PCLK cycles")
 
     async def wait_until_model_busy(self, max_cycles: int = 200_000) -> None:
+        self.apb.invalidate_phase()
         for _ in range(max_cycles):
             await RisingEdge(self.dut.PCLK)
             self.model.tick()
@@ -100,6 +114,7 @@ class TbEnv:
 
     async def wait_until_idle(self, max_cycles: int = 200_000, high_streak: int = 2) -> None:
         """Wait until CS has been high for ``high_streak`` consecutive cycles."""
+        self.apb.invalidate_phase()
         stable = 0
         for _ in range(max_cycles):
             await RisingEdge(self.dut.PCLK)
@@ -114,20 +129,101 @@ class TbEnv:
                 return
         raise TimeoutError(f"spi_cs_n did not return high within {max_cycles} PCLK cycles")
 
+    async def wait_until_model_cycle(self, target: int, max_cycles: int = 300_000) -> None:
+        """Advance to true PCLK cycle ``target`` and return in a writable phase.
+
+        The monitor maintains the authoritative PCLK count.  Keeping this
+        scheduler separate from the oracle's internal cycle counter means an
+        APB transfer that skips an oracle tick cannot shift a directed access
+        by one cycle.
+        """
+        if target < self.monitor.last_cycle:
+            raise ValueError(
+                f"target cycle {target} is in the past (current {self.monitor.last_cycle})"
+            )
+        self.apb.invalidate_phase()
+        guard = 0
+        while self.monitor.last_cycle < target:
+            await RisingEdge(self.dut.PCLK)
+            self.model.tick()
+            await ReadOnly()
+            await NextTimeStep()
+            guard += 1
+            if guard > max_cycles:
+                raise TimeoutError(
+                    f"PCLK cycle did not reach {target} within {max_cycles} cycles"
+                )
+
+    async def wait_for_sclk_edges(
+        self, count: int, mode: int, max_cycles: int = 300_000
+    ) -> None:
+        """Wait for ``count`` SCLK transitions of a single frame, then return."""
+        self.apb.invalidate_phase()
+        cpol = (mode >> 1) & 0x1
+        prev = int(self.dut.spi_sclk.value)
+        seen = 0
+        for _ in range(max_cycles):
+            await RisingEdge(self.dut.PCLK)
+            self.model.tick()
+            await ReadOnly()
+            level = int(self.dut.spi_sclk.value)
+            if level != prev:
+                prev = level
+                seen += 1
+                if seen == count:
+                    await self._leave_read_only()
+                    return
+        raise TimeoutError(f"did not observe {count} SCLK edges within {max_cycles} cycles")
+
+    @staticmethod
+    def edge_cycle(frame_start_cycle: int, edge_index: int, div: int) -> int:
+        """Absolute PCLK cycle of SCLK edge ``edge_index`` (0..15) in a frame."""
+        return frame_start_cycle + (edge_index + 1) * ((div & 0xFFFF) + 1)
+
     # ------------------------------------------------------------------
     # Register API
     # ------------------------------------------------------------------
-    async def write_reg(self, name: str, value: int) -> None:
-        await self.apb.write(REG_OFFSETS[name.upper()], value)
+    async def write_reg(self, name: str, value: int, setup_cycles: int = 1) -> None:
+        await self.apb.write(REG_OFFSETS[name.upper()], value, setup_cycles=setup_cycles)
 
-    async def read_reg(self, name: str, compare_model: bool = True) -> int:
-        return await self.apb.read(REG_OFFSETS[name.upper()], compare_model=compare_model)
+    async def read_reg(
+        self, name: str, compare_model: bool = True, setup_cycles: int = 1
+    ) -> int:
+        return await self.apb.read(
+            REG_OFFSETS[name.upper()],
+            compare_model=compare_model,
+            setup_cycles=setup_cycles,
+        )
 
     async def push_tx(self, value: int) -> None:
         await self.write_reg("TX_DATA", value & 0xFF)
 
     async def pop_rx(self) -> int:
         return await self.read_reg("RX_DATA")
+
+    async def write_reg_at_target(self, name: str, value: int, access_cycle: int) -> None:
+        """Align an APB write access phase to ``access_cycle``.
+
+        If the previous transfer just ended at the falling edge that is exactly
+        two cycles before the target, start immediately so no PCLK is skipped.
+        Otherwise advance to the target setup cycle first.
+        """
+        start_cycle = access_cycle - 2
+        if not (self.cycle == start_cycle and self.apb.at_falling):
+            await self.wait_until_model_cycle(start_cycle)
+        await self.write_reg(name, value)
+
+    async def read_reg_at_target(
+        self,
+        name: str,
+        access_cycle: int,
+        compare_model: bool = True,
+    ) -> int:
+        """Align an APB read access phase to ``access_cycle``."""
+        start_cycle = access_cycle - 2
+        if not (self.cycle == start_cycle and self.apb.at_falling):
+            await self.wait_until_model_cycle(start_cycle)
+        return await self.read_reg(name, compare_model=compare_model)
 
     async def read_all_regs(self) -> Dict[str, int]:
         """Read every implemented register in address order.
@@ -154,6 +250,8 @@ class TbEnv:
     # Directed burst helpers
     # ------------------------------------------------------------------
     async def configure_clocking(self, mode: int, div: int, loopback: bool) -> None:
+        self.monitor.configure(mode, div)
+        self.slave.configure(mode, div)
         ctrl = ((mode & 0x3) << CTRL_MODE_SHIFT)
         if loopback:
             ctrl |= CTRL_LOOPBACK
@@ -166,16 +264,47 @@ class TbEnv:
             ctrl |= CTRL_LOOPBACK
         await self.write_reg("CTRL", ctrl)
 
-    async def run_burst(self, payload: Iterable[int], mode: int, div: int, loopback: bool = True) -> None:
-        """Preload bytes, enable the engine, and run until CS returns high."""
-        if not loopback:
-            raise NotImplementedError("external MISO slave model is a Phase 3 item")
+    def queue_miso(self, values: Iterable[int]) -> None:
+        """Queue matching MISO responses for the pin slave and the S1 oracle."""
+        values = [value & 0xFF for value in values]
+        self.slave.queue_bytes(values)
+        for value in values:
+            self.model.set_miso_byte(value)
+
+    async def run_burst(
+        self,
+        payload: Iterable[int],
+        mode: int,
+        div: int,
+        loopback: bool = True,
+        miso_bytes: Iterable[int] | None = None,
+        enable_first: bool = True,
+    ) -> None:
+        """Preload bytes, run the burst, and return after CS has gone high.
+
+        ``enable_first=True`` enables the engine with an empty TX FIFO and then
+        pushes the payload.  The RTL and the S1 model both start the first frame
+        one cycle after the first push, which keeps their frame timing aligned
+        for later same-cycle checks.  ``enable_first=False`` preserves the
+        Phase 1 preload-then-enable order.
+        """
         await self.configure_clocking(mode, div, loopback)
-        for value in payload:
-            await self.push_tx(value)
-        self.monitor.configure(mode, div)
-        await self.enable_clocking(mode, loopback)
-        await self.wait_until_idle()
+        if not loopback:
+            if miso_bytes is None:
+                raise ValueError("non-loopback burst requires miso_bytes")
+            self.queue_miso(miso_bytes)
+        payload = list(payload)
+        if enable_first:
+            await self.enable_clocking(mode, loopback)
+            for value in payload:
+                await self.push_tx(value)
+        else:
+            for value in payload:
+                await self.push_tx(value)
+            await self.enable_clocking(mode, loopback)
+        if payload:
+            await self.wait_until_cs_low()
+            await self.wait_until_idle()
 
     # ------------------------------------------------------------------
     # Directed checks

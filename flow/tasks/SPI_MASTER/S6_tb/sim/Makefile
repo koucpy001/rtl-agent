@@ -1,13 +1,15 @@
-# SPI_MASTER cocotb + Verilator smoke harness (S6 Phase 1).
+# SPI_MASTER cocotb + Verilator harness (S6 Phase 2a).
 #
 # Usage (from the repository root, with scripts/env.sh sourced):
 #   make -C flow/tasks/SPI_MASTER/S6_tb/sim smoke
+#   make -C flow/tasks/SPI_MASTER/S6_tb/sim full
 # or:
 #   scripts/tb_make.sh SPI_MASTER smoke
+#   scripts/tb_make.sh SPI_MASTER full
 #
-# The smoke target runs every directed Phase 1 test once for each fixed seed in
-# seeds_smoke.txt, writes one combined log, and preserves a failing seed's log
-# plus a best-effort FST waveform under S6_tb/artifacts/.
+# smoke: Phase 1 directed smoke tests over seeds_smoke.txt (1-10).
+# full:  all Phase 2a directed scenarios once, then the random scenario set over
+#        seeds_full.txt (1001-1120).  FULL_SEED_SUBSET can select a reduced set.
 
 SIM ?= verilator
 TOPLEVEL := spi_master_top
@@ -46,16 +48,21 @@ endif
 
 RESULTS_DIR := results
 SMOKE_LOG := $(RESULTS_DIR)/smoke.log
-SEEDS_FILE := seeds_smoke.txt
+SMOKE_SEEDS := seeds_smoke.txt
+FULL_SEEDS := seeds_full.txt
+FULL_SEED_SUBSET ?=
+FULL_DIRECTED_LOG := $(RESULTS_DIR)/full_directed.log
+FULL_SEEDS_LOG := $(RESULTS_DIR)/full_seeds.log
+FULL_LOG := $(RESULTS_DIR)/full.log
 ARTIFACTS_DIR := ../artifacts
 
-.PHONY: smoke full run clean-stale
+.PHONY: smoke full full-directed full-seeds run clean-stale
 
 smoke:
 	@mkdir -p $(RESULTS_DIR)
 	@set -o pipefail; \
 	: > $(SMOKE_LOG); \
-	for seed in $$(grep -vE '^[[:space:]]*(#|$$)' $(SEEDS_FILE)); do \
+	for seed in $$(grep -vE '^[[:space:]]*(#|$$)' $(SMOKE_SEEDS)); do \
 		echo "===== SMOKE SEED $$seed =====" | tee -a $(SMOKE_LOG); \
 		if $(MAKE) --no-print-directory sim \
 			COCOTB_RANDOM_SEED=$$seed \
@@ -84,13 +91,59 @@ smoke:
 			exit 1; \
 		fi; \
 	done; \
-	echo "SMOKE: PASS (all seeds in $(SEEDS_FILE))" | tee -a $(SMOKE_LOG)
+	echo "SMOKE: PASS (all seeds in $(SMOKE_SEEDS))" | tee -a $(SMOKE_LOG)
 
-# Phase 1 does not yet implement the 67-scenario / 120-seed full regression.
-# Keep the target explicit and honest instead of pretending smoke is full.
-full:
-	@echo "NOTE: S6 Phase 1 full target runs the smoke scenario set only." >&2
-	@$(MAKE) smoke
+# Full = all directed Phase 2a scenarios once, then the selected seeds of the
+# random scenario set.  Set FULL_SEED_SUBSET="1001 1002" for a reduced run.
+full: full-directed full-seeds
+	@cat $(FULL_DIRECTED_LOG) $(FULL_SEEDS_LOG) > $(FULL_LOG)
+	@echo "FULL: PASS (directed suite + seeds)" | tee -a $(FULL_LOG)
+
+full-directed:
+	@mkdir -p $(RESULTS_DIR)
+	@set -o pipefail; \
+	: > $(FULL_DIRECTED_LOG); \
+	if $(MAKE) --no-print-directory sim \
+		MODULE=test_spi_full \
+		COCOTB_RANDOM_SEED=1 \
+		COCOTB_RESULTS_FILE=$(RESULTS_DIR)/full_directed.xml \
+		>>$(FULL_DIRECTED_LOG) 2>&1; then \
+		echo "FULL DIRECTED: PASS" | tee -a $(FULL_DIRECTED_LOG); \
+	else \
+		echo "FULL DIRECTED: FAIL" | tee -a $(FULL_DIRECTED_LOG); \
+		mkdir -p $(ARTIFACTS_DIR); \
+		stamp=$$(date -u +%Y%m%dT%H%M%SZ); \
+		cp $(FULL_DIRECTED_LOG) $(ARTIFACTS_DIR)/full_directed_fail_$${stamp}.log; \
+		exit 1; \
+	fi
+
+full-seeds:
+	@mkdir -p $(RESULTS_DIR)
+	@set -o pipefail; \
+	: > $(FULL_SEEDS_LOG); \
+	if [ -n "$(FULL_SEED_SUBSET)" ]; then seeds="$(FULL_SEED_SUBSET)"; \
+	else seeds=$$(grep -vE '^[[:space:]]*(#|$$)' $(FULL_SEEDS)); fi; \
+	for seed in $$seeds; do \
+		echo "===== FULL SEED $$seed =====" | tee -a $(FULL_SEEDS_LOG); \
+		if $(MAKE) --no-print-directory sim \
+			MODULE=test_spi_full \
+			COCOTB_RANDOM_SEED=$$seed \
+			COCOTB_TEST_FILTER=test_random \
+			COCOTB_RESULTS_FILE=$(RESULTS_DIR)/full_seed$$seed.xml \
+			>>$(FULL_SEEDS_LOG) 2>&1; then \
+			echo "PASS seed $$seed" | tee -a $(FULL_SEEDS_LOG); \
+		else \
+			echo "FAIL seed $$seed" | tee -a $(FULL_SEEDS_LOG); \
+			mkdir -p $(ARTIFACTS_DIR); \
+			stamp=$$(date -u +%Y%m%dT%H%M%SZ); \
+			cp $(FULL_SEEDS_LOG) $(ARTIFACTS_DIR)/full_fail_seed$${seed}_$${stamp}.log; \
+			if [ -f $(RESULTS_DIR)/full_seed$$seed.xml ]; then \
+				cp $(RESULTS_DIR)/full_seed$$seed.xml $(ARTIFACTS_DIR)/full_fail_seed$${seed}_$${stamp}.xml; \
+			fi; \
+			exit 1; \
+		fi; \
+	done; \
+	echo "FULL SEEDS: PASS ($$(echo $$seeds | wc -w) seed(s))" | tee -a $(FULL_SEEDS_LOG)
 
 run:
 	$(MAKE) sim COCOTB_RANDOM_SEED=$(SEED) COCOTB_TEST_FILTER="$(TEST)"
@@ -98,5 +151,7 @@ run:
 # Remove trace-only artifacts from an earlier diagnostic run.  The intentional
 # failure records under ../artifacts/ are never removed by this target.
 clean-stale:
-	@$(RM) -f $(RESULTS_DIR)/seed*_trace.xml dump.fst dump.vcd results.xml
+	@$(RM) -f $(RESULTS_DIR)/seed*_trace.xml $(RESULTS_DIR)/full_probe*.xml \
+		$(RESULTS_DIR)/full_seed*_probe.xml $(RESULTS_DIR)/full_directed_probe.xml \
+		dump.fst dump.vcd results.xml
 	@$(RM) -rf sim_build_trace sim_build_trace2 sim_build_wave

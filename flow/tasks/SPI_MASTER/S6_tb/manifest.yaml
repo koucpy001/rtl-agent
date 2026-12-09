@@ -3,9 +3,9 @@ stage: S6_tb
 owner: tb-engineer
 status: in_progress
 gate: null
-version: 2
+version: 3
 created_at: '2026-12-09T02:31:55+00:00'
-updated_at: '2026-12-09T13:56:23+00:00'
+updated_at: '2026-12-09T15:45:42+00:00'
 inputs:
   - path: ../task.yaml
     sha256: 7026756b7d2c9ac04e41b5d3048f27ac67e9b9df61316331763e76026bda6a61
@@ -49,49 +49,73 @@ inputs:
     sha256: 83ccd6472853551edca2da7f3d1f981b2da2119ffbb492dab0b91e7b9bcbfbe1
 outputs:
   - path: tb
-    description: Cocotb Python package with APB driver, SPI monitor, scoreboard, environment, and directed smoke tests.
+    description: Cocotb Python package with APB driver, SPI monitor, external SPI slave, scoreboard, environment, coverage model, and directed/full tests.
   - path: tb/__init__.py
-    sha256: 529aef39181cc3ba93f2bafc30588ecf20599e1ad4c63fbd0af861c05bb47e86
-    description: Package exports for the S6 Phase 1 harness.
+    sha256: ee0e2ba50b84ca0d17385482ab24a812bd14239861fc3908cfd3ec19c600953c
+    description: Package exports for the S6 Phase 2a harness.
   - path: tb/apb_driver.py
-    sha256: 757a5aa567cff2c56997dd403d04617abcf65a832c1f5300331971c9f1fba70b
-    description: APB3 reset/read/write driver with zero-wait checks and PRDATA sampling in the access phase before the completing edge.
-  - path: tb/spi_monitor.py
-    sha256: 0a9c4c615967fa76ba239b3412bc23ae6bf87c89f5ce7ae8c4883c7c04a8082d
-    description: PCLK-sampled SPI monitor for modes 0-3; decodes 16-edge frames, CS setup/hold, half-periods, and MSB-first TX/RX bits.
+    sha256: 74dc41a3d719dd7ea6dab023496abf4b7a2e848c8eed59b9866966b06c5e84ac
+    description: APB3 reset/read/write driver with zero-wait checks, variable setup phase, cycle-exact back-to-back starts, access-phase PRDATA and CS sampling.
+  - path: tb/coverage_model.py
+    sha256: 7adc6feea2655016038aad0082aa279e80e5257b58e038332c6801b0bc345a8d
+    description: Register/report model for 217 functional and 104 cross bins from coverage.yaml, with waiver metadata and Phase 2a basic hit recorders.
   - path: tb/scoreboard.py
-    sha256: d610eb0022f6a7e70eaaddf7f87050c5614646c4b648718bfb9c799bd0a67134
-    description: Transaction scoreboard that loads S1_spec/model.py by path and compares register/FIFO/flag/IRQ behavior.
+    sha256: 3647bd51d331ca0f0335a212f12664fa069be1746cb1e8a50fc645d298401207
+    description: S1-model transaction scoreboard; STATUS.BUSY is checked against CS sampled in the APB access phase.
+  - path: tb/spi_monitor.py
+    sha256: d7d709bae237debc11da1e371ccb275f3bfa30b4e37fdcb02cd9a91df81d7bca
+    description: PCLK-sampled SPI monitor for modes 0-3; 16-edge frames, CS setup/hold, half-periods, MSB-first decode, current-frame probe.
+  - path: tb/spi_slave.py
+    sha256: d3904fa55d116fb5a080a3bb0a204abfdedec77b6eab892959d16aec57c29782
+    description: Pin-level external SPI slave; modes 0-3, MSB-first, programmable response queue, idle-low MISO; never reads RTL internals.
   - path: tb/tb_env.py
-    sha256: 06b07039c70cb1bf9b226554bedc61513ec901dcde00ac81dc8e6f2a1844eabd
-    description: Clock/reset environment, model-time-aware waits, register helpers, and directed burst helpers.
+    sha256: e2a118331af673c5788c63b4cd6023a967a7f86f4eb22a927ef98ac8d7023d02
+    description: Clock/reset environment, PCLK-cycle scheduling, model-time waits, register helpers, external-MISO queue, and burst helpers.
+  - path: tb/test_spi_full.py
+    sha256: 64f87efc2fa72d0e437558462696c9f5497201611221dd7b84809d9ae94cf6eb
+    description: Directed Phase 2a suite covering VS-001..VS-067 plus seeded random scenarios and the coverage registration report.
   - path: tb/test_spi_smoke.py
     sha256: 741d08ae0f3982ab0602865d52134a04e2f37fe9d45ec78936d6b448af4e52a2
-    description: Directed Phase 1 smoke tests with VS-xxx IDs in docstrings (reset/APB, modes 0-3, two-frame burst, FIFO levels/overflow, TX_DONE IRQ, orderly stop, seeded random APB).
+    description: Phase 1 directed smoke tests retained as the smoke tier.
   - path: sim/Makefile
-    sha256: 3161850c008cec082fe7c9f7189183ebb240254691730e305ee4431f6b4a3885
-    description: Verilator/cocotb 2.1 Makefile with SIM=verilator, TOPLEVEL=spi_master_top, MODULE=test_spi_smoke, all five RTL sources, EXTRA_ARGS=--timing -Wno-fatal, smoke/full/run targets, and VCD-on-failure support.
+    sha256: 5fa5bb6a1dcfecb59ee6ae75258a5619f1ca3268f2f9c27345800d90c7e02b41
+    description: Verilator/cocotb 2.1 Makefile with smoke, full-directed, full-seeds, full, run, and clean-stale targets; VCD-on-failure support.
   - path: sim/seeds_smoke.txt
     sha256: 4c6884608917cd7f4e7197673e7323910423b5423970770d7a21760bcb1f6cf5
     description: Fixed smoke seed list 1-10, append-only.
+  - path: sim/seeds_full.txt
+    sha256: db9d800193dc82a1ab44e4aad9af358e4f27243dcb66e863a6dc483ed68061d5
+    description: Fixed full seed list 1001-1120, append-only.
   - path: sim/results/smoke.log
-    sha256: bc29daeaef879544af1b1b8af9506a4bdf929e2e79afeed5a0360741f07f7c59
-    description: Combined smoke run log for seeds 1-10; each seed reports TESTS=7 PASS=7 FAIL=0 SKIP=0.
+    sha256: 3938db61ac399350a036abab439665f3c2f162222862cf55a3207432f5c8a393
+    description: Final smoke log; 10 seeds, 7/7 tests per seed, 0 failures.
+  - path: sim/results/full_directed.log
+    sha256: a195728d359d78a719cc5a2d62a97ddc3e0bfb8179ad0d1f7ccb8a5fd2f5dbba
+    description: Full directed log; 30/30 tests pass, 0 failures, coverage summary 196/217 functional and 49/104 cross basic hits.
+  - path: sim/results/full_seeds.log
+    sha256: 50e84bd253a6c98f5ead9825e81d34e0555a02f4a19fc1d9f28bac2de412b3e2
+    description: Full random seed log; 120/120 seeds pass, 5/5 random tests per seed.
+  - path: sim/results/full.log
+    sha256: c690fe1a311056aec1a06db79bf784e65742085f714cc527e3bd5bf7f262a079
+    description: Combined full log; 30 directed tests plus 120 seeds, final FULL PASS.
 assumptions:
   - id: S6-A1
-    text: S6 Phase 1 implements the directed smoke subset only. The full 67-scenario, 120-seed regression and the 19 formal properties are deferred to later S6 phases and are not claimed by this manifest.
+    text: S6 Phase 2a implements a 30-test directed suite covering every executable VS-001..VS-067 plus six seeded random scenarios. The 19 formal properties, coverage closure, and any remaining Phase 2b scenarios are not claimed by this manifest.
     status: accepted
   - id: S6-A2
-    text: The S1 model is used only at transaction boundaries. Pin-level SCLK/CS/MOSI timing is owned by spi_monitor.py; the model's coarse busy/cs_n/sclk_idle_level fields are not compared during CS_HOLD (G2-R8).
+    text: Scheduling uses the monitor's true PCLK cycle count, not the S1 model's cycle counter. APB access-phase data and CS are sampled before the completing edge. The S1 model is used only at transaction boundaries; same-cycle model-unsupported races are checked against RTL pins/state.
     status: accepted
   - id: S6-A3
-    text: Model time is advanced exactly once per PCLK edge by the APB driver and the TbEnv wait helpers. APB read data is sampled during the access phase before the completing edge so RX_DATA returns the pre-pop head byte.
+    text: The external SPI slave drives spi_miso only from spi_cs_n/spi_sclk, supports modes 0-3 and MSB-first queued responses, and drives MISO low while CS is high; it reads no RTL internals.
     status: accepted
   - id: S6-A4
-    text: The SPI monitor is configured once per burst with the DUT's mode and divider. Mid-burst MODE/DIV/LOOPBACK changes are not part of the Phase 1 smoke set and are deferred to the full scenario work.
+    text: W-001 is respected. Mid-burst CPOL flips are not required; VS-021 changes MODE 0->1 with unchanged CPOL and all idle-time MODE changes are tested. The same-cycle CTRL boundary priority itself is tested in VS-064.
     status: accepted
   - id: S6-A5
-    text: WAVES=1 builds the Verilator model with VCD tracing (the installed OSS CAD Suite FST writer needs unavailable lz4 headers); the smoke failure path copies dump.vcd plus the seed log and XML to S6_tb/artifacts/. A green smoke run produces no waveform.
+    text: WAVES=1 builds VCD tracing (FST needs unavailable lz4 headers); failure logs and best-effort waveforms are copied to S6_tb/artifacts/. Green runs produce no waveform.
+    status: accepted
+  - id: S6-A6
+    text: DIV=65535 is measured through CS setup and the first two SCLK edges. A complete DIV=65535 frame remains a heavy full-regression item (R-004) and is not claimed as executed in Phase 2a.
     status: accepted
 open_questions:
   - id: S6-Q1
@@ -104,16 +128,25 @@ evidence:
   - kind: command
     path: sim/results/smoke.log
     command: scripts/tb_make.sh SPI_MASTER smoke
-    note: 'Result: PASS. All 10 seeds in sim/seeds_smoke.txt were run. Each seed reports TESTS=7 PASS=7 FAIL=0 SKIP=0; final line is "SMOKE: PASS (all seeds in seeds_smoke.txt)". The complete run is well under the 2-minute smoke budget.'
+    note: 'Result: PASS. 10 seeds; every seed reports TESTS=7 PASS=7 FAIL=0 SKIP=0; final line SMOKE: PASS (all seeds in seeds_smoke.txt).'
+  - kind: command
+    path: sim/results/full_directed.log
+    command: scripts/tb_make.sh SPI_MASTER full-directed
+    note: 'Result: PASS. 30/30 directed tests pass, 0 fail/skip. Coverage registration report: 196/217 functional bins and 49/104 cross bins hit by basic directed hits; unknown hits 0. This is not Phase 2b closure.'
+  - kind: command
+    path: sim/results/full_seeds.log
+    command: scripts/tb_make.sh SPI_MASTER full-seeds
+    note: 'Result: PASS. All 120 fixed full seeds (1001-1120) pass; each seed runs 5/5 random tests, 0 failures.'
+  - kind: command
+    path: sim/results/full.log
+    command: scripts/tb_make.sh SPI_MASTER full
+    note: 'Result: PASS. 30 directed tests plus 120 seeds; final combined line FULL: PASS (directed suite + seeds).'
   - kind: check
-    path: sim/results/smoke.log
-    note: 'Per-seed XML results are in sim/results/seed1.xml through seed10.xml. The combined log records the exact compile command, RTL source list, cocotb 2.1.0/Verilator 5.055 versions, seed value, and each test result.'
+    path: tb/spi_slave.py
+    note: 'External MISO status: implemented and exercised through VS-030 (all modes), VS-031/random-MISO, VS-033, and VS-067; the slave drives only spi_miso and never reads RTL internals.'
   - kind: check
-    path: tb/scoreboard.py
-    note: 'Oracle provenance: loads ../S1_spec/model.py by absolute path via importlib; no copy or reimplementation of the model in the TB.'
-  - kind: check
-    path: tb/test_spi_smoke.py
-    note: 'Docstrings map the Phase 1 tests to VS-001/002/003/004/005/007/011, VS-026/027/032, VS-034/035, VS-046/048/049, VS-058/061, VS-040/042/050.'
+    path: tb/test_spi_full.py
+    note: 'VS coverage: all executable VS-001..VS-067 IDs appear in directed test docstrings; VS-023/VS-044 are source/interface analysis checks.'
   - kind: command
     path: null
     command: python3 -m rtlctl validate SPI_MASTER
