@@ -1,14 +1,197 @@
 task: SPI_MASTER
 stage: S5_rtl
 owner: rtl-designer
-status: draft
+status: approved
 gate: null
-version: 1
+version: 4
 created_at: '2026-12-09T02:31:55+00:00'
-updated_at: '2026-12-09T02:31:55+00:00'
-inputs: []
-outputs: []
-assumptions: []
-open_questions: []
-evidence: []
+updated_at: '2026-12-09T13:23:48+00:00'
+inputs:
+- path: ../task.yaml
+  sha256: 7026756b7d2c9ac04e41b5d3048f27ac67e9b9df61316331763e76026bda6a61
+- path: ../gates.yaml
+  sha256: b46b64e1638bb0ba481948aa290b858ec6f082169371c89923e8f5a29b77ba95
+- path: ../S1_spec/spec.md
+  sha256: 6ca16ee650fa1d69318a9b2bbf2eb2589876ed7b2a34bb233648c36ca6eec5ea
+- path: ../S1_spec/regmap.yaml
+  sha256: a9165f759d9ebf6488d48ad9d4f9be10b3259583c681332e7b786025da3ef46c
+- path: ../S1_spec/model.py
+  sha256: 7f81575c69a8b4c7c63c1ccb5ac91c134741ec476c247e14717fef494c13decc
+- path: ../S1_spec/open_questions.md
+  sha256: 8fece997d0ddb16434b5180d074a1c4660d8af630071ea17798a76533149f784
+- path: ../S2_arch/architecture.md
+  sha256: 71eb0049a563eedfd7414c3eb157dbd779cc9bd5276c26180555d02d1f12e0ee
+- path: ../S2_arch/decision.md
+  sha256: 6c4623ee599cce5f1e68aac6b12b428f13c889046d0e36f58350176dc4532968
+- path: ../S2_arch/perf_model.py
+  sha256: 19ab83edf8fde0b9cadaf5b9ff179d7440c2444d7216686712810b23b5d46107
+- path: ../S3_microarch/microarch.md
+  sha256: c8612726b9cf44679e24eba427e2d29f0f9a34c9262fa0dac8edbf65e30293c8
+- path: ../S3_microarch/fsm.md
+  sha256: f64f54fb62581346b9831a77537d3722695746a26dd7cd64d79765647b9ded25
+- path: ../S3_microarch/timing.md
+  sha256: e0df66bc674b2235c0cfbbb69da95a8eef0b77ed95fb8f218d045a832578d67f
+- path: ../S3_microarch/coding_plan.md
+  sha256: f8a61723caaa704af35f82870b7d4eac2f5562d721ca13fb339a1f40c4efb706
+- path: ../S3_microarch/g2_disposition.md
+  sha256: 9fb5bb21e3d609d4e85a02595c70fe2c07b904fae75c1b9b3a94732e135ba147
+- path: ../S3_microarch/manifest.yaml
+  sha256: 70212012ab2a7984c2db27df3afd0fc699dba784aaef344b78d80209911a4256
+- path: ../S4_vplan/vplan.yaml
+  sha256: 3dbf2d3ee8f595f2b68bd05269570a2458d2c59858000f00ac7231017445224d
+- path: ../S4_vplan/coverage.yaml
+  sha256: 9dcafb3ec25db9cc8ca887575eefa32d1adb1da73bee6d7319e3a0f43565b596
+- path: ../S4_vplan/formal.yaml
+  sha256: 42acba309dde157bd0365ad405f8b6908c950a5bad01ea21dfa41e493b8c467b
+- path: ../S4_vplan/signoff.yaml
+  sha256: 80f8874c5caa0e3867c862a3f62c5e5a712bbbdceb22e2b749c9a4a7556ae22c
+- path: ../S4_vplan/g3_disposition.md
+  sha256: d41fa61345538517cfb38572e92f1519f01312d0391a259e85e8c49502808cee
+outputs:
+- path: rtl/core
+  description: RTL core directory containing the five deliverable SystemVerilog files.
+- path: rtl/core/spi_reset_sync.sv
+  sha256: 83ccd6472853551edca2da7f3d1f981b2da2119ffbb492dab0b91e7b9bcbfbe1
+  description: Two-flop async-assert / sync-deassert reset synchronizer (STAGES=2).
+- path: rtl/core/spi_fifo.sv
+  sha256: 269c944baccb664cf3c6d252c7a9663a7b7470e4677a40675949911fdc08a93d
+  description: 16x8 circular flop FIFO with 4-bit pointers, 5-bit exact level, combinational
+    read, pre-cycle push/pop qualification, and array reset.
+- path: rtl/core/spi_apb_regs.sv
+  sha256: 92ce0da991ed811b83ad292de73a3848541953ea52fc04c10fd9330a9ac55899
+  description: APB3 decode, register file, split PRDATA mux, FIFO side-effect strobes,
+    W1C interrupt flags with set priority, threshold history, and IRQ.
+- path: rtl/core/spi_engine.sv
+  sha256: cc94d540d432a57ff3617ac2bbaa2003d1b72cf28799ccf3aaeef3c323802f6e
+  description: IDLE/ACTIVE/CS_HOLD frame engine with 16-bit half-period counter, 4-bit
+    half-edge counter, TX/RX shift registers, latched MODE/DIV/LOOPBACK, loopback
+    mux, and registered SCLK/CS/MOSI.
+- path: rtl/core/spi_master_top.sv
+  sha256: df0a3b5c77b92f1f91314faf6927245b203f5018e476b697f6307f6dc6ba83a1
+  description: Top-level integration of the G1 port list, reset synchronizer, two
+    FIFOs, APB register file, and frame engine.
+assumptions:
+- id: S5-A1
+  text: fsm.md and coding_plan.md use the identifier "continue" for the frame-boundary
+    enable/non-empty term, but "continue" is a SystemVerilog keyword. The RTL uses
+    continue_run for the same combinational term. No functional change.
+  status: accepted
+- id: S5-A2
+  text: coding_plan.md 5.4 and fsm.md name the CS-hold terminal count half_tick_h;
+    microarch.md 4.4's internal signal table calls it half_tick_hold. The RTL uses
+    half_tick_h. The signal is not in the S6 stable-hook list; no functional difference.
+  status: accepted
+- id: S5-A3
+  text: The fixed-width constants (5'd16 full level, 5'd1/5'd0 level increments, 4'd1
+    pointer increments, 16'd1 divider decrement, 12-bit word address slice) match
+    the fixed G1/S3 parameters DEPTH=16, PTR_W=4, LEVEL_W=5, ADDR_W=12, DATA_W=32,
+    DIV_W=16. Changing those parameters requires re-deriving the constants; the spec
+    fixes them.
+  status: accepted
+- id: S5-A4
+  text: Four targeted Verilator lint pragmas are used as documented false-positive
+    dispositions (PINCONNECTEMPTY on the unused RX FIFO pop_ok, UNUSEDSIGNAL on reserved
+    PWDATA[31:16], UNUSEDSIGNAL on the latched mode_q[1], SYNCASYNCNET on the reset
+    synchronizer). There is no global -Wno and no blanket waiver; each has a local
+    reason and is listed in the lint_waiver evidence item.
+  status: accepted
+- id: S5-A5
+  text: The two-flop reset synchronizer releases rst_sync_n two PCLK edges after PRESETn
+    is sampled high (G2-R3). S6 must wait for rst_sync_n (or two PCLK edges) before
+    checking reset values.
+  status: accepted
+- id: S5-A6
+  text: spi_miso is sampled directly by the PCLK sampler at the generated sample edges;
+    no synchronizer is inserted. The external slave must meet the SCLK half-period
+    window (S1 A2 / S2-A3).
+  status: accepted
+- id: S5-A7
+  text: The RTL has no initial values and no simulation-only state. S6 asserts PRESETn
+    at time 0 (S3-A1).
+  status: accepted
+- id: S5-A8
+  text: coding_plan.md 5.4 describes one always_ff for the engine register group.
+    The implementation uses several always_ff blocks, one per register group, for
+    readability and lint clarity. The register equations, priorities, reset values,
+    and module interface are unchanged.
+  status: accepted
+- id: S5-A9
+  text: The generic Yosys synth flow reports "Replacing memory \mem with list of registers"
+    for both 16x8 FIFO arrays. This is the planned flop FIFO (no RAM, no registered
+    read), so the zero-wait APB read and the 16:1 combinational read path are preserved.
+  status: accepted
+open_questions:
+- id: S5-Q1
+  question: FP-014's antecedent uses cfg_enable for the IDLE-start check, while G2-R1
+    lets a same-cycle CTRL 0-to-1 ENABLE write start a frame. Should the S6 formal
+    harness use enable_eff (the RTL start condition) or exclude the APB CTRL-write
+    cycle from the measured IDLE cycle?
+  status: resolved
+  resolved_by: orchestrator
+  resolved_at: '2026-12-09T13:23:03+00:00'
+  resolution: 'Transferred to S6 as S6-Q1: the FP-014 harness must use enable_eff
+    for the IDLE-start antecedent or exclude the same-cycle CTRL write. No RTL change;
+    the RTL start condition is enable_eff.'
+evidence:
+- kind: command
+  path: null
+  command: python3 -m rtlctl lint SPI_MASTER
+  note: 'Result: pass (exit 0). 0 errors, 0 reported warnings. Four targeted local
+    Verilator pragmas suppress intentional false positives; there is no global -Wno
+    and no blanket waiver. See the lint_waiver evidence item for the exact rules and
+    reasons.'
+- kind: command
+  path: null
+  command: python3 -m rtlctl synth SPI_MASTER --top spi_master_top
+  note: 'Result: pass (exit 0). Yosys check: 0 problems (no latch, multi-driver, undriven
+    net, or combinational loop). Flip-flops: 385 total = 337 $_DFFE_PN0P_ + 45 $_DFF_PN0_
+    + 3 $_DFF_PN1_; this is within the S2 ceiling of 500 FF. Generic cells: 1712 total,
+    including 94 MUX, 505 AND, 180 NAND, 198 NOR, 95 OR, 337 DFFE. Yosys reports 1
+    unique warning (2 total): "Replacing memory \mem with list of registers" for the
+    two FIFO arrays, which is the planned flop FIFO, not a RAM and not a registered
+    read. The generic synth flow does not report LUT4; the cell profile is consistent
+    with the 800 LUT4-eq budget.'
+- kind: lint_waiver
+  path: rtl/core
+  note: 'Four targeted Verilator waivers, each with a local reason; no global -Wno
+    and no blanket waiver. (1) PINCONNECTEMPTY on u_rx_fifo.pop_ok: the top level
+    does not use the qualified RX pop; the APB read mux uses rx_empty and spi_fifo
+    qualifies the pop internally (coding_plan.md 5.5). (2) UNUSEDSIGNAL on PWDATA[31:16]:
+    reserved APB write-data bits ignored by the register map (F-007). (3) UNUSEDSIGNAL
+    on mode_q[1]: the latched CPOL is intentionally not read directly; spi_sclk uses
+    the registered sclk_q per coding_plan.md 5.4, and the bit is retained for FP-015.
+    (4) SYNCASYNCNET on spi_reset_sync.sync_q: the async-assert/sync-deassert reset
+    synchronizer is intentionally both async-cleared and synchronously shifted (G2-R3).'
+- kind: check
+  path: rtl/core/spi_master_top.sv
+  note: Top-level port list matches spec.md Table 2.1 exactly (15 ports, order and
+    widths PCLK, PRESETn, PADDR[11:0], PSEL, PENABLE, PWRITE, PWDATA[31:0], PRDATA[31:0],
+    PREADY, PSLVERR, spi_sclk, spi_cs_n, spi_mosi, spi_miso, spi_irq); no test, debug,
+    scan, or HLS/IP ports.
+- kind: check
+  path: rtl/core/spi_engine.sv
+  note: Frame FSM uses localparam ST_IDLE/ST_ACTIVE/ST_CS_HOLD with a default IDLE
+    recovery; illegal 2'b11 cannot pop, push, set TX_DONE, or assert CS; half-period
+    reload, half-edge wrap, latched MODE/DIV/LOOPBACK, CPHA=0/1 drive rules, CS_HOLD,
+    and loopback mux follow fsm.md. G2-R1/R5/R7/R8 are implemented.
+- kind: check
+  path: rtl/core/spi_fifo.sv
+  note: '16x8 circular flop FIFO: 4-bit pointers, 5-bit exact level, full/empty, combinational
+    read, pre-cycle push/pop qualification (S2-A1), data-array reset (G2-R4), and
+    no flush. Yosys maps it to registers, not a RAM.'
+- kind: check
+  path: rtl/core/spi_apb_regs.sv
+  note: PREADY tied 1, PSLVERR tied 0, aligned/word decode, split PRDATA mux, TX_DATA
+    push, RX_DATA pop, STATUS levels, W1C set priority, threshold history rebase,
+    and spi_irq = |(INT_STATUS & INT_EN). No APB FSM or wait state.
+- kind: check
+  path: rtl/core
+  note: 'No initial blocks, no delays, no SVA/assertions, no enum/class/interface/dynamic
+    arrays in the five RTL files. All sequential logic is PCLK with rst_sync_n except
+    the two PRESETn flops in spi_reset_sync. The RTL implements S2 Option A: one frame
+    engine, two 16x8 circular flop FIFOs, and the G1 APB3 register map unchanged.'
+- kind: command
+  path: null
+  command: python3 -m rtlctl validate SPI_MASTER
+  note: 'Result: SPI_MASTER: contract valid.'
 blockers: []
