@@ -1,0 +1,119 @@
+# rtl-agent
+
+面向数字前端 RTL 设计与验证的 agent 工作流：**阶段化流程 + 文件契约 + 人工 gate + `rtlctl` 硬校验**。
+
+## 这是什么
+
+拿到一个 RTL 任务后，按 S0-S8 推进：
+
+```text
+S0 受理 -> S1 规格 -> G1 -> S2 架构 -> S3 微架构 -> G2
+        -> S4 验证计划 -> G3 -> S5 RTL -> S6 TB -> S7 调试 -> S8 签核 -> ACCEPT
+```
+
+- 10 个专业 subagent + 1 个 orchestrator；
+- 26 个 task-level skills；
+- `rtlctl` 管理 manifest、gate、报告和 EDA 工具入口；
+- v1 样板：SPI Master（APB3、单 CS、8-bit、4 模式、16 深 FIFO、中断、loopback）。
+
+## 当前状态
+
+| 项 | 状态 |
+|---|---|
+| 流程/契约/模板 | 已建立 |
+| Agent 定义（11 个） | 已建立 |
+| Skills（26 个） | 已建立 |
+| `rtlctl` + 单元测试 | 已建立，7 个契约测试通过 |
+| SPI_MASTER S0 | 已批准 |
+| SPI_MASTER S1 | 待 spec-modeler 起草，G1 人审 |
+| OSS CAD Suite | 版本与 sha256 已锁定，安装脚本见 `scripts/fetch_oss_cad_suite.sh` |
+
+## 快速开始
+
+```bash
+source scripts/env.sh
+python -m rtlctl toolcheck
+python -m rtlctl status SPI_MASTER
+python -m rtlctl validate SPI_MASTER
+python -m rtlctl report SPI_MASTER
+```
+
+新任务：
+
+```bash
+python -m rtlctl init MY_BLOCK --type greenfield --title "My block" --brief "..."
+```
+
+## 目录
+
+```text
+.opencode/
+  agents/            11 个 agent 定义
+  skills/            26 个 task-level skills
+docs/
+  methodology.md     方法论主文档
+  roles-raci.md      RACI 与权限矩阵
+  skill-index.md     skill -> agent 映射
+  decisions.md       ADR 决策记录
+flow/
+  templates/         manifest/spec/regmap/microarch/vplan/signoff 模板
+  tasks/SPI_MASTER/  样板任务
+rtlctl/              状态机、manifest 校验、gate、工具入口、报告
+tests/               rtlctl 契约测试
+scripts/             env、工具链下载、Python 环境
+deliver/             签核后的交付视图
+```
+
+## Agent 与权责
+
+| Agent | 职责 |
+|---|---|
+| `rtl-orchestrator` | S0、路由、gate 顺序；不写设计文件、不批 gate |
+| `spec-modeler` | S1 规格、寄存器映射、行为模型 |
+| `arch-explorer` | S2 方案探索与性能预算 |
+| `microarchitect` | S3 微架构、FSM、时序、编码计划 |
+| `verif-planner` | S4 验证计划、覆盖、形式目标 |
+| `rtl-designer` | S5 手写 RTL |
+| `hls-engineer` | S5 旁路，HLS 契约（v1 不跑工具） |
+| `ip-integrator` | S5 旁路，IP 复用契约（v1 不跑工具） |
+| `tb-engineer` | S6 cocotb TB、scoreboard、断言 |
+| `debug-engineer` | S7 失败分类、根因、patch、存量优化 |
+| `signoff-auditor` | S8 证据审计、签核报告、交付视图 |
+
+严格单点所有：每个文件只有一个写者；调试角色只产出 patch。详见 `docs/roles-raci.md`。
+
+## Gate
+
+| Gate | 阶段 | 批准人 |
+|---|---|---|
+| G1 | S1 规格 | 人 |
+| G2 | S3 微架构 | 人 |
+| G3 | S4 验证计划 | 人 |
+| ACCEPT | S8 签核 | 人 |
+
+Agent 只能把阶段置为 `ready_for_review`；批准命令：
+
+```bash
+python -m rtlctl gate SPI_MASTER G1 --by "Your Name"
+```
+
+`rtlctl gate` 不在任何 agent 的 shell 白名单中。
+
+## 工具链
+
+固定版本 OSS CAD Suite（yosys/sby/verilator/iverilog），版本与 sha256 见 `toolchain.lock`。
+
+```bash
+scripts/fetch_oss_cad_suite.sh   # 下载、校验、解压
+scripts/setup_python.sh          # .venv + cocotb/pytest/PyYAML
+source scripts/env.sh
+python -m rtlctl toolcheck
+```
+
+## 文档
+
+- 方法论：`docs/methodology.md`
+- RACI/权限：`docs/roles-raci.md`
+- Skill 索引：`docs/skill-index.md`
+- 决策记录：`docs/decisions.md`
+- 流程目录约定：`flow/README.md`

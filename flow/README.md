@@ -1,0 +1,68 @@
+# Flow 目录约定
+
+## 任务
+
+每个任务一个目录：`flow/tasks/<TASK_ID>/`。任务 ID 使用大写 snake case，例如 `SPI_MASTER`。
+
+## 阶段
+
+固定 S0-S8，每个阶段一个目录和一个 `manifest.yaml`：
+
+```text
+S0_intake/     task.yaml, manifest.yaml
+S1_spec/       spec.md, regmap.yaml, model.py, open_questions.md
+S2_arch/       architecture.md, decision.md, perf_model.py (optional)
+S3_microarch/  microarch.md, fsm.md, timing.md, coding_plan.md
+S4_vplan/      vplan.yaml, coverage.yaml, formal.yaml, signoff.yaml
+S5_rtl/        rtl/core/**, hls/**, ip/**, manifest.yaml
+S6_tb/         tb/**, sim/Makefile, formal/*.sby, manifest.yaml
+S7_debug/      triage.md, failures.yaml, patches/**, manifest.yaml
+S8_signoff/    signoff.md, evidence.md, tool_report.md, manifest.yaml
+```
+
+`manifest.yaml` 是机器校验的契约；`gates.yaml` 记录人工批准，只能由 `rtlctl gate` 写入。
+
+## 状态流转
+
+```text
+draft -> in_progress -> ready_for_review -> approved
+                         |
+                         +-> blocked -> in_progress
+```
+
+- 有 gate 的阶段，`approved` 只能由人通过 `rtlctl gate` 设置；
+- S0 没有 gate，orchestrator 可以在 `task.yaml` 完整后置为 `approved`；
+- `blocked` 必须带 blocker，写清现象、已尝试、候选原因、需要谁决策。
+
+## 文件所有权
+
+| 目录 | Owner |
+|---|---|
+| `S0_intake/`、`task.yaml` | rtl-orchestrator |
+| `S1_spec/` | spec-modeler |
+| `S2_arch/` | arch-explorer |
+| `S3_microarch/` | microarchitect |
+| `S4_vplan/` | verif-planner |
+| `S5_rtl/rtl/core/` | rtl-designer |
+| `S5_rtl/hls/`、`rtl/hls_gen/` | hls-engineer |
+| `S5_rtl/ip/`、`rtl/ip_wrap/` | ip-integrator |
+| `S6_tb/` | tb-engineer |
+| `S7_debug/` | debug-engineer |
+| `S8_signoff/`、`deliver/` | signoff-auditor |
+
+跨域修改：写 patch/提案，由 owner 应用；接口/寄存器变更回到 G1。
+
+## 命令
+
+```bash
+python -m rtlctl status <TASK>
+python -m rtlctl validate <TASK>
+python -m rtlctl stage <TASK> <STAGE> --set ready_for_review
+python -m rtlctl block <TASK> <STAGE> --reason "..." --owner <AGENT>
+python -m rtlctl unblock <TASK> <STAGE> --resolution "..."
+python -m rtlctl report <TASK>
+```
+
+## 模板
+
+`flow/templates/` 下是人工/agent 起草时用的模板。`rtlctl init` 会生成阶段目录、空 manifest 和 `gates.yaml`；模板不会自动填内容。

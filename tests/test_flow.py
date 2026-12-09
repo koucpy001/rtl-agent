@@ -1,0 +1,139 @@
+from __future__ import annotations
+
+import os
+import tempfile
+import unittest
+from pathlib import Path
+
+from rtlctl.contract import (
+    load_yaml,
+    manifest_path,
+    stage_dir,
+    write_yaml,
+)
+from rtlctl.gates import approve_gate, load_gates
+from rtlctl.manifest import validate_task
+from rtlctl.tasks import init_task
+
+S1_FILES = ["spec.md", "regmap.yaml", "model.py", "open_questions.md"]
+S3_FILES = ["microarch.md", "fsm.md", "timing.md", "coding_plan.md"]
+S4_FILES = ["vplan.yaml", "coverage.yaml", "formal.yaml", "signoff.yaml"]
+
+
+class FlowTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "flow" / "templates").mkdir(parents=True)
+        os.environ["RTLCTL_ROOT"] = str(self.root)
+
+    def tearDown(self) -> None:
+        os.environ.pop("RTLCTL_ROOT", None)
+        self.tmp.cleanup()
+
+    def _ready(self, task: str, stage: str, files: list[str]) -> None:
+        directory = stage_dir(task, stage, self.root)
+        for name in files:
+            target = directory / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if target.suffix:
+                target.write_text(f"content of {name}\n", encoding="utf-8")
+            else:
+                target.mkdir(parents=True, exist_ok=True)
+        path = manifest_path(task, stage, self.root)
+        data = load_yaml(path)
+        data["status"] = "ready_for_review"
+        data["outputs"] = [{"path": name} for name in files]
+        write_yaml(path, data)
+
+    def _approve(self, task: str, gate: str) -> None:
+        approve_gate(task, gate, approved_by="reviewer", root=self.root)
+
+    def test_init_and_validate(self) -> None:
+        init_task("SPI_TEST", root=self.root)
+        self.assertEqual(validate_task("SPI_TEST", self.root), [])
+
+    def test_gate_requires_ready_status(self) -> None:
+        init_task("SPI_TEST", root=self.root)
+        with self.assertRaisesRegex(ValueError, "ready_for_review"):
+            self._approve("SPI_TEST", "G1")
+
+    def test_gate_requires_declared_outputs(self) -> None:
+        init_task("SPI_TEST", root=self.root)
+        path = manifest_path("SPI_TEST", "S1_spec", self.root)
+        data = load_yaml(path)
+        data["status"] = "ready_for_review"
+        write_yaml(path, data)
+        with self.assertRaisesRegex(ValueError, "required outputs are missing"):
+            self._approve("SPI_TEST", "G1")
+
+    def test_gate_order_and_full_chain(self) -> None:
+        init_task("SPI_TEST", root=self.root)
+        with self.assertRaisesRegex(ValueError, "requires G1"):
+            self._approve("SPI_TEST", "G2")
+
+        self._ready("SPI_TEST", "S1_spec", S1_FILES)
+        self._approve("SPI_TEST", "G1")
+        self.assertEqual(load_gates("SPI_TEST", self.root)["gates"]["G1"]["status"], "approved")
+
+        self._ready("SPI_TEST", "S3_microarch", S3_FILES)
+        self._approve("SPI_TEST", "G2")
+
+        self._ready("SPI_TEST", "S4_vplan", S4_FILES)
+        self._approve("SPI_TEST", "G3")
+
+        self._ready("SPI_TEST", "S5_rtl", ["rtl/core"])
+        self._ready("SPI_TEST", "S6_tb", ["tb"])
+        self._ready("SPI_TEST", "S7_debug", ["triage.md", "failures.yaml", "patches"])
+        self._ready(
+            "SPI_TEST",
+            "S8_signoff",
+            ["signoff.md", "evidence.md", "tool_report.md"],
+        )
+        self._approve("SPI_TEST", "ACCEPT")
+        self.assertEqual(
+            load_gates("SPI_TEST", self.root)["gates"]["ACCEPT"]["status"], "approved"
+        )
+        self.assertEqual(validate_task("SPI_TEST", self.root), [])
+
+    def test_open_question_blocks_gate(self) -> None:
+        init_task("SPI_TEST", root=self.root)
+        self._ready("SPI_TEST", "S1_spec", S1_FILES)
+        path = manifest_path("SPI_TEST", "S1_spec", self.root)
+        data = load_yaml(path)
+        data["open_questions"] = [
+            {"id": "Q1", "question": "Which SPI mode is required?", "status": "open"}
+        ]
+        write_yaml(path, data)
+        with self.assertRaisesRegex(ValueError, "unresolved open questions"):
+            self._approve("SPI_TEST", "G1")
+
+    def test_validate_detects_missing_approved_output(self) -> None:
+        init_task("SPI_TEST", root=self.root)
+        self._ready("SPI_TEST", "S1_spec", S1_FILES)
+        self._approve("SPI_TEST", "G1")
+        (stage_dir("SPI_TEST", "S1_spec", self.root) / "spec.md").unlink()
+        errors = validate_task("SPI_TEST", self.root)
+        self.assertTrue(any("approved output does not exist" in error for error in errors))
+
+    def test_validate_detects_owner_mismatch(self) -> None:
+        init_task("SPI_TEST", root=self.root)
+        path = manifest_path("SPI_TEST", "S1_spec", self.root)
+        data = load_yaml(path)
+        data["owner"] = "rtl-designer"
+        write_yaml(path, data)
+        errors = validate_task("SPI_TEST", self.root)
+        self.assertTrue(any("owner" in error for error in errors))
+
+    def test_stage_command_cannot_bypass_gate(self) -> None:
+        from rtlctl.cli import main
+
+        init_task("SPI_TEST", root=self.root)
+        code = main(["stage", "SPI_TEST", "S1_spec", "--set", "approved"])
+        self.assertEqual(code, 1)
+        data = load_yaml(manifest_path("SPI_TEST", "S1_spec", self.root))
+        self.assertEqual(data["status"], "draft")
+
+
+if __name__ == "__main__":
+    unittest.main()

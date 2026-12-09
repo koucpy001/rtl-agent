@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# EDA outputs
+*.vcd
+*.fst
+*.ghw
+*.log
+sim_build/
+obj_dir/
+*.d
+*.o
+*.so
+
+# Local work products that must not be committed
+flow/tasks/*/S*/work/
+flow/tasks/*/S*/artifacts/
+deliver/*
+!deliver/.gitkeep
+
+# External toolchains
+tools/

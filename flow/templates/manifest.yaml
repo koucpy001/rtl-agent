@@ -1,0 +1,47 @@
+# Copy to flow/tasks/<TASK>/<STAGE>/manifest.yaml and replace every field.
+task: TASK_ID
+stage: S1_spec
+owner: spec-modeler
+status: draft            # draft | in_progress | ready_for_review | approved | blocked | superseded
+gate: G1                 # null | G1 | G2 | G3 | ACCEPT
+version: 1
+created_at: "YYYY-MM-DDTHH:MM:SS+00:00"
+updated_at: "YYYY-MM-DDTHH:MM:SS+00:00"
+
+inputs:
+  - path: ../S0_intake/task.yaml
+    sha256: null
+
+outputs:
+  - path: spec.md
+    sha256: null
+  - path: regmap.yaml
+    sha256: null
+  - path: model.py
+    sha256: null
+  - path: open_questions.md
+    sha256: null
+
+assumptions:
+  - "Assumption that must be reviewed at the gate."
+
+open_questions:
+  - id: Q1
+    question: "Question that cannot be answered from the inputs."
+    status: open          # open | resolved | waived
+    needed_from: human
+    resolution: null
+
+evidence:
+  - kind: review
+    path: spec.md
+    note: "What this evidence proves."
+
+blockers:
+  - id: B1
+    reason: "Why the stage cannot proceed."
+    owner: spec-modeler
+    needed_from: human
+    status: open          # open | resolved
+    created_at: "YYYY-MM-DDTHH:MM:SS+00:00"
+    resolution: null

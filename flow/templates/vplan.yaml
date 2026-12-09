@@ -1,0 +1,49 @@
+# Verification plan template. Copy to S4_vplan/vplan.yaml.
+block: TASK_ID
+version: 1
+source_spec: ../S1_spec/spec.md
+source_microarch: ../S3_microarch/microarch.md
+
+features:
+  - id: VF-001
+    requirement: F-001
+    description: "What must be verified."
+    method: directed          # directed | random | assertion | formal | analysis
+    must_pass: true
+    evidence: []
+    notes: ""
+
+scenarios:
+  - id: VS-001
+    feature: VF-001
+    description: "Stimulus and expected result."
+    kind: directed            # directed | random | stress | error | reset
+    seed: null
+    must_pass: true
+
+coverage:
+  functional:
+    - id: VC-001
+      feature: VF-001
+      bins: []
+      target: "100% of defined bins"
+  code:
+    line: ">= 90%"
+    toggle: ">= 80%"
+    waiver_policy: "Every waiver needs a written rationale and human approval."
+
+formal:
+  - id: FP-001
+    property: "No overflow while push is enabled."
+    kind: safety
+    depth: 20
+    assumptions: []
+    must_pass: true
+
+signoff:
+  hard_gates:
+    - "regression failures = 0"
+    - "assertion failures = 0"
+    - "lint errors = 0"
+    - "synthesis has no latch, multi-driver, or undriven nets"
+  evidence_policy: "Every must_pass item needs an evidence path or a documented waiver."

@@ -1,0 +1,41 @@
+id: SPI_MASTER
+title: SPI Master with APB3 register interface
+type: greenfield
+brief: 8-bit SPI master with a single chip select, four SPI modes, 16-deep TX/RX
+  FIFOs, interrupt output, and internal loopback for verification.
+created_at: '2026-12-09T02:31:55+00:00'
+owner: rtl-orchestrator
+
+scope:
+  in_scope:
+    - "APB3 slave register interface, 32-bit data, 12-bit address"
+    - "Single active-low chip select"
+    - "8-bit frame, CPOL/CPHA modes 0-3"
+    - "Programmable SCLK divider"
+    - "TX FIFO 16 x 8 and RX FIFO 16 x 8"
+    - "Interrupt for TX threshold, RX threshold, transfer done, and error"
+    - "Internal loopback (MISO driven from MOSI) for test"
+  out_of_scope:
+    - "Multi-chip-select"
+    - "DMA handshake"
+    - "16/32-bit frames"
+    - "Quad/dual SPI"
+    - "Clock-domain crossing"
+    - "Scan/DFT and power management"
+
+constraints:
+  clock_domains: 1
+  target_clock_mhz: 50
+  max_sclk: "PCLK / 2"
+  reset: "PRESETn asynchronous assert, synchronous deassert"
+  language: "SystemVerilog subset accepted by Verilator and Yosys"
+  toolchain: oss-cad-suite
+  compute: "4 cores / 3 GB"
+
+dod:
+  - "Every must-pass item in S4_vplan has evidence."
+  - "Smoke and full regression are green at the agreed seed counts."
+  - "Critical formal properties are proven to the agreed depth."
+  - "Lint has zero errors; synthesis has no latch, multi-driver, or undriven nets."
+  - "G1, G2, G3 and ACCEPT are recorded in gates.yaml."
+  - "deliver/ contains RTL, TB, register map, and integration notes."

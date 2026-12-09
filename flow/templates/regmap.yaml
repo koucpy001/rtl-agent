@@ -1,0 +1,38 @@
+# Register map template. Copy to S1_spec/regmap.yaml.
+block: TASK_ID
+bus: APB3
+address_width: 12
+data_width: 32
+endianness: little
+
+registers:
+  - name: CTRL
+    offset: "0x000"
+    access: RW
+    reset: "0x0000_0000"
+    fields:
+      - name: ENABLE
+        bits: "0"
+        access: RW
+        reset: "0"
+        description: "Enable the block."
+      - name: MODE
+        bits: "2:1"
+        access: RW
+        reset: "0"
+        description: "Operating mode."
+    side_effects: []
+    reserved: "31:3"
+
+  - name: STATUS
+    offset: "0x004"
+    access: RO
+    reset: "0x0000_0000"
+    fields:
+      - name: BUSY
+        bits: "0"
+        access: RO
+        reset: "0"
+        description: "Block is busy."
+    side_effects: []
+    reserved: "31:1"
