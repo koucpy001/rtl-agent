@@ -1,14 +1,88 @@
 task: SPI_MASTER
 stage: S2_arch
 owner: arch-explorer
-status: draft
+status: approved
 gate: null
-version: 1
+version: 4
 created_at: '2026-12-09T02:31:55+00:00'
-updated_at: '2026-12-09T02:31:55+00:00'
-inputs: []
-outputs: []
-assumptions: []
+updated_at: '2026-12-09T07:46:39+00:00'
+inputs:
+- path: ../task.yaml
+  sha256: 7026756b7d2c9ac04e41b5d3048f27ac67e9b9df61316331763e76026bda6a61
+- path: ../gates.yaml
+  sha256: b5cff3252c31351d8b303d85ab1bfec2caad27f7a98ed2d6e8c30066a079efe5
+- path: ../S0_intake/manifest.yaml
+  sha256: 20e2476c4d7c87da5b5d3fec623b852ded2442e093611a084cec30e7ddc06ec3
+- path: ../S1_spec/spec.md
+  sha256: 6ca16ee650fa1d69318a9b2bbf2eb2589876ed7b2a34bb233648c36ca6eec5ea
+- path: ../S1_spec/regmap.yaml
+  sha256: a9165f759d9ebf6488d48ad9d4f9be10b3259583c681332e7b786025da3ef46c
+- path: ../S1_spec/model.py
+  sha256: 7f81575c69a8b4c7c63c1ccb5ac91c134741ec476c247e14717fef494c13decc
+- path: ../S1_spec/open_questions.md
+  sha256: 8fece997d0ddb16434b5180d074a1c4660d8af630071ea17798a76533149f784
+- path: ../S1_spec/manifest.yaml
+  sha256: 6b5e3c129ad785502189315b0dbcd1e668d2851d758a6e0c81f1dec13d897aec
+outputs:
+- path: architecture.md
+  sha256: 71eb0049a563eedfd7414c3eb157dbd779cc9bd5276c26180555d02d1f12e0ee
+- path: decision.md
+  sha256: 6c4623ee599cce5f1e68aac6b12b428f13c889046d0e36f58350176dc4532968
+- path: perf_model.py
+  sha256: 19ab83edf8fde0b9cadaf5b9ff179d7440c2444d7216686712810b23b5d46107
+- path: evidence/perf_model.log
+  sha256: 008cd828f8077fc374a0a25acf1889d5b73ab178b511948a09f5ff84516bdc14
+assumptions:
+- 'S2-A1: Same-cycle FIFO push/pop uses pre-cycle occupancy: no push/pop bypass. A
+  push into a FIFO full at the start of the cycle is rejected even if a pop occurs;
+  a pop from a FIFO empty at the start of the cycle returns 0 even if a push occurs.'
+- 'S2-A2: A DIV change during a burst takes effect on the next frame first half-period;
+  the half-period counter is reloaded at every frame start with the latched DIV.'
+- 'S2-A3: The external SPI slave meets the setup/hold window implied by the SCLK half-period
+  (S1 A2). At DIV=0 the window is 20 ns; a slower slave requires a larger DIV.'
+- 'S2-A4: Area and LUT-depth numbers are relative engineering estimates. No synthesis
+  is run in S2; S5/S8 report actual Yosys results.'
+- 'S2-A5: The 16x8 FIFO data arrays may be left unreset because reads are masked when
+  empty; pointers, levels, and flags reset. S3 decides the final reset treatment for
+  simulation X-avoidance.'
+- 'S2-A6: spi_sclk while idle follows the current CPOL; the frame in progress uses
+  the latched CPOL.'
+- 'S2-A7: APB writes take priority over the engine frame-boundary decision in the
+  same cycle. A 1-to-0 ENABLE write at a boundary prevents the next frame; a configuration
+  write at a boundary applies to the frame starting in that cycle.'
+- No interface or register-map change is proposed. The G1 contract remains frozen.
 open_questions: []
-evidence: []
+evidence:
+- kind: model-selftest
+  path: evidence/perf_model.log
+  note: Executed python flow/tasks/SPI_MASTER/S2_arch/perf_model.py; deterministic
+    self-test printed PASS. The log contains the divider sweep, APB service margin,
+    FIFO burst trace, and option comparison tables.
+- kind: model
+  path: perf_model.py
+  note: Runnable performance model with stated assumptions and units. Covers DIV=0
+    sustained rate, TX-push-to-completion latency, APB service interval, FIFO occupancy
+    over a 16-byte burst, and divider values 0..65535.
+- kind: analysis
+  path: architecture.md
+  note: Compares Option A (single engine + circular flop FIFOs), Option B (prefetch
+    engine + holding registers + RAM FIFOs), and Option C (single engine + prefetch
+    register) on the same workload. Includes critical paths, FIFO sizing rationale,
+    clock/reset/CDC, testability hooks, and the S3 budget.
+- kind: decision
+  path: decision.md
+  note: Selects Option A, records rejected alternatives, the rationale, revisit triggers,
+    assumptions S2-A1..A7, and the performance/resource budget S3 must respect.
+- kind: review
+  path: ../S1_spec/spec.md
+  note: Frozen G1 specification F-001..F-048, including the frame timing, FIFO, interrupt,
+    and clock/reset requirements used by this architecture.
+- kind: review
+  path: ../S1_spec/model.py
+  note: Transaction-level reference model used as the behavioral oracle; S1 self-test
+    passed at G1.
+- kind: gate
+  path: ../gates.yaml
+  note: G1 approved for SPI_MASTER (SPI_MASTER-G1-20261209-01), so S2 starts from
+    a frozen interface and register map.
 blockers: []
