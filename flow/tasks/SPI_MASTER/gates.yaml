@@ -7,11 +7,11 @@ gates:
     note: SPI_MASTER-G1-20261209-01:SPI_MASTER G1 spec-freeze review
     manifest_sha256: 6b5e3c129ad785502189315b0dbcd1e668d2851d758a6e0c81f1dec13d897aec
   G2:
-    status: pending
-    approved_by: null
-    approved_at: null
-    note: null
-    manifest_sha256: null
+    status: approved
+    approved_by: G2-reviewer
+    approved_at: '2026-12-09T09:21:02+00:00'
+    note: 'SPI_MASTER-G2-20261209-01: microarchitecture review accepted'
+    manifest_sha256: 70212012ab2a7984c2db27df3afd0fc699dba784aaef344b78d80209911a4256
   G3:
     status: pending
     approved_by: null

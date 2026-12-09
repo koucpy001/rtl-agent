@@ -1,11 +1,11 @@
 task: SPI_MASTER
 stage: S3_microarch
 owner: microarchitect
-status: ready_for_review
+status: approved
 gate: G2
-version: 5
+version: 6
 created_at: '2026-12-09T02:31:55+00:00'
-updated_at: '2026-12-09T09:15:40+00:00'
+updated_at: '2026-12-09T09:21:02+00:00'
 inputs:
 - path: ../task.yaml
   sha256: null
@@ -98,77 +98,68 @@ assumptions:
   status: accepted
 open_questions:
 - id: G2-R1
-  question: >-
-    G1 does not define same-cycle ordering when an APB write and a frame boundary
+  question: G1 does not define same-cycle ordering when an APB write and a frame boundary
     coincide. S3 defines APB priority for CTRL/CLK_DIV, pre-cycle TX availability
     for TX_DATA, and pre-cycle head/full for RX_DATA.
   status: resolved
   needed_from: G2 reviewer
-  resolution: >-
-    Accepted. APB writes have priority at a frame boundary; CTRL/CLK_DIV apply to
-    the frame starting in that cycle; TX_DATA uses pre-cycle availability; RX_DATA
-    uses pre-cycle head/full. S4 must cover boundary writes and S5 implements this
-    policy.
+  resolution: Accepted. APB writes have priority at a frame boundary; CTRL/CLK_DIV
+    apply to the frame starting in that cycle; TX_DATA uses pre-cycle availability;
+    RX_DATA uses pre-cycle head/full. S4 must cover boundary writes and S5 implements
+    this policy.
 - id: G2-R2
   question: What happens if a MODE write changes CPOL at an ACTIVE frame boundary?
   status: resolved
   needed_from: G2 reviewer
-  resolution: >-
-    Accepted with a software constraint. The burst continues with the new CPOL at
-    an ACTIVE boundary. MODE/CPOL/LOOPBACK must only be changed while STATUS.BUSY=0;
-    a mid-burst change is defined by the RTL but is not a supported use case. S4
-    must test mode changes at idle, not require mid-burst CPOL changes, and record
-    the residual protocol risk.
+  resolution: Accepted with a software constraint. The burst continues with the new
+    CPOL at an ACTIVE boundary. MODE/CPOL/LOOPBACK must only be changed while STATUS.BUSY=0;
+    a mid-burst change is defined by the RTL but is not a supported use case. S4 must
+    test mode changes at idle, not require mid-burst CPOL changes, and record the
+    residual protocol risk.
 - id: G2-R3
   question: How many reset synchronizer stages, and what is the reset deassert latency?
   status: resolved
   needed_from: G2 reviewer
-  resolution: >-
-    Accepted. Two-flop reset synchronizer; PRESETn deasserts to rst_sync_n after two
-    PCLK edges. S1's "1 PCLK" reset-recovery line means one PCLK after rst_sync_n
+  resolution: Accepted. Two-flop reset synchronizer; PRESETn deasserts to rst_sync_n
+    after two PCLK edges. S1's "1 PCLK" reset-recovery line means one PCLK after rst_sync_n
     releases. S4/S6 reset tests must wait for rst_sync_n (or two PCLK edges after
     PRESETn) before checking outputs. No interface change.
 - id: G2-R4
   question: Should the FIFO data arrays be reset?
   status: resolved
   needed_from: G2 reviewer
-  resolution: >-
-    Accepted. The 16x8 FIFO data arrays reset to 0 for deterministic simulation/formal;
+  resolution: Accepted. The 16x8 FIFO data arrays reset to 0 for deterministic simulation/formal;
     pointers, levels, and flags reset as specified.
 - id: G2-R5
-  question: >-
-    Does a TX_DATA push at an ACTIVE boundary with an empty FIFO start the next frame
-    in that cycle?
+  question: Does a TX_DATA push at an ACTIVE boundary with an empty FIFO start the
+    next frame in that cycle?
   status: resolved
   needed_from: G2 reviewer
-  resolution: >-
-    Accepted. A TX_DATA push at an ACTIVE boundary with a pre-cycle empty FIFO is
-    accepted into the FIFO but does not start a frame in that cycle; the burst ends
-    and restarts after CS_HOLD. S4 must cover this exact boundary case.
+  resolution: Accepted. A TX_DATA push at an ACTIVE boundary with a pre-cycle empty
+    FIFO is accepted into the FIFO but does not start a frame in that cycle; the burst
+    ends and restarts after CS_HOLD. S4 must cover this exact boundary case.
 - id: G2-R6
   question: What is the IRQ latency relative to a set/clear event?
   status: resolved
   needed_from: G2 reviewer
-  resolution: >-
-    Accepted. Interrupt flags are registered; spi_irq is combinational from the registered
-    flags/enables. An event at a PCLK edge is visible in the next cycle. S4/S6 must
-    sample IRQ after the edge, not combinationally in the same cycle as the event.
+  resolution: Accepted. Interrupt flags are registered; spi_irq is combinational from
+    the registered flags/enables. An event at a PCLK edge is visible in the next cycle.
+    S4/S6 must sample IRQ after the edge, not combinationally in the same cycle as
+    the event.
 - id: G2-R7
-  question: >-
-    For CPHA=1, is the first TX bit loaded at frame start or at the first leading edge?
+  question: For CPHA=1, is the first TX bit loaded at frame start or at the first
+    leading edge?
   status: resolved
   needed_from: G2 reviewer
-  resolution: >-
-    Accepted. CPHA=1 preloads tx_shift at frame start and drives the first bit at
-    edge 0; this preserves the observable behavior without an extra holding register.
+  resolution: Accepted. CPHA=1 preloads tx_shift at frame start and drives the first
+    bit at edge 0; this preserves the observable behavior without an extra holding
+    register.
 - id: G2-R8
-  question: >-
-    How should S6 treat the S1 model's busy/cs_n/sclk_idle_level during CS_HOLD?
+  question: How should S6 treat the S1 model's busy/cs_n/sclk_idle_level during CS_HOLD?
   status: resolved
   needed_from: G2 reviewer
-  resolution: >-
-    Accepted. During CS_HOLD the RTL keeps BUSY=1, CS low, and the latched CPOL, per
-    F-023. S4/S6 must not compare the S1 model's coarse busy/cs_n/sclk_idle_level
+  resolution: Accepted. During CS_HOLD the RTL keeps BUSY=1, CS low, and the latched
+    CPOL, per F-023. S4/S6 must not compare the S1 model's coarse busy/cs_n/sclk_idle_level
     fields during CS_HOLD; use the waveform checker and the F-023 definition instead.
 evidence:
 - kind: document
@@ -194,9 +185,9 @@ evidence:
 - kind: disposition
   path: g2_disposition.md
   sha256: 9fb5bb21e3d609d4e85a02595c70fe2c07b904fae75c1b9b3a94732e135ba147
-  note: 'G2 reviewer accepted G2-R1..G2-R8 and the P6b budget clarification; no RTL,
+  note: G2 reviewer accepted G2-R1..G2-R8 and the P6b budget clarification; no RTL,
     timing, register-map, or G1 interface change. The gate remains pending for human
-    approval.'
+    approval.
 - kind: check
   path: ../S1_spec/spec.md
   note: All 48 F-xxx requirements traced to a module and a verification hook; no orphans;
@@ -214,3 +205,5 @@ evidence:
   command: python -m rtlctl validate SPI_MASTER
   note: 'Result: SPI_MASTER: contract valid.'
 blockers: []
+approved_by: G2-reviewer
+approved_at: '2026-12-09T09:21:02+00:00'
