@@ -1,11 +1,11 @@
 task: SPI_MASTER
 stage: S1_spec
 owner: spec-modeler
-status: ready_for_review
+status: approved
 gate: G1
-version: 9
+version: 10
 created_at: '2026-12-09T02:31:55+00:00'
-updated_at: '2026-12-09T03:57:44+00:00'
+updated_at: '2026-12-09T07:25:42+00:00'
 inputs:
 - path: ../task.yaml
   sha256: 7026756b7d2c9ac04e41b5d3048f27ac67e9b9df61316331763e76026bda6a61
@@ -178,3 +178,5 @@ evidence:
   note: 11 G1 questions resolved with accepted proposed defaults; resolutions and
     Q3 timing clarification are mirrored in this manifest.
 blockers: []
+approved_by: Gl-reviewer
+approved_at: '2026-12-09T07:25:42+00:00'

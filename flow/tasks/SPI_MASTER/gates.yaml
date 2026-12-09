@@ -1,11 +1,11 @@
 task: SPI_MASTER
 gates:
   G1:
-    status: pending
-    approved_by: null
-    approved_at: null
-    note: null
-    manifest_sha256: null
+    status: approved
+    approved_by: Gl-reviewer
+    approved_at: '2026-12-09T07:25:42+00:00'
+    note: SPI_MASTER-G1-20261209-01:SPI_MASTER G1 spec-freeze review
+    manifest_sha256: 6b5e3c129ad785502189315b0dbcd1e668d2851d758a6e0c81f1dec13d897aec
   G2:
     status: pending
     approved_by: null
