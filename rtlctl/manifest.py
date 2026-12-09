@@ -168,13 +168,36 @@ def validate_task(task: str, root: Path | None = None) -> list[str]:
             continue
 
         data = load_yaml(manifest_path(task, stage["id"], root))
-        if data.get("status") == "approved":
-            for out in output_paths(data):
-                target = stage_path / out
+        status = data.get("status")
+        if status in {"ready_for_review", "approved"}:
+            for item in data.get("outputs", []):
+                if isinstance(item, str):
+                    rel = item
+                    expected = None
+                elif isinstance(item, dict):
+                    rel = item.get("path")
+                    expected = item.get("sha256")
+                else:
+                    continue
+                if not isinstance(rel, str):
+                    errors.append(f"{stage['id']}: output entry has no path")
+                    continue
+                target = stage_path / rel
                 if not target.exists():
                     errors.append(
-                        f"{stage['id']}: approved output does not exist: {relative(target, root)}"
+                        f"{stage['id']}: {status} output does not exist: "
+                        f"{relative(target, root)}"
                     )
+                    continue
+                if target.is_file():
+                    if not expected:
+                        errors.append(
+                            f"{stage['id']}: output hash missing: {rel}"
+                        )
+                    elif sha256_file(target) != expected:
+                        errors.append(
+                            f"{stage['id']}: output hash mismatch: {rel}"
+                        )
             for blocker in open_blockers(data):
                 errors.append(f"{stage['id']}: approved stage still has open blocker: {blocker}")
 

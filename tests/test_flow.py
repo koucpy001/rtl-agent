@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import io
 import os
 import tempfile
@@ -35,17 +36,21 @@ class FlowTest(unittest.TestCase):
 
     def _ready(self, task: str, stage: str, files: list[str]) -> None:
         directory = stage_dir(task, stage, self.root)
+        entries: list[dict[str, object]] = []
         for name in files:
             target = directory / name
             target.parent.mkdir(parents=True, exist_ok=True)
             if target.suffix:
                 target.write_text(f"content of {name}\n", encoding="utf-8")
+                digest = hashlib.sha256(target.read_bytes()).hexdigest()
             else:
                 target.mkdir(parents=True, exist_ok=True)
+                digest = None
+            entries.append({"path": name, "sha256": digest})
         path = manifest_path(task, stage, self.root)
         data = load_yaml(path)
         data["status"] = "ready_for_review"
-        data["outputs"] = [{"path": name} for name in files]
+        data["outputs"] = entries
         write_yaml(path, data)
 
     def _approve(self, task: str, gate: str) -> None:
@@ -126,6 +131,28 @@ class FlowTest(unittest.TestCase):
         write_yaml(path, data)
         errors = validate_task("SPI_TEST", self.root)
         self.assertTrue(any("owner" in error for error in errors))
+
+    def test_ready_stage_requires_output_hash(self) -> None:
+        init_task("SPI_TEST", root=self.root)
+        directory = stage_dir("SPI_TEST", "S1_spec", self.root)
+        for name in S1_FILES:
+            (directory / name).write_text(f"content of {name}\n", encoding="utf-8")
+        path = manifest_path("SPI_TEST", "S1_spec", self.root)
+        data = load_yaml(path)
+        data["status"] = "ready_for_review"
+        data["outputs"] = [{"path": name, "sha256": None} for name in S1_FILES]
+        write_yaml(path, data)
+        errors = validate_task("SPI_TEST", self.root)
+        self.assertTrue(any("output hash missing" in error for error in errors))
+
+    def test_ready_stage_detects_hash_mismatch(self) -> None:
+        init_task("SPI_TEST", root=self.root)
+        self._ready("SPI_TEST", "S1_spec", S1_FILES)
+        (stage_dir("SPI_TEST", "S1_spec", self.root) / "spec.md").write_text(
+            "changed after the hash was recorded\n", encoding="utf-8"
+        )
+        errors = validate_task("SPI_TEST", self.root)
+        self.assertTrue(any("output hash mismatch" in error for error in errors))
 
     def test_stage_command_cannot_bypass_gate(self) -> None:
         from rtlctl.cli import main
