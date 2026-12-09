@@ -13,11 +13,13 @@ gates:
     note: 'SPI_MASTER-G2-20261209-01: microarchitecture review accepted'
     manifest_sha256: 70212012ab2a7984c2db27df3afd0fc699dba784aaef344b78d80209911a4256
   G3:
-    status: pending
-    approved_by: null
-    approved_at: null
-    note: null
-    manifest_sha256: null
+    status: approved
+    approved_by: G3 reviewer
+    approved_at: '2026-12-09T12:47:29+00:00'
+    note: SPI_MASTER-G3-20261209-01:verification plan accepted
+    manifest_sha256: ffdae8fc31a1fd53fdfb5d5335587ecce688cdfa2a26ba9f67fc0f31365511b6
+    review_report: flow/tasks/SPI_MASTER/reviews/G3-review.md
+    review_sha256: 1eee1454f96790d4c0691b15cf9aa0974dd9e6e4a737894b25a50def573a660f
   ACCEPT:
     status: pending
     approved_by: null
