@@ -8,7 +8,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from .contract import stage_dir, task_dir
+from .contract import project_root, stage_dir, task_dir
 
 TOOLS = ["verilator", "iverilog", "yosys", "sby", "python3", "make", "git"]
 
@@ -18,6 +18,10 @@ def _candidate(name: str) -> str | None:
     if found:
         return found
     suite = os.environ.get("OSS_CAD_SUITE_BIN")
+    if not suite:
+        local_suite = project_root().parent / "tools" / "oss-cad-suite" / "bin"
+        if local_suite.is_dir():
+            suite = str(local_suite)
     if suite:
         path = Path(suite) / name
         if path.exists():
@@ -41,8 +45,11 @@ def tool_version(name: str) -> str:
         except (OSError, subprocess.TimeoutExpired):
             continue
         text = (proc.stdout or proc.stderr).strip().splitlines()
-        if text:
-            return text[0][:120]
+        for line in text:
+            lowered = line.lower()
+            if "invalid option" in lowered or "unknown option" in lowered:
+                continue
+            return line[:120]
     return "unknown"
 
 

@@ -14,4 +14,8 @@ python:
   install: "scripts/setup_python.sh"
 
 cocotb:
-  status: "pending venv install; pin from requirements.lock after setup"
+  version: "2.1.0"
+  pytest: "9.2.0"
+  PyYAML: "6.0.4"
+  source: "pypi.org (Tencent mirror lacks cocotb)"
+  install: "scripts/setup_python.sh + pip install -i https://pypi.org/simple"

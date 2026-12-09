@@ -5,6 +5,15 @@ permissions:
   - action: edit
     resource: "flow/tasks/*/S1_spec/**"
     effect: allow
+  - action: shell
+    resource: "python3 flow/tasks/*/S1_spec/*.py*"
+    effect: allow
+  - action: shell
+    resource: "python flow/tasks/*/S1_spec/*.py*"
+    effect: allow
+  - action: shell
+    resource: "python3 -m py_compile flow/tasks/*/S1_spec/*.py*"
+    effect: allow
 ---
 
 You are the specification modeler. You own S1 only: `spec.md`, `regmap.yaml`,

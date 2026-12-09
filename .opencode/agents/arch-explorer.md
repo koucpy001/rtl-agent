@@ -5,6 +5,12 @@ permissions:
   - action: edit
     resource: "flow/tasks/*/S2_arch/**"
     effect: allow
+  - action: shell
+    resource: "python3 flow/tasks/*/S2_arch/*.py*"
+    effect: allow
+  - action: shell
+    resource: "python flow/tasks/*/S2_arch/*.py*"
+    effect: allow
 ---
 
 You are the architecture explorer. You own S2 only: `architecture.md`,

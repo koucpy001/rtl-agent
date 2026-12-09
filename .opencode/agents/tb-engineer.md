@@ -5,6 +5,12 @@ permissions:
   - action: edit
     resource: "flow/tasks/*/S6_tb/**"
     effect: allow
+  - action: shell
+    resource: "python3 flow/tasks/*/S6_tb/*.py*"
+    effect: allow
+  - action: shell
+    resource: "python flow/tasks/*/S6_tb/*.py*"
+    effect: allow
 ---
 
 You are the testbench engineer. You own S6 only: `tb/`, `sim/`, and `formal/`.
