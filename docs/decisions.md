@@ -139,3 +139,9 @@
 - **决策**：项目 `opencode.json` 的全局 `edit: deny` 对 `build` agent 加显式 allow override。
 - **理由**：全局 deny 会同时锁住日常构建会话；RTL agents 的限制应在各自权限中表达。
 - **后果**：修改权限配置后先在临时目录验证，再移回项目，避免自锁。
+
+## D-024 v1 RTL 语言范围
+
+- **决策**：S5 只实现 synthesizable SystemVerilog subset；不在同一个 task 内并行维护 Verilog 和 SV 两份 DUT。
+- **理由**：双 DUT 会让 TB 参数化、lint/synth/formal/coverage 和 signoff 证据全部翻倍，并引入行为漂移风险；当前目标是先把单模块主链跑通。
+- **后果**：`task.yaml` 的 SV 约束不变。若后续需要 Verilog-2001 交付，另立 `SPI_MASTER_VLG` task，复用 S1-S3，派生 Verilog 端口，并用同一 TB/seed 回归 + 等价性检查。
