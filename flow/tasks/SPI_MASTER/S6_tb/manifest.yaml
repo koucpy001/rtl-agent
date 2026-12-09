@@ -1,14 +1,121 @@
 task: SPI_MASTER
 stage: S6_tb
 owner: tb-engineer
-status: draft
+status: in_progress
 gate: null
-version: 1
+version: 2
 created_at: '2026-12-09T02:31:55+00:00'
-updated_at: '2026-12-09T02:31:55+00:00'
-inputs: []
-outputs: []
-assumptions: []
-open_questions: []
-evidence: []
+updated_at: '2026-12-09T13:56:23+00:00'
+inputs:
+  - path: ../task.yaml
+    sha256: 7026756b7d2c9ac04e41b5d3048f27ac67e9b9df61316331763e76026bda6a61
+  - path: ../gates.yaml
+    sha256: b46b64e1638bb0ba481948aa290b858ec6f082169371c89923e8f5a29b77ba95
+  - path: ../S1_spec/spec.md
+    sha256: 6ca16ee650fa1d69318a9b2bbf2eb2589876ed7b2a34bb233648c36ca6eec5ea
+  - path: ../S1_spec/regmap.yaml
+    sha256: a9165f759d9ebf6488d48ad9d4f9be10b3259583c681332e7b786025da3ef46c
+  - path: ../S1_spec/model.py
+    sha256: 7f81575c69a8b4c7c63c1ccb5ac91c134741ec476c247e14717fef494c13decc
+  - path: ../S3_microarch/microarch.md
+    sha256: c8612726b9cf44679e24eba427e2d29f0f9a34c9262fa0dac8edbf65e30293c8
+  - path: ../S3_microarch/fsm.md
+    sha256: f64f54fb62581346b9831a77537d3722695746a26dd7cd64d79765647b9ded25
+  - path: ../S3_microarch/coding_plan.md
+    sha256: f8a61723caaa704af35f82870b7d4eac2f5562d721ca13fb339a1f40c4efb706
+  - path: ../S3_microarch/g2_disposition.md
+    sha256: 9fb5bb21e3d609d4e85a02595c70fe2c07b904fae75c1b9b3a94732e135ba147
+  - path: ../S4_vplan/vplan.yaml
+    sha256: 3dbf2d3ee8f595f2b68bd05269570a2458d2c59858000f00ac7231017445224d
+  - path: ../S4_vplan/coverage.yaml
+    sha256: 9dcafb3ec25db9cc8ca887575eefa32d1adb1da73bee6d7319e3a0f43565b596
+  - path: ../S4_vplan/formal.yaml
+    sha256: 42acba309dde157bd0365ad405f8b6908c950a5bad01ea21dfa41e493b8c467b
+  - path: ../S4_vplan/signoff.yaml
+    sha256: 80f8874c5caa0e3867c862a3f62c5e5a712bbbdceb22e2b749c9a4a7556ae22c
+  - path: ../S4_vplan/g3_disposition.md
+    sha256: d41fa61345538517cfb38572e92f1519f01312d0391a259e85e8c49502808cee
+  - path: ../S5_rtl/manifest.yaml
+    sha256: 5df9e00a541b216e22f60bd4cd38287c7e34736b4e453dcd672321ce46161cd0
+  - path: ../S5_rtl/rtl/core/spi_master_top.sv
+    sha256: df0a3b5c77b92f1f91314faf6927245b203f5018e476b697f6307f6dc6ba83a1
+  - path: ../S5_rtl/rtl/core/spi_apb_regs.sv
+    sha256: 92ce0da991ed811b83ad292de73a3848541953ea52fc04c10fd9330a9ac55899
+  - path: ../S5_rtl/rtl/core/spi_fifo.sv
+    sha256: 269c944baccb664cf3c6d252c7a9663a7b7470e4677a40675949911fdc08a93d
+  - path: ../S5_rtl/rtl/core/spi_engine.sv
+    sha256: cc94d540d432a57ff3617ac2bbaa2003d1b72cf28799ccf3aaeef3c323802f6e
+  - path: ../S5_rtl/rtl/core/spi_reset_sync.sv
+    sha256: 83ccd6472853551edca2da7f3d1f981b2da2119ffbb492dab0b91e7b9bcbfbe1
+outputs:
+  - path: tb
+    description: Cocotb Python package with APB driver, SPI monitor, scoreboard, environment, and directed smoke tests.
+  - path: tb/__init__.py
+    sha256: 529aef39181cc3ba93f2bafc30588ecf20599e1ad4c63fbd0af861c05bb47e86
+    description: Package exports for the S6 Phase 1 harness.
+  - path: tb/apb_driver.py
+    sha256: 757a5aa567cff2c56997dd403d04617abcf65a832c1f5300331971c9f1fba70b
+    description: APB3 reset/read/write driver with zero-wait checks and PRDATA sampling in the access phase before the completing edge.
+  - path: tb/spi_monitor.py
+    sha256: 0a9c4c615967fa76ba239b3412bc23ae6bf87c89f5ce7ae8c4883c7c04a8082d
+    description: PCLK-sampled SPI monitor for modes 0-3; decodes 16-edge frames, CS setup/hold, half-periods, and MSB-first TX/RX bits.
+  - path: tb/scoreboard.py
+    sha256: d610eb0022f6a7e70eaaddf7f87050c5614646c4b648718bfb9c799bd0a67134
+    description: Transaction scoreboard that loads S1_spec/model.py by path and compares register/FIFO/flag/IRQ behavior.
+  - path: tb/tb_env.py
+    sha256: 06b07039c70cb1bf9b226554bedc61513ec901dcde00ac81dc8e6f2a1844eabd
+    description: Clock/reset environment, model-time-aware waits, register helpers, and directed burst helpers.
+  - path: tb/test_spi_smoke.py
+    sha256: 741d08ae0f3982ab0602865d52134a04e2f37fe9d45ec78936d6b448af4e52a2
+    description: Directed Phase 1 smoke tests with VS-xxx IDs in docstrings (reset/APB, modes 0-3, two-frame burst, FIFO levels/overflow, TX_DONE IRQ, orderly stop, seeded random APB).
+  - path: sim/Makefile
+    sha256: 3161850c008cec082fe7c9f7189183ebb240254691730e305ee4431f6b4a3885
+    description: Verilator/cocotb 2.1 Makefile with SIM=verilator, TOPLEVEL=spi_master_top, MODULE=test_spi_smoke, all five RTL sources, EXTRA_ARGS=--timing -Wno-fatal, smoke/full/run targets, and VCD-on-failure support.
+  - path: sim/seeds_smoke.txt
+    sha256: 4c6884608917cd7f4e7197673e7323910423b5423970770d7a21760bcb1f6cf5
+    description: Fixed smoke seed list 1-10, append-only.
+  - path: sim/results/smoke.log
+    sha256: bc29daeaef879544af1b1b8af9506a4bdf929e2e79afeed5a0360741f07f7c59
+    description: Combined smoke run log for seeds 1-10; each seed reports TESTS=7 PASS=7 FAIL=0 SKIP=0.
+assumptions:
+  - id: S6-A1
+    text: S6 Phase 1 implements the directed smoke subset only. The full 67-scenario, 120-seed regression and the 19 formal properties are deferred to later S6 phases and are not claimed by this manifest.
+    status: accepted
+  - id: S6-A2
+    text: The S1 model is used only at transaction boundaries. Pin-level SCLK/CS/MOSI timing is owned by spi_monitor.py; the model's coarse busy/cs_n/sclk_idle_level fields are not compared during CS_HOLD (G2-R8).
+    status: accepted
+  - id: S6-A3
+    text: Model time is advanced exactly once per PCLK edge by the APB driver and the TbEnv wait helpers. APB read data is sampled during the access phase before the completing edge so RX_DATA returns the pre-pop head byte.
+    status: accepted
+  - id: S6-A4
+    text: The SPI monitor is configured once per burst with the DUT's mode and divider. Mid-burst MODE/DIV/LOOPBACK changes are not part of the Phase 1 smoke set and are deferred to the full scenario work.
+    status: accepted
+  - id: S6-A5
+    text: WAVES=1 builds the Verilator model with VCD tracing (the installed OSS CAD Suite FST writer needs unavailable lz4 headers); the smoke failure path copies dump.vcd plus the seed log and XML to S6_tb/artifacts/. A green smoke run produces no waveform.
+    status: accepted
+open_questions:
+  - id: S6-Q1
+    question: "FP-014's antecedent uses cfg_enable for the IDLE-start check, while G2-R1 permits a same-cycle CTRL 0-to-1 ENABLE write to start a frame. The Phase 3 formal harness must either use enable_eff (the RTL start condition) or exclude the same-cycle CTRL-write cycle from the measured IDLE cycle."
+    status: open
+    needed_from: verif-planner
+    origin: S5-Q1
+    resolution: null
+evidence:
+  - kind: command
+    path: sim/results/smoke.log
+    command: scripts/tb_make.sh SPI_MASTER smoke
+    note: 'Result: PASS. All 10 seeds in sim/seeds_smoke.txt were run. Each seed reports TESTS=7 PASS=7 FAIL=0 SKIP=0; final line is "SMOKE: PASS (all seeds in seeds_smoke.txt)". The complete run is well under the 2-minute smoke budget.'
+  - kind: check
+    path: sim/results/smoke.log
+    note: 'Per-seed XML results are in sim/results/seed1.xml through seed10.xml. The combined log records the exact compile command, RTL source list, cocotb 2.1.0/Verilator 5.055 versions, seed value, and each test result.'
+  - kind: check
+    path: tb/scoreboard.py
+    note: 'Oracle provenance: loads ../S1_spec/model.py by absolute path via importlib; no copy or reimplementation of the model in the TB.'
+  - kind: check
+    path: tb/test_spi_smoke.py
+    note: 'Docstrings map the Phase 1 tests to VS-001/002/003/004/005/007/011, VS-026/027/032, VS-034/035, VS-046/048/049, VS-058/061, VS-040/042/050.'
+  - kind: command
+    path: null
+    command: python3 -m rtlctl validate SPI_MASTER
+    note: 'Result: SPI_MASTER: contract valid (recorded after this manifest update).'
 blockers: []
