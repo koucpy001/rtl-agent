@@ -1,0 +1,645 @@
+# Coverage model for SPI_MASTER.
+# Coverpoints are derived from spec.md and regmap.yaml, not from RTL internals.
+# Each coverpoint names the VF-xxx and F-xxx it closes.
+block: SPI_MASTER
+version: 1
+status: ready_for_review
+source_vplan: vplan.yaml
+source_spec: ../S1_spec/spec.md
+source_regmap: ../S1_spec/regmap.yaml
+
+policy:
+  functional_priority: "Functional and cross coverage decide closure; code coverage is a supporting signal only."
+  closure_source: "Hits must come from the full regression run (all directed scenarios plus seeds 1001-1120), not from a hand-picked run."
+  must_close: "Every bin with must_close=true must be hit or covered by a human-approved waiver."
+  no_rtl_derived_bins: "No coverpoint is defined solely because an RTL signal exists. Internal probes are used only to observe a spec behavior that has no pin-level view."
+  unreachable_bins: "An unreachable bin is reported with the reason; it is never silently removed."
+  waiver_approval: "A waiver needs a written rationale, impact statement, human owner, and review point. G3/ACCEPT approval is required."
+
+functional_coverpoints:
+  - id: VC-001
+    feature: VF-017
+    features: [VF-017]
+    requirements: [F-018]
+    description: "SPI mode coverage: CPOL/CPHA combinations 0-3."
+    bins: [mode0_cpol0_cpha0, mode1_cpol0_cpha1, mode2_cpol1_cpha0, mode3_cpol1_cpha1]
+    target: "4 of 4 bins"
+    must_close: true
+    hit_scenarios: [VS-027, VS-028]
+    notes: "Each bin requires a full 16-edge frame and the correct sample/shift classification."
+
+  - id: VC-002
+    feature: VF-012
+    features: [VF-012]
+    requirements: [F-013, F-043]
+    description: "SCLK divider values including the minimum, boundary, and maximum."
+    bins: [div_0, div_1, div_3, div_15, div_255, div_65535]
+    target: "6 of 6 bins"
+    must_close: true
+    hit_scenarios: [VS-017, VS-018]
+    notes: "DIV=65535 requires the CS setup and first two edge intervals; a full frame is optional."
+
+  - id: VC-003
+    feature: VF-020
+    features: [VF-020, VF-014]
+    requirements: [F-021, F-026]
+    description: "Loopback selection states and mid-frame changes."
+    bins: [loopback_off, loopback_on, off_to_on_midframe, on_to_off_midframe]
+    target: "4 of 4 bins"
+    must_close: true
+    hit_scenarios: [VS-032, VS-033]
+    notes: "The mid-frame bins require the change to affect only the next frame."
+
+  - id: VC-004
+    feature: VF-029
+    features: [VF-029]
+    requirements: [F-031]
+    description: "Exact TX FIFO occupancy 0..16 observed through STATUS.TX_LEVEL."
+    bins: [tx_level_0, tx_level_1, tx_level_2, tx_level_3, tx_level_4, tx_level_5, tx_level_6, tx_level_7, tx_level_8, tx_level_9, tx_level_10, tx_level_11, tx_level_12, tx_level_13, tx_level_14, tx_level_15, tx_level_16]
+    target: "17 of 17 bins"
+    must_close: true
+    hit_scenarios: [VS-049, VS-045]
+    notes: "Level 16 is the full boundary; level 0 is the empty boundary."
+
+  - id: VC-005
+    feature: VF-029
+    features: [VF-029]
+    requirements: [F-031]
+    description: "Exact RX FIFO occupancy 0..16 observed through STATUS.RX_LEVEL."
+    bins: [rx_level_0, rx_level_1, rx_level_2, rx_level_3, rx_level_4, rx_level_5, rx_level_6, rx_level_7, rx_level_8, rx_level_9, rx_level_10, rx_level_11, rx_level_12, rx_level_13, rx_level_14, rx_level_15, rx_level_16]
+    target: "17 of 17 bins"
+    must_close: true
+    hit_scenarios: [VS-049, VS-048]
+    notes: "RX level 16 is required before the RX_OVF scenario."
+
+  - id: VC-006
+    feature: VF-029
+    features: [VF-029]
+    requirements: [F-031]
+    description: "FIFO full and empty flag combinations."
+    bins: [tx_full, tx_empty, rx_full, rx_empty, both_full, both_empty]
+    target: "6 of 6 bins"
+    must_close: true
+    hit_scenarios: [VS-049, VS-046, VS-048]
+    notes: "both_full and both_empty are reachable and must be observed together."
+
+  - id: VC-007
+    feature: VF-021
+    features: [VF-021]
+    requirements: [F-022]
+    description: "Burst lengths with CS held low across frames."
+    bins: [burst_len_1, burst_len_2, burst_len_16, cs_hold_after_final]
+    target: "4 of 4 bins"
+    must_close: true
+    hit_scenarios: [VS-034, VS-035]
+    notes: "burst_len_16 must show 16 frames under one CS assertion."
+
+  - id: VC-008
+    feature: VF-024
+    features: [VF-024, VF-021]
+    requirements: [F-022, F-025]
+    description: "Frame-boundary CS cases: TX empty, TX refill, and an empty-FIFO push at the boundary."
+    bins: [tx_empty_at_boundary, tx_refill_before_boundary, tx_push_at_empty_boundary, cs_low_back_to_back, cs_high_between_bursts]
+    target: "5 of 5 bins"
+    must_close: true
+    hit_scenarios: [VS-035, VS-036, VS-037]
+    notes: "tx_push_at_empty_boundary is the G2-R5 case: push accepted, no frame in that cycle."
+
+  - id: VC-009
+    feature: VF-026
+    features: [VF-026, VF-034]
+    requirements: [F-028, F-037]
+    description: "TX overflow set and clear."
+    bins: [tx_ovf_set_on_17th_push, tx_ovf_no_set_on_accepted_push, tx_ovf_clear_w1c, tx_ovf_irq_when_enabled]
+    target: "4 of 4 bins"
+    must_close: true
+    hit_scenarios: [VS-046, VS-059, VS-060]
+    notes: "The 17th push is the only TX overflow event in the spec."
+
+  - id: VC-010
+    feature: VF-028
+    features: [VF-028, VF-034]
+    requirements: [F-030, F-036, F-037]
+    description: "RX overflow set, TX_DONE in the same frame, and clear."
+    bins: [rx_ovf_set_on_17th_completion, rx_ovf_discard_byte, tx_done_set_same_frame, rx_ovf_clear_w1c]
+    target: "4 of 4 bins"
+    must_close: true
+    hit_scenarios: [VS-048, VS-058, VS-059]
+    notes: "The frame still completes and TX_DONE sets even when the RX byte is discarded."
+
+  - id: VC-011
+    feature: VF-031
+    features: [VF-031, VF-032, VF-033, VF-034]
+    requirements: [F-034]
+    description: "Each interrupt flag has a set event."
+    bins: [tx_thresh_set, rx_thresh_set, tx_done_set, tx_ovf_set, rx_ovf_set]
+    target: "5 of 5 bins"
+    must_close: true
+    hit_scenarios: [VS-053, VS-055, VS-056, VS-058, VS-059]
+    notes: "Each bin requires the flag to be visible in INT_STATUS and to survive a read."
+
+  - id: VC-012
+    feature: VF-031
+    features: [VF-031, VF-035]
+    requirements: [F-034, F-038]
+    description: "W1C clear semantics and same-cycle set priority."
+    bins: [write1_clears, write0_keeps, read_keeps, same_cycle_set_wins, mixed_mask_clears_only_selected]
+    target: "5 of 5 bins"
+    must_close: true
+    hit_scenarios: [VS-053, VS-054]
+    notes: "same_cycle_set_wins is checked by formal FP-008 for every flag, with directed cross-checks."
+
+  - id: VC-013
+    feature: VF-032
+    features: [VF-032]
+    requirements: [F-035, F-041]
+    description: "Threshold values and false-to-true event behavior."
+    bins: [tx_thresh_0, tx_thresh_1, tx_thresh_15, tx_thresh_16, tx_thresh_17, tx_thresh_31, rx_thresh_0, rx_thresh_1, rx_thresh_15, rx_thresh_16, rx_thresh_17, rx_thresh_31, clear_while_true_no_reassert, rearm_after_false]
+    target: "14 of 14 bins"
+    must_close: true
+    hit_scenarios: [VS-055, VS-056, VS-057]
+    notes: "TX_THRESH >= 16 and RX_THRESH = 0 or >= 17 are degenerate and must not produce events."
+
+  - id: VC-014
+    feature: VF-002
+    features: [VF-002, VF-003, VF-004, VF-006]
+    requirements: [F-004, F-005, F-007, F-046]
+    description: "Invalid APB access classes and reserved space."
+    bins: [unaligned_offset_1, unaligned_offset_2, unaligned_offset_3, reserved_offset_0x024, reserved_offset_0x100, unmapped_offset_0xFFC, ro_write_status, ro_write_rx_data, wo_read_tx_data, reserved_high_bits]
+    target: "10 of 10 bins"
+    must_close: true
+    hit_scenarios: [VS-003, VS-004, VS-005, VS-008]
+    notes: "Each bin requires a before/after snapshot proving no side effect."
+
+  - id: VC-015
+    feature: VF-009
+    features: [VF-009, VF-010]
+    requirements: [F-009, F-010, F-011]
+    description: "Reset injection points and post-reset idle."
+    bins: [reset_idle, reset_active_edge0, reset_active_edge1, reset_active_edge7, reset_active_edge14, reset_active_edge15, reset_cs_hold, post_reset_idle_until_enable]
+    target: "8 of 8 bins"
+    must_close: true
+    hit_scenarios: [VS-012, VS-014, VS-015, VS-016]
+    notes: "Reset during ACTIVE and CS_HOLD must not push RX or set TX_DONE."
+
+  - id: VC-016
+    feature: VF-008
+    features: [VF-008]
+    requirements: [F-008]
+    description: "Reset release through the two-flop synchronizer."
+    bins: [rst_sync_low_two_pclk, rst_sync_release, outputs_valid_after_release, no_start_during_release]
+    target: "4 of 4 bins"
+    must_close: true
+    hit_scenarios: [VS-013]
+    notes: "Checks after PRESETn deassert are only valid after rst_sync_n releases (G2-R3)."
+
+  - id: VC-017
+    feature: VF-014
+    features: [VF-014]
+    requirements: [F-015, F-026]
+    description: "Configuration write positions and latched effects."
+    bins: [idle_mode_write, active_edge0_write, active_edge3_write, active_edge8_write, active_edge15_write, div_write_at_boundary, loopback_write_midframe]
+    target: "7 of 7 bins"
+    must_close: true
+    hit_scenarios: [VS-020, VS-021, VS-022, VS-065]
+    notes: "A write at each position must affect only frames starting after it."
+
+  - id: VC-018
+    feature: VF-005
+    features: [VF-005, VF-014, VF-031]
+    requirements: [F-006, F-015]
+    description: "APB writes at a frame boundary for every side-effecting register."
+    bins: [ctrl_at_idle_start, ctrl_at_active_boundary, clk_div_at_boundary, tx_data_at_boundary, rx_data_at_completion, int_status_at_set_event, tx_thresh_at_event, rx_thresh_at_event]
+    target: "8 of 8 bins"
+    must_close: true
+    hit_scenarios: [VS-010, VS-037, VS-054, VS-057, VS-064, VS-065, VS-066]
+    notes: "Each bin checks the G2-R1 priority policy and exactly one side effect."
+
+  - id: VC-019
+    feature: VF-023
+    features: [VF-023, VF-030]
+    requirements: [F-024, F-032, F-033]
+    description: "ENABLE transitions and FIFO retention."
+    bins: [enable_1to0_midframe, enable_0to1_before_boundary, preload_while_disabled, disable_idle_no_start, fifo_retention_after_disable]
+    target: "5 of 5 bins"
+    must_close: true
+    hit_scenarios: [VS-040, VS-041, VS-042, VS-050, VS-051]
+    notes: "No ENABLE transition may flush either FIFO."
+
+  - id: VC-020
+    feature: VF-036
+    features: [VF-036, VF-037]
+    requirements: [F-039, F-040, F-045]
+    description: "Interrupt masking and IRQ level behavior."
+    bins: [tx_thresh_masked, rx_thresh_masked, tx_done_masked, tx_ovf_masked, rx_ovf_masked, multiple_sources_enabled, flag_visible_when_masked, irq_sampled_after_edge]
+    target: "8 of 8 bins"
+    must_close: true
+    hit_scenarios: [VS-060, VS-061, VS-062, VS-063]
+    notes: "A masked source must not assert IRQ but must remain visible in INT_STATUS."
+
+  - id: VC-021
+    feature: VF-029
+    features: [VF-029]
+    requirements: [F-031]
+    description: "STATUS word cross-check against the model at random and directed checkpoints."
+    bins: [status_after_push, status_after_pop, status_during_active, status_during_cs_hold, status_after_reset, status_random_checkpoint]
+    target: "6 of 6 bins"
+    must_close: true
+    hit_scenarios: [VS-049, VS-039, VS-007]
+    notes: "The full 32-bit STATUS word is compared, including reserved bits."
+
+  - id: VC-022
+    feature: VF-007
+    features: [VF-007]
+    requirements: [F-047]
+    description: "APB reads during an active frame."
+    bins: [read_ctrl_active, read_clk_div_active, read_status_active, read_int_en_active, read_int_status_active, read_thresh_active, read_rx_data_pop, read_does_not_change_waveform]
+    target: "8 of 8 bins"
+    must_close: true
+    hit_scenarios: [VS-009, VS-010]
+    notes: "Only RX_DATA may change state; all other reads must leave the waveform and FIFOs untouched."
+
+  - id: VC-023
+    feature: VF-021
+    features: [VF-021, VF-022]
+    requirements: [F-022, F-023]
+    description: "CS_HOLD window behavior."
+    bins: [busy_high_in_cs_hold, cs_low_exact_halfperiod, sclk_latched_cpol, no_sclk_edge_in_hold, status_busy_in_hold]
+    target: "5 of 5 bins"
+    must_close: true
+    hit_scenarios: [VS-038, VS-039]
+    notes: "Uses the waveform checker and F-023; the S1 model's coarse fields are excluded (G2-R8)."
+
+  - id: VC-024
+    feature: VF-013
+    features: [VF-013]
+    requirements: [F-014]
+    description: "SCLK idle level for both CPOL values in IDLE and CS_HOLD."
+    bins: [cpol0_idle, cpol1_idle, cpol0_cs_hold, cpol1_cs_hold, live_mode_change_in_idle]
+    target: "5 of 5 bins"
+    must_close: true
+    hit_scenarios: [VS-019, VS-020]
+    notes: "The live CPOL applies in IDLE; the latched CPOL applies in CS_HOLD."
+
+  - id: VC-025
+    feature: VF-018
+    features: [VF-018]
+    requirements: [F-019]
+    description: "CPHA=1 first-bit drive at edge 0 and sample at edge 1."
+    bins: [mode1_first_bit_at_edge0, mode3_first_bit_at_edge0, first_bit_sampled_at_edge1, first_bit_held_between_edges]
+    target: "4 of 4 bins"
+    must_close: true
+    hit_scenarios: [VS-028]
+    notes: "G2-R7: tx_shift is preloaded at frame start but does not advance at edge 0."
+
+  - id: VC-026
+    feature: VF-028
+    features: [VF-028, VF-007]
+    requirements: [F-029, F-030]
+    description: "RX_DATA read in the same cycle as a frame completion with a full RX FIFO."
+    bins: [read_returns_precycle_head, pop_then_discard, rx_ovf_and_tx_done, rx_level_15_after]
+    target: "4 of 4 bins"
+    must_close: true
+    hit_scenarios: [VS-010]
+    notes: "G2-R1: the push is rejected because the pre-cycle RX FIFO is full, so the level drops to 15."
+
+  - id: VC-027
+    feature: VF-032
+    features: [VF-032]
+    requirements: [F-035, F-041]
+    description: "Threshold writes do not set flags; simultaneous FIFO events use the new threshold."
+    bins: [write_alone_no_set, write_while_condition_true_no_set, write_at_event_genuine_transition, history_rebase_no_spurious_set]
+    target: "4 of 4 bins"
+    must_close: true
+    hit_scenarios: [VS-057]
+    notes: "G2-R1 threshold-write arbitration."
+
+  - id: VC-028
+    feature: VF-008
+    features: [VF-008]
+    requirements: [F-009]
+    description: "FIFO data-array reset determinism."
+    bins: [tx_mem_all_zero, rx_mem_all_zero, pointers_zero, level_zero]
+    target: "4 of 4 bins"
+    must_close: true
+    hit_scenarios: [VS-012]
+    notes: "G2-R4: the arrays are reset to 0 for deterministic simulation and formal."
+
+  - id: VC-029
+    feature: VF-015
+    features: [VF-015, VF-038]
+    requirements: [F-011, F-016, F-042]
+    description: "Frame start gating conditions."
+    bins: [enable0_no_start, reset_no_start, empty_fifo_no_start, start_after_enable_and_push, start_after_post_reset_enable]
+    target: "5 of 5 bins"
+    must_close: true
+    hit_scenarios: [VS-016, VS-024, VS-025, VS-043]
+    notes: "No CS assertion may occur without ENABLE=1 and a non-empty TX FIFO."
+
+  - id: VC-030
+    feature: VF-001
+    features: [VF-001, VF-005]
+    requirements: [F-001, F-002, F-003, F-006]
+    description: "APB3 zero-wait phase behavior and read-data validity."
+    bins: [pready_high_setup, pready_high_access, prdata_valid_access, pslverr_low, two_cycle_transfer, one_side_effect_per_access]
+    target: "6 of 6 bins"
+    must_close: true
+    hit_scenarios: [VS-001, VS-002, VS-006, VS-011]
+    notes: "PREADY is continuously high; a compliant transfer is setup plus one access cycle."
+
+  - id: VC-031
+    feature: VF-016
+    features: [VF-016]
+    requirements: [F-017]
+    description: "MSB-first bit order per bit position."
+    bins: [bit_7_first, bit_6_second, bit_5_third, bit_4_fourth, bit_3_fifth, bit_2_sixth, bit_1_seventh, bit_0_last, no_lsb_first_order]
+    target: "9 of 9 bins"
+    must_close: true
+    hit_scenarios: [VS-026]
+    notes: "Walking-one and walking-zero patterns fill all bit-position bins."
+
+  - id: VC-032
+    feature: VF-034
+    features: [VF-034]
+    requirements: [F-037, F-044]
+    description: "TX_OVF and RX_OVF independence."
+    bins: [tx_ovf_only, rx_ovf_only, both_ovf_set, clear_tx_ovf_only, clear_rx_ovf_only]
+    target: "5 of 5 bins"
+    must_close: true
+    hit_scenarios: [VS-059]
+    notes: "Both flags can be set at once and cleared independently."
+
+  - id: VC-033
+    feature: VF-019
+    features: [VF-019]
+    requirements: [F-020]
+    description: "MISO sample-edge selection and RX assembly."
+    bins: [sample_on_mode0_rising, sample_on_mode1_falling, sample_on_mode2_falling, sample_on_mode3_rising, no_sample_on_shift_edge, rx_msb_first_assembly, nonloopback_miso_mux]
+    target: "7 of 7 bins"
+    must_close: true
+    hit_scenarios: [VS-030, VS-031]
+    notes: "Uses the TB SPI-slave model; MISO is not synchronized."
+
+cross_coverpoints:
+  - id: CX-001
+    features: [VF-012, VF-017]
+    requirements: [F-013, F-018]
+    description: "MODE x DIV"
+    hypothesis: "The sample/shift edge selection and the half-period reload can disagree when MODE and DIV are both non-default, producing a shifted first bit or a wrong sample point."
+    bins: "4 modes x 6 DIV values (24 cross bins)"
+    target: "23 of 24 mandatory bins; the mid-burst CPOL flip bin is waived by W-COV-001"
+    must_close: true
+    hit_scenarios: [VS-017, VS-027, VS-031]
+    notes: "The excluded bin is mode_change_during_burst_cpol_flip, not any normal mode/div pair."
+
+  - id: CX-002
+    features: [VF-017, VF-020]
+    requirements: [F-018, F-021]
+    description: "MODE x LOOPBACK"
+    hypothesis: "The loopback mux and the sample-edge selection can interact so that RX captures MOSI on the wrong edge for a given mode."
+    bins: "4 modes x 2 loopback states (8 cross bins)"
+    target: "8 of 8 bins"
+    must_close: true
+    hit_scenarios: [VS-032, VS-033]
+    notes: "Each bin requires RX = TX in loopback and RX = MISO in non-loopback."
+
+  - id: CX-003
+    features: [VF-012, VF-021]
+    requirements: [F-013, F-022]
+    description: "DIV x CS setup/hold boundary"
+    hypothesis: "An off-by-one in the divider or CS hold counter shows up at DIV=0 (minimum) or DIV=65535 (maximum)."
+    bins: "6 DIV values x 2 windows (setup, hold) = 12 cross bins"
+    target: "12 of 12 bins"
+    must_close: true
+    hit_scenarios: [VS-017, VS-018, VS-038]
+    notes: "DIV=65535 measures the setup window and first two edges; the hold window is measured on a short DIV run with the same counter rule."
+
+  - id: CX-004
+    features: [VF-028, VF-033]
+    requirements: [F-030, F-036]
+    description: "RX_FULL x frame_complete"
+    hypothesis: "When the RX FIFO is full at completion, RX_OVF and TX_DONE must both set and the byte must be discarded; a shared set path could drop one flag."
+    bins: "2 RX_FULL states x 2 completion outcomes (push, discard) = 4 cross bins"
+    target: "4 of 4 bins"
+    must_close: true
+    hit_scenarios: [VS-010, VS-048, VS-058]
+    notes: "Includes the same-cycle RX_DATA read case (G2-R1)."
+
+  - id: CX-005
+    features: [VF-024, VF-021]
+    requirements: [F-022, F-025]
+    description: "TX_EMPTY boundary x TX_DATA write"
+    hypothesis: "The pre-cycle availability rule can be implemented as a same-cycle bypass, which would wrongly start a frame at the boundary."
+    bins: "2 pre-cycle FIFO states (empty, non-empty) x 2 write states (write, no write) = 4 cross bins"
+    target: "4 of 4 bins"
+    must_close: true
+    hit_scenarios: [VS-036, VS-037]
+    notes: "The empty+write bin is G2-R5."
+
+  - id: CX-006
+    features: [VF-031, VF-035]
+    requirements: [F-038]
+    description: "W1C write x set event per flag"
+    hypothesis: "A clear-dominant implementation loses a simultaneous set event; the race can occur on every flag bit."
+    bins: "5 flags x 2 states (event, no event) = 10 cross bins"
+    target: "10 of 10 bins"
+    must_close: true
+    hit_scenarios: [VS-054, VS-053]
+    notes: "Formal FP-008 proves the set-priority next state for all bits."
+
+  - id: CX-007
+    features: [VF-007, VF-028]
+    requirements: [F-029, F-030]
+    description: "APB RX_DATA read x RX push in the same cycle"
+    hypothesis: "A same-cycle bypass or a post-cycle full check would either return the new byte or accept a push into a pre-cycle full FIFO."
+    bins: "2 read states (read, no read) x 2 pre-cycle RX states (full, not full) = 4 cross bins"
+    target: "4 of 4 bins"
+    must_close: true
+    hit_scenarios: [VS-010]
+    notes: "The full+read bin requires the read to return the pre-cycle head and RX_LEVEL to drop to 15."
+
+  - id: CX-008
+    features: [VF-009]
+    requirements: [F-010]
+    description: "Engine state x reset assertion"
+    hypothesis: "Reset during ACTIVE or CS_HOLD can leave a pending RX push, TX_DONE, or CS low if the abort path is incomplete."
+    bins: "3 states (IDLE, ACTIVE, CS_HOLD) x 2 reset phases (assert, release) = 6 cross bins"
+    target: "6 of 6 bins"
+    must_close: true
+    hit_scenarios: [VS-012, VS-014, VS-015]
+    notes: "ACTIVE is sampled at edges 0, 1, 7, 14, and 15."
+
+  - id: CX-009
+    features: [VF-032]
+    requirements: [F-035, F-041]
+    description: "Threshold value x FIFO event type"
+    hypothesis: "Degenerate thresholds (TX >= 16, RX = 0, RX >= 17) or a threshold write near an event can create a spurious flag."
+    bins: "6 threshold values x 2 event types (pop for TX, push for RX) = 12 cross bins"
+    target: "12 of 12 bins"
+    must_close: true
+    hit_scenarios: [VS-055, VS-056, VS-057]
+    notes: "Every cross bin must show no event for the degenerate values."
+
+  - id: CX-010
+    features: [VF-023]
+    requirements: [F-024]
+    description: "ENABLE write x frame boundary"
+    hypothesis: "A 1-to-0 write at the boundary can truncate the current frame or start one more frame; a 0-to-1 write can be missed."
+    bins: "2 ENABLE transitions (1to0, 0to1) x 2 boundary positions (last edge, other) = 4 cross bins"
+    target: "4 of 4 bins"
+    must_close: true
+    hit_scenarios: [VS-040, VS-041, VS-064]
+    notes: "The last-edge cycle is the highest-risk position."
+
+  - id: CX-011
+    features: [VF-005, VF-014, VF-031]
+    requirements: [F-006, F-015, F-038]
+    description: "APB boundary write register x frame boundary"
+    hypothesis: "The same-cycle APB priority can be wrong for one register even if it is correct for the others."
+    bins: "8 side-effecting register accesses x 2 boundary states (boundary, non-boundary) = 16 cross bins"
+    target: "16 of 16 bins"
+    must_close: true
+    hit_scenarios: [VS-064, VS-065, VS-066]
+    notes: "Registers: CTRL, CLK_DIV, TX_DATA, RX_DATA, INT_STATUS, TX_THRESH, RX_THRESH, INT_EN."
+
+code_coverage:
+  tool: "verilator --coverage-line --coverage-toggle (Verilator is the primary simulator; Icarus is a compatibility check only)"
+  targets:
+    line: ">= 95%"
+    toggle: ">= 85%"
+    branch: "Report only; no numeric gate. Verilator branch/expression data is recorded if available."
+  what_it_does_not_prove:
+    - "Line coverage does not prove a data value or a protocol ordering."
+    - "A covered line in an error path can still have the wrong flag or timing."
+    - "Code coverage cannot close a functional or cross bin."
+  exclusions:
+    - "Reset-only FIFO array loops are included; do not exclude them without a human waiver."
+    - "The illegal FSM encoding 2'b11 is a recovery path; if synthesis optimizes it, formal FP-001 is the evidence and the line is waived with W-COV-002."
+  reporting: "Per-file line/toggle tables plus an uncovered-line list in S8 evidence.md."
+
+analysis_checks:
+  - id: AC-001
+    features: [VF-011]
+    requirements: [F-012, F-048]
+    description: "Single clock, no generated clock, no CDC."
+    method: "Verilator lint + Yosys synthesis + source scan"
+    evidence: "flow/tasks/SPI_MASTER/S8_signoff/tool_report.md#single-clock"
+    must_pass: true
+  - id: AC-002
+    features: [VF-001, VF-038]
+    requirements: [F-001, F-042]
+    description: "Top-level port list matches G1 Table 2.1 and has exactly one chip select."
+    method: "Elaborated port list + synthesis netlist check"
+    evidence: "flow/tasks/SPI_MASTER/S8_signoff/tool_report.md#ports"
+    must_pass: true
+  - id: AC-003
+    features: [VF-012]
+    requirements: [F-043]
+    description: "Maximum SCLK is PCLK/2 and every frame is 8 bits."
+    method: "Timing analysis + measured DIV=0 waveform + frame-length assertion"
+    evidence: "flow/tasks/SPI_MASTER/S8_signoff/tool_report.md#sclk-max"
+    must_pass: true
+  - id: AC-004
+    features: [VF-025]
+    requirements: [F-027]
+    description: "TX/RX FIFO depth is 16 x 8 and the arrays reset to zero."
+    method: "Yosys stat + reset probe in VS-012"
+    evidence: "flow/tasks/SPI_MASTER/S8_signoff/tool_report.md#fifo-depth"
+    must_pass: true
+
+waiver_policy:
+  who_approves: "Human G3 reviewer at plan freeze; human ACCEPT reviewer at signoff."
+  required_fields: [id, scope, rationale, impact, owner, review_point, expiry]
+  forbidden:
+    - "Waiving an entire must-pass VF-xxx or an entire F-xxx requirement."
+    - "Removing a hard bin because it is difficult to hit."
+    - "Using code coverage to close a functional hole."
+  record: "waivers[] in this file plus the S8 evidence index."
+  review: "Every waiver is re-checked at ACCEPT; an expired waiver reopens the bin."
+
+waivers:
+  - id: W-COV-001
+    scope: "CX-001 cross bin mode_change_during_burst_cpol_flip"
+    rationale: "G2-R2 declares a mid-burst CPOL change an unsupported software use case; the RTL behavior is defined but not a protocol requirement. Testing a specific waveform would test undefined behavior."
+    impact: "One cross bin is not closed by simulation; all idle-time mode changes and normal mode/divider pairs remain mandatory."
+    owner: "G3 human reviewer"
+    requested_by: verif-planner
+    review_point: "G3"
+    status: proposed
+    linked_unsupported_case: W-001
+  - id: W-COV-002
+    scope: "Line/toggle coverage of the illegal state 2'b11 recovery branch, only if synthesis optimizes it away"
+    rationale: "The encoding is unreachable from reset; formal FP-001 proves recovery and legality. If the branch is optimized, simulation cannot toggle it."
+    impact: "A small number of lines may remain uncovered; the safety property is still proven."
+    owner: "G3 human reviewer"
+    requested_by: verif-planner
+    review_point: "G3"
+    status: proposed
+    linked_formal_property: FP-001
+
+traceability:
+  F-001: [VC-030, AC-002]
+  F-002: [VC-030]
+  F-003: [VC-030]
+  F-004: [VC-014]
+  F-005: [VC-014]
+  F-006: [VC-018, VC-030]
+  F-007: [VC-014]
+  F-008: [VC-016, AC-001]
+  F-009: [VC-015, VC-028]
+  F-010: [VC-015]
+  F-011: [VC-015, VC-029]
+  F-012: [AC-001]
+  F-013: [VC-002]
+  F-014: [VC-024]
+  F-015: [VC-017, VC-018]
+  F-016: [VC-029, VC-007]
+  F-017: [VC-031, VC-033]
+  F-018: [VC-001]
+  F-019: [VC-025]
+  F-020: [VC-033]
+  F-021: [VC-003]
+  F-022: [VC-007, VC-008, VC-023]
+  F-023: [VC-023]
+  F-024: [VC-019]
+  F-025: [VC-008]
+  F-026: [VC-003, VC-017]
+  F-027: [VC-004, VC-005, AC-004]
+  F-028: [VC-009]
+  F-029: [VC-026]
+  F-030: [VC-010, VC-026]
+  F-031: [VC-004, VC-005, VC-006, VC-021]
+  F-032: [VC-019]
+  F-033: [VC-019]
+  F-034: [VC-011, VC-012]
+  F-035: [VC-013, VC-027]
+  F-036: [VC-010]
+  F-037: [VC-009, VC-010, VC-032]
+  F-038: [VC-012]
+  F-039: [VC-020]
+  F-040: [VC-020]
+  F-041: [VC-013, VC-027]
+  F-042: [VC-029, AC-002]
+  F-043: [VC-002, AC-003]
+  F-044: [VC-009, VC-010, VC-032]
+  F-045: [VC-020]
+  F-046: [VC-014]
+  F-047: [VC-022]
+  F-048: [AC-001]
+
+closure_rules:
+  - "A functional bin is closed only by a hit in the full regression run (directed scenarios plus seeds 1001-1120); a hand-picked run may diagnose but does not close it."
+  - "A cross bin is closed only when its hypothesis has been exercised; hitting the two parent bins separately is not enough."
+  - "An unreachable bin is reported with the reason and a human waiver; it is not deleted."
+  - "Code coverage below target is reported with the uncovered lines and an explanation; it cannot substitute for a missing functional bin."
+  - "At S8, every hole is listed with the scenario that would close it, or a waiver with owner and expiry."
+  - "Waivers W-COV-001 and W-COV-002 are proposals at G3 and must be approved by the human reviewer before they count."
+
+coverage_summary:
+  functional_coverpoints: 33
+  cross_coverpoints: 11
+  analysis_checks: 4
+  requirements_mapped: 48
+  must_close_functional_bins: 217
+  must_close_cross_bins: 104
+  waived_bins_at_plan_freeze: 1

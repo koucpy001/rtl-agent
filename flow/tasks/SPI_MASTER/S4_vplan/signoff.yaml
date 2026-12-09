@@ -1,0 +1,355 @@
+# Signoff contract for SPI_MASTER.
+# This file defines hard gates and evidence. G3 and ACCEPT are human-only.
+block: SPI_MASTER
+version: 1
+status: ready_for_review
+gate: G3
+owner: verif-planner
+
+approval:
+  policy: "G3 and ACCEPT are human-only. The agent may set the stage to ready_for_review but must not run rtlctl gate."
+  g3_command: "python -m rtlctl gate SPI_MASTER G3 --by <reviewer>"
+  accept_command: "python -m rtlctl gate SPI_MASTER ACCEPT --by <reviewer>"
+  forbidden: "Do not run rtlctl gate from an agent session; do not mark the gate approved in gates.yaml."
+  review_inputs:
+    - "vplan.yaml"
+    - "coverage.yaml"
+    - "formal.yaml"
+    - "signoff.yaml"
+    - "../S1_spec/spec.md and regmap.yaml"
+    - "../S3_microarch/microarch.md, fsm.md, g2_disposition.md"
+
+hard_gates:
+  - id: HG-001
+    name: "Regression failures"
+    criterion: "Smoke and full regression have 0 failures, 0 timeouts, and 0 unwaived skips."
+    measurement: "Parse the regression summary; every failing or timed-out test is a gate failure."
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/smoke_summary.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/full_summary.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/regression_counts.yaml"
+    owner: tb-engineer
+    must_pass: true
+  - id: HG-002
+    name: "Assertion failures"
+    criterion: "All SVA assertions and protocol checkers report 0 failures in smoke and full regression."
+    measurement: "Assertion failure counter from the simulation log; any assertion failure fails the gate."
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/formal/"
+    owner: tb-engineer
+    must_pass: true
+  - id: HG-003
+    name: "Lint errors"
+    criterion: "Verilator lint reports 0 errors; every warning is triaged with a reason."
+    measurement: "verilator --lint-only -Wall exit status and warning list."
+    evidence:
+      - "flow/tasks/SPI_MASTER/S8_signoff/tool_report.md#lint"
+      - "flow/tasks/SPI_MASTER/S8_signoff/evidence/lint.log"
+    owner: signoff-auditor
+    must_pass: true
+  - id: HG-004
+    name: "Synthesis structural checks"
+    criterion: "Yosys synthesis reports no latch, no multi-driver net, and no undriven net."
+    measurement: "Yosys check output plus the synthesized netlist inspection."
+    evidence:
+      - "flow/tasks/SPI_MASTER/S8_signoff/tool_report.md#synthesis"
+      - "flow/tasks/SPI_MASTER/S8_signoff/evidence/synth.log"
+    owner: signoff-auditor
+    must_pass: true
+  - id: HG-005
+    name: "Formal targets"
+    criterion: "All 19 must-pass formal properties are proven at the agreed depth, or have a G3-approved bounded downgrade with residual risk."
+    measurement: "sby pass/fail per property; a cover-only pass is not a proof."
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/formal/formal_summary.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/formal/FP-001.log through FP-019.log"
+    owner: tb-engineer
+    must_pass: true
+  - id: HG-006
+    name: "Functional and cross coverage closure"
+    criterion: "All 217 functional bins and 104 cross bins are hit, or waived by a human with a recorded rationale."
+    measurement: "Coverage report from the full regression seed set; holes listed with the closing scenario."
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/coverage_functional.txt"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/coverage_cross.txt"
+      - "flow/tasks/SPI_MASTER/S8_signoff/evidence.md#coverage-holes"
+    owner: tb-engineer
+    must_pass: true
+  - id: HG-007
+    name: "Code coverage targets"
+    criterion: "Line coverage >= 95% and toggle coverage >= 85%; any shortfall is explained and approved."
+    measurement: "Verilator coverage report with per-file line/toggle tables."
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/coverage_line_toggle.txt"
+      - "flow/tasks/SPI_MASTER/S8_signoff/evidence.md#code-coverage"
+    owner: tb-engineer
+    must_pass: true
+  - id: HG-008
+    name: "Must-pass evidence"
+    criterion: "Every must-pass VF-xxx has an evidence path; every F-001..F-048 has at least one mapped VF and evidence."
+    measurement: "Evidence index generated from vplan.yaml and checked against the S6/S8 artifacts."
+    evidence:
+      - "flow/tasks/SPI_MASTER/S8_signoff/evidence.md"
+      - "flow/tasks/SPI_MASTER/S4_vplan/vplan.yaml"
+    owner: signoff-auditor
+    must_pass: true
+  - id: HG-009
+    name: "No open blocker and gate order"
+    criterion: "G1 and G2 are approved before G3; no stage has an open blocker; G3 is approved by a human."
+    measurement: "gates.yaml and manifest blocker lists."
+    evidence:
+      - "flow/tasks/SPI_MASTER/gates.yaml"
+      - "flow/tasks/SPI_MASTER/S4_vplan/manifest.yaml"
+    owner: signoff-auditor
+    must_pass: true
+  - id: HG-010
+    name: "Oracle and model health"
+    criterion: "The S1 model self-test passes; the TB uses it as the transaction oracle; the waveform checker owns pin-level checks."
+    measurement: "Model self-test log and the TB checker inventory."
+    evidence:
+      - "flow/tasks/SPI_MASTER/S1_spec/model.py self-test output"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/model_selftest.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/waveform_checker.log"
+    owner: tb-engineer
+    must_pass: true
+  - id: HG-011
+    name: "Deterministic seeds and reproduction"
+    criterion: "Smoke and full use fixed seed files; every failure is reproducible with the recorded seed and command."
+    measurement: "Seed files, failure artifacts, and reproduction log."
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/seeds_smoke.txt"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/seeds_full.txt"
+      - "flow/tasks/SPI_MASTER/S8_signoff/evidence.md#reproduction"
+    owner: tb-engineer
+    must_pass: true
+  - id: HG-012
+    name: "Waiver approval"
+    criterion: "Every waiver has a human owner, rationale, impact, and review point; no must-pass feature is waived wholesale."
+    measurement: "Waiver table cross-checked against coverage.yaml and vplan.yaml."
+    evidence:
+      - "flow/tasks/SPI_MASTER/S4_vplan/coverage.yaml#waivers"
+      - "flow/tasks/SPI_MASTER/S4_vplan/vplan.yaml#unsupported_cases"
+      - "flow/tasks/SPI_MASTER/S8_signoff/evidence.md#waivers"
+    owner: signoff-auditor
+    must_pass: true
+
+regression:
+  machine: "4 cores / 3 GB, single PCLK domain, Verilator primary and Icarus compatibility only"
+  seed_files:
+    smoke: "flow/tasks/SPI_MASTER/S6_tb/sim/seeds_smoke.txt"
+    full: "flow/tasks/SPI_MASTER/S6_tb/sim/seeds_full.txt"
+  seed_policy:
+    - "Smoke seeds are exactly 1-10. Full seeds are exactly 1001-1120 (120 seeds)."
+    - "Seeds are a fixed, append-only list. Never randomize the list per run and never replace a failing seed."
+    - "New coverage is added by appending seeds; the existing list is not reordered."
+    - "Every random failure is reproduced with the exact seed before debugging."
+    - "A timeout is a failure, not a still-running test."
+  tiers:
+    smoke:
+      content: "Directed core set plus 10 random seeds."
+      directed_scenarios: [VS-001, VS-003, VS-006, VS-011, VS-012, VS-013, VS-017, VS-019, VS-024, VS-027, VS-028, VS-034, VS-035, VS-037, VS-038, VS-040, VS-046, VS-048, VS-049, VS-053, VS-055, VS-058, VS-061, VS-064]
+      random_scenarios: [VS-007, VS-009, VS-022, VS-031, VS-062, VS-067]
+      seeds: "1-10"
+      workers: 4
+      budget: "Wall clock under 2 minutes; target 90 seconds."
+      command: "make -C flow/tasks/SPI_MASTER/S6_tb/sim smoke"
+      failure_rule: "Any failure blocks the change. Do not merge or hand off with a red smoke."
+      budget_fallback: "If smoke exceeds 2 minutes, move the longest directed scenarios to full first. Never reduce the seed count or delete a scenario."
+    full:
+      content: "All 67 scenarios (including one full DIV=65535 frame), 120 random seeds, 19 formal properties, lint, and synthesis."
+      scenarios: "All executable VS-001..VS-067"
+      seeds: "1001-1120"
+      workers: 4
+      budget: "Milestone or nightly. Simulation estimate 20-40 minutes; formal 19 properties with a 10-minute timeout each; lint and synthesis are serial."
+      commands:
+        - "make -C flow/tasks/SPI_MASTER/S6_tb/sim full"
+        - "python -m rtlctl formal SPI_MASTER"
+        - "python -m rtlctl lint SPI_MASTER"
+        - "python -m rtlctl synth SPI_MASTER --top spi_master_top"
+      ordering: "Run simulation first, then formal, then lint/synthesis. Do not run formal concurrently with 4 simulation workers on the 3 GB machine."
+      failure_rule: "A 100+ seed run with any failure is not green. Preserve the failing seed and artifacts."
+  failure_artifacts:
+    required: [seed, test_name, log, waveform_on_failure, rtl_commit, tb_commit, tool_versions]
+    path: "flow/tasks/SPI_MASTER/S6_tb/sim/results/<test>_<seed>/"
+    reproduction: "make -C flow/tasks/SPI_MASTER/S6_tb/sim run TEST=<test> SEED=<seed>"
+  reporting:
+    counts: [total, pass, fail, timeout, skipped, waived]
+    rule: "Report counts, not only a percentage. A new failure is more urgent than a known waived one."
+    compare: "Compare against the previous full run and list every new failure."
+
+coverage_closure:
+  functional:
+    target: "All 217 functional bins hit."
+    source: "Full regression run (directed scenarios plus seeds 1001-1120), not a hand-picked run."
+    holes: "Every hole is listed with the scenario that would close it or a human waiver."
+  cross:
+    target: "All 104 cross bins hit, except the single bin excluded by W-COV-001."
+    source: "Full regression run (directed scenarios plus seeds 1001-1120)."
+    hypothesis_rule: "A cross bin is closed only when its interaction hypothesis has been exercised; hitting the two parents separately is not closure."
+  code:
+    line: ">= 95%"
+    toggle: ">= 85%"
+    branch: "Report only; no numeric gate."
+    rule: "Code coverage is supporting evidence. It cannot close a functional or cross hole."
+  waivers:
+    required_fields: [id, scope, rationale, impact, owner, review_point, expiry]
+    approver: "Human G3 reviewer at plan freeze; human ACCEPT reviewer at signoff."
+    forbidden: "No wholesale waiver of a must-pass VF or F; no deleting a hard bin."
+    existing:
+      - "W-COV-001: mid-burst CPOL cross bin, linked to unsupported case W-001 (G2-R2)."
+      - "W-COV-002: illegal-state recovery line/toggle only if synthesis optimizes it away; FP-001 is the evidence."
+  closure_report: "S8 evidence.md lists every bin status, every hole, every waiver, and the residual risk."
+
+evidence_policy:
+  rule: "Every must-pass item needs a reproducible evidence path or a human-approved waiver. A claim without a path is not evidence."
+  required_fields: [item_id, kind, path, command_or_seed, result, owner, date]
+  kinds:
+    - "simulation log with seed and test name"
+    - "waveform only for a failure or a directed timing check"
+    - "formal log with property id, depth, engine, and result"
+    - "lint log with exit status"
+    - "synthesis log with latch/multi-driver/undriven check"
+    - "coverage report with hit counts"
+    - "human review record for a waiver"
+  naming: "Use the VS-xxx, VC-xxx, FP-xxx, or HG-xxx id in the file name or section anchor."
+  index: "flow/tasks/SPI_MASTER/S8_signoff/evidence.md"
+  command_policy: "Record the exact command, tool versions, RTL/TB revision, and seed. Do not paraphrase a command."
+  negative_evidence: "A waived item records the waiver id, the owner, and what would close it."
+  freshness: "Evidence from a different RTL/TB revision is stale and must be rerun."
+
+residual_risks:
+  - id: R-001
+    title: "Mid-burst CPOL/MODE change is unsupported"
+    source: "G2-R2 / W-001"
+    risk: "Software that changes CPOL while BUSY=1 can violate the slave protocol; the RTL behavior is defined but not a supported use case."
+    mitigation: "Idle-time mode tests VS-020/VS-021, latched-config assertion, and a TB advisory that flags a MODE write while BUSY=1. The cross bin is waived with human approval."
+    owner: "software integration + verif-planner"
+    residual: "Accepted at G3 with W-001; re-check at ACCEPT."
+  - id: R-002
+    title: "S1 model is not cycle-accurate for CS_HOLD and pin timing"
+    source: "G2-R8"
+    risk: "A scoreboard that compares model busy/cs_n/sclk_idle_level during CS_HOLD would produce false failures or hide a real CS bug."
+    mitigation: "The TB uses the waveform checker and F-023 for CS_HOLD; FP-003/FP-004/FP-015 formalize the timing; the model is used only at transaction boundaries."
+    owner: tb-engineer
+    residual: "Pin-level timing depends on the checker, which is reviewed at S6."
+  - id: R-003
+    title: "Formal divider abstraction"
+    source: "formal.yaml harness"
+    risk: "FP-002/FP-003/FP-012/FP-019 prove DIV=0/1, not the full 16-bit range. A bug that appears only at a large DIV would not be caught by formal."
+    mitigation: "VS-017/VS-018 measure DIV=0,1,3,15,255,65535; the divider counter is small and reviewed; the assertion checks (DIV+1) spacing in simulation."
+    owner: tb-engineer
+    residual: "Recorded as a formal abstraction, not a waiver of F-013."
+  - id: R-004
+    title: "DIV=65535 is measured partially in smoke"
+    source: "vplan.yaml VS-017"
+    risk: "A full 16*(65535+1) frame is not run in smoke; an end-of-frame bug at the maximum divider could be missed."
+    mitigation: "Smoke measures CS setup and the first two edges at DIV=65535; full regression runs one complete DIV=65535 frame and measures the final CS hold; FP-003 proves the counter relation at DIV=0/1."
+    owner: tb-engineer
+    residual: "Full-frame DIV=65535 coverage is a full-regression requirement, not a smoke guarantee."
+  - id: R-005
+    title: "External MISO timing is a system constraint"
+    source: "S1 A2 / S2-A3"
+    risk: "The TB drives MISO at the sample edge; board delay and slave clock-to-out are not modeled. A real board may violate the half-period window at DIV=0."
+    mitigation: "The spec requires the external slave to meet the window; software increases DIV for slower slaves. The TB checks the internal sampler, not the board."
+    owner: "system integration"
+    residual: "Out of block scope; documented in the integration notes."
+  - id: R-006
+    title: "4-core / 3 GB memory pressure"
+    source: "task.yaml compute constraint"
+    risk: "Four simulation workers plus a formal proof can exhaust 3 GB and cause spurious timeouts."
+    mitigation: "Simulation uses at most 4 workers; formal is serial and runs after simulation; waveforms are dumped only on failure; if memory pressure appears, reduce to 2 workers and keep the seed list."
+    owner: tb-engineer
+    residual: "Wall-clock time may grow; the seed list is not reduced."
+  - id: R-007
+    title: "Illegal-state recovery branch may be optimized"
+    source: "fsm.md 2'b11 recovery"
+    risk: "Synthesis may optimize the unreachable 2'b11 branch, so simulation cannot toggle it."
+    mitigation: "FP-001 proves legality in the main harness and recovery in a fault-injection harness; W-COV-002 covers only the line/toggle gap."
+    owner: signoff-auditor
+    residual: "Code coverage may show a small hole; the safety property is the evidence."
+  - id: R-008
+    title: "Same-cycle API ordering in the S1 model"
+    source: "S1 model 10.2"
+    risk: "The TB might use the model to predict a same-cycle set/W1C or push/pop ordering that the model does not define."
+    mitigation: "FP-008 and VS-054/VS-052 define the RTL ordering; the TB must not rely on the model for same-cycle arbitration."
+    owner: tb-engineer
+    residual: "Documented TB constraint; reviewed at S6."
+  - id: R-009
+    title: "Icarus is a compatibility check, not a signoff simulator"
+    source: "methodology / task toolchain"
+    risk: "Icarus may accept a construct or time a reset differently from Verilator."
+    mitigation: "Verilator is the signoff simulator; Icarus runs a small compatibility subset and its result is reported, not used as the sole evidence."
+    owner: signoff-auditor
+    residual: "A tool-specific difference is triaged as a tool issue, not hidden."
+
+compute_budget:
+  machine: "4 cores / 3 GB"
+  simulation:
+    workers: 4
+    memory_per_worker: "< 400 MB target"
+    total_memory: "< 1.6 GB, leaving >= 1.4 GB for the OS and tools"
+    waveform: "Dump FST/VCD only on failure or for a directed timing check; never dump all seeds."
+  formal:
+    workers: 1
+    memory: "< 2 GB target"
+    ordering: "Run after simulation; do not overlap with 4 simulation workers."
+    timeout: "10 minutes per property; record the timeout as a failure unless the G3-approved fallback applies."
+  lint_synthesis:
+    workers: 1
+    memory: "< 1 GB target"
+  fallbacks:
+    - "If memory pressure appears, reduce simulation to 2 workers; keep all seeds."
+    - "If a formal proof needs more than 3 GB, use the documented bounded fallback; do not add swap or install tools."
+    - "If the full run exceeds the nightly window, split by seed block and report each block; do not drop seeds."
+
+signoff_checklist:
+  - id: SC-001
+    item: "G1 and G2 approved; G3 approved by a human."
+    evidence: "gates.yaml"
+  - id: SC-002
+    item: "Smoke green: directed core plus 10 seeds under 2 minutes."
+    evidence: "smoke_summary.log"
+  - id: SC-003
+    item: "Full green: 120 seeds, all scenarios, 0 failures/timeouts/unwaived skips."
+    evidence: "full_summary.log and regression_counts.yaml"
+  - id: SC-004
+    item: "Assertions: 0 failures in simulation and formal."
+    evidence: "assertions.log and formal_summary.log"
+  - id: SC-005
+    item: "Lint: 0 errors; warnings triaged."
+    evidence: "tool_report.md#lint"
+  - id: SC-006
+    item: "Synthesis: no latch, multi-driver, or undriven net."
+    evidence: "tool_report.md#synthesis"
+  - id: SC-007
+    item: "Formal: 19/19 properties pass or approved fallback."
+    evidence: "formal_summary.log"
+  - id: SC-008
+    item: "Functional/cross coverage closed or waived with a human owner."
+    evidence: "coverage_functional.txt, coverage_cross.txt, evidence.md#coverage-holes"
+  - id: SC-009
+    item: "Code coverage targets met or explained."
+    evidence: "coverage_line_toggle.txt"
+  - id: SC-010
+    item: "Every must-pass VF and F has an evidence path."
+    evidence: "evidence.md"
+  - id: SC-011
+    item: "Residual risks recorded, including W-001 and the formal DIV abstraction."
+    evidence: "signoff.yaml#residual_risks and evidence.md#residual-risk"
+  - id: SC-012
+    item: "deliver/ is self-contained: RTL, TB, regmap, integration notes."
+    evidence: "deliver/SPI_MASTER/"
+  - id: SC-013
+    item: "No open blocker in any stage manifest."
+    evidence: "python -m rtlctl status SPI_MASTER"
+
+g3_review:
+  human_only: true
+  agent_must_not_gate: true
+  questions_for_reviewer:
+    - "Accept the 39-feature / 67-scenario / 33-coverpoint / 11-cross / 19-formal plan as the G3 baseline?"
+    - "Approve or reject W-COV-001 (mid-burst CPOL cross bin) and W-COV-002 (illegal-state line/toggle)?"
+    - "Accept the formal DIV=0/1 abstraction with simulation covering DIV=2..65535?"
+    - "Accept the smoke scope and the 10-seed / 120-seed fixed lists?"
+  approval_effect: "After approval, any must-pass scope change requires a new G3 review; any interface or register change returns to G1."

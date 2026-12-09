@@ -1,0 +1,2141 @@
+# Verification plan for SPI_MASTER.
+# Derived from the frozen G1 requirements (F-001..F-048) and the G2-approved
+# microarchitecture. This file plans verification; it does not contain RTL or TB.
+block: SPI_MASTER
+version: 1
+status: ready_for_review
+gate: G3
+owner: verif-planner
+created_at: "2026-12-09T00:00:00+00:00"
+
+sources:
+  spec: ../S1_spec/spec.md
+  regmap: ../S1_spec/regmap.yaml
+  reference_model: ../S1_spec/model.py
+  open_questions: ../S1_spec/open_questions.md
+  architecture: ../S2_arch/architecture.md
+  architecture_decision: ../S2_arch/decision.md
+  microarch: ../S3_microarch/microarch.md
+  fsm: ../S3_microarch/fsm.md
+  timing: ../S3_microarch/timing.md
+  coding_plan: ../S3_microarch/coding_plan.md
+  g2_disposition: ../S3_microarch/g2_disposition.md
+
+oracle:
+  model: ../S1_spec/model.py
+  role: "Transaction-level scoreboard oracle for registers, FIFO occupancy, flags, frames, and loopback."
+  cycle_accuracy_limits:
+    - "The model tracks frame duration, not individual SCLK edges or pin-level waveform shape."
+    - "The model's coarse busy/cs_n/sclk_idle_level fields are not compared during CS_HOLD (G2-R8)."
+    - "The model applies API calls in order and does not model the same-cycle set-vs-W1C race; the TB must not rely on that ordering."
+    - "The model does not model APB wait states, X propagation, metastability, or asynchronous reset timing."
+  waveform_checker: "A separate SPI waveform checker owns CS setup/hold, 16-edge count, MOSI/MISO sample/shift, CS_HOLD duration, and BUSY per F-023."
+
+method_policy:
+  selection_order: [directed, assertion, formal, random, analysis]
+  rule: "Use the cheapest method that can fail for the reason the requirement can fail; random does not replace a directed corner, and formal does not replace an end-to-end scoreboard."
+  all_features_must_pass: true
+  note: "Every F-001..F-048 requirement is mapped to at least one VF-xxx. No requirement is orphaned."
+
+features:
+  - id: VF-001
+    requirement: F-001
+    requirements: [F-001, F-002, F-003]
+    description: "APB3 slave interface with 32-bit data, 12-bit byte address, zero wait states, valid PRDATA in the access phase, and PSLVERR tied low."
+    method: assertion
+    supporting_methods: [directed]
+    method_rationale: "PREADY/PSLVERR are continuous invariants; an APB protocol checker plus directed accesses is cheaper than random and catches any wait state or error response immediately."
+    must_pass: true
+    scenarios: [VS-001, VS-002, VS-011]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-001.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-011.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_apb.log"
+    notes: "F-001 includes the full signal list from Table 2.1; the port check is also covered by AC-002 in coverage.yaml."
+
+  - id: VF-002
+    requirement: F-004
+    requirements: [F-004]
+    description: "Word-aligned decode: an access with PADDR[1:0] != 00 is ignored, PRDATA is zero, and no register or FIFO state changes."
+    method: directed
+    supporting_methods: [assertion]
+    method_rationale: "A small directed matrix over all four unaligned offsets is exhaustive for the alignment rule; an assertion checks that no side-effect strobe can fire on an unaligned address."
+    must_pass: true
+    scenarios: [VS-003]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-003.log"
+    notes: "The unaligned test writes a full 0xFFFFFFFF pattern to a writable register address and confirms no register changes."
+
+  - id: VF-003
+    requirement: F-005
+    requirements: [F-005]
+    description: "A write to a read-only register/field has no effect; a read of a write-only register/field returns zero and has no side effect."
+    method: directed
+    method_rationale: "The access matrix is finite and small; directed writes/reads with before/after snapshots prove the rule without random stimulus."
+    must_pass: true
+    scenarios: [VS-004]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-004.log"
+    notes: "Covers STATUS and RX_DATA as RO, TX_DATA as WO, and reserved bits inside CTRL/CLK_DIV/INT_EN/INT_STATUS/TX_THRESH/RX_THRESH."
+
+  - id: VF-004
+    requirement: F-007
+    requirements: [F-007]
+    description: "Reserved register offsets and reserved bits read as zero and ignore writes; they do not alias implemented registers."
+    method: directed
+    method_rationale: "An address sweep of first/last reserved offsets plus reserved-bit patterns is exhaustive enough; aliasing would show immediately as a change in an implemented register."
+    must_pass: true
+    scenarios: [VS-005]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-005.log"
+    notes: "Includes the 0x024-0xFFF region and the reserved high bits of every implemented register."
+
+  - id: VF-005
+    requirement: F-006
+    requirements: [F-006]
+    description: "Register and FIFO side effects occur exactly once per completed APB access phase; the setup phase has no side effect."
+    method: assertion
+    supporting_methods: [directed, random]
+    method_rationale: "A side-effect counter assertion catches double-commit and setup-phase commit directly; directed single accesses calibrate it and random traffic stresses it."
+    must_pass: true
+    scenarios: [VS-006, VS-007, VS-066]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-006.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-007.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_apb.log"
+    notes: "The checker compares the side-effect count to one per access and zero during the setup phase."
+
+  - id: VF-006
+    requirement: F-046
+    requirements: [F-046]
+    description: "No register or FIFO side effects on an invalid address, a reserved address, an unaligned access, a write to a read-only field, or a read of a write-only field."
+    method: directed
+    supporting_methods: [assertion]
+    method_rationale: "A negative matrix with a full state snapshot before/after each illegal access is the cheapest way to prove absence of side effects; the assertion covers the decode path."
+    must_pass: true
+    scenarios: [VS-008]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-008.log"
+    notes: "The snapshot includes CTRL/CLK_DIV/INT_EN/INT_STATUS/thresholds, both FIFO occupancies and heads, and all five flags."
+
+  - id: VF-007
+    requirement: F-047
+    requirements: [F-047]
+    description: "An APB read does not change spi_sclk, spi_cs_n, spi_mosi, the FIFOs, or the interrupt flags, except for the defined RX_DATA pop."
+    method: random
+    supporting_methods: [directed, assertion]
+    method_rationale: "The failure mode is an interaction between an APB read and an active frame; constrained random reads during a burst exercise that interaction far better than a few directed reads."
+    must_pass: true
+    scenarios: [VS-009, VS-010]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-009.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-010.log"
+    notes: "RX_DATA is the only allowed read side effect; the checker compares the waveform and model state before/after every read."
+
+  - id: VF-008
+    requirement: F-008
+    requirements: [F-008, F-009]
+    description: "PRESETn is active-low with asynchronous assertion and synchronous deassertion; while reset is active all registers, FIFOs, flags, and outputs take the documented reset values."
+    method: directed
+    supporting_methods: [formal, assertion]
+    method_rationale: "Reset values are a finite directed sweep; the two-flop release and output reset state are cheap formal invariants. F-008's synchronizer latency is checked by observing rst_sync_n."
+    must_pass: true
+    scenarios: [VS-001, VS-012, VS-013]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-012.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-013.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/formal/FP-017.log"
+    notes: "Post-release checks wait for rst_sync_n or two PCLK edges after PRESETn (G2-R3). FIFO data arrays must read 0 after reset (G2-R4)."
+
+  - id: VF-009
+    requirement: F-010
+    requirements: [F-010]
+    description: "A reset asserted during a frame aborts it immediately, pushes no received byte into the RX FIFO, and does not set TX_DONE for that frame."
+    method: directed
+    supporting_methods: [formal, assertion]
+    method_rationale: "Directed reset injection at several half_edge values and in CS_HOLD covers the states; the formal property proves the no-push/no-TX_DONE invariant for any reset cycle."
+    must_pass: true
+    scenarios: [VS-014, VS-015]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-014.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-015.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/formal/FP-010.log"
+    notes: "Reset during IDLE is covered by VS-012; ACTIVE half_edge values 0, 1, 7, 14, 15 and CS_HOLD are covered here."
+
+  - id: VF-010
+    requirement: F-011
+    requirements: [F-011]
+    description: "After PRESETn deasserts, the block remains idle with spi_cs_n high until software sets CTRL.ENABLE = 1, even if the TX FIFO is non-empty."
+    method: directed
+    method_rationale: "A directed preload-then-release sequence proves the enable gate; no random stimulus is needed for a single condition."
+    must_pass: true
+    scenarios: [VS-016]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-016.log"
+    notes: "The test also confirms that a reset clears TX/RX contents, so a post-reset preload is required before a frame can start."
+
+  - id: VF-011
+    requirement: F-012
+    requirements: [F-012, F-048]
+    description: "PCLK is the only clock; spi_sclk is a generated data output, not a clock; there is no CDC, synchronizer (other than the reset synchronizer), or asynchronous FIFO."
+    method: analysis
+    supporting_methods: [assertion]
+    method_rationale: "A structural property is cheapest to prove by source scan, lint, and synthesis; no simulation can prove the absence of a clock domain."
+    must_pass: true
+    scenarios: [VS-023]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S8_signoff/tool_report.md#single-clock"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_clock.log"
+    notes: "Checks: one always_ff clock expression, no spi_sclk used as a clock, no CDC cells, only spi_reset_sync instantiates a reset synchronizer."
+
+  - id: VF-012
+    requirement: F-013
+    requirements: [F-013, F-043]
+    description: "SCLK half-period is (DIV + 1) PCLK cycles, f_sclk = f_pclk / (2*(DIV+1)), DIV = 0 gives PCLK/2 and the maximum allowed frequency, and every frame has exactly 8 bits."
+    method: directed
+    supporting_methods: [assertion, analysis]
+    method_rationale: "The divider is a deterministic counter; a directed DIV sweep with edge-interval measurement is exact and cheaper than random. The maximum-frequency claim is an analysis plus a measured DIV=0 case."
+    must_pass: true
+    scenarios: [VS-017, VS-018, VS-065]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-017.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-018.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_frame.log"
+    notes: "DIV = 65535 is measured over the CS setup and the first two SCLK edges; the full 16*(DIV+1) frame is optionally run in full regression. The assertion checks half_tick spacing and the 16-edge count."
+
+  - id: VF-013
+    requirement: F-014
+    requirements: [F-014]
+    description: "When no frame is active, including while CTRL.ENABLE = 0 and during CS_HOLD, spi_sclk is held at the latched CPOL level selected by CTRL.MODE."
+    method: directed
+    supporting_methods: [assertion]
+    method_rationale: "Two CPOL values and three idle conditions form a small directed matrix; the assertion checks the IDLE mux and the CS_HOLD level every cycle."
+    must_pass: true
+    scenarios: [VS-019]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-019.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_frame.log"
+    notes: "While idle, a MODE write changes the SCLK idle level at the next PCLK edge; during CS_HOLD the latched CPOL is held (G2-R8)."
+
+  - id: VF-014
+    requirement: F-015
+    requirements: [F-015, F-026]
+    description: "CTRL.MODE, CTRL.LOOPBACK, and CLK_DIV.DIV are latched at every frame start; a write while a frame is active affects only frames that start after the write."
+    method: directed
+    supporting_methods: [assertion, random]
+    method_rationale: "Directed mid-frame writes at several half_edge positions prove the latch; random writes stress the same-cycle boundary policy; the assertion checks latched values are stable during ACTIVE."
+    must_pass: true
+    scenarios: [VS-020, VS-021, VS-022, VS-064, VS-065]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-020.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-021.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-022.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_frame.log"
+    notes: "MODE changes are only required at idle (G2-R2). Mid-burst CPOL change is the unsupported case W-001, not a must-pass test."
+
+  - id: VF-015
+    requirement: F-016
+    requirements: [F-016]
+    description: "When ENABLE = 1, the TX FIFO is non-empty, and the engine is idle, a frame starts with CS asserted and exactly 16 SCLK edges (two per bit)."
+    method: directed
+    supporting_methods: [formal, assertion]
+    method_rationale: "The start condition and edge count are control properties; a directed frame plus the formal 16-edge property covers both the normal and boundary cases."
+    must_pass: true
+    scenarios: [VS-024, VS-025]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-024.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/formal/FP-002.log"
+    notes: "A frame must not start on the cycle a TX byte is pushed into an empty FIFO at an ACTIVE boundary; that is VS-037 (G2-R5)."
+
+  - id: VF-016
+    requirement: F-017
+    requirements: [F-017]
+    description: "Each frame carries exactly 8 data bits, transmitted and received most-significant bit first."
+    method: directed
+    supporting_methods: [random]
+    method_rationale: "Walking-one and walking-zero patterns prove bit order with far fewer cycles than random; random data adds data-integrity confidence."
+    must_pass: true
+    scenarios: [VS-026]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-026.log"
+    notes: "The waveform checker records the MOSI bit at each sample edge and compares it to the expected MSB-first sequence."
+
+  - id: VF-017
+    requirement: F-018
+    requirements: [F-018]
+    description: "SPI modes 0-3 are supported with MODE[1] = CPOL and MODE[0] = CPHA: correct idle level, leading edge, sample edge, and shift edge for each mode."
+    method: directed
+    supporting_methods: [assertion]
+    method_rationale: "Four modes are a finite matrix; a directed per-mode waveform check is exhaustive for the edge table and cheaper than random."
+    must_pass: true
+    scenarios: [VS-027, VS-028]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-027.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-028.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_frame.log"
+    notes: "G2-R7: for CPHA=1 the first bit is driven at edge 0 and sampled at edge 1; this is checked explicitly in VS-028."
+
+  - id: VF-018
+    requirement: F-019
+    requirements: [F-019]
+    description: "spi_mosi carries the TX byte MSB first, updates only on shift/drive edges, and has the first bit valid before the first sample edge for the selected mode."
+    method: directed
+    supporting_methods: [assertion]
+    method_rationale: "MOSI stability and first-bit setup are local waveform invariants; a directed per-mode check plus an assertion is sufficient and cheaper than random."
+    must_pass: true
+    scenarios: [VS-029]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-029.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_frame.log"
+    notes: "For CPHA=0 the first bit is driven at CS assert; for CPHA=1 it is driven at edge 0 (G2-R7)."
+
+  - id: VF-019
+    requirement: F-020
+    requirements: [F-020]
+    description: "spi_miso is sampled on the sample edge of each bit and assembled MSB first into the received byte."
+    method: directed
+    supporting_methods: [random]
+    method_rationale: "A TB SPI-slave model with known bytes gives a direct check; random MISO bytes and modes add confidence in sample-edge selection without needing formal datapath proof."
+    must_pass: true
+    scenarios: [VS-030, VS-031, VS-067]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-030.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-031.log"
+    notes: "Non-loopback only. The external slave model drives MISO around the expected sample edge and meets the half-period window."
+
+  - id: VF-020
+    requirement: F-021
+    requirements: [F-021]
+    description: "With CTRL.LOOPBACK = 1 the receive sampler input is spi_mosi, spi_mosi still drives the pin, and the received byte equals the transmitted byte unless RX_OVF discards it."
+    method: directed
+    supporting_methods: [random]
+    method_rationale: "Data equality is a direct comparison; directed patterns plus random bytes cover the mux and latching without a formal datapath model."
+    must_pass: true
+    scenarios: [VS-032, VS-033]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-032.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-033.log"
+    notes: "The test observes spi_mosi at the pin while comparing the RX FIFO byte to the TX byte."
+
+  - id: VF-021
+    requirement: F-022
+    requirements: [F-022]
+    description: "CS remains low across consecutive frames while ENABLE = 1 and the TX FIFO is non-empty at each boundary, with no extra inter-frame gap; CS deasserts no earlier than one half-period after the final SCLK edge and remains high while idle."
+    method: directed
+    supporting_methods: [formal, assertion]
+    method_rationale: "Burst lengths 1/2/16 plus the CS_HOLD waveform checker cover the protocol; the formal property proves no mid-frame CS deassert and the setup/hold relation."
+    must_pass: true
+    scenarios: [VS-034, VS-035, VS-036, VS-037, VS-038, VS-067]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-034.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-035.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-036.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-037.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-038.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/formal/FP-003.log"
+    notes: "G2-R5 is VS-037; G2-R8 is VS-038. The S1 model is not used for CS_HOLD timing."
+
+  - id: VF-022
+    requirement: F-023
+    requirements: [F-023]
+    description: "STATUS.BUSY is 1 while a frame is active or spi_cs_n is low, including the CS_HOLD window, and 0 when the block is idle."
+    method: assertion
+    supporting_methods: [directed]
+    method_rationale: "BUSY is a direct state decode; a per-cycle assertion plus directed reads at state boundaries is cheaper and stronger than random sampling."
+    must_pass: true
+    scenarios: [VS-039]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-039.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_frame.log"
+    notes: "The checker uses F-023, not the S1 model's coarse busy field, during CS_HOLD (G2-R8)."
+
+  - id: VF-023
+    requirement: F-024
+    requirements: [F-024]
+    description: "A 1-to-0 write to CTRL.ENABLE requests an orderly stop: the current frame completes, no new frame starts while ENABLE remains 0, CS deasserts at the end of that frame, and both FIFOs retain their contents. Re-enabling before the frame completes resumes normal operation."
+    method: directed
+    supporting_methods: [random]
+    method_rationale: "The two timing cases (disable after start, re-enable before the boundary) are directed; random ENABLE writes during bursts add interleaving coverage."
+    must_pass: true
+    scenarios: [VS-040, VS-041, VS-064]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-040.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-041.log"
+    notes: "Holds for both loopback and external MISO; the frame must still produce its RX byte and TX_DONE."
+
+  - id: VF-024
+    requirement: F-025
+    requirements: [F-025]
+    description: "If the TX FIFO is empty at a frame boundary, the block completes that frame normally, sets no error flag, and deasserts CS after the required hold time; refilling before the boundary keeps CS low per F-022."
+    method: directed
+    method_rationale: "The boundary condition is deterministic; directed drain and refill cases are exact and avoid a random test that may never hit the final boundary."
+    must_pass: true
+    scenarios: [VS-035, VS-042]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-035.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-042.log"
+    notes: "Checks that TX_OVF and RX_OVF remain clear for a TX-empty boundary."
+
+  - id: VF-025
+    requirement: F-027
+    requirements: [F-027]
+    description: "The TX FIFO is 16 entries by 8 bits and the RX FIFO is 16 entries by 8 bits, with data integrity across pointer wrap."
+    method: directed
+    supporting_methods: [random]
+    method_rationale: "A fill/drain sequence with unique data and multiple pointer wraps proves depth and ordering; random traffic adds wrap/interleaving coverage."
+    must_pass: true
+    scenarios: [VS-045]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-045.log"
+    notes: "Depth is also confirmed by synthesis/stat (AC-004)."
+
+  - id: VF-026
+    requirement: F-028
+    requirements: [F-028]
+    description: "A TX_DATA write pushes DATA[7:0] when the TX FIFO is not full; when full, the write is ignored, the FIFO is unchanged, and INT_STATUS.TX_OVF is set."
+    method: directed
+    supporting_methods: [formal]
+    method_rationale: "The overflow corner is a single directed 17th write; the formal no-push-full property proves the qualification for any occupancy."
+    must_pass: true
+    scenarios: [VS-046]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-046.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/formal/FP-005.log"
+    notes: "The test checks both the TX_LEVEL word and the FIFO head order after the rejected write."
+
+  - id: VF-027
+    requirement: F-029
+    requirements: [F-029]
+    description: "An RX_DATA read pops and returns the oldest RX byte when non-empty; when empty it returns 0x00, does not change FIFO state, and sets no error flag."
+    method: directed
+    method_rationale: "Empty and non-empty reads are two deterministic cases; a directed test with before/after level and flag checks is sufficient."
+    must_pass: true
+    scenarios: [VS-047]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-047.log"
+    notes: "Also checks that an empty read does not clear or set any interrupt flag."
+
+  - id: VF-028
+    requirement: F-030
+    requirements: [F-030]
+    description: "On frame completion the received byte is pushed when the RX FIFO is not full; when full it is discarded, RX_OVF is set, and the frame still completes with TX_DONE set."
+    method: directed
+    supporting_methods: [random]
+    method_rationale: "The full-RX completion is a specific 17th-frame case; directed injection is exact. Random fills add pressure at different boundaries."
+    must_pass: true
+    scenarios: [VS-048, VS-010]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-048.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-010.log"
+    notes: "VS-010 covers the same-cycle RX_DATA read case; the push uses pre-cycle rx_full (G2-R1)."
+
+  - id: VF-029
+    requirement: F-031
+    requirements: [F-031]
+    description: "STATUS reports BUSY, TX_FULL, TX_EMPTY, RX_FULL, RX_EMPTY, TX_LEVEL[4:0], and RX_LEVEL[4:0], with exact occupancies in the range 0 to 16."
+    method: directed
+    supporting_methods: [assertion]
+    method_rationale: "Sweeping 0..16 for both FIFOs is 34 reads; an assertion also checks the level field against the FIFO counter every cycle."
+    must_pass: true
+    scenarios: [VS-049]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-049.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_fifo.log"
+    notes: "The 5-bit field encodes 16 exactly; full/empty flags are checked at both boundaries."
+
+  - id: VF-030
+    requirement: F-032
+    requirements: [F-032, F-033]
+    description: "The TX/RX FIFOs are cleared only by reset; ENABLE = 0 retains both FIFOs, and TX_DATA writes are accepted while ENABLE = 0 for preload."
+    method: directed
+    method_rationale: "Retention and preload are deterministic sequences; directed tests avoid random runs that might not distinguish retention from a flush."
+    must_pass: true
+    scenarios: [VS-050, VS-051]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-050.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-051.log"
+    notes: "Only reset may empty the FIFOs; a disable must not change occupancy or data order."
+
+  - id: VF-031
+    requirement: F-034
+    requirements: [F-034, F-038]
+    description: "INT_STATUS has sticky TX_THRESH, RX_THRESH, TX_DONE, TX_OVF, and RX_OVF flags; each clears only by writing 1 or by reset. Writing 0 leaves it unchanged and reading leaves it unchanged."
+    method: directed
+    supporting_methods: [formal]
+    method_rationale: "A per-flag W1C matrix is finite; the formal set-priority property covers the same-cycle race that directed tests cannot hit deterministically."
+    must_pass: true
+    scenarios: [VS-053, VS-054, VS-066]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-053.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-054.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/formal/FP-008.log"
+    notes: "Test order per flag: set, read, write 0, read, write 1, read; other flags must remain untouched."
+
+  - id: VF-032
+    requirement: F-035
+    requirements: [F-035, F-041]
+    description: "TX_THRESH sets when a TX FIFO pop changes TX_LEVEL <= TX_THRESH from false to true; RX_THRESH sets when an RX FIFO push changes RX_LEVEL >= RX_THRESH from false to true. After a clear while the condition remains true, the flag does not reassert until a new false-to-true event."
+    method: directed
+    supporting_methods: [formal]
+    method_rationale: "The threshold edge cases are a small matrix over values and FIFO events; the formal property proves the history transition for arbitrary occupancy."
+    must_pass: true
+    scenarios: [VS-055, VS-056, VS-057]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-055.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-056.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-057.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/formal/FP-009.log"
+    notes: "Includes degenerate values TX_THRESH >= 16, RX_THRESH = 0, RX_THRESH >= 17, and a threshold write while the condition is already true."
+
+  - id: VF-033
+    requirement: F-036
+    requirements: [F-036]
+    description: "TX_DONE sets at frame completion, in the same PCLK cycle as the RX push or discard, after the final SCLK edge."
+    method: assertion
+    supporting_methods: [directed]
+    method_rationale: "Same-cycle timing is a local invariant best checked by an assertion aligned to frame_complete; a directed burst confirms the event count."
+    must_pass: true
+    scenarios: [VS-058]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-058.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_int.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/formal/FP-007.log"
+    notes: "A 16-frame burst without clearing keeps TX_DONE as one bit; per-frame clearing counts 16 events."
+
+  - id: VF-034
+    requirement: F-037
+    requirements: [F-037]
+    description: "TX_OVF sets when a TX_DATA write is ignored because the TX FIFO is full; RX_OVF sets when a received byte is discarded because the RX FIFO is full."
+    method: directed
+    supporting_methods: [assertion]
+    method_rationale: "Both are specific overflow events; directed injection plus the formal exact-set property is cheaper than random overflow hunting."
+    must_pass: true
+    scenarios: [VS-059]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-059.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/formal/FP-007.log"
+    notes: "Also confirms the two flags are independent and can be cleared independently."
+
+  - id: VF-035
+    requirement: F-038
+    requirements: [F-038]
+    description: "If a set event and a W1C write occur in the same PCLK cycle, the flag remains set (set priority over clear)."
+    method: formal
+    supporting_methods: [directed]
+    method_rationale: "The race is difficult to hit deterministically in simulation and is a pure next-state property; formal is the cheapest sufficient method. A directed event-injection test provides a cross-check."
+    must_pass: true
+    scenarios: [VS-054, VS-061]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/formal/FP-008.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-054.log"
+    notes: "The property is per flag bit; an injected same-cycle event must be visible as set in the next cycle."
+
+  - id: VF-036
+    requirement: F-039
+    requirements: [F-039, F-045]
+    description: "INT_EN enables the corresponding interrupt sources. A flag sets and remains visible in INT_STATUS regardless of its INT_EN bit, and a masked source does not assert spi_irq."
+    method: directed
+    method_rationale: "A per-source mask matrix is small and deterministic; no random run is needed to prove masking and flag visibility."
+    must_pass: true
+    scenarios: [VS-060, VS-063]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-060.log"
+    notes: "For each source: flag set with INT_EN = 0, IRQ low; enable, IRQ high; disable, IRQ low, flag unchanged."
+
+  - id: VF-037
+    requirement: F-040
+    requirements: [F-040]
+    description: "spi_irq is the active-high level OR of (INT_STATUS & INT_EN); it is 0 at reset and does not assert for a masked source."
+    method: assertion
+    supporting_methods: [formal]
+    method_rationale: "The IRQ equation is a one-cycle combinational invariant; an assertion plus the formal equation proof is stronger and cheaper than sampling in random tests. G2-R6 requires sampling after the flag edge."
+    must_pass: true
+    scenarios: [VS-061, VS-062]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-061.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_int.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/formal/FP-013.log"
+    notes: "IRQ is sampled on the PCLK edge after the event; checking it combinationally in the event cycle is a test bug (G2-R6)."
+
+  - id: VF-038
+    requirement: F-042
+    requirements: [F-042]
+    description: "The block does not start a new frame or assert spi_cs_n when ENABLE = 0 and no frame is active, or during reset; it has exactly one chip-select output."
+    method: directed
+    supporting_methods: [assertion, analysis]
+    method_rationale: "A negative directed test holds the illegal condition for many frame times; the assertion checks the start gate every cycle. Port count is a structural analysis."
+    must_pass: true
+    scenarios: [VS-043, VS-044]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-043.log"
+      - "flow/tasks/SPI_MASTER/S8_signoff/tool_report.md#one-cs"
+    notes: "Includes reset with a preloaded FIFO: no CS assertion until ENABLE is written after release."
+
+  - id: VF-039
+    requirement: F-044
+    requirements: [F-044]
+    description: "The block does not overwrite an unread RX byte without setting RX_OVF, does not push into a full TX FIFO, and does not pop an empty RX FIFO."
+    method: formal
+    supporting_methods: [assertion, directed]
+    method_rationale: "These are FIFO occupancy invariants over all interleavings; formal proves them without relying on a random sequence to hit the corner."
+    must_pass: true
+    scenarios: [VS-052, VS-059]
+    evidence:
+      - "flow/tasks/SPI_MASTER/S6_tb/formal/FP-005.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/formal/FP-006.log"
+      - "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-052.log"
+    notes: "Uses the pre-cycle occupancy policy; a simultaneous push/pop must not bypass and must not address the same entry."
+
+scenarios:
+  - id: VS-001
+    feature: VF-001
+    features: [VF-001, VF-008]
+    title: "APB reset-value read sweep"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Assert PRESETn, release it, wait for rst_sync_n (or two PCLK edges) plus one PCLK,
+      then issue compliant APB3 reads of 0x000, 0x004, 0x008, 0x00C, 0x010, 0x014,
+      0x018, 0x01C, 0x020. Sample PRDATA during the access phase and check PREADY/PSLVERR.
+    expected: >
+      CTRL=0x00000000, CLK_DIV=0x00000000, STATUS=0x00000014, INT_EN=0,
+      INT_STATUS=0, TX_DATA read=0, RX_DATA read=0 (empty, no pop), TX_THRESH=0,
+      RX_THRESH=1. PREADY=1 and PSLVERR=0 for every transfer.
+    pass_criteria:
+      - "Every read value matches regmap.yaml reset values exactly."
+      - "RX_LEVEL remains 0 after the RX_DATA read and no flag changes."
+      - "PREADY is 1 in setup and access; PSLVERR is 0 for every cycle."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-001.log"
+
+  - id: VS-002
+    feature: VF-001
+    features: [VF-001]
+    title: "RW write/read-back and field masking"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Write 0xFFFFFFFF, 0xAAAAAAAA, and 0x00000000 to CTRL, CLK_DIV, INT_EN,
+      TX_THRESH, and RX_THRESH; read each back after every write. Also read PRDATA
+      one cycle before the access phase to check it is not treated as valid data.
+    expected: >
+      CTRL returns only bits 3:0; CLK_DIV only bits 15:0; INT_EN only bits 4:0;
+      TX_THRESH and RX_THRESH only bits 4:0. Reserved bits read 0. PRDATA is
+      meaningful only in the access phase.
+    pass_criteria:
+      - "All writable fields read back the written value with reserved bits zero."
+      - "No write changes any field outside its documented mask."
+      - "PRDATA in the setup phase is not consumed by the scoreboard as read data."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-002.log"
+
+  - id: VS-003
+    feature: VF-002
+    features: [VF-002]
+    title: "Unaligned APB access is ignored"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Snapshot all registers, FIFO levels, and flags. Write 0xFFFFFFFF to 0x001,
+      0x002, 0x003, 0x006, 0x01E, and 0x021; read 0x001, 0x002, 0x003, 0x006,
+      0x01E, and 0x021. Then perform one aligned write/read pair.
+    expected: >
+      Every unaligned read returns 0x00000000; every unaligned write has no side
+      effect; PSLVERR stays 0. The aligned access works normally.
+    pass_criteria:
+      - "The full before/after snapshot is identical after the unaligned accesses."
+      - "No side-effect strobe is observed for an unaligned address."
+      - "The aligned control access changes only its intended register."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-003.log"
+
+  - id: VS-004
+    feature: VF-003
+    features: [VF-003]
+    title: "RO write ignored and WO read returns zero"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Write 0xFFFFFFFF to STATUS and RX_DATA. Read TX_DATA twice. Then fill the
+      TX FIFO with two bytes, read TX_DATA again, and check both FIFO levels.
+    expected: >
+      STATUS and RX_DATA writes are ignored. TX_DATA reads return 0 and do not
+      push or pop. The two preloaded TX bytes remain in order.
+    pass_criteria:
+      - "STATUS keeps reporting live values after the write."
+      - "RX_LEVEL is unchanged by the RX_DATA write."
+      - "TX_LEVEL is unchanged by the TX_DATA reads."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-004.log"
+
+  - id: VS-005
+    feature: VF-004
+    features: [VF-004]
+    title: "Reserved offsets and reserved bits"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Read and write 0x024, 0x028, 0x0FC, 0x100, and 0xFFC with 0xFFFFFFFF.
+      Separately write all-ones to each implemented register and read it back.
+      Compare every implemented register before and after the reserved accesses.
+    expected: >
+      Reserved offsets read 0 and ignore writes; reserved bits read 0. No
+      implemented register aliases a reserved word or bit.
+    pass_criteria:
+      - "All reserved reads return 0 and no write changes any implemented register."
+      - "Reserved high bits of every register read 0."
+      - "A subsequent valid write to each implemented register still works."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-005.log"
+
+  - id: VS-006
+    feature: VF-005
+    features: [VF-005]
+    title: "One side effect per access phase, none in setup"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Hold PSEL=1 and PENABLE=0 for five PCLK cycles with a TX_DATA write value,
+      then complete one access phase. Repeat for an RX_DATA read from a non-empty
+      FIFO and for a W1C write to INT_STATUS.
+    expected: >
+      No FIFO or flag change during the setup cycles. Exactly one push, one pop,
+      or one W1C update occurs at the access-phase edge.
+    pass_criteria:
+      - "The side-effect counter is 0 during setup and 1 after the access edge."
+      - "No repeated side effect occurs while PSEL/PENABLE remain asserted for one access phase."
+      - "The S1 model state matches after each transaction."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-006.log"
+
+  - id: VS-007
+    feature: VF-005
+    features: [VF-005]
+    title: "Random APB traffic side-effect accounting"
+    kind: random
+    seed: "smoke seeds 1-10; full seeds 1001-1120 (fixed lists)"
+    g2_item: null
+    stimulus: >
+      Generate 200 random APB reads and writes across all implemented and
+      reserved offsets while the SPI engine is enabled with random traffic.
+      Record every access phase and compare the model and side-effect counter.
+    expected: >
+      Each access produces zero or one documented side effect; the S1 model and
+      the TB scoreboard agree on register values, FIFO levels, flags, and IRQ.
+    pass_criteria:
+      - "No access produces more than one side effect."
+      - "No setup phase produces a side effect."
+      - "The model/TB mismatch count is 0 for the seed."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-007_seed${SEED}.log"
+
+  - id: VS-008
+    feature: VF-006
+    features: [VF-006]
+    title: "Invalid-access class matrix has no side effects"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      For each invalid class in turn - unmapped offset, reserved offset, unaligned
+      access, write to a RO register, read of a WO register - snapshot every
+      register and FIFO state, perform the access, then snapshot again.
+    expected: >
+      Reads return 0 where applicable; writes are ignored; the two snapshots are
+      identical; PSLVERR remains 0.
+    pass_criteria:
+      - "All six invalid classes leave registers, FIFOs, flags, and outputs unchanged."
+      - "No error flag or IRQ is generated by an invalid access."
+      - "The next legal access behaves normally."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-008.log"
+
+  - id: VS-009
+    feature: VF-007
+    features: [VF-007]
+    title: "APB reads do not perturb an active frame"
+    kind: random
+    seed: "smoke seeds 1-10; full seeds 1001-1120 (fixed lists)"
+    g2_item: null
+    stimulus: >
+      Run a 16-frame loopback burst at DIV=1. First perform a directed pass that
+      reads each of CTRL, CLK_DIV, STATUS, INT_EN, INT_STATUS, TX_THRESH, and
+      RX_THRESH once during an active frame. Then interleave random reads of the
+      same registers at random PCLK cycles. Repeat the same burst without reads
+      as a waveform reference.
+    expected: >
+      The CS/SCLK/MOSI edge sequence and frame timing are identical to the
+      reference run. Register reads return the live values and change nothing.
+    pass_criteria:
+      - "Waveform checker reports identical edge counts and spacings for both runs."
+      - "FIFO levels and flags after each read match the model."
+      - "No read except RX_DATA changes RX_LEVEL."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-009_seed${SEED}.log"
+
+  - id: VS-010
+    feature: VF-007
+    features: [VF-007, VF-028]
+    title: "RX_DATA read at frame completion with a full RX FIFO"
+    kind: directed
+    seed: null
+    g2_item: G2-R1
+    stimulus: >
+      Fill the RX FIFO to 16 by running 16 loopback frames without popping.
+      Start frame 17 and issue an RX_DATA read in the same PCLK cycle as
+      frame_complete, while RX_LEVEL is 16 at the start of the cycle.
+    expected: >
+      The read returns the pre-cycle head byte and pops it. The received byte is
+      discarded because the pre-cycle RX FIFO is full, so RX_OVF and TX_DONE set
+      and RX_LEVEL becomes 15.
+    pass_criteria:
+      - "Read data equals the pre-cycle head, not the newly received byte."
+      - "RX_OVF=1 and TX_DONE=1 after the completion edge."
+      - "RX_LEVEL=15 and the remaining 15 bytes keep their order."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-010.log"
+
+  - id: VS-011
+    feature: VF-001
+    features: [VF-001]
+    title: "Zero-wait APB timing and continuous PREADY/PSLVERR"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Issue 20 read and write transfers with varied setup-phase lengths (one to
+      five cycles). Monitor PREADY, PSLVERR, PRDATA, PSEL, and PENABLE every PCLK.
+    expected: >
+      PREADY is 1 in every cycle, including the setup phase; every transfer
+      completes in the first access-phase cycle; PRDATA is valid only in the
+      access phase; PSLVERR is 0 always.
+    pass_criteria:
+      - "No wait state is observed for any transfer."
+      - "Setup-to-completion latency is exactly two PCLK cycles for a compliant transfer."
+      - "PSLVERR is 0 for all 20 transfers."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-011.log"
+
+  - id: VS-012
+    feature: VF-008
+    features: [VF-008]
+    title: "Reset assertion values and FIFO-array determinism"
+    kind: reset
+    seed: null
+    g2_item: null
+    stimulus: >
+      Configure ENABLE=1, MODE=3, LOOPBACK=1, DIV=5, non-default thresholds,
+      preload both FIFOs, set interrupt enables and flags, and start a frame.
+      Assert PRESETn low asynchronously between PCLK edges. Sample outputs
+      immediately after assertion and read all registers after release.
+    expected: >
+      spi_cs_n=1, spi_sclk=0, spi_mosi=0, spi_irq=0 immediately. After release:
+      all registers at reset values, both FIFOs empty, all flags and enables
+      clear, and the hierarchical FIFO data arrays read 0 (G2-R4).
+    pass_criteria:
+      - "Reset values match regmap.yaml and the M4/M3 reset tables."
+      - "FIFO memory arrays are all zero after reset (hierarchical probe)."
+      - "No output is X or Z after rst_sync_n releases."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-012.log"
+
+  - id: VS-013
+    feature: VF-008
+    features: [VF-008]
+    title: "Reset release waits for rst_sync_n / two PCLK edges"
+    kind: reset
+    seed: null
+    g2_item: G2-R3
+    stimulus: >
+      Assert PRESETn, then release it. Monitor PRESETn, rst_sync_n, and the
+      block outputs on every PCLK edge. Issue a read of STATUS one cycle after
+      PRESETn goes high and again after rst_sync_n goes high.
+    expected: >
+      rst_sync_n stays low for two PCLK edges after PRESETn is sampled high and
+      then releases. The block remains idle, CS high, and outputs valid within
+      one PCLK after rst_sync_n releases. The early STATUS read is not used as
+      valid data; the post-release read returns 0x14.
+    pass_criteria:
+      - "rst_sync_n deasserts exactly two PCLK edges after PRESETn deasserts."
+      - "No frame starts and CS stays high through the release window."
+      - "Only checks performed after rst_sync_n are used for pass/fail."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-013.log"
+
+  - id: VS-014
+    feature: VF-009
+    features: [VF-009]
+    title: "Reset during ACTIVE aborts without RX push or TX_DONE"
+    kind: reset
+    seed: null
+    g2_item: null
+    stimulus: >
+      For each target half_edge in {0, 1, 7, 14, 15}: clear TX_DONE, start one
+      loopback frame at DIV=1 with a known TX byte, wait until the engine reaches
+      the target edge, then assert PRESETn. Release and read status.
+    expected: >
+      CS goes high asynchronously, SCLK returns to 0, MOSI to 0, BUSY=0. No RX
+      byte is pushed, TX_DONE is not set by the aborted frame, both FIFOs are
+      empty, and all flags are clear after release.
+    pass_criteria:
+      - "RX_LEVEL=0 and TX_DONE=0 after release for every injection point."
+      - "No partial received byte appears in the RX FIFO."
+      - "The post-release engine is idle and starts only after a new ENABLE write."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-014.log"
+
+  - id: VS-015
+    feature: VF-009
+    features: [VF-009]
+    title: "Reset during CS_HOLD aborts cleanly"
+    kind: reset
+    seed: null
+    g2_item: null
+    stimulus: >
+      Start and complete one loopback frame, wait until the engine is in CS_HOLD,
+      clear TX_DONE, then assert PRESETn during the hold window. Release and
+      check outputs and FIFOs.
+    expected: >
+      CS goes high immediately, BUSY=0, no additional RX push occurs, and
+      TX_DONE stays clear. FIFOs and flags are cleared by reset.
+    pass_criteria:
+      - "CS_HOLD is terminated by reset with CS high and no extra SCLK edge."
+      - "No RX push and no TX_DONE occur during or after the abort."
+      - "Post-release state matches the reset table."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-015.log"
+
+  - id: VS-016
+    feature: VF-010
+    features: [VF-010]
+    title: "Post-reset idle until ENABLE is set"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Release reset. Write three TX_DATA bytes with CTRL.ENABLE=0, then wait for
+      ten frame durations at DIV=0. Then write CTRL.ENABLE=1 and run to idle.
+    expected: >
+      While ENABLE=0, CS stays high, SCLK stays at the idle CPOL, and BUSY=0 even
+      though the TX FIFO is non-empty. After ENABLE=1, three frames run in order.
+    pass_criteria:
+      - "No CS assertion or SCLK edge occurs before the ENABLE write."
+      - "All three preloaded bytes are transmitted after ENABLE=1."
+      - "RX_LEVEL=3 and no error flags are set."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-016.log"
+
+  - id: VS-017
+    feature: VF-012
+    features: [VF-012]
+    title: "SCLK divider sweep and maximum frequency"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      For DIV in {0, 1, 3, 15, 255, 65535}: preload one byte, enable the block,
+      and measure CS-assert-to-first-edge, the first three edge intervals, and
+      last-edge-to-CS-deassert in PCLK cycles. In smoke, DIV=65535 measures only
+      the setup and the first two edges. In full regression, DIV=65535 runs one
+      complete frame and measures the final CS hold as well.
+    expected: >
+      Each measured interval is exactly (DIV+1) PCLK cycles. DIV=0 gives a
+      one-cycle half-period (PCLK/2); DIV=65535 gives 65536 cycles for both the
+      half-period and the CS hold.
+    pass_criteria:
+      - "All measured intervals equal (DIV+1) with zero cycle error."
+      - "DIV=0 produces no interval shorter than one PCLK cycle."
+      - "No SCLK frequency above PCLK/2 is observed; the full-run DIV=65535 hold is (DIV+1) cycles."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-017.log"
+
+  - id: VS-018
+    feature: VF-012
+    features: [VF-012]
+    title: "Frame duration, 16 edges, and 8-bit length"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      For DIV in {0, 1, 3}: run one frame with a known TX byte and measure the
+      CS-low interval from CS assert to CS deassert, count SCLK edges, and count
+      data bits between the first and last sample edges.
+    expected: >
+      CS-low for one frame is 17*(DIV+1) PCLK cycles (16 half-periods plus one
+      CS hold). Exactly 16 SCLK edges and 8 data bits are observed.
+    pass_criteria:
+      - "Edge count is exactly 16 per frame."
+      - "CS-low duration is exactly 17*(DIV+1) cycles."
+      - "No ninth bit or truncated frame occurs."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-018.log"
+
+  - id: VS-019
+    feature: VF-013
+    features: [VF-013]
+    title: "SCLK idle level follows CPOL in IDLE and CS_HOLD"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      For MODE 0/1 (CPOL=0) and MODE 2/3 (CPOL=1): check SCLK after reset and
+      while disabled; write the mode with ENABLE=0 and check the next PCLK;
+      then run a frame and sample SCLK during CS_HOLD and after CS deasserts.
+    expected: >
+      SCLK is 0 for CPOL=0 and 1 for CPOL=1 in IDLE and during CS_HOLD under the
+      latched CPOL. The live CPOL applies after the engine returns to IDLE.
+    pass_criteria:
+      - "Idle level matches CPOL for all four modes."
+      - "SCLK never glitches to the opposite level between frames."
+      - "CS_HOLD holds the latched CPOL (G2-R8)."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-019.log"
+
+  - id: VS-020
+    feature: VF-014
+    features: [VF-014, VF-013]
+    title: "Idle-time MODE change is applied at the next frame"
+    kind: directed
+    seed: null
+    g2_item: G2-R2
+    stimulus: >
+      With ENABLE=0 and one byte preloaded, change MODE from 0 to 3, then back
+      to 0, checking SCLK and STATUS each time. Leave MODE=3, write ENABLE=1,
+      and run one frame.
+    expected: >
+      While idle, SCLK follows the new CPOL one PCLK after each write. No CS
+      assertion occurs before ENABLE=1. The frame uses MODE=3.
+    pass_criteria:
+      - "No frame or CS activity occurs during the idle MODE changes."
+      - "The next frame uses the final MODE value and the correct edge table."
+      - "BUSY remains 0 throughout the idle changes."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-020.log"
+
+  - id: VS-021
+    feature: VF-014
+    features: [VF-014]
+    title: "Mid-frame MODE/DIV/LOOPBACK writes affect only the next frame"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      For each target half_edge in {0, 3, 8, 15}: start a two-frame burst with
+      MODE=0, DIV=1, LOOPBACK=0 and external MISO bytes distinct from MOSI. At
+      the target edge of frame 1, write MODE=3, DIV=7, and LOOPBACK=1. Observe
+      frame 1 and frame 2.
+    expected: >
+      Frame 1 keeps MODE=0, DIV=1, and non-loopback sampling; its 16 edges and
+      spacing are unchanged and its RX byte equals the MISO byte. Frame 2 uses
+      MODE=3, DIV=7, and loopback.
+    pass_criteria:
+      - "Frame 1 edge count, spacing, and RX source are unchanged for all four write positions."
+      - "Frame 2 uses the new CPOL/CPHA, divider, and loopback selection."
+      - "The latched config is stable throughout frame 1 (assertion)."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-021.log"
+
+  - id: VS-022
+    feature: VF-014
+    features: [VF-014]
+    title: "Random configuration writes during a burst"
+    kind: random
+    seed: "smoke seeds 1-10; full seeds 1001-1120 (fixed lists)"
+    g2_item: null
+    stimulus: >
+      Run a 16-frame burst at DIV=1. At random active cycles, write random
+      CTRL and CLK_DIV values that change MODE, LOOPBACK, DIV, and ENABLE.
+      Track the expected latched values in the model.
+    expected: >
+      The current frame is never altered by a write; each subsequent frame uses
+      the values latched at its own start. ENABLE=0 stops after the current frame.
+    pass_criteria:
+      - "No mid-frame waveform or frame-length change is observed."
+      - "Latched config signals are stable during ACTIVE."
+      - "Model/TB mismatch count is 0 for the seed."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-022_seed${SEED}.log"
+
+  - id: VS-023
+    feature: VF-011
+    features: [VF-011]
+    title: "Single-clock and no-CDC structural analysis"
+    kind: analysis
+    seed: null
+    g2_item: null
+    stimulus: >
+      Run Verilator lint, Yosys synthesis, and a source scan over all five RTL
+      files. Enumerate every clock expression, every reset expression, and every
+      instantiated module.
+    expected: >
+      Only PCLK appears as a clock; spi_sclk is never used as a clock; the only
+      synchronizer is spi_reset_sync; no CDC cells or asynchronous FIFOs exist;
+      no second clock port is present.
+    pass_criteria:
+      - "Lint/synthesis report lists one clock domain and no CDC warning."
+      - "Source scan finds no posedge/negedge other than PCLK/PRESETn/rst_sync_n."
+      - "Module list contains no clock-domain-crossing primitive."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S8_signoff/tool_report.md#single-clock"
+
+  - id: VS-024
+    feature: VF-015
+    features: [VF-015]
+    title: "Single frame start and 16 SCLK edges"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Preload one byte, set ENABLE=1, DIV=0, MODE=0. Monitor CS, SCLK, MOSI,
+      BUSY, and frame_complete from the enable write through CS deassert.
+    expected: >
+      CS asserts low before the first SCLK edge; exactly 16 SCLK edges occur;
+      frame_complete pulses at the last edge; CS deasserts after the hold.
+    pass_criteria:
+      - "Exactly one CS assertion and one frame_complete pulse."
+      - "SCLK edge count is exactly 16; no edge occurs in IDLE."
+      - "The frame starts only after both ENABLE=1 and a non-empty TX FIFO."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-024.log"
+
+  - id: VS-025
+    feature: VF-015
+    features: [VF-015]
+    title: "Enable with an empty TX FIFO does not start a frame"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Set ENABLE=1 with an empty TX FIFO and wait ten frame durations. Then push
+      one byte and wait for completion.
+    expected: >
+      No CS assertion or SCLK edge while the FIFO is empty; BUSY=0. After the
+      push, exactly one frame runs.
+    pass_criteria:
+      - "CS stays high and SCLK stays at the idle CPOL before the push."
+      - "No frame_complete pulse occurs before the push."
+      - "Exactly one frame completes after the push."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-025.log"
+
+  - id: VS-026
+    feature: VF-016
+    features: [VF-016]
+    title: "MSB-first bit order"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      In loopback mode at DIV=1, transmit 0x80, 0x01, 0xF0, 0x0F, 0xAA, and
+      0x55. At every sample edge record the MOSI value and compare it to the
+      expected MSB-first bit sequence; also compare the RX byte.
+    expected: >
+      For each byte the eight sampled bits equal b7,b6,...,b0, and the received
+      byte equals the transmitted byte.
+    pass_criteria:
+      - "All 48 sampled MOSI bits match the MSB-first sequence."
+      - "No LSB-first order is observed for any pattern."
+      - "RX bytes equal TX bytes in loopback."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-026.log"
+
+  - id: VS-027
+    feature: VF-017
+    features: [VF-017]
+    title: "SPI mode matrix 0-3 waveform"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      For each MODE 0-3 with DIV=1, transmit 0xA5 in loopback. Record SCLK
+      transitions, MOSI at sample edges, and the sample/shift classification
+      for all 16 edges.
+    expected: >
+      MODE 0: idle low, rising leading edge, sample on rising, shift on falling.
+      MODE 1: idle low, rising leading edge, drive b7 at edge 0, sample on falling.
+      MODE 2: idle high, falling leading edge, sample on falling, shift on rising.
+      MODE 3: idle high, falling leading edge, drive b7 at edge 0, sample on rising.
+    pass_criteria:
+      - "Each mode matches its idle level, leading edge, and sample/shift table."
+      - "No mode uses the wrong edge for sampling."
+      - "RX byte is 0xA5 in all four modes."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-027.log"
+
+  - id: VS-028
+    feature: VF-017
+    features: [VF-017, VF-018]
+    title: "CPHA=1 first-bit drive at edge 0"
+    kind: directed
+    seed: null
+    g2_item: G2-R7
+    stimulus: >
+      Use MODE=1 (CPOL=0, CPHA=1), DIV=3, and TX byte 0x81. Monitor MOSI from
+      CS assert through edge 0 and edge 1. Repeat for MODE=3 (CPOL=1, CPHA=1).
+    expected: >
+      MOSI is not required to carry b7 before the first leading edge; at edge 0
+      it takes b7 and holds it until edge 1 samples it. The shift register was
+      preloaded at frame start but does not advance at edge 0.
+    pass_criteria:
+      - "MOSI equals b7 at the edge-0 sampling point and through edge 1."
+      - "MOSI does not change between edge 0 and edge 1."
+      - "The received byte is correct for both CPOL values."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-028.log"
+
+  - id: VS-029
+    feature: VF-018
+    features: [VF-018]
+    title: "MOSI first-bit setup and shift-only-on-shift-edge"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      For CPHA=0 and CPHA=1 at DIV=1 and DIV=3, transmit 0x5A. Record every
+      MOSI transition relative to SCLK edges and sample edges.
+    expected: >
+      CPHA=0: b7 is valid at CS assert and at least (DIV+1) cycles before the
+      first sample edge. CPHA=1: b7 is driven at edge 0 and sampled at edge 1.
+      MOSI changes only on shift/drive edges and is stable on every sample edge.
+    pass_criteria:
+      - "First-bit setup is at least one half-period before the first sample edge."
+      - "No MOSI transition occurs on a sample edge."
+      - "The expected bit sequence appears for both CPHA values."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-029.log"
+
+  - id: VS-030
+    feature: VF-019
+    features: [VF-019]
+    title: "External MISO sampling and RX assembly"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Non-loopback mode, all four MODE values 0-3, DIV=3. The TB SPI-slave model
+      drives known MISO bytes 0x3C, 0xC3, 0x00, 0xFF on the sample edges.
+      Transmit distinct TX bytes and compare RX_DATA.
+    expected: >
+      Each RX byte equals the MISO byte driven by the slave model, in order;
+      TX bytes appear on spi_mosi independently.
+    pass_criteria:
+      - "RX FIFO order and values match the driven MISO bytes."
+      - "No RX byte is duplicated or dropped."
+      - "The loopback mux is off; MOSI data does not affect RX."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-030.log"
+
+  - id: VS-031
+    feature: VF-019
+    features: [VF-019]
+    title: "Random MISO data across modes and dividers"
+    kind: random
+    seed: "smoke seeds 1-10; full seeds 1001-1120 (fixed lists)"
+    g2_item: null
+    stimulus: >
+      Randomize MODE 0-3, DIV in {0,1,3,15}, TX bytes, and the MISO byte queue.
+      Run 16-frame bursts with the external slave model and compare RX order.
+    expected: >
+      RX bytes match the queued MISO bytes for every frame; no sample-edge
+      misalignment occurs; no RX_OVF unless the FIFO is full.
+    pass_criteria:
+      - "Model/TB RX mismatch count is 0 for the seed."
+      - "No sample is taken on a shift edge for any mode."
+      - "FIFO levels and flags match the model."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-031_seed${SEED}.log"
+
+  - id: VS-032
+    feature: VF-020
+    features: [VF-020]
+    title: "Loopback data equality and pin drive"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Loopback mode, DIV=1, all four modes. Transmit 0x00, 0xFF, 0xA5, 0x5A,
+      0x01, 0x80. Observe spi_mosi at the pin and RX_DATA.
+    expected: >
+      spi_mosi still carries the TX byte on the pin; the RX byte equals the TX
+      byte for every frame.
+    pass_criteria:
+      - "RX byte equals TX byte for all 24 frames."
+      - "spi_mosi pin activity matches the transmitted bytes."
+      - "No MISO dependency is observed in loopback."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-032.log"
+
+  - id: VS-033
+    feature: VF-020
+    features: [VF-020, VF-014]
+    title: "Loopback selection is latched at frame start"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Run two two-frame bursts with a MISO byte distinct from the TX byte.
+      (a) Start with LOOPBACK=0 and write LOOPBACK=1 mid-frame 1.
+      (b) Start with LOOPBACK=1 and write LOOPBACK=0 mid-frame 1.
+    expected: >
+      In (a), frame 1 samples MISO and frame 2 samples MOSI. In (b), frame 1
+      samples MOSI and frame 2 samples MISO. The mid-frame write never changes
+      the frame in progress.
+    pass_criteria:
+      - "The off-to-on case returns the MISO byte in frame 1 and the TX byte in frame 2."
+      - "The on-to-off case returns the TX byte in frame 1 and the MISO byte in frame 2."
+      - "The mid-frame write does not change the current frame's RX source."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-033.log"
+
+  - id: VS-034
+    feature: VF-021
+    features: [VF-021]
+    title: "Burst lengths 1, 2, and 16 with CS held low"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      At DIV=0 and DIV=1, preload 1, 2, and 16 bytes and run each burst to
+      idle in loopback mode. Monitor CS, SCLK, and frame_complete.
+    expected: >
+      For N frames, CS stays low for N frames and deasserts one half-period
+      after the final edge. There is no per-frame CS pulse and no extra gap.
+    pass_criteria:
+      - "CS low duration is N*16*(DIV+1) + (DIV+1) cycles."
+      - "Exactly N frame_complete pulses occur with CS low throughout."
+      - "RX FIFO contains N bytes in TX order."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-034.log"
+
+  - id: VS-035
+    feature: VF-021
+    features: [VF-021, VF-024]
+    title: "TX empty at a frame boundary ends the burst"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Preload two bytes at DIV=1 and run. At the boundary after frame 2, the TX
+      FIFO is empty. Monitor the last edge, CS hold, and flags.
+    expected: >
+      Frame 2 completes normally, RX byte 2 is pushed, TX_DONE sets, no error
+      flag is set, CS deasserts after one half-period, and BUSY returns to 0.
+    pass_criteria:
+      - "Both frames complete and both RX bytes are present."
+      - "TX_OVF=0 and RX_OVF=0 after the empty boundary."
+      - "CS hold is exactly (DIV+1) cycles after the last edge."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-035.log"
+
+  - id: VS-036
+    feature: VF-021
+    features: [VF-021]
+    title: "TX refill before the boundary keeps CS low"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Preload one byte and start a frame at DIV=3. Write a second TX_DATA in the
+      last-edge cycle while the FIFO is non-empty at the start of that cycle.
+    expected: >
+      The burst continues with CS low; the next first edge is exactly one
+      half-period after the last edge; the second byte is transmitted.
+    pass_criteria:
+      - "CS does not deassert at the boundary."
+      - "The next first edge is (DIV+1) cycles after the previous last edge."
+      - "Two frames complete and two RX bytes are present."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-036.log"
+
+  - id: VS-037
+    feature: VF-021
+    features: [VF-021, VF-024]
+    title: "TX_DATA push at an empty-FIFO ACTIVE boundary"
+    kind: directed
+    seed: null
+    g2_item: G2-R5
+    stimulus: >
+      Preload one byte and run one frame at DIV=2. At the last-edge cycle,
+      assert a TX_DATA write while the TX FIFO was empty at the start of the
+      cycle. Monitor TX_LEVEL, CS, and the next burst.
+    expected: >
+      The push is accepted (TX_LEVEL=1) but no frame starts in that cycle. The
+      burst enters CS_HOLD, CS deasserts after the hold, the engine returns to
+      IDLE, and a new burst starts with a fresh CS setup and the pushed byte.
+    pass_criteria:
+      - "TX_LEVEL becomes 1 at the push and the byte is not lost."
+      - "No frame starts in the boundary cycle; CS_HOLD is observed."
+      - "The new burst sends the pushed byte and the RX data is correct."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-037.log"
+
+  - id: VS-038
+    feature: VF-021
+    features: [VF-021, VF-022]
+    title: "CS_HOLD waveform and BUSY definition"
+    kind: directed
+    seed: null
+    g2_item: G2-R8
+    stimulus: >
+      Run one frame at DIV=0 and DIV=3 in each CPOL. After the final SCLK edge,
+      measure the CS hold window, SCLK level, BUSY, and STATUS.BUSY every PCLK.
+      Do not compare the S1 model's coarse busy/cs_n/sclk_idle_level fields here.
+    expected: >
+      During CS_HOLD, CS stays low, BUSY=1, SCLK stays at the latched CPOL, and
+      no SCLK edges occur. CS goes high exactly (DIV+1) cycles after the last
+      edge, then BUSY=0.
+    pass_criteria:
+      - "CS low for exactly (DIV+1) cycles after the final edge."
+      - "BUSY=1 and STATUS.BUSY=1 for every cycle of CS_HOLD."
+      - "No SCLK edge occurs during CS_HOLD; the level matches the latched CPOL."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-038.log"
+
+  - id: VS-039
+    feature: VF-022
+    features: [VF-022]
+    title: "BUSY and STATUS.BUSY across all engine states"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Read STATUS at IDLE, after CS assert, during ACTIVE at several half_edge
+      values, during CS_HOLD, and after CS deassert. Compare STATUS.BUSY to the
+      F-023 definition every cycle of a frame.
+    expected: >
+      BUSY=1 from CS assert through the end of CS_HOLD; BUSY=0 in IDLE and after
+      CS deassert. STATUS.BUSY equals spi_cs_n low OR frame active.
+    pass_criteria:
+      - "BUSY follows the F-023 definition for every sampled cycle."
+      - "BUSY is 0 during reset and in IDLE."
+      - "No stale BUSY bit remains after a burst."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-039.log"
+
+  - id: VS-040
+    feature: VF-023
+    features: [VF-023]
+    title: "Orderly stop: ENABLE 1-to-0 mid-frame"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Preload four bytes at DIV=3, start a frame, and at half_edge=5 write
+      CTRL.ENABLE=0. Monitor the current frame, CS, and both FIFOs.
+    expected: >
+      The current frame completes all 16 edges and pushes its RX byte; TX_DONE
+      sets; no new frame starts; CS deasserts after the hold; the remaining three
+      TX bytes and the RX byte are retained.
+    pass_criteria:
+      - "The in-progress frame completes without truncation."
+      - "No new frame starts after the disable."
+      - "TX_LEVEL=3 and RX_LEVEL=1 after idle; no FIFO is flushed."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-040.log"
+
+  - id: VS-041
+    feature: VF-023
+    features: [VF-023]
+    title: "Disable and re-enable before the frame boundary"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Preload three bytes, start a frame at DIV=3, write ENABLE=0 at half_edge=3,
+      then write ENABLE=1 at half_edge=10, before the last edge.
+    expected: >
+      The current frame completes and the burst continues; all three frames run
+      without an extra CS pulse; FIFOs retain their contents.
+    pass_criteria:
+      - "ENABLE=1 at the boundary allows the next frame to start."
+      - "CS stays low across all three frames."
+      - "Three RX bytes are present and TX_LEVEL returns to 0."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-041.log"
+
+  - id: VS-042
+    feature: VF-024
+    features: [VF-024, VF-030]
+    title: "TX empty at boundary with disable: retention and no error"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Preload two bytes, start at DIV=1, and write ENABLE=0 during frame 1.
+      Let frame 1 finish with the TX FIFO still holding byte 2. Check flags and
+      FIFO contents, then re-enable and transmit byte 2.
+    expected: >
+      Frame 1 completes with no error; the FIFO retains byte 2; CS deasserts
+      after the hold. Re-enabling sends byte 2 and produces a second RX byte.
+    pass_criteria:
+      - "TX_LEVEL=1 after the stop and byte order is preserved."
+      - "TX_OVF=0 and RX_OVF=0."
+      - "The re-enabled frame sends byte 2 and completes normally."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-042.log"
+
+  - id: VS-043
+    feature: VF-038
+    features: [VF-038]
+    title: "No frame start while disabled or in reset"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Preload bytes with ENABLE=0 and hold for 20 frame durations; then assert
+      PRESETn with a preloaded FIFO and hold reset; then release and hold another
+      20 frame durations without writing ENABLE.
+    expected: >
+      CS stays high, SCLK stays at the idle CPOL, and BUSY=0 for the entire
+      disabled and reset windows; no frame_complete or TX_DONE occurs.
+    pass_criteria:
+      - "No CS assertion or SCLK edge in either window."
+      - "No TX_DONE, TX_OVF, or RX_OVF is set."
+      - "ENABLE=1 is the only way to start a frame after release."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-043.log"
+
+  - id: VS-044
+    feature: VF-038
+    features: [VF-038]
+    title: "Exactly one chip-select output"
+    kind: analysis
+    seed: null
+    g2_item: null
+    stimulus: >
+      Inspect the elaborated top-level port list, the G1 Table 2.1 contract, and
+      the synthesis netlist for any additional chip-select or select-like output.
+    expected: >
+      The only chip-select output is spi_cs_n, active low; there is no second CS,
+      no CS mask, and no CS source other than cs_n_q in spi_engine.
+    pass_criteria:
+      - "Top-level ports match G1 Table 2.1 exactly."
+      - "Netlist contains one CS output driver."
+      - "No test/debug port was added."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S8_signoff/tool_report.md#one-cs"
+
+  - id: VS-045
+    feature: VF-025
+    features: [VF-025]
+    title: "FIFO depth and data integrity across pointer wrap"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Fill the TX FIFO with 16 unique bytes, run 16 loopback frames at DIV=0
+      while popping every RX byte, then repeat four times (64 bytes total).
+      Separately fill and drain the RX FIFO without running frames.
+    expected: >
+      Every byte is returned exactly once in FIFO order; the 16-entry depth is
+      never exceeded; pointers wrap correctly.
+    pass_criteria:
+      - "64 bytes are returned in the exact push order."
+      - "TX/RX levels never exceed 16 and return to 0 after draining."
+      - "No byte is duplicated, dropped, or reordered across wraps."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-045.log"
+
+  - id: VS-046
+    feature: VF-026
+    features: [VF-026]
+    title: "TX FIFO full and 17th push overflow"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      With ENABLE=0, write 16 unique bytes to TX_DATA. Write a 17th value
+      0xAA. Read STATUS and INT_STATUS, then drain and compare order.
+    expected: >
+      The first 16 pushes are accepted; TX_LEVEL=16 and TX_FULL=1; the 17th
+      write is ignored, TX_LEVEL stays 16, and TX_OVF sets. The first 16 bytes
+      remain in order; 0xAA never appears.
+    pass_criteria:
+      - "TX_LEVEL is 16 after 16 pushes and after the rejected 17th push."
+      - "TX_OVF=1 immediately after the rejected write."
+      - "Drained data equals the first 16 bytes in order."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-046.log"
+
+  - id: VS-047
+    feature: VF-027
+    features: [VF-027]
+    title: "RX empty read returns zero with no flag"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Read RX_DATA three times while the RX FIFO is empty. Then push one byte
+      through a loopback frame and read RX_DATA twice.
+    expected: >
+      Empty reads return 0x00000000, leave RX_LEVEL at 0, and set no flag. The
+      non-empty read returns the received byte and the second read returns 0.
+    pass_criteria:
+      - "All empty reads return 0 and do not change any flag."
+      - "RX_LEVEL remains 0 through the empty reads."
+      - "The first non-empty read returns the oldest byte and pops exactly one."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-047.log"
+
+  - id: VS-048
+    feature: VF-028
+    features: [VF-028]
+    title: "RX FIFO full and 17th completion overflow"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Run 16 loopback frames without popping, then run a 17th frame with a
+      distinct TX byte. Check INT_STATUS, RX_LEVEL, and the first 16 bytes.
+    expected: >
+      RX_LEVEL=16 and RX_FULL=1 after 16 frames. The 17th byte is discarded;
+      RX_LEVEL stays 16; RX_OVF=1 and TX_DONE=1; the first 16 bytes are intact.
+    pass_criteria:
+      - "RX_LEVEL stays 16 and the new byte is absent."
+      - "RX_OVF and TX_DONE are both set on the overflow completion."
+      - "Draining returns the original 16 bytes in order."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-048.log"
+
+  - id: VS-049
+    feature: VF-029
+    features: [VF-029]
+    title: "STATUS exact levels 0..16 and full/empty flags"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Starting from empty, push TX bytes one at a time and read STATUS after
+      each push (levels 0..16). Then pop RX bytes one at a time after filling
+      RX and read STATUS after each pop. Also read STATUS during a frame.
+    expected: >
+      TX_LEVEL/RX_LEVEL fields equal the exact occupancy for every value 0..16;
+      TX_FULL/RX_FULL are 1 only at 16; TX_EMPTY/RX_EMPTY are 1 only at 0;
+      BUSY follows F-023.
+    pass_criteria:
+      - "All 34 level reads match the model exactly."
+      - "Full/empty flags are correct at both boundaries."
+      - "STATUS reads have no side effect."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-049.log"
+
+  - id: VS-050
+    feature: VF-030
+    features: [VF-030]
+    title: "FIFO retention across ENABLE=0; only reset clears"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Preload four TX bytes, run two frames, then write ENABLE=0 and wait for
+      idle. Read STATUS and RX_DATA order. Re-enable and finish the burst.
+      Finally assert reset and check both FIFOs are empty.
+    expected: >
+      After the stop, TX_LEVEL=2 and RX_LEVEL=2 with data preserved. Re-enable
+      transmits the remaining bytes. Only reset clears the FIFOs.
+    pass_criteria:
+      - "Neither FIFO is flushed by ENABLE=0."
+      - "The remaining TX bytes and received RX bytes keep their order."
+      - "Reset is the only operation that empties both FIFOs."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-050.log"
+
+  - id: VS-051
+    feature: VF-030
+    features: [VF-030]
+    title: "TX preload while disabled"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      With ENABLE=0, write three bytes to TX_DATA and check TX_LEVEL. Wait ten
+      frame durations, then write ENABLE=1 and run to idle.
+    expected: >
+      All three writes are accepted while disabled; TX_LEVEL=3; no frame starts
+      until ENABLE=1; then three frames run with the preloaded bytes in order.
+    pass_criteria:
+      - "TX_LEVEL=3 before ENABLE=1 and no CS activity."
+      - "Three frames complete after enable."
+      - "RX bytes equal the preloaded bytes in loopback."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-051.log"
+
+  - id: VS-052
+    feature: VF-039
+    features: [VF-039]
+    title: "Simultaneous push/pop uses pre-cycle occupancy"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Force each corner: (a) TX full with push and pop in the same cycle;
+      (b) TX level 15 with push and pop; (c) RX empty with push and pop;
+      (d) RX level 15 with push and pop. Repeat with 1000 random interleavings.
+    expected: >
+      A push into a FIFO full at the start of the cycle is rejected even if a
+      pop occurs; a pop from an empty FIFO returns 0 even if a push occurs.
+      For levels 1..15, simultaneous push/pop keeps the level unchanged and
+      moves both pointers without same-entry access.
+    pass_criteria:
+      - "Push at full is rejected and TX_OVF sets; level does not exceed 16."
+      - "Pop at empty returns 0 with no flag; level does not underflow."
+      - "No same-cycle bypass is observed; level_next equation holds every cycle."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-052.log"
+
+  - id: VS-053
+    feature: VF-031
+    features: [VF-031]
+    title: "Per-flag W1C write-1/write-0/read matrix"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      For each flag in {TX_THRESH, RX_THRESH, TX_DONE, TX_OVF, RX_OVF}: set it,
+      read INT_STATUS, write 0, read, write 1, read. Repeat with multiple flags
+      set and a mixed W1C mask.
+    expected: >
+      Reading does not clear. Writing 0 leaves the flag unchanged. Writing 1
+      clears only the selected bits; other flags are unaffected.
+    pass_criteria:
+      - "Each flag follows the set/read/write-0/write-1 sequence exactly."
+      - "A mixed mask clears only the selected flags."
+      - "No flag is cleared by a read or by writing 0."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-053.log"
+
+  - id: VS-054
+    feature: VF-035
+    features: [VF-035, VF-031]
+    title: "Same-cycle set event and W1C write"
+    kind: directed
+    seed: null
+    g2_item: G2-R1
+    stimulus: >
+      Inject a TX_OVF event (write TX_DATA while full) in the same PCLK cycle
+      as an INT_STATUS write with bit 3 set. Repeat for TX_DONE and RX_OVF at
+      frame completion, and for threshold events. The formal property FP-008
+      covers all five flags.
+    expected: >
+      The set event wins: the flag remains set after the edge even though the
+      W1C write selected it. Unselected flags are unchanged.
+    pass_criteria:
+      - "The selected flag is 1 after the same-cycle set/W1C edge."
+      - "No event is lost or double-counted."
+      - "The next W1C write with no event clears the flag."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-054.log"
+
+  - id: VS-055
+    feature: VF-032
+    features: [VF-032]
+    title: "TX_THRESH false-to-true and clear-while-true"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Set TX_THRESH=1, push two bytes, and start a frame so a pop lowers
+      TX_LEVEL to 1. Clear TX_THRESH, continue the burst, drain to 0, then push
+      two more and pop again.
+    expected: >
+      The first pop to level 1 sets TX_THRESH. Clearing while the condition is
+      true succeeds and does not reassert. After the condition becomes false at
+      level 0, a later pop to level 1 sets it again.
+    pass_criteria:
+      - "The flag sets only on the false-to-true transition."
+      - "No reassert while TX_LEVEL stays <= TX_THRESH."
+      - "A new false-to-true transition sets the flag again."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-055.log"
+
+  - id: VS-056
+    feature: VF-032
+    features: [VF-032]
+    title: "RX_THRESH false-to-true and degenerate threshold values"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Set RX_THRESH=2: push one byte (no flag), push a second (flag), clear,
+      push a third (no reassert), pop to level 1, push a fourth (flag). Then
+      test TX_THRESH in {0,1,15,16,17,31} and RX_THRESH in {0,1,15,16,17,31}.
+    expected: >
+      RX_THRESH sets only when a push makes RX_LEVEL >= THRESH go false-to-true.
+      TX_THRESH >= 16 never sets; RX_THRESH = 0 and RX_THRESH >= 17 never set.
+    pass_criteria:
+      - "The RX event occurs exactly at the configured level."
+      - "Degenerate values produce no threshold event."
+      - "Threshold writes alone never set a flag."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-056.log"
+
+  - id: VS-057
+    feature: VF-032
+    features: [VF-032]
+    title: "Threshold write while the condition is true or at a FIFO event"
+    kind: directed
+    seed: null
+    g2_item: G2-R1
+    stimulus: >
+      With TX_LEVEL=2 and TX_THRESH=1 (condition false), write TX_THRESH=4 so
+      the condition becomes true; check no flag. Repeat while the condition is
+      already true. Then write a new threshold in the same cycle as a TX pop
+      that causes a genuine false-to-true transition under the new value.
+    expected: >
+      A threshold write alone never sets the flag; the history rebases to the
+      pre-cycle condition. A simultaneous qualifying pop can still set it when
+      the new threshold is crossed.
+    pass_criteria:
+      - "No flag is set by a threshold write alone."
+      - "History rebasing does not create or suppress a genuine transition."
+      - "The model and RTL agree on the same-cycle case."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-057.log"
+
+  - id: VS-058
+    feature: VF-033
+    features: [VF-033]
+    title: "TX_DONE timing and per-frame event count"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Run a 16-frame burst at DIV=1 without clearing TX_DONE, then repeat with
+      a W1C clear after every frame. Monitor frame_complete, RX push/discard,
+      and TX_DONE at the same PCLK edge.
+    expected: >
+      TX_DONE sets in the same cycle as the RX push/discard at the final edge.
+      Without clearing, it remains one bit; with per-frame clearing, 16 set
+      events are counted.
+    pass_criteria:
+      - "No TX_DONE edge occurs before the final SCLK edge of a frame."
+      - "The set cycle equals the frame_complete/RX-push cycle."
+      - "The 16-clear run counts exactly 16 TX_DONE events."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-058.log"
+
+  - id: VS-059
+    feature: VF-034
+    features: [VF-034]
+    title: "TX_OVF and RX_OVF set conditions and independence"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      Cause a TX_OVF by writing TX_DATA while full; cause an RX_OVF by
+      completing a frame while RX is full. Clear TX_OVF only, then RX_OVF only,
+      and check the other flag and the IRQ.
+    expected: >
+      Each flag sets only on its own event; both can be set simultaneously;
+      each clears independently with W1C.
+    pass_criteria:
+      - "TX_OVF sets only on a rejected TX_DATA write."
+      - "RX_OVF sets only on a discarded received byte."
+      - "Clearing one flag does not affect the other."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-059.log"
+
+  - id: VS-060
+    feature: VF-036
+    features: [VF-036]
+    title: "INT_EN masking and flag visibility per source"
+    kind: directed
+    seed: null
+    g2_item: null
+    stimulus: >
+      For each of the five sources: cause the event with INT_EN=0, check the
+      flag and IRQ; set INT_EN for that source, check IRQ; clear INT_EN, check
+      IRQ; read INT_STATUS.
+    expected: >
+      The flag sets and remains visible regardless of INT_EN. spi_irq asserts
+      only when the source is enabled. Masking does not clear the flag.
+    pass_criteria:
+      - "Flag visibility is independent of INT_EN."
+      - "IRQ is 0 for a masked source and 1 for an enabled set source."
+      - "No other source causes an IRQ in the per-source test."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-060.log"
+
+  - id: VS-061
+    feature: VF-037
+    features: [VF-037]
+    title: "IRQ sampling after the flag edge (G2-R6)"
+    kind: directed
+    seed: null
+    g2_item: G2-R6
+    stimulus: >
+      Enable TX_DONE only, run one frame. Sample spi_irq in the event cycle
+      before the edge and in the cycle after the edge. Clear TX_DONE with W1C
+      and sample IRQ in the clearing cycle and the next cycle.
+    expected: >
+      The flag is registered, so IRQ reflects the set on the cycle after the
+      event edge. It is high while (INT_STATUS & INT_EN) != 0 and goes low one
+      cycle after the W1C clear.
+    pass_criteria:
+      - "IRQ is sampled after the PCLK edge, never combinationally with the event."
+      - "IRQ polarity is active high and the level is held, not pulsed."
+      - "IRQ deasserts one cycle after the flag clears."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-061.log"
+
+  - id: VS-062
+    feature: VF-037
+    features: [VF-037]
+    title: "Random IRQ equation check"
+    kind: random
+    seed: "smoke seeds 1-10; full seeds 1001-1120 (fixed lists)"
+    g2_item: null
+    stimulus: >
+      Generate random events, INT_EN writes, and W1C writes while frames run.
+      After every PCLK edge, compare spi_irq to |(INT_STATUS & INT_EN).
+    expected: >
+      The IRQ equation holds on every sampled cycle; no masked source asserts
+      IRQ; no enabled set source is missed.
+    pass_criteria:
+      - "IRQ equation mismatches = 0 for the seed."
+      - "No IRQ pulse occurs without a set flag."
+      - "No enabled flag fails to assert IRQ."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-062_seed${SEED}.log"
+
+  - id: VS-063
+    feature: VF-036
+    features: [VF-036, VF-037]
+    title: "INT_EN write at a set event"
+    kind: directed
+    seed: null
+    g2_item: G2-R1
+    stimulus: >
+      With INT_EN=0, inject a TX_OVF event in the same cycle as an INT_EN write
+      setting bit 3. Sample IRQ in the next cycle. Repeat clearing INT_EN in the
+      same cycle as a set event.
+    expected: >
+      The flag sets regardless of the enable. IRQ uses the registered enable,
+      so the new value is visible in the cycle after the write.
+    pass_criteria:
+      - "The flag is set after the same-cycle event/enable edge."
+      - "IRQ reflects the newly written enable in the next cycle."
+      - "No flag is lost or masked in INT_STATUS."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-063.log"
+
+  - id: VS-064
+    feature: VF-023
+    features: [VF-023, VF-014]
+    title: "CTRL write at IDLE start and ACTIVE boundary"
+    kind: directed
+    seed: null
+    g2_item: G2-R1
+    stimulus: >
+      (a) With TX non-empty, write CTRL with ENABLE=1 and MODE=2 in the IDLE
+      start cycle; check the first frame uses MODE=2. (b) At an ACTIVE last
+      edge, write CTRL with ENABLE=0; check no next frame starts. (c) At an
+      ACTIVE boundary, write CTRL with ENABLE=1 and a new MODE; check the next
+      frame uses the new mode.
+    expected: >
+      The APB CTRL write wins at the boundary: the frame starting in that cycle
+      uses the written ENABLE/MODE/LOOPBACK; a 1-to-0 ENABLE prevents the next
+      frame; a 0-to-1 ENABLE can start it.
+    pass_criteria:
+      - "The first frame uses the write's MODE value."
+      - "ENABLE=0 at the boundary stops the burst after the current frame."
+      - "ENABLE=1 at the boundary allows the next frame."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-064.log"
+
+  - id: VS-065
+    feature: VF-012
+    features: [VF-012, VF-014]
+    title: "CLK_DIV write at an ACTIVE boundary"
+    kind: directed
+    seed: null
+    g2_item: G2-R1
+    stimulus: >
+      Start a two-frame burst at DIV=1. In the last-edge cycle of frame 1,
+      write CLK_DIV=7 while TX is non-empty and ENABLE=1. Measure frame 1 and
+      frame 2 half-periods.
+    expected: >
+      Frame 1 keeps DIV=1. Frame 2's first half-period and all subsequent
+      half-periods are 8 PCLK cycles; the gap from frame 1's last edge to
+      frame 2's first edge is 8 cycles.
+    pass_criteria:
+      - "Frame 1 spacing is unchanged at 2 cycles."
+      - "Frame 2 spacing is exactly 8 cycles."
+      - "CS stays low across the boundary."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-065.log"
+
+  - id: VS-066
+    feature: VF-005
+    features: [VF-005, VF-031]
+    title: "APB write side-effect matrix at a frame boundary"
+    kind: directed
+    seed: null
+    g2_item: G2-R1
+    stimulus: >
+      At an engine frame boundary, issue one write each to CTRL, CLK_DIV,
+      TX_DATA, INT_STATUS, TX_THRESH, and RX_THRESH, and one read from RX_DATA.
+      Count side effects and compare to the model.
+    expected: >
+      Each access produces exactly one documented side effect; no register or
+      FIFO is updated twice; the setup phase produces none.
+    pass_criteria:
+      - "Side-effect count is exactly one per access."
+      - "No boundary write is lost or applied twice."
+      - "Model and TB state match after each boundary access."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-066.log"
+
+  - id: VS-067
+    feature: VF-019
+    features: [VF-019, VF-021]
+    title: "APB read backpressure during a 16-frame burst"
+    kind: random
+    seed: "smoke seeds 1-10; full seeds 1001-1120 (fixed lists)"
+    g2_item: null
+    stimulus: >
+      Run a 16-frame burst at DIV=0 with external MISO bytes and continuous
+      APB reads of STATUS and RX_DATA. Pop RX bytes fast enough to avoid
+      overflow, then repeat with a slower pop rate to hit RX_OVF.
+    expected: >
+      The SPI engine never stalls for an APB read; RX data order is correct;
+      the slow-pop run sets RX_OVF only when RX is full at completion.
+    pass_criteria:
+      - "No frame is delayed or truncated by APB read traffic."
+      - "RX bytes match the driven MISO queue in both runs."
+      - "RX_OVF behavior matches the model for the chosen pop rate."
+    must_pass: true
+    evidence: "flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-067_seed${SEED}.log"
+
+g2_coverage:
+  - id: G2-R1
+    disposition: "APB writes have priority at a frame boundary; CTRL/CLK_DIV apply to the frame starting in that cycle; TX_DATA uses pre-cycle availability; RX_DATA uses pre-cycle head/full."
+    scenarios: [VS-010, VS-037, VS-054, VS-057, VS-063, VS-064, VS-065, VS-066]
+    coverage: [VC-018, CX-005, CX-006, CX-007, CX-011]
+  - id: G2-R2
+    disposition: "MODE/CPOL/LOOPBACK changes are only supported while STATUS.BUSY=0. Idle-time changes must be tested; mid-burst CPOL change is not a supported use case."
+    scenarios: [VS-020, VS-021]
+    coverage: [VC-017, CX-001]
+    unsupported_case: W-001
+  - id: G2-R3
+    disposition: "Two-flop reset synchronizer; reset-release checks wait for rst_sync_n or two PCLK edges after PRESETn."
+    scenarios: [VS-013]
+    coverage: [VC-016]
+  - id: G2-R4
+    disposition: "FIFO data arrays reset to 0; reset checks probe the arrays after release."
+    scenarios: [VS-012]
+    coverage: [VC-028]
+  - id: G2-R5
+    disposition: "A TX_DATA push at an ACTIVE boundary with a pre-cycle empty FIFO is accepted but does not start a frame in that cycle; the burst ends and restarts after CS_HOLD."
+    scenarios: [VS-037]
+    coverage: [VC-008, CX-005]
+  - id: G2-R6
+    disposition: "Flags are registered; spi_irq is combinational from registered flags/enables and must be sampled after the flag edge."
+    scenarios: [VS-061, VS-063]
+    coverage: [VC-020, CX-006]
+  - id: G2-R7
+    disposition: "CPHA=1 preloads tx_shift at frame start and drives the first bit at edge 0; this is the observable first-bit drive."
+    scenarios: [VS-028]
+    coverage: [VC-025, VC-001]
+  - id: G2-R8
+    disposition: "During CS_HOLD the RTL keeps BUSY=1, CS low, and the latched CPOL. The S1 model's coarse busy/cs_n/sclk_idle_level fields are not compared in this window."
+    scenarios: [VS-038, VS-039]
+    coverage: [VC-023, VC-024]
+
+unsupported_cases:
+  - id: W-001
+    title: "Mid-burst CPOL/MODE change while spi_cs_n is low"
+    requirements: [F-015, F-018, F-026]
+    g2_item: G2-R2
+    status: proposed
+    must_pass: false
+    needed_from: G3 human reviewer
+    rationale: >
+      G2 accepted the RTL definition (continue the burst with the new CPOL at an
+      ACTIVE boundary) together with a software constraint: MODE/CPOL and
+      LOOPBACK may only be changed while STATUS.BUSY=0. Requiring a specific
+      mid-burst CPOL waveform would test undefined protocol behavior and would
+      contradict the stated software contract. This case is recorded as
+      unsupported and is not executed as a pass/fail test.
+    residual_risk: >
+      If software changes CPOL during a burst, the slave may see a protocol
+      violation. The risk is mitigated by idle-time mode tests (VS-020, VS-021),
+      the latched-config assertion, and a TB advisory check that fails only when
+      a MODE write occurs while BUSY=1.
+    approved_by: null
+    review_point: "G3"
+    coverage_exclusion: "CX-001 bin mode_change_during_burst_cpol_flip is excluded; all other mode/divider bins remain mandatory."
+
+requirement_map:
+  F-001: [VF-001]
+  F-002: [VF-001]
+  F-003: [VF-001]
+  F-004: [VF-002]
+  F-005: [VF-003]
+  F-006: [VF-005]
+  F-007: [VF-004]
+  F-008: [VF-008]
+  F-009: [VF-008]
+  F-010: [VF-009]
+  F-011: [VF-010]
+  F-012: [VF-011]
+  F-013: [VF-012]
+  F-014: [VF-013]
+  F-015: [VF-014]
+  F-016: [VF-015]
+  F-017: [VF-016]
+  F-018: [VF-017]
+  F-019: [VF-018]
+  F-020: [VF-019]
+  F-021: [VF-020]
+  F-022: [VF-021]
+  F-023: [VF-022]
+  F-024: [VF-023]
+  F-025: [VF-024]
+  F-026: [VF-014]
+  F-027: [VF-025]
+  F-028: [VF-026]
+  F-029: [VF-027]
+  F-030: [VF-028]
+  F-031: [VF-029]
+  F-032: [VF-030]
+  F-033: [VF-030]
+  F-034: [VF-031]
+  F-035: [VF-032]
+  F-036: [VF-033]
+  F-037: [VF-034]
+  F-038: [VF-031, VF-035]
+  F-039: [VF-036]
+  F-040: [VF-037]
+  F-041: [VF-032]
+  F-042: [VF-038]
+  F-043: [VF-012]
+  F-044: [VF-039]
+  F-045: [VF-036]
+  F-046: [VF-006]
+  F-047: [VF-007]
+  F-048: [VF-011]
+
+plan_summary:
+  feature_count: 39
+  scenario_count: 67
+  executable_scenario_count: 67
+  unsupported_case_count: 1
+  g2_items_covered: [G2-R1, G2-R2, G2-R3, G2-R4, G2-R5, G2-R6, G2-R7, G2-R8]
+  features_not_must_pass: 0
+  requirements_total: 48
+  requirements_mapped: 48
+
+execution_notes:
+  - "Random scenarios use fixed seed files: flow/tasks/SPI_MASTER/S6_tb/sim/seeds_smoke.txt (1-10) and seeds_full.txt (1001-1120). A seed is appended to the list, never randomized per run."
+  - "Every random failure must reproduce with: make -C flow/tasks/SPI_MASTER/S6_tb/sim run TEST=<scenario> SEED=<seed>. Preserve log, waveform, and RTL/TB revision."
+  - "The S1 model is the oracle only at transaction boundaries. Pin-level checks use the S6 waveform checker and the S3 fsm.md edge table."
+  - "DIV=65535 is measured over CS setup and the first two edges in smoke; full regression runs one complete DIV=65535 frame and measures the final CS hold."
+  - "The plan fits 4 cores / 3 GB: up to 4 simulation workers, formal and synthesis serialized, waveforms dumped only on failure."
+  - "No RTL or TB is written in S4. Must-pass scope changes after G3 require a new G3 review."

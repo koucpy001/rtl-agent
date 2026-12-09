@@ -1,14 +1,172 @@
 task: SPI_MASTER
 stage: S4_vplan
 owner: verif-planner
-status: draft
+status: ready_for_review
 gate: G3
-version: 1
+version: 2
 created_at: '2026-12-09T02:31:55+00:00'
-updated_at: '2026-12-09T02:31:55+00:00'
-inputs: []
-outputs: []
-assumptions: []
-open_questions: []
-evidence: []
+updated_at: '2026-12-09T10:30:00+00:00'
+inputs:
+- path: ../task.yaml
+  sha256: 7026756b7d2c9ac04e41b5d3048f27ac67e9b9df61316331763e76026bda6a61
+- path: ../gates.yaml
+  sha256: 63fe3c1c43deb3bedafc22b5c8faf6378d4876714954d5d13b976f2aaaa06a93
+- path: ../S1_spec/spec.md
+  sha256: 6ca16ee650fa1d69318a9b2bbf2eb2589876ed7b2a34bb233648c36ca6eec5ea
+- path: ../S1_spec/regmap.yaml
+  sha256: a9165f759d9ebf6488d48ad9d4f9be10b3259583c681332e7b786025da3ef46c
+- path: ../S1_spec/model.py
+  sha256: 7f81575c69a8b4c7c63c1ccb5ac91c134741ec476c247e14717fef494c13decc
+- path: ../S1_spec/open_questions.md
+  sha256: 8fece997d0ddb16434b5180d074a1c4660d8af630071ea17798a76533149f784
+- path: ../S2_arch/architecture.md
+  sha256: 71eb0049a563eedfd7414c3eb157dbd779cc9bd5276c26180555d02d1f12e0ee
+- path: ../S2_arch/decision.md
+  sha256: 6c4623ee599cce5f1e68aac6b12b428f13c889046d0e36f58350176dc4532968
+- path: ../S2_arch/perf_model.py
+  sha256: 19ab83edf8fde0b9cadaf5b9ff179d7440c2444d7216686712810b23b5d46107
+- path: ../S3_microarch/microarch.md
+  sha256: c8612726b9cf44679e24eba427e2d29f0f9a34c9262fa0dac8edbf65e30293c8
+- path: ../S3_microarch/fsm.md
+  sha256: f64f54fb62581346b9831a77537d3722695746a26dd7cd64d79765647b9ded25
+- path: ../S3_microarch/timing.md
+  sha256: e0df66bc674b2235c0cfbbb69da95a8eef0b77ed95fb8f218d045a832578d67f
+- path: ../S3_microarch/coding_plan.md
+  sha256: f8a61723caaa704af35f82870b7d4eac2f5562d721ca13fb339a1f40c4efb706
+- path: ../S3_microarch/g2_disposition.md
+  sha256: 9fb5bb21e3d609d4e85a02595c70fe2c07b904fae75c1b9b3a94732e135ba147
+- path: ../S3_microarch/manifest.yaml
+  sha256: 70212012ab2a7984c2db27df3afd0fc699dba784aaef344b78d80209911a4256
+outputs:
+- path: vplan.yaml
+  sha256: bfbaac2d7445e62c0826b7d2fcb0b838a6d7cad2482f2d73465a3bb81c655ffe
+  description: 39 verification features covering F-001..F-048, 67 scenarios with
+    stimulus/expected/pass criteria, G2-R1..G2-R8 mapping, and the W-001 unsupported
+    mid-burst CPOL case.
+- path: coverage.yaml
+  sha256: d538a9f2810ba759f615dee076fa83c7b9782af6f6a1a57d9665db84274da659
+  description: 33 functional coverpoints (217 bins), 11 cross coverpoints (104 bins),
+    4 analysis checks, code-coverage targets, waiver policy, and F-001..F-048 traceability.
+- path: formal.yaml
+  sha256: 42acba309dde157bd0365ad405f8b6908c950a5bad01ea21dfa41e493b8c467b
+  description: 19 formal properties with minimal assumptions, depths, cover traces,
+    sby configuration notes, and a bounded-proof fallback.
+- path: signoff.yaml
+  sha256: 80f8874c5caa0e3867c862a3f62c5e5a712bbbdceb22e2b749c9a4a7556ae22c
+  description: 12 hard gates, smoke/full regression tiers and fixed seed policy,
+    coverage-closure and evidence rules, residual risks, and G3 human-only approval.
+assumptions:
+- id: S4-A1
+  text: The S1 model.py is the scoreboard oracle at transaction boundaries; it is
+    not cycle-accurate for pin-level SCLK edges or the CS_HOLD window (G2-R8).
+  status: accepted
+- id: S4-A2
+  text: The G2 dispositions G2-R1..G2-R8 are the verification baseline for boundary
+    writes, idle-time mode changes, reset release, FIFO data-array reset, empty-FIFO
+    TX_DATA, IRQ sampling, CPHA=1 first-bit drive, and CS_HOLD.
+  status: accepted
+- id: S4-A3
+  text: Seeds are fixed lists (smoke 1-10, full 1001-1120); the plan is sized for
+    4 cores / 3 GB with at most four simulation workers and serialized formal.
+  status: accepted
+- id: S4-A4
+  text: Deep formal timing properties fix DIV to 0 or 1; the full DIV sweep is covered
+    by simulation (VS-017/VS-018). This is an abstraction, not a waiver of F-013.
+  status: accepted
+- id: S4-A5
+  text: Verilator is the primary signoff simulator; Icarus is a compatibility check
+    only and is not the sole evidence for any must-pass item.
+  status: accepted
+- id: S4-A6
+  text: The TB supplies MISO bytes through the S1 model or a TB SPI-slave model;
+    external slave and board timing are system-level constraints outside block scope.
+  status: accepted
+- id: S4-A7
+  text: All 39 VF-xxx features are must-pass; all 48 F-xxx requirements are mapped;
+    mid-burst CPOL change is recorded as unsupported case W-001 per G2-R2.
+  status: accepted
+open_questions:
+- id: Q-S4-1
+  question: Should a mid-burst CPOL/MODE change be a must-pass verification case?
+  status: open
+  needed_from: G3 reviewer
+  proposed_waiver:
+    id: W-001
+    rationale: G2-R2 declares a mid-burst CPOL/MODE change an unsupported software
+      use case. W-001 records the residual protocol risk and the CX-001 coverage
+      exclusion; no must-pass scenario requires a mid-burst CPOL waveform.
+  resolution: null
+- id: Q-S4-2
+  question: Are W-COV-001 (mid-burst CPOL cross bin) and W-COV-002 (illegal-state
+    line/toggle if optimized) approved waivers?
+  status: open
+  needed_from: G3 reviewer
+  proposed_waiver:
+    ids: [W-COV-001, W-COV-002]
+    rationale: Both waivers are proposed in coverage.yaml. W-COV-001 excludes one
+      cross bin that G2-R2 declares unsupported; W-COV-002 covers only the line/toggle
+      gap for the unreachable illegal FSM encoding, with FP-001 as the safety evidence.
+      They do not waive any must-pass feature.
+  resolution: null
+- id: Q-S4-3
+  question: Is the DIV=0/1 formal abstraction with simulation coverage for DIV=2..65535
+    acceptable?
+  status: open
+  needed_from: G3 reviewer
+  proposed_resolution: Accept formal DIV=0/1 abstraction; simulation covers DIV=2..65535
+  resolution: null
+- id: Q-S4-4
+  question: What if the smoke directed set plus 10 seeds exceeds the two-minute budget?
+  status: open
+  needed_from: G3 reviewer
+  proposed_resolution: If smoke exceeds 2 minutes, move directed scenarios to full;
+    never reduce seeds
+  resolution: null
+- id: Q-S4-5
+  question: Is a numeric branch-coverage target required?
+  status: open
+  needed_from: G3 reviewer
+  proposed_resolution: Report branch coverage but do not set a numeric gate; line/toggle
+    targets remain as in signoff.yaml
+  resolution: null
+evidence:
+- kind: document
+  path: vplan.yaml
+  sha256: bfbaac2d7445e62c0826b7d2fcb0b838a6d7cad2482f2d73465a3bb81c655ffe
+  note: 39 features and 67 scenarios; every F-001..F-048 mapped; G2-R1..R8 covered;
+    W-001 unsupported case recorded.
+- kind: document
+  path: coverage.yaml
+  sha256: d538a9f2810ba759f615dee076fa83c7b9782af6f6a1a57d9665db84274da659
+  note: 33 functional coverpoints / 217 bins, 11 cross coverpoints / 104 bins, 4
+    analysis checks, code targets, waiver policy, and F traceability.
+- kind: document
+  path: formal.yaml
+  sha256: 42acba309dde157bd0365ad405f8b6908c950a5bad01ea21dfa41e493b8c467b
+  note: 19 properties; FSM legality, 16 edges, CS setup/hold, no mid-frame CS deassert,
+    FIFO no-overflow/underflow, level invariant, TX_DONE/RX_OVF, W1C priority, threshold
+    edges, reset abort, APB zero-wait, config latch, IRQ, invalid decode, reset values,
+    and MOSI stability.
+- kind: document
+  path: signoff.yaml
+  sha256: 80f8874c5caa0e3867c862a3f62c5e5a712bbbdceb22e2b749c9a4a7556ae22c
+  note: 12 hard gates, smoke/full tiers, fixed seeds, coverage closure, evidence
+    policy, residual risks, and human-only G3.
+- kind: check
+  path: vplan.yaml
+  note: 'Traceability check: 48/48 F mapped in features and requirement_map, 39 VFs,
+    67 scenarios, 33 VCs, 11 CXs, 19 FPs; every feature has at least one scenario
+    and every must-pass item has an evidence path.'
+- kind: check
+  path: ../S3_microarch/g2_disposition.md
+  note: All eight G2 review items G2-R1..G2-R8 are mapped to scenarios/coverage;
+    G2-R2 residual risk is recorded as W-001.
+- kind: check
+  path: ../S1_spec/model.py
+  note: The S1 model API and cycle-accuracy limits are used as the scoreboard oracle
+    boundary; CS_HOLD and pin timing are explicitly excluded per G2-R8.
+- kind: command
+  path: null
+  command: python -m rtlctl validate SPI_MASTER
+  note: 'Result: SPI_MASTER: contract valid.'
 blockers: []
