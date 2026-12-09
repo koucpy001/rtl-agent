@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import io
 import os
 import tempfile
 import unittest
+from contextlib import redirect_stderr
 from pathlib import Path
 
 from rtlctl.contract import (
@@ -129,7 +131,8 @@ class FlowTest(unittest.TestCase):
         from rtlctl.cli import main
 
         init_task("SPI_TEST", root=self.root)
-        code = main(["stage", "SPI_TEST", "S1_spec", "--set", "approved"])
+        with redirect_stderr(io.StringIO()):
+            code = main(["stage", "SPI_TEST", "S1_spec", "--set", "approved"])
         self.assertEqual(code, 1)
         data = load_yaml(manifest_path("SPI_TEST", "S1_spec", self.root))
         self.assertEqual(data["status"], "draft")

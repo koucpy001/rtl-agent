@@ -38,6 +38,15 @@ python -m rtlctl validate SPI_MASTER
 python -m rtlctl report SPI_MASTER
 ```
 
+或使用 Makefile：
+
+```bash
+make test
+make validate TASK=SPI_MASTER
+make status TASK=SPI_MASTER
+make report TASK=SPI_MASTER
+```
+
 新任务：
 
 ```bash
