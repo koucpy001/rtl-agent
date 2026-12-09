@@ -560,21 +560,25 @@ waiver_policy:
 waivers:
   - id: W-COV-001
     scope: "CX-001 cross bin mode_change_during_burst_cpol_flip"
-    rationale: "G2-R2 declares a mid-burst CPOL change an unsupported software use case; the RTL behavior is defined but not a protocol requirement. Testing a specific waveform would test undefined behavior."
+    rationale: "G3 reviewer approved this waiver. G2-R2 declares a mid-burst CPOL change an unsupported software use case; the RTL behavior is defined but not a protocol requirement. Testing a specific waveform would test undefined behavior. The mid-burst CPOL cross bin remains excluded; all idle-time mode changes and normal mode/divider pairs remain mandatory."
     impact: "One cross bin is not closed by simulation; all idle-time mode changes and normal mode/divider pairs remain mandatory."
-    owner: "G3 human reviewer"
+    owner: "G3 reviewer"
     requested_by: verif-planner
     review_point: "G3"
-    status: proposed
+    status: approved
+    approved_by: "G3 reviewer"
+    approved_at: "2026-12-09T11:00:00+00:00"
     linked_unsupported_case: W-001
   - id: W-COV-002
     scope: "Line/toggle coverage of the illegal state 2'b11 recovery branch, only if synthesis optimizes it away"
-    rationale: "The encoding is unreachable from reset; formal FP-001 proves recovery and legality. If the branch is optimized, simulation cannot toggle it."
+    rationale: "G3 reviewer approved this waiver. The encoding is unreachable from reset; formal FP-001 proves recovery and legality. If synthesis optimizes the branch, simulation cannot toggle it; FP-001 remains the safety evidence."
     impact: "A small number of lines may remain uncovered; the safety property is still proven."
-    owner: "G3 human reviewer"
+    owner: "G3 reviewer"
     requested_by: verif-planner
     review_point: "G3"
-    status: proposed
+    status: approved
+    approved_by: "G3 reviewer"
+    approved_at: "2026-12-09T11:00:00+00:00"
     linked_formal_property: FP-001
 
 traceability:
@@ -633,7 +637,7 @@ closure_rules:
   - "An unreachable bin is reported with the reason and a human waiver; it is not deleted."
   - "Code coverage below target is reported with the uncovered lines and an explanation; it cannot substitute for a missing functional bin."
   - "At S8, every hole is listed with the scenario that would close it, or a waiver with owner and expiry."
-  - "Waivers W-COV-001 and W-COV-002 are proposals at G3 and must be approved by the human reviewer before they count."
+  - "W-COV-001 and W-COV-002 were approved by the G3 reviewer and are re-checked at ACCEPT; an expired waiver reopens the bin."
 
 coverage_summary:
   functional_coverpoints: 33

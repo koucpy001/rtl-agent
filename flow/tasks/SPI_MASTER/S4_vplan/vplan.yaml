@@ -2053,22 +2053,23 @@ unsupported_cases:
     title: "Mid-burst CPOL/MODE change while spi_cs_n is low"
     requirements: [F-015, F-018, F-026]
     g2_item: G2-R2
-    status: proposed
+    status: waived
+    waived_by: "G3 reviewer"
+    waived_at: "2026-12-09T11:00:00+00:00"
     must_pass: false
-    needed_from: G3 human reviewer
     rationale: >
-      G2 accepted the RTL definition (continue the burst with the new CPOL at an
-      ACTIVE boundary) together with a software constraint: MODE/CPOL and
-      LOOPBACK may only be changed while STATUS.BUSY=0. Requiring a specific
-      mid-burst CPOL waveform would test undefined protocol behavior and would
-      contradict the stated software contract. This case is recorded as
-      unsupported and is not executed as a pass/fail test.
+      G3 reviewer accepted this disposition. G2-R2 declares a mid-burst
+      CPOL/MODE change an unsupported software use case and requires
+      MODE/CPOL/LOOPBACK to change only while STATUS.BUSY=0. Requiring a
+      specific mid-burst CPOL waveform would test undefined protocol behavior
+      and would contradict the stated software contract. The case remains an
+      unsupported case, not a pass/fail scenario; the residual protocol risk is
+      carried to S8.
     residual_risk: >
       If software changes CPOL during a burst, the slave may see a protocol
       violation. The risk is mitigated by idle-time mode tests (VS-020, VS-021),
       the latched-config assertion, and a TB advisory check that fails only when
       a MODE write occurs while BUSY=1.
-    approved_by: null
     review_point: "G3"
     coverage_exclusion: "CX-001 bin mode_change_during_burst_cpol_flip is excluded; all other mode/divider bins remain mandatory."
 

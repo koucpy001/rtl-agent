@@ -3,9 +3,9 @@ stage: S4_vplan
 owner: verif-planner
 status: ready_for_review
 gate: G3
-version: 2
+version: 3
 created_at: '2026-12-09T02:31:55+00:00'
-updated_at: '2026-12-09T10:30:00+00:00'
+updated_at: '2026-12-09T11:00:00+00:00'
 inputs:
 - path: ../task.yaml
   sha256: 7026756b7d2c9ac04e41b5d3048f27ac67e9b9df61316331763e76026bda6a61
@@ -39,14 +39,15 @@ inputs:
   sha256: 70212012ab2a7984c2db27df3afd0fc699dba784aaef344b78d80209911a4256
 outputs:
 - path: vplan.yaml
-  sha256: bfbaac2d7445e62c0826b7d2fcb0b838a6d7cad2482f2d73465a3bb81c655ffe
+  sha256: 3dbf2d3ee8f595f2b68bd05269570a2458d2c59858000f00ac7231017445224d
   description: 39 verification features covering F-001..F-048, 67 scenarios with
-    stimulus/expected/pass criteria, G2-R1..G2-R8 mapping, and the W-001 unsupported
-    mid-burst CPOL case.
+    stimulus/expected/pass criteria, G2-R1..G2-R8 mapping, and the W-001 waived
+    unsupported mid-burst CPOL case.
 - path: coverage.yaml
-  sha256: d538a9f2810ba759f615dee076fa83c7b9782af6f6a1a57d9665db84274da659
+  sha256: 9dcafb3ec25db9cc8ca887575eefa32d1adb1da73bee6d7319e3a0f43565b596
   description: 33 functional coverpoints (217 bins), 11 cross coverpoints (104 bins),
-    4 analysis checks, code-coverage targets, waiver policy, and F-001..F-048 traceability.
+    4 analysis checks, code-coverage targets, approved waivers, and F-001..F-048
+    traceability.
 - path: formal.yaml
   sha256: 42acba309dde157bd0365ad405f8b6908c950a5bad01ea21dfa41e493b8c467b
   description: 19 formal properties with minimal assumptions, depths, cover traces,
@@ -55,6 +56,10 @@ outputs:
   sha256: 80f8874c5caa0e3867c862a3f62c5e5a712bbbdceb22e2b749c9a4a7556ae22c
   description: 12 hard gates, smoke/full regression tiers and fixed seed policy,
     coverage-closure and evidence rules, residual risks, and G3 human-only approval.
+- path: g3_disposition.md
+  sha256: d41fa61345538517cfb38572e92f1519f01312d0391a259e85e8c49502808cee
+  description: G3 reviewer dispositions for Q-S4-1..Q-S4-5 with consequences for
+    S5/S6/S8; records plan acceptance without marking G3 approved.
 assumptions:
 - id: S4-A1
   text: The S1 model.py is the scoreboard oracle at transaction boundaries; it is
@@ -88,58 +93,57 @@ assumptions:
 open_questions:
 - id: Q-S4-1
   question: Should a mid-burst CPOL/MODE change be a must-pass verification case?
-  status: open
-  needed_from: G3 reviewer
-  proposed_waiver:
-    id: W-001
-    rationale: G2-R2 declares a mid-burst CPOL/MODE change an unsupported software
-      use case. W-001 records the residual protocol risk and the CX-001 coverage
-      exclusion; no must-pass scenario requires a mid-burst CPOL waveform.
-  resolution: null
+  status: waived
+  waived_by: "G3 reviewer"
+  waived_at: "2026-12-09T11:00:00+00:00"
+  waiver: W-001
+  resolution: "Accepted. W-001 is waived as an unsupported case, not a pass/fail
+    test. The G2-R2 software constraint applies: MODE/CPOL/LOOPBACK may only change
+    while STATUS.BUSY = 0. Residual protocol risk R-001 is carried to S8."
 - id: Q-S4-2
   question: Are W-COV-001 (mid-burst CPOL cross bin) and W-COV-002 (illegal-state
     line/toggle if optimized) approved waivers?
-  status: open
-  needed_from: G3 reviewer
-  proposed_waiver:
-    ids: [W-COV-001, W-COV-002]
-    rationale: Both waivers are proposed in coverage.yaml. W-COV-001 excludes one
-      cross bin that G2-R2 declares unsupported; W-COV-002 covers only the line/toggle
-      gap for the unreachable illegal FSM encoding, with FP-001 as the safety evidence.
-      They do not waive any must-pass feature.
-  resolution: null
+  status: waived
+  waived_by: "G3 reviewer"
+  waived_at: "2026-12-09T11:00:00+00:00"
+  waivers: [W-COV-001, W-COV-002]
+  resolution: "Accepted. W-COV-001 excludes the mid-burst CPOL cross bin; W-COV-002
+    covers illegal-state line/toggle only if synthesis optimizes the 2'b11 branch.
+    FP-001 still proves state legality and recovery. No must-pass feature is waived."
 - id: Q-S4-3
   question: Is the DIV=0/1 formal abstraction with simulation coverage for DIV=2..65535
     acceptable?
-  status: open
-  needed_from: G3 reviewer
-  proposed_resolution: Accept formal DIV=0/1 abstraction; simulation covers DIV=2..65535
-  resolution: null
+  status: resolved
+  resolved_by: "G3 reviewer"
+  resolved_at: "2026-12-09T11:00:00+00:00"
+  resolution: "Accepted. Formal FP-002/003/012/019 use DIV=0/1; simulation covers
+    DIV=2..65535. Residual risk R-003 is recorded. This is a formal abstraction, not
+    a waiver of F-013."
 - id: Q-S4-4
   question: What if the smoke directed set plus 10 seeds exceeds the two-minute budget?
-  status: open
-  needed_from: G3 reviewer
-  proposed_resolution: If smoke exceeds 2 minutes, move directed scenarios to full;
-    never reduce seeds
-  resolution: null
+  status: resolved
+  resolved_by: "G3 reviewer"
+  resolved_at: "2026-12-09T11:00:00+00:00"
+  resolution: "Accepted. If smoke exceeds two minutes, move the longest directed
+    scenarios to full first; never reduce seeds or delete scenarios."
 - id: Q-S4-5
   question: Is a numeric branch-coverage target required?
-  status: open
-  needed_from: G3 reviewer
-  proposed_resolution: Report branch coverage but do not set a numeric gate; line/toggle
-    targets remain as in signoff.yaml
-  resolution: null
+  status: resolved
+  resolved_by: "G3 reviewer"
+  resolved_at: "2026-12-09T11:00:00+00:00"
+  resolution: "Accepted. Branch coverage is reported but has no numeric gate; line
+    >= 95% and toggle >= 85% remain hard gates in signoff.yaml."
 evidence:
 - kind: document
   path: vplan.yaml
-  sha256: bfbaac2d7445e62c0826b7d2fcb0b838a6d7cad2482f2d73465a3bb81c655ffe
+  sha256: 3dbf2d3ee8f595f2b68bd05269570a2458d2c59858000f00ac7231017445224d
   note: 39 features and 67 scenarios; every F-001..F-048 mapped; G2-R1..R8 covered;
-    W-001 unsupported case recorded.
+    W-001 waived unsupported case recorded.
 - kind: document
   path: coverage.yaml
-  sha256: d538a9f2810ba759f615dee076fa83c7b9782af6f6a1a57d9665db84274da659
+  sha256: 9dcafb3ec25db9cc8ca887575eefa32d1adb1da73bee6d7319e3a0f43565b596
   note: 33 functional coverpoints / 217 bins, 11 cross coverpoints / 104 bins, 4
-    analysis checks, code targets, waiver policy, and F traceability.
+    analysis checks, code targets, approved waivers, and F traceability.
 - kind: document
   path: formal.yaml
   sha256: 42acba309dde157bd0365ad405f8b6908c950a5bad01ea21dfa41e493b8c467b
@@ -152,6 +156,13 @@ evidence:
   sha256: 80f8874c5caa0e3867c862a3f62c5e5a712bbbdceb22e2b749c9a4a7556ae22c
   note: 12 hard gates, smoke/full tiers, fixed seeds, coverage closure, evidence
     policy, residual risks, and human-only G3.
+- kind: disposition
+  path: g3_disposition.md
+  sha256: d41fa61345538517cfb38572e92f1519f01312d0391a259e85e8c49502808cee
+  note: G3 reviewer accepted the plan baseline and Q-S4-1..Q-S4-5; W-001 waived,
+    W-COV-001/W-COV-002 approved, DIV=0/1 formal abstraction accepted, smoke
+    fallback and branch-reporting policy accepted. No design change; G3 approval
+    remains a human action.
 - kind: check
   path: vplan.yaml
   note: 'Traceability check: 48/48 F mapped in features and requirement_map, 39 VFs,
