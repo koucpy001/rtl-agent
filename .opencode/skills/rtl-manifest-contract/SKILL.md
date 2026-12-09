@@ -40,6 +40,9 @@ machine-checkable part of the handoff; prose in chat is not a contract.
    of what was tried. A blocked stage does not quietly continue.
 7. Gate approval is human-only. Agents may set `ready_for_review`, never
    `approved`, for a gated stage.
+8. Do not mark an open question `resolved` or `waived` before the human gate.
+   Use `status: open` with `proposed_resolution` or `proposed_waiver`; the gate
+   reviewer records the final `resolved_by` or `waived_by`.
 
 ## Commands
 

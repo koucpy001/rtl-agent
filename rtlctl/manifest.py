@@ -79,7 +79,10 @@ def unresolved_questions(data: dict[str, Any]) -> list[str]:
             result.append(item)
         elif isinstance(item, dict):
             status = str(item.get("status", "open")).lower()
-            if status not in {"resolved", "closed", "waived"}:
+            if status == "waived" and not item.get("waived_by"):
+                label = item.get("id") or item.get("question") or "unnamed waiver"
+                result.append(str(label))
+            elif status not in {"resolved", "closed", "waived"}:
                 label = item.get("id") or item.get("question") or "unnamed question"
                 result.append(str(label))
     return result
@@ -130,6 +133,14 @@ def validate_manifest_data(
     for field in ("inputs", "outputs", "assumptions", "open_questions", "evidence", "blockers"):
         if not isinstance(data.get(field), list):
             errors.append(f"{field} must be a list")
+
+    for item in data.get("open_questions", []):
+        if isinstance(item, dict) and str(item.get("status", "open")).lower() == "waived":
+            if not item.get("waived_by"):
+                errors.append(
+                    "waived question must record a human waived_by: "
+                    f"{item.get('id', 'unnamed')}"
+                )
 
     for stamp in ("created_at", "updated_at"):
         if not isinstance(data.get(stamp), str) or not data.get(stamp):

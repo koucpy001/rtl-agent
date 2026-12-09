@@ -37,6 +37,9 @@ current plan.
    gates.
 10. Check the plan against the compute budget; call out anything that will not
     fit.
+11. Waivers are proposals at G3. Keep them `open` with `proposed_waiver`,
+    impact, owner, and review point. Do not pre-approve a waiver or mark it
+    `waived`; the human G3 reviewer records `waived_by`.
 
 ## Quality bar
 

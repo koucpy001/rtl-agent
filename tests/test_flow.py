@@ -154,6 +154,18 @@ class FlowTest(unittest.TestCase):
         errors = validate_task("SPI_TEST", self.root)
         self.assertTrue(any("output hash mismatch" in error for error in errors))
 
+    def test_waived_question_requires_human_approval(self) -> None:
+        init_task("SPI_TEST", root=self.root)
+        self._ready("SPI_TEST", "S1_spec", S1_FILES)
+        path = manifest_path("SPI_TEST", "S1_spec", self.root)
+        data = load_yaml(path)
+        data["open_questions"] = [
+            {"id": "Q1", "question": "Waive this case?", "status": "waived"}
+        ]
+        write_yaml(path, data)
+        errors = validate_task("SPI_TEST", self.root)
+        self.assertTrue(any("waived_by" in error for error in errors))
+
     def test_stage_command_cannot_bypass_gate(self) -> None:
         from rtlctl.cli import main
 
