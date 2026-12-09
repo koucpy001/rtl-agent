@@ -5,6 +5,11 @@ oss-cad-suite:
   source: "GitHub release asset digest (api.github.com)"
   channel: "direct GitHub + aria2c 16 connections"
   install: "scripts/fetch_oss_cad_suite.sh"
+  verified_tools:
+    verilator: "5.055"
+    iverilog: "14.0"
+    yosys: "0.71+218"
+    sby: "0.71"
 
 python:
   version: "3.12.3"

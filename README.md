@@ -25,8 +25,8 @@ S0 受理 -> S1 规格 -> G1 -> S2 架构 -> S3 微架构 -> G2
 | Skills（26 个） | 已建立 |
 | `rtlctl` + 单元测试 | 已建立，7 个契约测试通过 |
 | SPI_MASTER S0 | 已批准 |
-| SPI_MASTER S1 | 待 spec-modeler 起草，G1 人审 |
-| OSS CAD Suite | 版本与 sha256 已锁定，安装脚本见 `scripts/fetch_oss_cad_suite.sh` |
+| SPI_MASTER S1 | 待 G1 批准（Q1-Q11 已接受推荐默认值，等待 resolution 记录） |
+| OSS CAD Suite | 已安装并校验（Verilator 5.055 / Icarus 14.0 / Yosys 0.71 / SBY 0.71） |
 
 ## 快速开始
 
