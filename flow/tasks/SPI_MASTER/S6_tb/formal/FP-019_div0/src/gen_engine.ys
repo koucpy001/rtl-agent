@@ -1,0 +1,35 @@
+# Generate a formal DUT for spi_engine with internal control signals promoted
+# to outputs.  Run inside an sby work directory (RTL files are copied there).
+read -formal -sv spi_engine.sv
+hierarchy -top spi_engine
+proc
+cd spi_engine
+
+rename -output state           state_o
+rename -output state_next      state_next_o
+rename -output div_cnt         div_cnt_o
+rename -output div_q           div_q_o
+rename -output half_edge       half_edge_o
+rename -output mode_q          mode_q_o
+rename -output loopback_q      loopback_q_o
+rename -output tx_shift        tx_shift_o
+rename -output rx_shift        rx_shift_o
+rename -output sclk_q          sclk_q_o
+rename -output mosi_q          mosi_q_o
+rename -output cs_n_q          cs_n_q_o
+rename -output enable_eff      enable_eff_o
+rename -output mode_eff        mode_eff_o
+rename -output cpol_eff        cpol_eff_o
+rename -output cpha_eff        cpha_eff_o
+rename -output loopback_eff    loopback_eff_o
+rename -output div_eff         div_eff_o
+rename -output start           start_o
+rename -output continue_run    continue_run_o
+rename -output half_tick       half_tick_o
+rename -output half_tick_h     half_tick_h_o
+rename -output last_edge       last_edge_o
+rename -output is_sample       is_sample_o
+rename -output is_shift        is_shift_o
+rename -output tx_shift_en     tx_shift_en_o
+
+write_json engine_dut.json

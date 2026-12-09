@@ -1,0 +1,5429 @@
+{
+  "creator": "Yosys 0.71+218 (git sha1 6291ebf7e, Release, Clang /usr/bin/clang++ 21.1.8)",
+  "modules": {
+    "spi_engine": {
+      "attributes": {
+        "hdlname": "spi_engine",
+        "dynports": "00000000000000000000000000000001",
+        "top": "00000000000000000000000000000001",
+        "src": "spi_engine.sv:15.1-317.10"
+      },
+      "parameter_default_values": {
+        "DATA_W": "00000000000000000000000000001000",
+        "DIV_W": "00000000000000000000000000010000"
+      },
+      "ports": {
+        "PCLK": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "rst_sync_n": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "cfg_enable": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "cfg_mode": {
+          "direction": "input",
+          "bits": [ 5, 6 ]
+        },
+        "cfg_loopback": {
+          "direction": "input",
+          "bits": [ 7 ]
+        },
+        "cfg_div": {
+          "direction": "input",
+          "bits": [ 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 ]
+        },
+        "apb_ctrl_wr": {
+          "direction": "input",
+          "bits": [ 24 ]
+        },
+        "apb_ctrl_wdata": {
+          "direction": "input",
+          "bits": [ 25, 26, 27, 28 ]
+        },
+        "apb_div_wr": {
+          "direction": "input",
+          "bits": [ 29 ]
+        },
+        "apb_div_wdata": {
+          "direction": "input",
+          "bits": [ 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45 ]
+        },
+        "tx_rdata": {
+          "direction": "input",
+          "bits": [ 46, 47, 48, 49, 50, 51, 52, 53 ]
+        },
+        "tx_empty": {
+          "direction": "input",
+          "bits": [ 54 ]
+        },
+        "spi_miso": {
+          "direction": "input",
+          "bits": [ 55 ]
+        },
+        "spi_sclk": {
+          "direction": "output",
+          "bits": [ 56 ]
+        },
+        "spi_cs_n": {
+          "direction": "output",
+          "bits": [ 57 ]
+        },
+        "spi_mosi": {
+          "direction": "output",
+          "bits": [ 58 ]
+        },
+        "busy": {
+          "direction": "output",
+          "bits": [ 59 ]
+        },
+        "tx_pop": {
+          "direction": "output",
+          "bits": [ 60 ]
+        },
+        "frame_complete": {
+          "direction": "output",
+          "bits": [ 61 ]
+        },
+        "rx_push_data": {
+          "direction": "output",
+          "bits": [ 62, 63, 64, 65, 66, 67, 68, 69 ]
+        },
+        "state_o": {
+          "direction": "output",
+          "bits": [ 70, 71 ]
+        },
+        "state_next_o": {
+          "direction": "output",
+          "bits": [ 72, 73 ]
+        },
+        "div_cnt_o": {
+          "direction": "output",
+          "bits": [ 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89 ]
+        },
+        "div_q_o": {
+          "direction": "output",
+          "bits": [ 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105 ]
+        },
+        "half_edge_o": {
+          "direction": "output",
+          "bits": [ 106, 107, 108, 109 ]
+        },
+        "mode_q_o": {
+          "direction": "output",
+          "bits": [ 110, 111 ]
+        },
+        "loopback_q_o": {
+          "direction": "output",
+          "bits": [ 112 ]
+        },
+        "tx_shift_o": {
+          "direction": "output",
+          "bits": [ 113, 114, 115, 116, 117, 118, 119, 120 ]
+        },
+        "rx_shift_o": {
+          "direction": "output",
+          "bits": [ 121, 122, 123, 124, 125, 126, 127, 128 ]
+        },
+        "sclk_q_o": {
+          "direction": "output",
+          "bits": [ 129 ]
+        },
+        "mosi_q_o": {
+          "direction": "output",
+          "bits": [ 58 ]
+        },
+        "cs_n_q_o": {
+          "direction": "output",
+          "bits": [ 57 ]
+        },
+        "state_next_in": {
+          "direction": "input",
+          "bits": [ 130, 131 ]
+        }
+      },
+      "cells": {
+        "$auto$proc_dff.cc:221:proc_dff$194": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 132 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$199": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 133 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$204": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 134 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$209": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 135 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$214": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 136 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$219": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 137 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$224": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 138 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$229": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 139 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$234": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 140 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$239": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 141 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$244": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 142 ]
+          }
+        },
+        "$procdff$198": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "1",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:300.3-306.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 143 ],
+            "Q": [ 57 ]
+          }
+        },
+        "$procdff$203": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "0",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:285.3-295.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 144 ],
+            "Q": [ 129 ]
+          }
+        },
+        "$procdff$208": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "0000000000000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:270.3-280.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160 ],
+            "Q": [ 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105 ]
+          }
+        },
+        "$procdff$213": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:270.3-280.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 161, 162 ],
+            "Q": [ 110, 111 ]
+          }
+        },
+        "$procdff$218": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "0",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:270.3-280.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 163 ],
+            "Q": [ 112 ]
+          }
+        },
+        "$procdff$223": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:255.3-265.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 164, 165, 166, 167, 168, 169, 170, 171 ],
+            "Q": [ 121, 122, 123, 124, 125, 126, 127, 128 ]
+          }
+        },
+        "$procdff$228": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "0",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:235.3-250.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 172 ],
+            "Q": [ 58 ]
+          }
+        },
+        "$procdff$233": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:218.3-230.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 173, 174, 175, 176, 177, 178, 179, 180 ],
+            "Q": [ 113, 114, 115, 116, 117, 118, 119, 120 ]
+          }
+        },
+        "$procdff$238": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "0000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:201.3-213.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 181, 182, 183, 184 ],
+            "Q": [ 106, 107, 108, 109 ]
+          }
+        },
+        "$procdff$243": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "0000000000000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:172.3-196.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200 ],
+            "Q": [ 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89 ]
+          }
+        },
+        "$procmux$111": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:292.18-292.49|spi_engine.sv:292.14-294.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 129 ],
+            "B": [ 201 ],
+            "S": [ 202 ],
+            "Y": [ 203 ]
+          }
+        },
+        "$procmux$114": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:290.18-290.78|spi_engine.sv:290.14-294.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 203 ],
+            "B": [ 204 ],
+            "S": [ 205 ],
+            "Y": [ 206 ]
+          }
+        },
+        "$procmux$117": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:288.18-288.23|spi_engine.sv:288.14-294.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 206 ],
+            "B": [ 204 ],
+            "S": [ 207 ],
+            "Y": [ 144 ]
+          }
+        },
+        "$procmux$119": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:275.18-275.89|spi_engine.sv:275.14-279.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 112 ],
+            "B": [ 208 ],
+            "S": [ 209 ],
+            "Y": [ 163 ]
+          }
+        },
+        "$procmux$121": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:275.18-275.89|spi_engine.sv:275.14-279.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 110, 111 ],
+            "B": [ 210, 204 ],
+            "S": [ 209 ],
+            "Y": [ 161, 162 ]
+          }
+        },
+        "$procmux$123": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:275.18-275.89|spi_engine.sv:275.14-279.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105 ],
+            "B": [ 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226 ],
+            "S": [ 209 ],
+            "Y": [ 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160 ]
+          }
+        },
+        "$procmux$125": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:262.18-262.62|spi_engine.sv:262.14-264.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 121, 122, 123, 124, 125, 126, 127, 128 ],
+            "B": [ 227, 121, 122, 123, 124, 125, 126, 127 ],
+            "S": [ 228 ],
+            "Y": [ 229, 230, 231, 232, 233, 234, 235, 236 ]
+          }
+        },
+        "$procmux$128": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:260.18-260.78|spi_engine.sv:260.14-264.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 229, 230, 231, 232, 233, 234, 235, 236 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 237 ],
+            "Y": [ 238, 239, 240, 241, 242, 243, 244, 245 ]
+          }
+        },
+        "$procmux$131": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:258.18-258.23|spi_engine.sv:258.14-264.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 238, 239, 240, 241, 242, 243, 244, 245 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 207 ],
+            "Y": [ 164, 165, 166, 167, 168, 169, 170, 171 ]
+          }
+        },
+        "$procmux$133": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:247.18-247.52|spi_engine.sv:247.14-249.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 58 ],
+            "B": [ "0" ],
+            "S": [ 246 ],
+            "Y": [ 247 ]
+          }
+        },
+        "$procmux$136": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:245.18-245.64|spi_engine.sv:245.14-249.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 247 ],
+            "B": [ 119 ],
+            "S": [ 248 ],
+            "Y": [ 249 ]
+          }
+        },
+        "$procmux$139": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:242.18-243.60|spi_engine.sv:242.14-249.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 249 ],
+            "B": [ 120 ],
+            "S": [ 250 ],
+            "Y": [ 251 ]
+          }
+        },
+        "$procmux$142": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:239.11-239.20|spi_engine.sv:239.7-241.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 53 ],
+            "B": [ 58 ],
+            "S": [ 210 ],
+            "Y": [ 252 ]
+          }
+        },
+        "$procmux$144": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:238.18-238.89|spi_engine.sv:238.14-249.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 251 ],
+            "B": [ 252 ],
+            "S": [ 253 ],
+            "Y": [ 172 ]
+          }
+        },
+        "$procmux$146": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:226.20-226.44|spi_engine.sv:226.16-228.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 113, 114, 115, 116, 117, 118, 119, 120 ],
+            "B": [ "0", 113, 114, 115, 116, 117, 118, 119 ],
+            "S": [ 254 ],
+            "Y": [ 255, 256, 257, 258, 259, 260, 261, 262 ]
+          }
+        },
+        "$procmux$149": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:224.11-224.49|spi_engine.sv:224.7-228.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 255, 256, 257, 258, 259, 260, 261, 262 ],
+            "B": [ 46, 47, 48, 49, 50, 51, 52, 53 ],
+            "S": [ 263 ],
+            "Y": [ 264, 265, 266, 267, 268, 269, 270, 271 ]
+          }
+        },
+        "$procmux$151": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:223.18-223.36|spi_engine.sv:223.14-229.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 113, 114, 115, 116, 117, 118, 119, 120 ],
+            "B": [ 264, 265, 266, 267, 268, 269, 270, 271 ],
+            "S": [ 272 ],
+            "Y": [ 273, 274, 275, 276, 277, 278, 279, 280 ]
+          }
+        },
+        "$procmux$154": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:221.18-221.23|spi_engine.sv:221.14-229.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 273, 274, 275, 276, 277, 278, 279, 280 ],
+            "B": [ 46, 47, 48, 49, 50, 51, 52, 53 ],
+            "S": [ 207 ],
+            "Y": [ 173, 174, 175, 176, 177, 178, 179, 180 ]
+          }
+        },
+        "$procmux$157": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:207.11-207.20|spi_engine.sv:207.7-209.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 106, 107, 108, 109 ],
+            "B": [ 281, 282, 283, 284 ],
+            "S": [ 285 ],
+            "Y": [ 286, 287, 288, 289 ]
+          }
+        },
+        "$procmux$159": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:206.18-206.36|spi_engine.sv:206.14-212.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0" ],
+            "B": [ 286, 287, 288, 289 ],
+            "S": [ 290 ],
+            "Y": [ 291, 292, 293, 294 ]
+          }
+        },
+        "$procmux$162": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:204.18-204.23|spi_engine.sv:204.14-212.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 291, 292, 293, 294 ],
+            "B": [ "0", "0", "0", "0" ],
+            "S": [ 207 ],
+            "Y": [ 181, 182, 183, 184 ]
+          }
+        },
+        "$procmux$166": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:188.11-188.22|spi_engine.sv:188.7-192.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310 ],
+            "B": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "S": [ 311 ],
+            "Y": [ 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327 ]
+          }
+        },
+        "$procmux$168": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:187.18-187.37|spi_engine.sv:187.14-195.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "B": [ 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327 ],
+            "S": [ 328 ],
+            "Y": [ 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344 ]
+          }
+        },
+        "$procmux$173": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:179.13-179.38|spi_engine.sv:179.9-183.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105 ],
+            "B": [ 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226 ],
+            "S": [ 345 ],
+            "Y": [ 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361 ]
+          }
+        },
+        "$procmux$175": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:178.11-178.20|spi_engine.sv:178.7-186.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377 ],
+            "B": [ 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361 ],
+            "S": [ 285 ],
+            "Y": [ 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393 ]
+          }
+        },
+        "$procmux$177": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:177.18-177.36|spi_engine.sv:177.14-195.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344 ],
+            "B": [ 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393 ],
+            "S": [ 394 ],
+            "Y": [ 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410 ]
+          }
+        },
+        "$procmux$180": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:175.18-175.23|spi_engine.sv:175.14-195.8"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410 ],
+            "B": [ 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226 ],
+            "S": [ 207 ],
+            "Y": [ 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200 ]
+          }
+        },
+        "$procmux$185": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:143.13-143.35|spi_engine.sv:143.9-147.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "1", "0" ],
+            "B": [ 411, 412 ],
+            "S": [ 413 ],
+            "Y": [ 414, 415 ]
+          }
+        },
+        "$procmux$187": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:141.10-141.10|spi_engine.sv:138.5-155.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x" ],
+            "B": [ 414, 415 ],
+            "S": [ 416 ],
+            "Y": [ 417, 418 ]
+          }
+        },
+        "$procmux$188_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:141.10-141.10|spi_engine.sv:138.5-155.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "1", "0" ],
+            "Y": [ 416 ]
+          }
+        },
+        "$procmux$190": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000000011",
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:148.10-148.10|spi_engine.sv:138.5-155.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0" ],
+            "B": [ 419, 420, 417, 418, 421, 422 ],
+            "S": [ 423, 424, 425 ],
+            "Y": [ 72, 73 ]
+          }
+        },
+        "$procmux$191_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:148.10-148.10|spi_engine.sv:138.5-155.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "0", "1" ],
+            "Y": [ 423 ]
+          }
+        },
+        "$procmux$192_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:141.10-141.10|spi_engine.sv:138.5-155.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "1", "0" ],
+            "Y": [ 424 ]
+          }
+        },
+        "$procmux$193_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:138.17-138.17|spi_engine.sv:138.5-155.12"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "Y": [ 425 ]
+          }
+        },
+        "$spi_engine.sv:111$ternary$2": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:111.20-111.66"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 4 ],
+            "B": [ 25 ],
+            "S": [ 24 ],
+            "Y": [ 426 ]
+          }
+        },
+        "$spi_engine.sv:112$ternary$3": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:112.20-112.64"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 5, 6 ],
+            "B": [ 26, 27 ],
+            "S": [ 24 ],
+            "Y": [ 210, 204 ]
+          }
+        },
+        "$spi_engine.sv:115$ternary$4": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:115.20-115.68"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 7 ],
+            "B": [ 28 ],
+            "S": [ 24 ],
+            "Y": [ 208 ]
+          }
+        },
+        "$spi_engine.sv:116$ternary$5": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:116.20-116.64"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 ],
+            "B": [ 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45 ],
+            "S": [ 29 ],
+            "Y": [ 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226 ]
+          }
+        },
+        "$spi_engine.sv:118$eq$6": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:118.21-118.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "Y": [ 427 ]
+          }
+        },
+        "$spi_engine.sv:118$logic_and$7": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:118.20-118.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 427 ],
+            "B": [ 426 ],
+            "Y": [ 428 ]
+          }
+        },
+        "$spi_engine.sv:118$logic_and$9": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:118.20-118.65"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 428 ],
+            "B": [ 429 ],
+            "Y": [ 207 ]
+          }
+        },
+        "$spi_engine.sv:118$logic_not$8": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:118.56-118.65"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 54 ],
+            "Y": [ 429 ]
+          }
+        },
+        "$spi_engine.sv:119$logic_and$11": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:119.20-119.43"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 426 ],
+            "B": [ 430 ],
+            "Y": [ 431 ]
+          }
+        },
+        "$spi_engine.sv:119$logic_not$10": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:119.34-119.43"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 54 ],
+            "Y": [ 430 ]
+          }
+        },
+        "$spi_engine.sv:121$eq$12": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:121.20-121.38"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "1", "0" ],
+            "Y": [ 432 ]
+          }
+        },
+        "$spi_engine.sv:121$eq$13": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:121.44-121.68"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89 ],
+            "Y": [ 433 ]
+          }
+        },
+        "$spi_engine.sv:121$logic_and$14": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:121.19-121.69"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 432 ],
+            "B": [ 433 ],
+            "Y": [ 285 ]
+          }
+        },
+        "$spi_engine.sv:122$eq$15": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:122.20-122.39"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "0", "1" ],
+            "Y": [ 434 ]
+          }
+        },
+        "$spi_engine.sv:122$eq$16": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:122.45-122.69"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89 ],
+            "Y": [ 435 ]
+          }
+        },
+        "$spi_engine.sv:122$logic_and$17": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:122.19-122.70"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 434 ],
+            "B": [ 435 ],
+            "Y": [ 311 ]
+          }
+        },
+        "$spi_engine.sv:123$eq$18": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:123.20-123.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 106, 107, 108, 109 ],
+            "B": [ "1", "1", "1", "1" ],
+            "Y": [ 436 ]
+          }
+        },
+        "$spi_engine.sv:125$eq$19": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:125.18-125.43"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 106 ],
+            "B": [ 110 ],
+            "Y": [ 437 ]
+          }
+        },
+        "$spi_engine.sv:126$not$20": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:126.17-126.27"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 437 ],
+            "Y": [ 438 ]
+          }
+        },
+        "$spi_engine.sv:128$logic_and$25": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:128.19-129.67"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 438 ],
+            "B": [ 439 ],
+            "Y": [ 440 ]
+          }
+        },
+        "$spi_engine.sv:128$logic_and$30": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:128.19-130.67"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 440 ],
+            "B": [ 441 ],
+            "Y": [ 442 ]
+          }
+        },
+        "$spi_engine.sv:129$eq$22": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:129.48-129.65"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 106, 107, 108, 109 ],
+            "Y": [ 443 ]
+          }
+        },
+        "$spi_engine.sv:129$logic_and$23": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:129.24-129.66"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 110 ],
+            "B": [ 443 ],
+            "Y": [ 444 ]
+          }
+        },
+        "$spi_engine.sv:129$logic_not$24": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:129.22-129.67"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 444 ],
+            "Y": [ 439 ]
+          }
+        },
+        "$spi_engine.sv:130$eq$26": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:130.25-130.42"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 110 ],
+            "Y": [ 445 ]
+          }
+        },
+        "$spi_engine.sv:130$eq$27": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:130.48-130.65"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 106, 107, 108, 109 ],
+            "B": [ "1", "1", "1", "1" ],
+            "Y": [ 446 ]
+          }
+        },
+        "$spi_engine.sv:130$logic_and$28": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:130.24-130.66"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 445 ],
+            "B": [ 446 ],
+            "Y": [ 447 ]
+          }
+        },
+        "$spi_engine.sv:130$logic_not$29": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:130.22-130.67"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 447 ],
+            "Y": [ 441 ]
+          }
+        },
+        "$spi_engine.sv:132$eq$31": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:132.23-132.41"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "1", "0" ],
+            "Y": [ 448 ]
+          }
+        },
+        "$spi_engine.sv:132$logic_and$32": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:132.22-132.55"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 448 ],
+            "B": [ 285 ],
+            "Y": [ 449 ]
+          }
+        },
+        "$spi_engine.sv:132$logic_and$33": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:132.22-132.68"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 449 ],
+            "B": [ 436 ],
+            "Y": [ 61 ]
+          }
+        },
+        "$spi_engine.sv:133$logic_and$34": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:133.32-133.62"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 61 ],
+            "B": [ 431 ],
+            "Y": [ 450 ]
+          }
+        },
+        "$spi_engine.sv:133$logic_or$35": {
+          "hide_name": 1,
+          "type": "$logic_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:133.22-133.63"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 207 ],
+            "B": [ 450 ],
+            "Y": [ 60 ]
+          }
+        },
+        "$spi_engine.sv:135$ternary$36": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:135.20-135.50"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 55 ],
+            "B": [ 58 ],
+            "S": [ 112 ],
+            "Y": [ 227 ]
+          }
+        },
+        "$spi_engine.sv:136$ternary$37": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:136.20-136.75"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 121, 122, 123, 124, 125, 126, 127, 128 ],
+            "B": [ 227, 121, 122, 123, 124, 125, 126, 127 ],
+            "S": [ 437 ],
+            "Y": [ 62, 63, 64, 65, 66, 67, 68, 69 ]
+          }
+        },
+        "$spi_engine.sv:140$ternary$38": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:140.22-140.49"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0" ],
+            "B": [ "1", "0" ],
+            "S": [ 207 ],
+            "Y": [ 421, 422 ]
+          }
+        },
+        "$spi_engine.sv:143$logic_and$39": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:143.13-143.35"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 285 ],
+            "B": [ 436 ],
+            "Y": [ 413 ]
+          }
+        },
+        "$spi_engine.sv:144$ternary$40": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:144.24-144.61"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "1" ],
+            "B": [ "1", "0" ],
+            "S": [ 431 ],
+            "Y": [ 411, 412 ]
+          }
+        },
+        "$spi_engine.sv:150$ternary$41": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:150.22-150.56"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "1" ],
+            "B": [ "0", "0" ],
+            "S": [ 311 ],
+            "Y": [ 419, 420 ]
+          }
+        },
+        "$spi_engine.sv:162$logic_not$43": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:162.9-162.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 451 ]
+          }
+        },
+        "$spi_engine.sv:173$logic_not$45": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:173.9-173.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 452 ]
+          }
+        },
+        "$spi_engine.sv:177$eq$46": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:177.18-177.36"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "1", "0" ],
+            "Y": [ 394 ]
+          }
+        },
+        "$spi_engine.sv:179$logic_and$47": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:179.13-179.38"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 436 ],
+            "B": [ 431 ],
+            "Y": [ 345 ]
+          }
+        },
+        "$spi_engine.sv:185$sub$48": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:185.20-185.35"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89 ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377 ]
+          }
+        },
+        "$spi_engine.sv:187$eq$49": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:187.18-187.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "0", "1" ],
+            "Y": [ 328 ]
+          }
+        },
+        "$spi_engine.sv:191$sub$50": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000010000",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000010000",
+            "Y_WIDTH": "00000000000000000000000000010000"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:191.20-191.35"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89 ],
+            "B": [ "1", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0" ],
+            "Y": [ 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310 ]
+          }
+        },
+        "$spi_engine.sv:202$logic_not$52": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:202.9-202.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 453 ]
+          }
+        },
+        "$spi_engine.sv:206$eq$53": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:206.18-206.36"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "1", "0" ],
+            "Y": [ 290 ]
+          }
+        },
+        "$spi_engine.sv:208$add$54": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:208.22-208.38"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 106, 107, 108, 109 ],
+            "B": [ "1", "0", "0", "0" ],
+            "Y": [ 281, 282, 283, 284 ]
+          }
+        },
+        "$spi_engine.sv:219$logic_not$56": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:219.9-219.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 454 ]
+          }
+        },
+        "$spi_engine.sv:223$eq$57": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:223.18-223.36"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "1", "0" ],
+            "Y": [ 272 ]
+          }
+        },
+        "$spi_engine.sv:224$logic_and$58": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:224.11-224.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 285 ],
+            "B": [ 436 ],
+            "Y": [ 455 ]
+          }
+        },
+        "$spi_engine.sv:224$logic_and$59": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:224.11-224.49"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 455 ],
+            "B": [ 431 ],
+            "Y": [ 263 ]
+          }
+        },
+        "$spi_engine.sv:226$logic_and$60": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:226.20-226.44"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 285 ],
+            "B": [ 442 ],
+            "Y": [ 254 ]
+          }
+        },
+        "$spi_engine.sv:236$logic_not$62": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:236.9-236.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 456 ]
+          }
+        },
+        "$spi_engine.sv:238$eq$63": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:238.28-238.46"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "1", "0" ],
+            "Y": [ 457 ]
+          }
+        },
+        "$spi_engine.sv:238$logic_and$64": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:238.28-238.59"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 457 ],
+            "B": [ 285 ],
+            "Y": [ 458 ]
+          }
+        },
+        "$spi_engine.sv:238$logic_and$65": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:238.28-238.72"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 458 ],
+            "B": [ 436 ],
+            "Y": [ 459 ]
+          }
+        },
+        "$spi_engine.sv:238$logic_and$66": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:238.28-238.88"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 459 ],
+            "B": [ 431 ],
+            "Y": [ 460 ]
+          }
+        },
+        "$spi_engine.sv:238$logic_or$67": {
+          "hide_name": 1,
+          "type": "$logic_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:238.18-238.89"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 207 ],
+            "B": [ 460 ],
+            "Y": [ 253 ]
+          }
+        },
+        "$spi_engine.sv:239$logic_not$68": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:239.11-239.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 210 ],
+            "Y": [ 461 ]
+          }
+        },
+        "$spi_engine.sv:242$eq$69": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:242.18-242.36"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "1", "0" ],
+            "Y": [ 462 ]
+          }
+        },
+        "$spi_engine.sv:242$logic_and$70": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:242.18-242.49"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 462 ],
+            "B": [ 285 ],
+            "Y": [ 463 ]
+          }
+        },
+        "$spi_engine.sv:242$logic_and$72": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:242.18-243.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 463 ],
+            "B": [ 110 ],
+            "Y": [ 464 ]
+          }
+        },
+        "$spi_engine.sv:242$logic_and$74": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:242.18-243.60"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 464 ],
+            "B": [ 465 ],
+            "Y": [ 250 ]
+          }
+        },
+        "$spi_engine.sv:243$eq$73": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:243.42-243.59"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 106, 107, 108, 109 ],
+            "Y": [ 465 ]
+          }
+        },
+        "$spi_engine.sv:245$eq$75": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:245.18-245.36"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "1", "0" ],
+            "Y": [ 466 ]
+          }
+        },
+        "$spi_engine.sv:245$logic_and$76": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:245.18-245.49"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 466 ],
+            "B": [ 285 ],
+            "Y": [ 467 ]
+          }
+        },
+        "$spi_engine.sv:245$logic_and$77": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:245.18-245.64"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 467 ],
+            "B": [ 442 ],
+            "Y": [ 248 ]
+          }
+        },
+        "$spi_engine.sv:247$eq$78": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:247.18-247.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "0", "1" ],
+            "Y": [ 468 ]
+          }
+        },
+        "$spi_engine.sv:247$logic_and$79": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:247.18-247.52"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 468 ],
+            "B": [ 311 ],
+            "Y": [ 246 ]
+          }
+        },
+        "$spi_engine.sv:256$logic_not$81": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:256.9-256.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 469 ]
+          }
+        },
+        "$spi_engine.sv:260$eq$82": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:260.18-260.36"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "1", "0" ],
+            "Y": [ 470 ]
+          }
+        },
+        "$spi_engine.sv:260$logic_and$83": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:260.18-260.49"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 470 ],
+            "B": [ 285 ],
+            "Y": [ 471 ]
+          }
+        },
+        "$spi_engine.sv:260$logic_and$84": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:260.18-260.62"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 471 ],
+            "B": [ 436 ],
+            "Y": [ 472 ]
+          }
+        },
+        "$spi_engine.sv:260$logic_and$85": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:260.18-260.78"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 472 ],
+            "B": [ 431 ],
+            "Y": [ 237 ]
+          }
+        },
+        "$spi_engine.sv:262$eq$86": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:262.18-262.36"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "1", "0" ],
+            "Y": [ 473 ]
+          }
+        },
+        "$spi_engine.sv:262$logic_and$87": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:262.18-262.49"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 473 ],
+            "B": [ 285 ],
+            "Y": [ 474 ]
+          }
+        },
+        "$spi_engine.sv:262$logic_and$88": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:262.18-262.62"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 474 ],
+            "B": [ 437 ],
+            "Y": [ 228 ]
+          }
+        },
+        "$spi_engine.sv:271$logic_not$90": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:271.9-271.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 475 ]
+          }
+        },
+        "$spi_engine.sv:275$eq$91": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:275.28-275.46"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "1", "0" ],
+            "Y": [ 476 ]
+          }
+        },
+        "$spi_engine.sv:275$logic_and$92": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:275.28-275.59"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 476 ],
+            "B": [ 285 ],
+            "Y": [ 477 ]
+          }
+        },
+        "$spi_engine.sv:275$logic_and$93": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:275.28-275.72"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 477 ],
+            "B": [ 436 ],
+            "Y": [ 478 ]
+          }
+        },
+        "$spi_engine.sv:275$logic_and$94": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:275.28-275.88"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 478 ],
+            "B": [ 431 ],
+            "Y": [ 479 ]
+          }
+        },
+        "$spi_engine.sv:275$logic_or$95": {
+          "hide_name": 1,
+          "type": "$logic_or",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:275.18-275.89"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 207 ],
+            "B": [ 479 ],
+            "Y": [ 209 ]
+          }
+        },
+        "$spi_engine.sv:286$logic_not$97": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:286.9-286.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 480 ]
+          }
+        },
+        "$spi_engine.sv:290$eq$98": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:290.18-290.36"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "1", "0" ],
+            "Y": [ 481 ]
+          }
+        },
+        "$spi_engine.sv:290$logic_and$100": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:290.18-290.62"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 482 ],
+            "B": [ 436 ],
+            "Y": [ 483 ]
+          }
+        },
+        "$spi_engine.sv:290$logic_and$101": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:290.18-290.78"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 483 ],
+            "B": [ 431 ],
+            "Y": [ 205 ]
+          }
+        },
+        "$spi_engine.sv:290$logic_and$99": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:290.18-290.49"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 481 ],
+            "B": [ 285 ],
+            "Y": [ 482 ]
+          }
+        },
+        "$spi_engine.sv:292$eq$102": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:292.18-292.36"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "B": [ "1", "0" ],
+            "Y": [ 484 ]
+          }
+        },
+        "$spi_engine.sv:292$logic_and$103": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:292.18-292.49"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 484 ],
+            "B": [ 285 ],
+            "Y": [ 202 ]
+          }
+        },
+        "$spi_engine.sv:293$not$104": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:293.17-293.24"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 129 ],
+            "Y": [ 201 ]
+          }
+        },
+        "$spi_engine.sv:301$logic_not$106": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:301.9-301.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 485 ]
+          }
+        },
+        "$spi_engine.sv:304$eq$107": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:304.18-304.39"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 72, 73 ],
+            "Y": [ 143 ]
+          }
+        },
+        "$spi_engine.sv:311$ne$108": {
+          "hide_name": 1,
+          "type": "$reduce_bool",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:311.23-311.39"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "Y": [ 59 ]
+          }
+        },
+        "$spi_engine.sv:312$eq$109": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000010",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:312.23-312.39"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 70, 71 ],
+            "Y": [ 486 ]
+          }
+        },
+        "$spi_engine.sv:312$ternary$110": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_engine.sv:312.22-312.63"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 129 ],
+            "B": [ 6 ],
+            "S": [ 486 ],
+            "Y": [ 56 ]
+          }
+        },
+        "state_ff": {
+          "hide_name": 0,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_engine.sv:161.3-167.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 130, 131 ],
+            "Q": [ 70, 71 ]
+          }
+        }
+      },
+      "netnames": {
+        "$0\\continue_run[0:0]": {
+          "hide_name": 1,
+          "bits": [ 431 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$0\\cpha_eff[0:0]": {
+          "hide_name": 1,
+          "bits": [ 210 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$0\\cpol_eff[0:0]": {
+          "hide_name": 1,
+          "bits": [ 204 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$0\\cs_n_q[0:0]": {
+          "hide_name": 1,
+          "bits": [ 143 ],
+          "attributes": {
+            "src": "spi_engine.sv:300.3-306.6"
+          }
+        },
+        "$0\\div_cnt[15:0]": {
+          "hide_name": 1,
+          "bits": [ 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200 ],
+          "attributes": {
+            "src": "spi_engine.sv:172.3-196.6"
+          }
+        },
+        "$0\\div_eff[15:0]": {
+          "hide_name": 1,
+          "bits": [ 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$0\\div_q[15:0]": {
+          "hide_name": 1,
+          "bits": [ 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160 ],
+          "attributes": {
+            "src": "spi_engine.sv:270.3-280.6"
+          }
+        },
+        "$0\\enable_eff[0:0]": {
+          "hide_name": 1,
+          "bits": [ 426 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$0\\frame_complete[0:0]": {
+          "hide_name": 1,
+          "bits": [ 61 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$0\\half_edge[3:0]": {
+          "hide_name": 1,
+          "bits": [ 181, 182, 183, 184 ],
+          "attributes": {
+            "src": "spi_engine.sv:201.3-213.6"
+          }
+        },
+        "$0\\half_tick[0:0]": {
+          "hide_name": 1,
+          "bits": [ 285 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$0\\half_tick_h[0:0]": {
+          "hide_name": 1,
+          "bits": [ 311 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$0\\is_sample[0:0]": {
+          "hide_name": 1,
+          "bits": [ 437 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$0\\is_shift[0:0]": {
+          "hide_name": 1,
+          "bits": [ 438 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$0\\last_edge[0:0]": {
+          "hide_name": 1,
+          "bits": [ 436 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$0\\loopback_eff[0:0]": {
+          "hide_name": 1,
+          "bits": [ 208 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$0\\loopback_q[0:0]": {
+          "hide_name": 1,
+          "bits": [ 163 ],
+          "attributes": {
+            "src": "spi_engine.sv:270.3-280.6"
+          }
+        },
+        "$0\\miso_sel[0:0]": {
+          "hide_name": 1,
+          "bits": [ 227 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$0\\mode_eff[1:0]": {
+          "hide_name": 1,
+          "bits": [ 210, 204 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$0\\mode_q[1:0]": {
+          "hide_name": 1,
+          "bits": [ 161, 162 ],
+          "attributes": {
+            "src": "spi_engine.sv:270.3-280.6"
+          }
+        },
+        "$0\\mosi_q[0:0]": {
+          "hide_name": 1,
+          "bits": [ 172 ],
+          "attributes": {
+            "src": "spi_engine.sv:235.3-250.6"
+          }
+        },
+        "$0\\rx_byte_next[7:0]": {
+          "hide_name": 1,
+          "bits": [ 62, 63, 64, 65, 66, 67, 68, 69 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$0\\rx_shift[7:0]": {
+          "hide_name": 1,
+          "bits": [ 164, 165, 166, 167, 168, 169, 170, 171 ],
+          "attributes": {
+            "src": "spi_engine.sv:255.3-265.6"
+          }
+        },
+        "$0\\sclk_q[0:0]": {
+          "hide_name": 1,
+          "bits": [ 144 ],
+          "attributes": {
+            "src": "spi_engine.sv:285.3-295.6"
+          }
+        },
+        "$0\\start[0:0]": {
+          "hide_name": 1,
+          "bits": [ 207 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$0\\state[1:0]": {
+          "hide_name": 1,
+          "bits": [ 72, 73 ],
+          "attributes": {
+            "src": "spi_engine.sv:161.3-167.6"
+          }
+        },
+        "$0\\state_next[1:0]": {
+          "hide_name": 1,
+          "bits": [ 72, 73 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$0\\tx_pop[0:0]": {
+          "hide_name": 1,
+          "bits": [ 60 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$0\\tx_shift[7:0]": {
+          "hide_name": 1,
+          "bits": [ 173, 174, 175, 176, 177, 178, 179, 180 ],
+          "attributes": {
+            "src": "spi_engine.sv:218.3-230.6"
+          }
+        },
+        "$0\\tx_shift_en[0:0]": {
+          "hide_name": 1,
+          "bits": [ 442 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$1\\state_next[1:0]": {
+          "hide_name": 1,
+          "bits": [ 72, 73 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$2\\state_next[1:0]": {
+          "hide_name": 1,
+          "bits": [ 417, 418 ],
+          "attributes": {
+            "src": "spi_engine.sv:89.14-89.14"
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$195": {
+          "hide_name": 1,
+          "bits": [ 132 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$200": {
+          "hide_name": 1,
+          "bits": [ 133 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$205": {
+          "hide_name": 1,
+          "bits": [ 134 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$210": {
+          "hide_name": 1,
+          "bits": [ 135 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$215": {
+          "hide_name": 1,
+          "bits": [ 136 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$220": {
+          "hide_name": 1,
+          "bits": [ 137 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$225": {
+          "hide_name": 1,
+          "bits": [ 138 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$230": {
+          "hide_name": 1,
+          "bits": [ 139 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$235": {
+          "hide_name": 1,
+          "bits": [ 140 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$240": {
+          "hide_name": 1,
+          "bits": [ 141 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$245": {
+          "hide_name": 1,
+          "bits": [ 142 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$197": {
+          "hide_name": 1,
+          "bits": [ 132 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$202": {
+          "hide_name": 1,
+          "bits": [ 133 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$207": {
+          "hide_name": 1,
+          "bits": [ 134 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$212": {
+          "hide_name": 1,
+          "bits": [ 135 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$217": {
+          "hide_name": 1,
+          "bits": [ 136 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$222": {
+          "hide_name": 1,
+          "bits": [ 137 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$227": {
+          "hide_name": 1,
+          "bits": [ 138 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$232": {
+          "hide_name": 1,
+          "bits": [ 139 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$237": {
+          "hide_name": 1,
+          "bits": [ 140 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$242": {
+          "hide_name": 1,
+          "bits": [ 141 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$247": {
+          "hide_name": 1,
+          "bits": [ 142 ],
+          "attributes": {
+          }
+        },
+        "$procmux$111_Y": {
+          "hide_name": 1,
+          "bits": [ 203 ],
+          "attributes": {
+          }
+        },
+        "$procmux$112_CMP": {
+          "hide_name": 1,
+          "bits": [ 202 ],
+          "attributes": {
+          }
+        },
+        "$procmux$114_Y": {
+          "hide_name": 1,
+          "bits": [ 206 ],
+          "attributes": {
+          }
+        },
+        "$procmux$115_CMP": {
+          "hide_name": 1,
+          "bits": [ 205 ],
+          "attributes": {
+          }
+        },
+        "$procmux$117_Y": {
+          "hide_name": 1,
+          "bits": [ 144 ],
+          "attributes": {
+          }
+        },
+        "$procmux$118_CMP": {
+          "hide_name": 1,
+          "bits": [ 207 ],
+          "attributes": {
+          }
+        },
+        "$procmux$119_Y": {
+          "hide_name": 1,
+          "bits": [ 163 ],
+          "attributes": {
+          }
+        },
+        "$procmux$120_CMP": {
+          "hide_name": 1,
+          "bits": [ 209 ],
+          "attributes": {
+          }
+        },
+        "$procmux$121_Y": {
+          "hide_name": 1,
+          "bits": [ 161, 162 ],
+          "attributes": {
+          }
+        },
+        "$procmux$122_CMP": {
+          "hide_name": 1,
+          "bits": [ 209 ],
+          "attributes": {
+          }
+        },
+        "$procmux$123_Y": {
+          "hide_name": 1,
+          "bits": [ 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160 ],
+          "attributes": {
+          }
+        },
+        "$procmux$124_CMP": {
+          "hide_name": 1,
+          "bits": [ 209 ],
+          "attributes": {
+          }
+        },
+        "$procmux$125_Y": {
+          "hide_name": 1,
+          "bits": [ 229, 230, 231, 232, 233, 234, 235, 236 ],
+          "attributes": {
+          }
+        },
+        "$procmux$126_CMP": {
+          "hide_name": 1,
+          "bits": [ 228 ],
+          "attributes": {
+          }
+        },
+        "$procmux$128_Y": {
+          "hide_name": 1,
+          "bits": [ 238, 239, 240, 241, 242, 243, 244, 245 ],
+          "attributes": {
+          }
+        },
+        "$procmux$129_CMP": {
+          "hide_name": 1,
+          "bits": [ 237 ],
+          "attributes": {
+          }
+        },
+        "$procmux$131_Y": {
+          "hide_name": 1,
+          "bits": [ 164, 165, 166, 167, 168, 169, 170, 171 ],
+          "attributes": {
+          }
+        },
+        "$procmux$132_CMP": {
+          "hide_name": 1,
+          "bits": [ 207 ],
+          "attributes": {
+          }
+        },
+        "$procmux$133_Y": {
+          "hide_name": 1,
+          "bits": [ 247 ],
+          "attributes": {
+          }
+        },
+        "$procmux$134_CMP": {
+          "hide_name": 1,
+          "bits": [ 246 ],
+          "attributes": {
+          }
+        },
+        "$procmux$136_Y": {
+          "hide_name": 1,
+          "bits": [ 249 ],
+          "attributes": {
+          }
+        },
+        "$procmux$137_CMP": {
+          "hide_name": 1,
+          "bits": [ 248 ],
+          "attributes": {
+          }
+        },
+        "$procmux$139_Y": {
+          "hide_name": 1,
+          "bits": [ 251 ],
+          "attributes": {
+          }
+        },
+        "$procmux$140_CMP": {
+          "hide_name": 1,
+          "bits": [ 250 ],
+          "attributes": {
+          }
+        },
+        "$procmux$142_Y": {
+          "hide_name": 1,
+          "bits": [ 252 ],
+          "attributes": {
+          }
+        },
+        "$procmux$143_CMP": {
+          "hide_name": 1,
+          "bits": [ 461 ],
+          "attributes": {
+          }
+        },
+        "$procmux$144_Y": {
+          "hide_name": 1,
+          "bits": [ 172 ],
+          "attributes": {
+          }
+        },
+        "$procmux$145_CMP": {
+          "hide_name": 1,
+          "bits": [ 253 ],
+          "attributes": {
+          }
+        },
+        "$procmux$146_Y": {
+          "hide_name": 1,
+          "bits": [ 255, 256, 257, 258, 259, 260, 261, 262 ],
+          "attributes": {
+          }
+        },
+        "$procmux$147_CMP": {
+          "hide_name": 1,
+          "bits": [ 254 ],
+          "attributes": {
+          }
+        },
+        "$procmux$149_Y": {
+          "hide_name": 1,
+          "bits": [ 264, 265, 266, 267, 268, 269, 270, 271 ],
+          "attributes": {
+          }
+        },
+        "$procmux$150_CMP": {
+          "hide_name": 1,
+          "bits": [ 263 ],
+          "attributes": {
+          }
+        },
+        "$procmux$151_Y": {
+          "hide_name": 1,
+          "bits": [ 273, 274, 275, 276, 277, 278, 279, 280 ],
+          "attributes": {
+          }
+        },
+        "$procmux$152_CMP": {
+          "hide_name": 1,
+          "bits": [ 272 ],
+          "attributes": {
+          }
+        },
+        "$procmux$154_Y": {
+          "hide_name": 1,
+          "bits": [ 173, 174, 175, 176, 177, 178, 179, 180 ],
+          "attributes": {
+          }
+        },
+        "$procmux$155_CMP": {
+          "hide_name": 1,
+          "bits": [ 207 ],
+          "attributes": {
+          }
+        },
+        "$procmux$157_Y": {
+          "hide_name": 1,
+          "bits": [ 286, 287, 288, 289 ],
+          "attributes": {
+          }
+        },
+        "$procmux$158_CMP": {
+          "hide_name": 1,
+          "bits": [ 285 ],
+          "attributes": {
+          }
+        },
+        "$procmux$159_Y": {
+          "hide_name": 1,
+          "bits": [ 291, 292, 293, 294 ],
+          "attributes": {
+          }
+        },
+        "$procmux$160_CMP": {
+          "hide_name": 1,
+          "bits": [ 290 ],
+          "attributes": {
+          }
+        },
+        "$procmux$162_Y": {
+          "hide_name": 1,
+          "bits": [ 181, 182, 183, 184 ],
+          "attributes": {
+          }
+        },
+        "$procmux$163_CMP": {
+          "hide_name": 1,
+          "bits": [ 207 ],
+          "attributes": {
+          }
+        },
+        "$procmux$166_Y": {
+          "hide_name": 1,
+          "bits": [ 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327 ],
+          "attributes": {
+          }
+        },
+        "$procmux$167_CMP": {
+          "hide_name": 1,
+          "bits": [ 311 ],
+          "attributes": {
+          }
+        },
+        "$procmux$168_Y": {
+          "hide_name": 1,
+          "bits": [ 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344 ],
+          "attributes": {
+          }
+        },
+        "$procmux$169_CMP": {
+          "hide_name": 1,
+          "bits": [ 328 ],
+          "attributes": {
+          }
+        },
+        "$procmux$173_Y": {
+          "hide_name": 1,
+          "bits": [ 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361 ],
+          "attributes": {
+          }
+        },
+        "$procmux$174_CMP": {
+          "hide_name": 1,
+          "bits": [ 345 ],
+          "attributes": {
+          }
+        },
+        "$procmux$175_Y": {
+          "hide_name": 1,
+          "bits": [ 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393 ],
+          "attributes": {
+          }
+        },
+        "$procmux$176_CMP": {
+          "hide_name": 1,
+          "bits": [ 285 ],
+          "attributes": {
+          }
+        },
+        "$procmux$177_Y": {
+          "hide_name": 1,
+          "bits": [ 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410 ],
+          "attributes": {
+          }
+        },
+        "$procmux$178_CMP": {
+          "hide_name": 1,
+          "bits": [ 394 ],
+          "attributes": {
+          }
+        },
+        "$procmux$180_Y": {
+          "hide_name": 1,
+          "bits": [ 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200 ],
+          "attributes": {
+          }
+        },
+        "$procmux$181_CMP": {
+          "hide_name": 1,
+          "bits": [ 207 ],
+          "attributes": {
+          }
+        },
+        "$procmux$185_Y": {
+          "hide_name": 1,
+          "bits": [ 414, 415 ],
+          "attributes": {
+          }
+        },
+        "$procmux$186_CMP": {
+          "hide_name": 1,
+          "bits": [ 413 ],
+          "attributes": {
+          }
+        },
+        "$procmux$187_Y": {
+          "hide_name": 1,
+          "bits": [ 417, 418 ],
+          "attributes": {
+          }
+        },
+        "$procmux$188_CMP": {
+          "hide_name": 1,
+          "bits": [ 416 ],
+          "attributes": {
+          }
+        },
+        "$procmux$190_Y": {
+          "hide_name": 1,
+          "bits": [ 72, 73 ],
+          "attributes": {
+          }
+        },
+        "$procmux$191_CMP": {
+          "hide_name": 1,
+          "bits": [ 423 ],
+          "attributes": {
+          }
+        },
+        "$procmux$192_CMP": {
+          "hide_name": 1,
+          "bits": [ 424 ],
+          "attributes": {
+          }
+        },
+        "$procmux$193_CMP": {
+          "hide_name": 1,
+          "bits": [ 425 ],
+          "attributes": {
+          }
+        },
+        "$spi_engine.sv:111$ternary$2_Y": {
+          "hide_name": 1,
+          "bits": [ 426 ],
+          "attributes": {
+            "src": "spi_engine.sv:111.20-111.66"
+          }
+        },
+        "$spi_engine.sv:112$ternary$3_Y": {
+          "hide_name": 1,
+          "bits": [ 210, 204 ],
+          "attributes": {
+            "src": "spi_engine.sv:112.20-112.64"
+          }
+        },
+        "$spi_engine.sv:115$ternary$4_Y": {
+          "hide_name": 1,
+          "bits": [ 208 ],
+          "attributes": {
+            "src": "spi_engine.sv:115.20-115.68"
+          }
+        },
+        "$spi_engine.sv:116$ternary$5_Y": {
+          "hide_name": 1,
+          "bits": [ 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226 ],
+          "attributes": {
+            "src": "spi_engine.sv:116.20-116.64"
+          }
+        },
+        "$spi_engine.sv:118$eq$6_Y": {
+          "hide_name": 1,
+          "bits": [ 427 ],
+          "attributes": {
+            "src": "spi_engine.sv:118.21-118.37"
+          }
+        },
+        "$spi_engine.sv:118$logic_and$7_Y": {
+          "hide_name": 1,
+          "bits": [ 428 ],
+          "attributes": {
+            "src": "spi_engine.sv:118.20-118.52"
+          }
+        },
+        "$spi_engine.sv:118$logic_and$9_Y": {
+          "hide_name": 1,
+          "bits": [ 207 ],
+          "attributes": {
+            "src": "spi_engine.sv:118.20-118.65"
+          }
+        },
+        "$spi_engine.sv:118$logic_not$8_Y": {
+          "hide_name": 1,
+          "bits": [ 429 ],
+          "attributes": {
+            "src": "spi_engine.sv:118.56-118.65"
+          }
+        },
+        "$spi_engine.sv:119$logic_and$11_Y": {
+          "hide_name": 1,
+          "bits": [ 431 ],
+          "attributes": {
+            "src": "spi_engine.sv:119.20-119.43"
+          }
+        },
+        "$spi_engine.sv:119$logic_not$10_Y": {
+          "hide_name": 1,
+          "bits": [ 430 ],
+          "attributes": {
+            "src": "spi_engine.sv:119.34-119.43"
+          }
+        },
+        "$spi_engine.sv:121$eq$12_Y": {
+          "hide_name": 1,
+          "bits": [ 432 ],
+          "attributes": {
+            "src": "spi_engine.sv:121.20-121.38"
+          }
+        },
+        "$spi_engine.sv:121$eq$13_Y": {
+          "hide_name": 1,
+          "bits": [ 433 ],
+          "attributes": {
+            "src": "spi_engine.sv:121.44-121.68"
+          }
+        },
+        "$spi_engine.sv:121$logic_and$14_Y": {
+          "hide_name": 1,
+          "bits": [ 285 ],
+          "attributes": {
+            "src": "spi_engine.sv:121.19-121.69"
+          }
+        },
+        "$spi_engine.sv:122$eq$15_Y": {
+          "hide_name": 1,
+          "bits": [ 434 ],
+          "attributes": {
+            "src": "spi_engine.sv:122.20-122.39"
+          }
+        },
+        "$spi_engine.sv:122$eq$16_Y": {
+          "hide_name": 1,
+          "bits": [ 435 ],
+          "attributes": {
+            "src": "spi_engine.sv:122.45-122.69"
+          }
+        },
+        "$spi_engine.sv:122$logic_and$17_Y": {
+          "hide_name": 1,
+          "bits": [ 311 ],
+          "attributes": {
+            "src": "spi_engine.sv:122.19-122.70"
+          }
+        },
+        "$spi_engine.sv:123$eq$18_Y": {
+          "hide_name": 1,
+          "bits": [ 436 ],
+          "attributes": {
+            "src": "spi_engine.sv:123.20-123.37"
+          }
+        },
+        "$spi_engine.sv:125$eq$19_Y": {
+          "hide_name": 1,
+          "bits": [ 437 ],
+          "attributes": {
+            "src": "spi_engine.sv:125.18-125.43"
+          }
+        },
+        "$spi_engine.sv:126$not$20_Y": {
+          "hide_name": 1,
+          "bits": [ 438 ],
+          "attributes": {
+            "src": "spi_engine.sv:126.17-126.27"
+          }
+        },
+        "$spi_engine.sv:128$logic_and$25_Y": {
+          "hide_name": 1,
+          "bits": [ 440 ],
+          "attributes": {
+            "src": "spi_engine.sv:128.19-129.67"
+          }
+        },
+        "$spi_engine.sv:128$logic_and$30_Y": {
+          "hide_name": 1,
+          "bits": [ 442 ],
+          "attributes": {
+            "src": "spi_engine.sv:128.19-130.67"
+          }
+        },
+        "$spi_engine.sv:129$eq$21_Y": {
+          "hide_name": 1,
+          "bits": [ 110 ],
+          "attributes": {
+            "src": "spi_engine.sv:129.25-129.42"
+          }
+        },
+        "$spi_engine.sv:129$eq$22_Y": {
+          "hide_name": 1,
+          "bits": [ 443 ],
+          "attributes": {
+            "src": "spi_engine.sv:129.48-129.65"
+          }
+        },
+        "$spi_engine.sv:129$logic_and$23_Y": {
+          "hide_name": 1,
+          "bits": [ 444 ],
+          "attributes": {
+            "src": "spi_engine.sv:129.24-129.66"
+          }
+        },
+        "$spi_engine.sv:129$logic_not$24_Y": {
+          "hide_name": 1,
+          "bits": [ 439 ],
+          "attributes": {
+            "src": "spi_engine.sv:129.22-129.67"
+          }
+        },
+        "$spi_engine.sv:130$eq$26_Y": {
+          "hide_name": 1,
+          "bits": [ 445 ],
+          "attributes": {
+            "src": "spi_engine.sv:130.25-130.42"
+          }
+        },
+        "$spi_engine.sv:130$eq$27_Y": {
+          "hide_name": 1,
+          "bits": [ 446 ],
+          "attributes": {
+            "src": "spi_engine.sv:130.48-130.65"
+          }
+        },
+        "$spi_engine.sv:130$logic_and$28_Y": {
+          "hide_name": 1,
+          "bits": [ 447 ],
+          "attributes": {
+            "src": "spi_engine.sv:130.24-130.66"
+          }
+        },
+        "$spi_engine.sv:130$logic_not$29_Y": {
+          "hide_name": 1,
+          "bits": [ 441 ],
+          "attributes": {
+            "src": "spi_engine.sv:130.22-130.67"
+          }
+        },
+        "$spi_engine.sv:132$eq$31_Y": {
+          "hide_name": 1,
+          "bits": [ 448 ],
+          "attributes": {
+            "src": "spi_engine.sv:132.23-132.41"
+          }
+        },
+        "$spi_engine.sv:132$logic_and$32_Y": {
+          "hide_name": 1,
+          "bits": [ 449 ],
+          "attributes": {
+            "src": "spi_engine.sv:132.22-132.55"
+          }
+        },
+        "$spi_engine.sv:132$logic_and$33_Y": {
+          "hide_name": 1,
+          "bits": [ 61 ],
+          "attributes": {
+            "src": "spi_engine.sv:132.22-132.68"
+          }
+        },
+        "$spi_engine.sv:133$logic_and$34_Y": {
+          "hide_name": 1,
+          "bits": [ 450 ],
+          "attributes": {
+            "src": "spi_engine.sv:133.32-133.62"
+          }
+        },
+        "$spi_engine.sv:133$logic_or$35_Y": {
+          "hide_name": 1,
+          "bits": [ 60 ],
+          "attributes": {
+            "src": "spi_engine.sv:133.22-133.63"
+          }
+        },
+        "$spi_engine.sv:135$ternary$36_Y": {
+          "hide_name": 1,
+          "bits": [ 227 ],
+          "attributes": {
+            "src": "spi_engine.sv:135.20-135.50"
+          }
+        },
+        "$spi_engine.sv:136$ternary$37_Y": {
+          "hide_name": 1,
+          "bits": [ 62, 63, 64, 65, 66, 67, 68, 69 ],
+          "attributes": {
+            "src": "spi_engine.sv:136.20-136.75"
+          }
+        },
+        "$spi_engine.sv:140$ternary$38_Y": {
+          "hide_name": 1,
+          "bits": [ 421, 422 ],
+          "attributes": {
+            "src": "spi_engine.sv:140.22-140.49"
+          }
+        },
+        "$spi_engine.sv:143$logic_and$39_Y": {
+          "hide_name": 1,
+          "bits": [ 413 ],
+          "attributes": {
+            "src": "spi_engine.sv:143.13-143.35"
+          }
+        },
+        "$spi_engine.sv:144$ternary$40_Y": {
+          "hide_name": 1,
+          "bits": [ 411, 412 ],
+          "attributes": {
+            "src": "spi_engine.sv:144.24-144.61"
+          }
+        },
+        "$spi_engine.sv:150$ternary$41_Y": {
+          "hide_name": 1,
+          "bits": [ 419, 420 ],
+          "attributes": {
+            "src": "spi_engine.sv:150.22-150.56"
+          }
+        },
+        "$spi_engine.sv:162$logic_not$43_Y": {
+          "hide_name": 1,
+          "bits": [ 451 ],
+          "attributes": {
+            "src": "spi_engine.sv:162.9-162.20"
+          }
+        },
+        "$spi_engine.sv:173$logic_not$45_Y": {
+          "hide_name": 1,
+          "bits": [ 452 ],
+          "attributes": {
+            "src": "spi_engine.sv:173.9-173.20"
+          }
+        },
+        "$spi_engine.sv:177$eq$46_Y": {
+          "hide_name": 1,
+          "bits": [ 394 ],
+          "attributes": {
+            "src": "spi_engine.sv:177.18-177.36"
+          }
+        },
+        "$spi_engine.sv:179$logic_and$47_Y": {
+          "hide_name": 1,
+          "bits": [ 345 ],
+          "attributes": {
+            "src": "spi_engine.sv:179.13-179.38"
+          }
+        },
+        "$spi_engine.sv:185$sub$48_Y": {
+          "hide_name": 1,
+          "bits": [ 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377 ],
+          "attributes": {
+            "src": "spi_engine.sv:185.20-185.35"
+          }
+        },
+        "$spi_engine.sv:187$eq$49_Y": {
+          "hide_name": 1,
+          "bits": [ 328 ],
+          "attributes": {
+            "src": "spi_engine.sv:187.18-187.37"
+          }
+        },
+        "$spi_engine.sv:191$sub$50_Y": {
+          "hide_name": 1,
+          "bits": [ 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310 ],
+          "attributes": {
+            "src": "spi_engine.sv:191.20-191.35"
+          }
+        },
+        "$spi_engine.sv:202$logic_not$52_Y": {
+          "hide_name": 1,
+          "bits": [ 453 ],
+          "attributes": {
+            "src": "spi_engine.sv:202.9-202.20"
+          }
+        },
+        "$spi_engine.sv:206$eq$53_Y": {
+          "hide_name": 1,
+          "bits": [ 290 ],
+          "attributes": {
+            "src": "spi_engine.sv:206.18-206.36"
+          }
+        },
+        "$spi_engine.sv:208$add$54_Y": {
+          "hide_name": 1,
+          "bits": [ 281, 282, 283, 284 ],
+          "attributes": {
+            "src": "spi_engine.sv:208.22-208.38"
+          }
+        },
+        "$spi_engine.sv:219$logic_not$56_Y": {
+          "hide_name": 1,
+          "bits": [ 454 ],
+          "attributes": {
+            "src": "spi_engine.sv:219.9-219.20"
+          }
+        },
+        "$spi_engine.sv:223$eq$57_Y": {
+          "hide_name": 1,
+          "bits": [ 272 ],
+          "attributes": {
+            "src": "spi_engine.sv:223.18-223.36"
+          }
+        },
+        "$spi_engine.sv:224$logic_and$58_Y": {
+          "hide_name": 1,
+          "bits": [ 455 ],
+          "attributes": {
+            "src": "spi_engine.sv:224.11-224.33"
+          }
+        },
+        "$spi_engine.sv:224$logic_and$59_Y": {
+          "hide_name": 1,
+          "bits": [ 263 ],
+          "attributes": {
+            "src": "spi_engine.sv:224.11-224.49"
+          }
+        },
+        "$spi_engine.sv:226$logic_and$60_Y": {
+          "hide_name": 1,
+          "bits": [ 254 ],
+          "attributes": {
+            "src": "spi_engine.sv:226.20-226.44"
+          }
+        },
+        "$spi_engine.sv:236$logic_not$62_Y": {
+          "hide_name": 1,
+          "bits": [ 456 ],
+          "attributes": {
+            "src": "spi_engine.sv:236.9-236.20"
+          }
+        },
+        "$spi_engine.sv:238$eq$63_Y": {
+          "hide_name": 1,
+          "bits": [ 457 ],
+          "attributes": {
+            "src": "spi_engine.sv:238.28-238.46"
+          }
+        },
+        "$spi_engine.sv:238$logic_and$64_Y": {
+          "hide_name": 1,
+          "bits": [ 458 ],
+          "attributes": {
+            "src": "spi_engine.sv:238.28-238.59"
+          }
+        },
+        "$spi_engine.sv:238$logic_and$65_Y": {
+          "hide_name": 1,
+          "bits": [ 459 ],
+          "attributes": {
+            "src": "spi_engine.sv:238.28-238.72"
+          }
+        },
+        "$spi_engine.sv:238$logic_and$66_Y": {
+          "hide_name": 1,
+          "bits": [ 460 ],
+          "attributes": {
+            "src": "spi_engine.sv:238.28-238.88"
+          }
+        },
+        "$spi_engine.sv:238$logic_or$67_Y": {
+          "hide_name": 1,
+          "bits": [ 253 ],
+          "attributes": {
+            "src": "spi_engine.sv:238.18-238.89"
+          }
+        },
+        "$spi_engine.sv:239$logic_not$68_Y": {
+          "hide_name": 1,
+          "bits": [ 461 ],
+          "attributes": {
+            "src": "spi_engine.sv:239.11-239.20"
+          }
+        },
+        "$spi_engine.sv:242$eq$69_Y": {
+          "hide_name": 1,
+          "bits": [ 462 ],
+          "attributes": {
+            "src": "spi_engine.sv:242.18-242.36"
+          }
+        },
+        "$spi_engine.sv:242$logic_and$70_Y": {
+          "hide_name": 1,
+          "bits": [ 463 ],
+          "attributes": {
+            "src": "spi_engine.sv:242.18-242.49"
+          }
+        },
+        "$spi_engine.sv:242$logic_and$72_Y": {
+          "hide_name": 1,
+          "bits": [ 464 ],
+          "attributes": {
+            "src": "spi_engine.sv:242.18-243.37"
+          }
+        },
+        "$spi_engine.sv:242$logic_and$74_Y": {
+          "hide_name": 1,
+          "bits": [ 250 ],
+          "attributes": {
+            "src": "spi_engine.sv:242.18-243.60"
+          }
+        },
+        "$spi_engine.sv:243$eq$71_Y": {
+          "hide_name": 1,
+          "bits": [ 110 ],
+          "attributes": {
+            "src": "spi_engine.sv:243.19-243.36"
+          }
+        },
+        "$spi_engine.sv:243$eq$73_Y": {
+          "hide_name": 1,
+          "bits": [ 465 ],
+          "attributes": {
+            "src": "spi_engine.sv:243.42-243.59"
+          }
+        },
+        "$spi_engine.sv:245$eq$75_Y": {
+          "hide_name": 1,
+          "bits": [ 466 ],
+          "attributes": {
+            "src": "spi_engine.sv:245.18-245.36"
+          }
+        },
+        "$spi_engine.sv:245$logic_and$76_Y": {
+          "hide_name": 1,
+          "bits": [ 467 ],
+          "attributes": {
+            "src": "spi_engine.sv:245.18-245.49"
+          }
+        },
+        "$spi_engine.sv:245$logic_and$77_Y": {
+          "hide_name": 1,
+          "bits": [ 248 ],
+          "attributes": {
+            "src": "spi_engine.sv:245.18-245.64"
+          }
+        },
+        "$spi_engine.sv:247$eq$78_Y": {
+          "hide_name": 1,
+          "bits": [ 468 ],
+          "attributes": {
+            "src": "spi_engine.sv:247.18-247.37"
+          }
+        },
+        "$spi_engine.sv:247$logic_and$79_Y": {
+          "hide_name": 1,
+          "bits": [ 246 ],
+          "attributes": {
+            "src": "spi_engine.sv:247.18-247.52"
+          }
+        },
+        "$spi_engine.sv:256$logic_not$81_Y": {
+          "hide_name": 1,
+          "bits": [ 469 ],
+          "attributes": {
+            "src": "spi_engine.sv:256.9-256.20"
+          }
+        },
+        "$spi_engine.sv:260$eq$82_Y": {
+          "hide_name": 1,
+          "bits": [ 470 ],
+          "attributes": {
+            "src": "spi_engine.sv:260.18-260.36"
+          }
+        },
+        "$spi_engine.sv:260$logic_and$83_Y": {
+          "hide_name": 1,
+          "bits": [ 471 ],
+          "attributes": {
+            "src": "spi_engine.sv:260.18-260.49"
+          }
+        },
+        "$spi_engine.sv:260$logic_and$84_Y": {
+          "hide_name": 1,
+          "bits": [ 472 ],
+          "attributes": {
+            "src": "spi_engine.sv:260.18-260.62"
+          }
+        },
+        "$spi_engine.sv:260$logic_and$85_Y": {
+          "hide_name": 1,
+          "bits": [ 237 ],
+          "attributes": {
+            "src": "spi_engine.sv:260.18-260.78"
+          }
+        },
+        "$spi_engine.sv:262$eq$86_Y": {
+          "hide_name": 1,
+          "bits": [ 473 ],
+          "attributes": {
+            "src": "spi_engine.sv:262.18-262.36"
+          }
+        },
+        "$spi_engine.sv:262$logic_and$87_Y": {
+          "hide_name": 1,
+          "bits": [ 474 ],
+          "attributes": {
+            "src": "spi_engine.sv:262.18-262.49"
+          }
+        },
+        "$spi_engine.sv:262$logic_and$88_Y": {
+          "hide_name": 1,
+          "bits": [ 228 ],
+          "attributes": {
+            "src": "spi_engine.sv:262.18-262.62"
+          }
+        },
+        "$spi_engine.sv:271$logic_not$90_Y": {
+          "hide_name": 1,
+          "bits": [ 475 ],
+          "attributes": {
+            "src": "spi_engine.sv:271.9-271.20"
+          }
+        },
+        "$spi_engine.sv:275$eq$91_Y": {
+          "hide_name": 1,
+          "bits": [ 476 ],
+          "attributes": {
+            "src": "spi_engine.sv:275.28-275.46"
+          }
+        },
+        "$spi_engine.sv:275$logic_and$92_Y": {
+          "hide_name": 1,
+          "bits": [ 477 ],
+          "attributes": {
+            "src": "spi_engine.sv:275.28-275.59"
+          }
+        },
+        "$spi_engine.sv:275$logic_and$93_Y": {
+          "hide_name": 1,
+          "bits": [ 478 ],
+          "attributes": {
+            "src": "spi_engine.sv:275.28-275.72"
+          }
+        },
+        "$spi_engine.sv:275$logic_and$94_Y": {
+          "hide_name": 1,
+          "bits": [ 479 ],
+          "attributes": {
+            "src": "spi_engine.sv:275.28-275.88"
+          }
+        },
+        "$spi_engine.sv:275$logic_or$95_Y": {
+          "hide_name": 1,
+          "bits": [ 209 ],
+          "attributes": {
+            "src": "spi_engine.sv:275.18-275.89"
+          }
+        },
+        "$spi_engine.sv:286$logic_not$97_Y": {
+          "hide_name": 1,
+          "bits": [ 480 ],
+          "attributes": {
+            "src": "spi_engine.sv:286.9-286.20"
+          }
+        },
+        "$spi_engine.sv:290$eq$98_Y": {
+          "hide_name": 1,
+          "bits": [ 481 ],
+          "attributes": {
+            "src": "spi_engine.sv:290.18-290.36"
+          }
+        },
+        "$spi_engine.sv:290$logic_and$100_Y": {
+          "hide_name": 1,
+          "bits": [ 483 ],
+          "attributes": {
+            "src": "spi_engine.sv:290.18-290.62"
+          }
+        },
+        "$spi_engine.sv:290$logic_and$101_Y": {
+          "hide_name": 1,
+          "bits": [ 205 ],
+          "attributes": {
+            "src": "spi_engine.sv:290.18-290.78"
+          }
+        },
+        "$spi_engine.sv:290$logic_and$99_Y": {
+          "hide_name": 1,
+          "bits": [ 482 ],
+          "attributes": {
+            "src": "spi_engine.sv:290.18-290.49"
+          }
+        },
+        "$spi_engine.sv:292$eq$102_Y": {
+          "hide_name": 1,
+          "bits": [ 484 ],
+          "attributes": {
+            "src": "spi_engine.sv:292.18-292.36"
+          }
+        },
+        "$spi_engine.sv:292$logic_and$103_Y": {
+          "hide_name": 1,
+          "bits": [ 202 ],
+          "attributes": {
+            "src": "spi_engine.sv:292.18-292.49"
+          }
+        },
+        "$spi_engine.sv:293$not$104_Y": {
+          "hide_name": 1,
+          "bits": [ 201 ],
+          "attributes": {
+            "src": "spi_engine.sv:293.17-293.24"
+          }
+        },
+        "$spi_engine.sv:301$logic_not$106_Y": {
+          "hide_name": 1,
+          "bits": [ 485 ],
+          "attributes": {
+            "src": "spi_engine.sv:301.9-301.20"
+          }
+        },
+        "$spi_engine.sv:304$eq$107_Y": {
+          "hide_name": 1,
+          "bits": [ 143 ],
+          "attributes": {
+            "src": "spi_engine.sv:304.18-304.39"
+          }
+        },
+        "$spi_engine.sv:311$ne$108_Y": {
+          "hide_name": 1,
+          "bits": [ 59 ],
+          "attributes": {
+            "src": "spi_engine.sv:311.23-311.39"
+          }
+        },
+        "$spi_engine.sv:312$eq$109_Y": {
+          "hide_name": 1,
+          "bits": [ 486 ],
+          "attributes": {
+            "src": "spi_engine.sv:312.23-312.39"
+          }
+        },
+        "$spi_engine.sv:312$ternary$110_Y": {
+          "hide_name": 1,
+          "bits": [ 56 ],
+          "attributes": {
+            "src": "spi_engine.sv:312.22-312.63"
+          }
+        },
+        "PCLK": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "spi_engine.sv:19.32-19.36"
+          }
+        },
+        "apb_ctrl_wdata": {
+          "hide_name": 0,
+          "bits": [ 25, 26, 27, 28 ],
+          "attributes": {
+            "src": "spi_engine.sv:28.32-28.46"
+          }
+        },
+        "apb_ctrl_wr": {
+          "hide_name": 0,
+          "bits": [ 24 ],
+          "attributes": {
+            "src": "spi_engine.sv:27.32-27.43"
+          }
+        },
+        "apb_div_wdata": {
+          "hide_name": 0,
+          "bits": [ 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45 ],
+          "attributes": {
+            "src": "spi_engine.sv:30.32-30.45"
+          }
+        },
+        "apb_div_wr": {
+          "hide_name": 0,
+          "bits": [ 29 ],
+          "attributes": {
+            "src": "spi_engine.sv:29.32-29.42"
+          }
+        },
+        "busy": {
+          "hide_name": 0,
+          "bits": [ 59 ],
+          "attributes": {
+            "src": "spi_engine.sv:39.32-39.36"
+          }
+        },
+        "cfg_div": {
+          "hide_name": 0,
+          "bits": [ 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 ],
+          "attributes": {
+            "src": "spi_engine.sv:25.32-25.39"
+          }
+        },
+        "cfg_enable": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "spi_engine.sv:22.32-22.42"
+          }
+        },
+        "cfg_loopback": {
+          "hide_name": 0,
+          "bits": [ 7 ],
+          "attributes": {
+            "src": "spi_engine.sv:24.32-24.44"
+          }
+        },
+        "cfg_mode": {
+          "hide_name": 0,
+          "bits": [ 5, 6 ],
+          "attributes": {
+            "src": "spi_engine.sv:23.32-23.40"
+          }
+        },
+        "continue_run": {
+          "hide_name": 0,
+          "bits": [ 431 ],
+          "attributes": {
+            "src": "spi_engine.sv:70.25-70.37"
+          }
+        },
+        "cpha_eff": {
+          "hide_name": 0,
+          "bits": [ 210 ],
+          "attributes": {
+            "src": "spi_engine.sv:73.25-73.33"
+          }
+        },
+        "cpol_eff": {
+          "hide_name": 0,
+          "bits": [ 204 ],
+          "attributes": {
+            "src": "spi_engine.sv:72.25-72.33"
+          }
+        },
+        "cs_n_q_o": {
+          "hide_name": 0,
+          "bits": [ 57 ],
+          "attributes": {
+            "src": "spi_engine.sv:66.25-66.31"
+          }
+        },
+        "div_cnt_o": {
+          "hide_name": 0,
+          "bits": [ 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89 ],
+          "attributes": {
+            "src": "spi_engine.sv:52.25-52.32"
+          }
+        },
+        "div_eff": {
+          "hide_name": 0,
+          "bits": [ 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226 ],
+          "attributes": {
+            "src": "spi_engine.sv:75.25-75.32"
+          }
+        },
+        "div_q_o": {
+          "hide_name": 0,
+          "bits": [ 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105 ],
+          "attributes": {
+            "src": "spi_engine.sv:53.25-53.30"
+          }
+        },
+        "enable_eff": {
+          "hide_name": 0,
+          "bits": [ 426 ],
+          "attributes": {
+            "src": "spi_engine.sv:68.25-68.35"
+          }
+        },
+        "frame_complete": {
+          "hide_name": 0,
+          "bits": [ 61 ],
+          "attributes": {
+            "src": "spi_engine.sv:41.32-41.46"
+          }
+        },
+        "half_edge_o": {
+          "hide_name": 0,
+          "bits": [ 106, 107, 108, 109 ],
+          "attributes": {
+            "src": "spi_engine.sv:54.25-54.34"
+          }
+        },
+        "half_tick": {
+          "hide_name": 0,
+          "bits": [ 285 ],
+          "attributes": {
+            "src": "spi_engine.sv:77.25-77.34"
+          }
+        },
+        "half_tick_h": {
+          "hide_name": 0,
+          "bits": [ 311 ],
+          "attributes": {
+            "src": "spi_engine.sv:78.25-78.36"
+          }
+        },
+        "is_sample": {
+          "hide_name": 0,
+          "bits": [ 437 ],
+          "attributes": {
+            "src": "spi_engine.sv:80.25-80.34"
+          }
+        },
+        "is_shift": {
+          "hide_name": 0,
+          "bits": [ 438 ],
+          "attributes": {
+            "src": "spi_engine.sv:81.25-81.33"
+          }
+        },
+        "last_edge": {
+          "hide_name": 0,
+          "bits": [ 436 ],
+          "attributes": {
+            "src": "spi_engine.sv:79.25-79.34"
+          }
+        },
+        "loopback_eff": {
+          "hide_name": 0,
+          "bits": [ 208 ],
+          "attributes": {
+            "src": "spi_engine.sv:74.25-74.37"
+          }
+        },
+        "loopback_q_o": {
+          "hide_name": 0,
+          "bits": [ 112 ],
+          "attributes": {
+            "src": "spi_engine.sv:63.25-63.35"
+          }
+        },
+        "miso_sel": {
+          "hide_name": 0,
+          "bits": [ 227 ],
+          "attributes": {
+            "src": "spi_engine.sv:83.25-83.33"
+          }
+        },
+        "mode_eff": {
+          "hide_name": 0,
+          "bits": [ 210, 204 ],
+          "attributes": {
+            "src": "spi_engine.sv:71.25-71.33"
+          }
+        },
+        "mode_q_o": {
+          "hide_name": 0,
+          "bits": [ 110, 111 ],
+          "attributes": {
+            "src": "spi_engine.sv:61.25-61.31"
+          }
+        },
+        "mosi_q_o": {
+          "hide_name": 0,
+          "bits": [ 58 ],
+          "attributes": {
+            "src": "spi_engine.sv:65.25-65.31"
+          }
+        },
+        "rst_sync_n": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "spi_engine.sv:20.32-20.42"
+          }
+        },
+        "rx_byte_next": {
+          "hide_name": 0,
+          "bits": [ 62, 63, 64, 65, 66, 67, 68, 69 ],
+          "attributes": {
+            "src": "spi_engine.sv:84.25-84.37"
+          }
+        },
+        "rx_push_data": {
+          "hide_name": 0,
+          "bits": [ 62, 63, 64, 65, 66, 67, 68, 69 ],
+          "attributes": {
+            "src": "spi_engine.sv:42.32-42.44"
+          }
+        },
+        "rx_shift_o": {
+          "hide_name": 0,
+          "bits": [ 121, 122, 123, 124, 125, 126, 127, 128 ],
+          "attributes": {
+            "src": "spi_engine.sv:56.25-56.33"
+          }
+        },
+        "sclk_q_o": {
+          "hide_name": 0,
+          "bits": [ 129 ],
+          "attributes": {
+            "src": "spi_engine.sv:64.25-64.31"
+          }
+        },
+        "spi_cs_n": {
+          "hide_name": 0,
+          "bits": [ 57 ],
+          "attributes": {
+            "src": "spi_engine.sv:37.32-37.40"
+          }
+        },
+        "spi_miso": {
+          "hide_name": 0,
+          "bits": [ 55 ],
+          "attributes": {
+            "src": "spi_engine.sv:34.32-34.40"
+          }
+        },
+        "spi_mosi": {
+          "hide_name": 0,
+          "bits": [ 58 ],
+          "attributes": {
+            "src": "spi_engine.sv:38.32-38.40"
+          }
+        },
+        "spi_sclk": {
+          "hide_name": 0,
+          "bits": [ 56 ],
+          "attributes": {
+            "src": "spi_engine.sv:36.32-36.40"
+          }
+        },
+        "start": {
+          "hide_name": 0,
+          "bits": [ 207 ],
+          "attributes": {
+            "src": "spi_engine.sv:69.25-69.30"
+          }
+        },
+        "state_next_in": {
+          "hide_name": 0,
+          "bits": [ 130, 131 ],
+          "attributes": {
+          }
+        },
+        "state_next_o": {
+          "hide_name": 0,
+          "bits": [ 72, 73 ],
+          "attributes": {
+            "src": "spi_engine.sv:50.25-50.35"
+          }
+        },
+        "state_o": {
+          "hide_name": 0,
+          "bits": [ 70, 71 ],
+          "attributes": {
+            "src": "spi_engine.sv:49.25-49.30"
+          }
+        },
+        "tx_empty": {
+          "hide_name": 0,
+          "bits": [ 54 ],
+          "attributes": {
+            "src": "spi_engine.sv:33.32-33.40"
+          }
+        },
+        "tx_pop": {
+          "hide_name": 0,
+          "bits": [ 60 ],
+          "attributes": {
+            "src": "spi_engine.sv:40.32-40.38"
+          }
+        },
+        "tx_rdata": {
+          "hide_name": 0,
+          "bits": [ 46, 47, 48, 49, 50, 51, 52, 53 ],
+          "attributes": {
+            "src": "spi_engine.sv:32.32-32.40"
+          }
+        },
+        "tx_shift_en": {
+          "hide_name": 0,
+          "bits": [ 442 ],
+          "attributes": {
+            "src": "spi_engine.sv:82.25-82.36"
+          }
+        },
+        "tx_shift_o": {
+          "hide_name": 0,
+          "bits": [ 113, 114, 115, 116, 117, 118, 119, 120 ],
+          "attributes": {
+            "src": "spi_engine.sv:55.25-55.33"
+          }
+        }
+      }
+    }
+  }
+}

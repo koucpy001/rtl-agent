@@ -1,0 +1,23 @@
+[options]
+mode prove
+depth 24
+
+[engines]
+smtbmc
+
+[script]
+script gen_top.ys
+design -reset
+read_json top_dut.json
+read -formal -sv formal_top_env.sv fp_010.sv
+prep -top fp_010
+
+[files]
+../../S5_rtl/rtl/core/spi_master_top.sv
+../../S5_rtl/rtl/core/spi_apb_regs.sv
+../../S5_rtl/rtl/core/spi_fifo.sv
+../../S5_rtl/rtl/core/spi_engine.sv
+../../S5_rtl/rtl/core/spi_reset_sync.sv
+gen_top.ys
+formal_top_env.sv
+fp_010.sv

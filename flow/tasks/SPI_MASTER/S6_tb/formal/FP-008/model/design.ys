@@ -1,0 +1,11 @@
+# running in FP-008/src/
+script gen_apb.ys
+design -reset
+read_json apb_dut.json
+read -formal -sv formal_apb_env.sv fp_008.sv
+prep -top fp_008
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

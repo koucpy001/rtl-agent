@@ -1,11 +1,11 @@
 task: SPI_MASTER
 stage: S6_tb
 owner: tb-engineer
-status: in_progress
+status: ready_for_review
 gate: null
-version: 4
+version: 6
 created_at: '2026-12-09T02:31:55+00:00'
-updated_at: '2026-12-09T16:05:21+00:00'
+updated_at: '2026-12-10T07:57:29+08:00'
 inputs:
   - path: ../task.yaml
     sha256: 7026756b7d2c9ac04e41b5d3048f27ac67e9b9df61316331763e76026bda6a61
@@ -93,20 +93,272 @@ outputs:
     sha256: 3938db61ac399350a036abab439665f3c2f162222862cf55a3207432f5c8a393
     description: Final smoke log; 10 seeds, 7/7 tests per seed, 0 failures.
   - path: coverage_waivers_proposed.md
-    sha256: 737fb2c6b78f86ffb45be0ff912bac960f597c7dd597845aba25d1def60fd3c7
-    description: Proposed waivers for the two logically unreachable CX-004 bins; pending verif-planner/G3 approval, not marked waived by the TB.
+    sha256: c8e6aed39a6c53a22e3f5271199f4235f7faab8d350ad7aea07dff0c7402d54b
+    description: Approved CX-004 coverage waivers (G3/ACCEPT 2026-12-10); both bins remain registered in coverage.yaml with their technical rationale and evidence.
   - path: sim/results/full_directed.log
-    sha256: 557ffd276b61e4b2ea72452bef8416c4943fbd7cb441ecee20f51a182eb83375
-    description: Full directed log; 38/38 tests pass, 0 failures, coverage summary 217/217 functional and 102/104 cross hits, with two CX-004 bins proposed for waiver.
+    sha256: d0ae809ba9e5f87ce9e954ff82b4623895daf559b1eebe70eb05751f7245b592
+    description: Full directed log; 38/38 tests pass, 0 failures, coverage summary 217/217 functional and 102/104 cross hits plus two approved CX-004 waivers.
   - path: sim/results/full_seeds.log
     sha256: e4479eea81733f94b37bfc47fea26bb5167c7388a777c3391619ac9b9c8d19a0
     description: Full random seed log; 120/120 seeds pass, 5/5 random tests per seed.
   - path: sim/results/full.log
     sha256: 738de91a9255a37761584a5e014b5ff45fe6f8b8be6dde59cf24fef73ecf1a35
     description: Combined full log; 38 directed tests plus 120 seeds, final FULL PASS, coverage 217/217 functional and 102/104 cross.
+  - path: formal/README.md
+    sha256: 941d459ee2477de65d699d3f40d37fb9d2cdab9f206a43a110da88249acd4b70
+    description: Formal harness architecture, per-property results, depth/mode choices, no-assume environment statement, deviations, recovery cell-name note, and S6-Q1 resolution.
+  - path: formal/Makefile
+    sha256: fa05d27b7bce03b507ae4e08ea8e10130c7b4ed2bce7a8ab73c8ffb640ca3a16
+    description: Per-property development targets, log/summary collection (including combined DIV logs), work-directory cleanup, and scratch cleanup.
+  - path: formal/formal_summary.log
+    sha256: 44ae1e5f10d2ee411af18c72b6c7374082a13ceb1d775aad35038315abc467ab
+    description: 'Generated summary: Yosys/SBY versions, rtlctl formal command, and pass status for all 24 sby runs.'
+  - path: formal/gen_engine.ys
+    sha256: 89cd0a91d8772593f034a551a81a2140cb9a803dd3e255df56fe00fb8d2f59f4
+    description: Flatten/probe generator for spi_engine internal FSM, divider, and shift signals.
+  - path: formal/gen_engine_recovery.ys
+    sha256: f0978cba538f5bb75693eeab9119cd44406267f5d943df8935cdf0f499edf23b
+    description: Recovery-companion generator; routes the state FF D input through a one-cycle fault-injection port.
+  - path: formal/gen_fifo.ys
+    sha256: 298992a4b8c65a29ec5319bbadd2f041e810328604d4fbc392d89d19b1cf4ace
+    description: Flatten/probe generator for spi_fifo pointers.
+  - path: formal/gen_apb.ys
+    sha256: 8583fbf2a5785c253d35db3079ea77d7ebb6c415847c853388865b6076e3a732
+    description: Flatten/probe generator for spi_apb_regs interrupt, threshold, and side-effect signals.
+  - path: formal/gen_top.ys
+    sha256: 98b26ade78067d45769f3528bf42c18de65ba9d78f9daa9fb0a23ec9407b2056
+    description: Flatten/probe generator for the full spi_master_top.
+  - path: formal/formal_engine_env.sv
+    sha256: 94beaf5312e335d80879b18e2dd500805191925ef773cf084ba75d5aa2554f43
+    description: Structural port wrapper around the probe-instrumented spi_engine.
+  - path: formal/formal_fifo_env.sv
+    sha256: 3798016eb485d124a3eb88f37df9f5416bf64146be050409e78cd5daa9e28c18
+    description: Structural port wrapper around the probe-instrumented spi_fifo.
+  - path: formal/formal_apb_env.sv
+    sha256: 767f8f20db382d1b808a3c594feb2bb781433ddb5dadc02578df877cc90c71c9
+    description: Structural port wrapper around the probe-instrumented spi_apb_regs.
+  - path: formal/formal_top_env.sv
+    sha256: 05dc68652bf722d9dc5acb316a668c0447213e1a2114ffcdafbd53674e9c4bed
+    description: Structural port wrapper around the probe-instrumented full top.
+  - path: formal/fp_001.sv
+    sha256: 876eba18a50a7df6f2c97871976a2faee454f6062bf4d98acd98c8bf7254f1bd
+    description: FP-001 state-legality wrapper.
+  - path: formal/fp_001_recovery.sv
+    sha256: f3ee97567ca6fc3bc01c4044468246fb327e8ff74c550ddbd97cb064321c6e3b
+    description: FP-001 illegal-state recovery companion wrapper with one-cycle fault injection.
+  - path: formal/fp_002.sv
+    sha256: eb07db8b6afbb2cc6d747c0b60c954b68fdf0c77b692a2c3548962bbd342ba3c
+    description: FP-002 16-edge counter wrapper (DIV parameter).
+  - path: formal/fp_003.sv
+    sha256: 44cf3cadabbb9899b3fb04b130a0ac565fb8d83d33bbcaa688ff648a01935ac8
+    description: FP-003 CS setup/hold and divider load/tick wrapper (DIV parameter).
+  - path: formal/fp_004.sv
+    sha256: 87b3ae083668c4457b774de10d5d4e2b61cc47c54499d7118bc6d85903c72897
+    description: FP-004 CS invariant wrapper.
+  - path: formal/fp_005.sv
+    sha256: b8a1e70a151966abcd3bc4e951a038d0b960b10ac94bb7562915729a54bb121e
+    description: FP-005 FIFO push/pop qualification wrapper; proves pop_ok/rd_ptr underflow stability.
+  - path: formal/fp_006.sv
+    sha256: d41d3cb7367d28716fa58996d5f38aac5b2ecc79bca2abda2ee7e73f66b47ae2
+    description: FP-006 FIFO level invariant wrapper.
+  - path: formal/fp_007.sv
+    sha256: a2bc2c4d8f7d1428266cbb23b347057230bd4bed93de8f46e6a629f184360d70
+    description: FP-007 event set-equation wrapper with free event inputs.
+  - path: formal/fp_008.sv
+    sha256: 9e60e5768848a35a16616bef396b763cf8eaa6a193aea71246046bad464a5e54
+    description: FP-008 W1C set-priority wrapper.
+  - path: formal/fp_009.sv
+    sha256: a3e70055105e36f1643852fa6f80ed29ef25e316145a001ee8cff43beba595ff
+    description: FP-009 threshold-flag wrapper.
+  - path: formal/fp_010.sv
+    sha256: 22f027d23adab84348299d53ef828be964a1101c710b80d7078af783b9979601
+    description: FP-010 reset-abort wrapper with free PRESETn and APB.
+  - path: formal/fp_011.sv
+    sha256: 36cc4b86f6f4aa307fb7cf79dcf307b6471a242d33dcec1013cee48e3f91d2d2
+    description: FP-011 APB zero-wait/side-effect wrapper.
+  - path: formal/fp_012.sv
+    sha256: 83d0006c69548c2b10b1a5d99c2e7a16872b5ccc41ed6e729ace61d05a210144
+    description: FP-012 latched-config stability wrapper (DIV parameter).
+  - path: formal/fp_013.sv
+    sha256: 735d6f1a3100d68c751848ef75c2df002c6d6545ac1913f85531766f9dee0a88
+    description: FP-013 IRQ equation wrapper.
+  - path: formal/fp_014.sv
+    sha256: da3efcba0db36332032fdbea31d24180906dbd75fd6db2e17f54eb03f7be7bbd
+    description: FP-014 start-gating wrapper using enable_eff (S6-Q1 resolution).
+  - path: formal/fp_015.sv
+    sha256: f5aaa18c2a4b3577121133d5e445d489c518356cb27adcc5c3925033202d7158
+    description: FP-015 BUSY/CS/SCLK relation wrapper.
+  - path: formal/fp_016.sv
+    sha256: c3961bbdb66e8968d6041eee3b6971bb2818b8395581248c23010e0769273ddc
+    description: FP-016 invalid-APB side-effect wrapper.
+  - path: formal/fp_017.sv
+    sha256: 3337ce94b1ccfb0f16be956ef147e5491b82b90079f25ac740a530243354f2de
+    description: FP-017 reset-values wrapper with real reset synchronizer.
+  - path: formal/fp_018.sv
+    sha256: 2ae3bde9774eda6eb1beadea256f088ea1ff25d46266f99717525902f8db1c62
+    description: FP-018 FIFO pointer exclusivity wrapper with pointer/level invariants.
+  - path: formal/fp_019.sv
+    sha256: 60efe91884e344d929de7b77379b736ec6fe7fe1f89c7bda33d32a544a51393e
+    description: FP-019 MOSI sample/shift wrapper (DIV parameter).
+  - path: formal/FP-001.sby
+    sha256: 4a761729e82773292a3911e0d643ba0d5b7cef59ebab40e4d67cf1d942b3e6cb
+    description: FP-001 proof config, smtbmc, depth 12.
+  - path: formal/FP-001-recovery.sby
+    sha256: bcb844bc15718050d6c6bdf1b461adc734348315ddcfd7ce5a2bbc8c4dff0856
+    description: FP-001 recovery companion, smtbmc, depth 6.
+  - path: formal/FP-002_div0.sby
+    sha256: f6aa0946b8a12e9120e233c601cd298454b7d8fceb84f2443764476023359c2b
+    description: FP-002 DIV=0 proof config, depth 40.
+  - path: formal/FP-002_div1.sby
+    sha256: c683ba0986570f41d6f1214977ce289f387abc63c94cbfb7e2608101a1ee756e
+    description: FP-002 DIV=1 proof config, depth 72.
+  - path: formal/FP-003_div0.sby
+    sha256: 728fc17a49d54212cbd485c528b9e3724f5cdc2bd20154deae9cc72e1dc0f295
+    description: FP-003 DIV=0 bounded proof, depth 40.
+  - path: formal/FP-003_div1.sby
+    sha256: 43ffd88695bcc02a03a2b8cbb4977bfcce64cc66655b92d69b530f4505995eee
+    description: FP-003 DIV=1 bounded proof, depth 72.
+  - path: formal/FP-004.sby
+    sha256: c5052c9538fd9558dea21a381336c5d509e17c68b620d731f7c2b8749d324c13
+    description: FP-004 proof config, depth 10.
+  - path: formal/FP-005.sby
+    sha256: 520d4851e78a50583c8de3b4f1bf7aecde24278b063ed8d6750379e6caeebc7d
+    description: FP-005 proof config, depth 20.
+  - path: formal/FP-006.sby
+    sha256: 019a6746a90986986723b2ebcf96d32bf92188a1b68fd45eaa479b51fab17824
+    description: FP-006 proof config, depth 14.
+  - path: formal/FP-007.sby
+    sha256: e566e937bc3af7143093fbbc4f542b8e915f1943ff4183746c2fc322bd407206
+    description: FP-007 proof config, depth 20.
+  - path: formal/FP-008.sby
+    sha256: 2ce879a931f2446a6eb15ab7283576d9d7795b8d464167b950d1028f0f35e8f9
+    description: FP-008 proof config, depth 10.
+  - path: formal/FP-009.sby
+    sha256: 2a0b8f4a00d339e7824bf65596ac8047987af49b2583ff365ea5f2fb7ece9b1c
+    description: FP-009 proof config, depth 20.
+  - path: formal/FP-010.sby
+    sha256: 8242f8d6408531703cf2ed6af7b43a5f57df81bfb5169a1e3715e91c272b1f82
+    description: FP-010 proof config, depth 24.
+  - path: formal/FP-011.sby
+    sha256: c580b9f1a0de1ef18e5469234ea5ad11ce4a873c3764aadd24c6884328e34a4a
+    description: FP-011 proof config, depth 6.
+  - path: formal/FP-012_div0.sby
+    sha256: aaa2afe8cc0e342a32a9136ce2dfb1db1b1b3ddacc572795c7aa12b3c77395ce
+    description: FP-012 DIV=0 proof config, depth 24.
+  - path: formal/FP-012_div1.sby
+    sha256: 49a2c9fbb69c2f10a7d9f8670b4fecfcc5cbd2ea8d7116682d84487666b840cf
+    description: FP-012 DIV=1 proof config, depth 40.
+  - path: formal/FP-013.sby
+    sha256: 7d931810f649d7c2ad9fdcb6cefa8f18e3d8c702bed54f2e81078dfaed46526c
+    description: FP-013 proof config, depth 6.
+  - path: formal/FP-014.sby
+    sha256: 7bfd5f5ab290a51daf1057b721d953f41b1325cdd4adf36ef331fddb96506084
+    description: FP-014 proof config, depth 12.
+  - path: formal/FP-015.sby
+    sha256: 3e30ad32617a5d7c421c03ab9780997fdd706df65561aaffebbdc96f4a9bc85e
+    description: FP-015 bounded proof config, depth 24.
+  - path: formal/FP-016.sby
+    sha256: a3447cf3b9fc33f99768c7f77e861dbcc95dae2367c4ce4c63c30e051a66b1ec
+    description: FP-016 proof config, depth 6.
+  - path: formal/FP-017.sby
+    sha256: fce9403f7b0582dc36370e29f11868f103251b545b80d32dfe97c70c6d97acae
+    description: FP-017 proof config, depth 8.
+  - path: formal/FP-018.sby
+    sha256: f9cec06c4e30012c5db8892d1c0dd6f9378e5bdecb39cb9664bf69d47a74312a
+    description: FP-018 proof config, depth 8.
+  - path: formal/FP-019_div0.sby
+    sha256: e755d8b62cd23a5f417d7c67128bf0f3692872fd9b250866bdd077acc1622e90
+    description: FP-019 DIV=0 bounded proof, depth 20.
+  - path: formal/FP-019_div1.sby
+    sha256: da700485cd41343e1f13574c1f1b1a9dfbbef839f4ce48048d7d7c2b327e02b1
+    description: FP-019 DIV=1 bounded proof, depth 40.
+  - path: formal/FP-001.log
+    sha256: 8934efe10f6651fa85524cb37e5c8284e3ff58b503277f359f162060a1d7a991
+    description: FP-001 sby log; PASS.
+  - path: formal/FP-001-recovery.log
+    sha256: 47a0cef99e827232f78ee6700a84a77c8102f908c6c19615854fc5d38b99b8cc
+    description: FP-001 recovery sby log; PASS.
+  - path: formal/FP-002_div0.log
+    sha256: 980ae4aa651c564aa73683409a270f2d7191cecf1a98eb97f43d05be73da5213
+    description: FP-002 DIV=0 sby log; PASS.
+  - path: formal/FP-002_div1.log
+    sha256: 3e323c228ef0b399205cd6d87996eb5330677db35a1445d21348332ce9373020
+    description: FP-002 DIV=1 sby log; PASS.
+  - path: formal/FP-002.log
+    sha256: 7b9d619b166a42f63771c0412aa0c668e8a4a30e368bbe29d222b60ae71b4f8e
+    description: Combined FP-002 DIV=0 + DIV=1 log for vplan traceability.
+  - path: formal/FP-003_div0.log
+    sha256: 920a8dde75ed1a9c2a92e64fbed9659464f466ecaa430aa35d2389bb2cbfe669
+    description: FP-003 DIV=0 sby log; PASS (bmc).
+  - path: formal/FP-003_div1.log
+    sha256: d46b3c8ebb1e339e44ed2842b9d89b5fc674d3a5201467b353b7c35b0b7935fa
+    description: FP-003 DIV=1 sby log; PASS (bmc).
+  - path: formal/FP-003.log
+    sha256: 01e2becf9b734a3287e48c4a2af230b343ef5280a2c077e1138b0dd2bbdfaf43
+    description: Combined FP-003 DIV=0 + DIV=1 log for vplan traceability.
+  - path: formal/FP-004.log
+    sha256: 9b8b95e3b20647d74304f75e6e74262931d3deeb7e01d5adabe3637b6e4816c6
+    description: FP-004 sby log; PASS.
+  - path: formal/FP-005.log
+    sha256: ba19b28ac4546719d7de4bee17c83f27461f4447175146e613ad2dbfc35eb687
+    description: FP-005 sby log; PASS.
+  - path: formal/FP-006.log
+    sha256: 2c5d9ec371880b341dd5aa2871f0db35580352135641ad3b2c60c91b4a068291
+    description: FP-006 sby log; PASS.
+  - path: formal/FP-007.log
+    sha256: 95860b51716cb89a4508f19d15d2872c22d189e0118da1bff74a25353d225311
+    description: FP-007 sby log; PASS.
+  - path: formal/FP-008.log
+    sha256: 57ef5ea23d386f32464fa44861f6f3b68ad1df97e4f85baa9d62d8baf7290482
+    description: FP-008 sby log; PASS.
+  - path: formal/FP-009.log
+    sha256: aceda39b906df68fe7805f256be1382f4a9ed3e1e42069d65422ceb4c7242ed7
+    description: FP-009 sby log; PASS.
+  - path: formal/FP-010.log
+    sha256: cc33f6a1dd84569a7e4b37eceb60f4f87f4327f8f237b9067eeb9e4a74da3c97
+    description: FP-010 sby log; PASS.
+  - path: formal/FP-011.log
+    sha256: 1c7b83e82c31101efb2574961a051d40e46ecf092dfda4be4c47818b4bb018cc
+    description: FP-011 sby log; PASS.
+  - path: formal/FP-012_div0.log
+    sha256: 2a6aa83e4965ffd61beb3eb38204bfeda1a6c6771b3dce759ceb34f9f80ea692
+    description: FP-012 DIV=0 sby log; PASS.
+  - path: formal/FP-012_div1.log
+    sha256: 54d28dad91fe6ceb0285d488659ba9dc0540592182f6eadc8051235de37ac072
+    description: FP-012 DIV=1 sby log; PASS.
+  - path: formal/FP-012.log
+    sha256: 433027d8f91f3ce146decdd46d3b02a76f55c7631fa01ba56964aa6502156600
+    description: Combined FP-012 DIV=0 + DIV=1 log for vplan traceability.
+  - path: formal/FP-013.log
+    sha256: 6b6d7b309bd54e95a4dd21e8e04cd591f4122353a530735b94b702c82204487c
+    description: FP-013 sby log; PASS.
+  - path: formal/FP-014.log
+    sha256: cf02bc03d0556eebe9771ed8a8ce188700a26b894387a00b8aed59ca8f526814
+    description: FP-014 sby log; PASS (uses enable_eff; S6-Q1 resolved).
+  - path: formal/FP-015.log
+    sha256: 04bb432c45f4d93241cfbdd0f8377f9bbf7bf27a97fb6a2b71618369e351ba66
+    description: FP-015 sby log; PASS (bmc, depth 24).
+  - path: formal/FP-016.log
+    sha256: ec8c55abb8c736bed31c19f7136d1d79cc22bc9e3de1a7088d54f78157bc32a3
+    description: FP-016 sby log; PASS.
+  - path: formal/FP-017.log
+    sha256: e2028d4cb9de4313726095ca1064968dfa0cbbee260ceea42685221072334135
+    description: FP-017 sby log; PASS.
+  - path: formal/FP-018.log
+    sha256: 7440abd4d712f6d5e0277db73e98582de1f09ceb8824c86caedab9e705bab8fc
+    description: FP-018 sby log; PASS.
+  - path: formal/FP-019_div0.log
+    sha256: a02bc75fa5d422494e3c1b69f7dbdf09b2ffdce2b0abed870e6bb1efde6ad232
+    description: FP-019 DIV=0 sby log; PASS (bmc).
+  - path: formal/FP-019_div1.log
+    sha256: 281afa24d858e3ec0528172e40e51f8a5494c600c61fc97da0d86ab21b2f22ef
+    description: FP-019 DIV=1 sby log; PASS (bmc).
+  - path: formal/FP-019.log
+    sha256: 72204bb9e024ada36f52ad9886bdce47e1cafdab8c7e302224802c9118e9edfc
+    description: Combined FP-019 DIV=0 + DIV=1 log matching the formal.yaml must_pass_evidence path.
 assumptions:
   - id: S6-A1
-    text: S6 Phase 2a implements a 30-test directed suite covering every executable VS-001..VS-067 plus six seeded random scenarios. The 19 formal properties, coverage closure, and any remaining Phase 2b scenarios are not claimed by this manifest.
+    text: S6 Phase 2a implemented a 30-test directed suite covering every executable VS-001..VS-067 plus six seeded random scenarios; Phase 2b added 8 targeted coverage tests. Phase 3 implements the 19 formal properties (plus the FP-001 recovery companion) in S6_tb/formal; see S6-A8..S6-A14.
     status: accepted
   - id: S6-A2
     text: Scheduling uses the monitor's true PCLK cycle count, not the S1 model's cycle counter. APB access-phase data and CS are sampled before the completing edge. The S1 model is used only at transaction boundaries; same-cycle model-unsupported races are checked against RTL pins/state.
@@ -124,21 +376,44 @@ assumptions:
     text: Phase 2b executed one complete DIV=65535 frame in the targeted coverage test (CX-003 div65535 setup/hold), in addition to the short DIV=65535 mode observations. This satisfies the heavy full-regression item R-004 for the final run.
     status: accepted
   - id: S6-A7
-    text: Functional coverage is 217/217. Cross coverage is 102/104; the two open CX-004 bins (rx_full0_discard, rx_full1_push) are logically unreachable under F-030 and the pre-cycle FIFO occupancy policy. They are proposed for G3/verif-planner approval in coverage_waivers_proposed.md and are not marked waived by the TB.
+    text: Functional coverage is 217/217. Cross coverage is 102/104 hits plus two approved waivers (rx_full0_discard, rx_full1_push), for 104/104 accounting. The two CX-004 bins are logically unreachable under F-030 and the pre-cycle FIFO occupancy policy. The G3/ACCEPT reviewer approved both waivers on 2026-12-10; the rationale and evidence remain in coverage_waivers_proposed.md and S8 records the disposition.
+    status: accepted
+  - id: S6-A8
+    text: Formal uses Yosys 0.71+218 and SBY v0.71-7-gb21f778. The native frontend does not accept concurrent SVA (assert property), so each property is an immediate assertion with explicit previous-cycle registers. Internal control wires are exposed by flattening the real RTL in Yosys and promoting the named wires to probe outputs with rename -output; no RTL source is edited.
+    status: accepted
+  - id: S6-A9
+    text: FP-003, FP-015 and FP-019 use mode bmc rather than an unbounded induction proof. FP-003 is the plan's bounded-only property; FP-015/FP-019 need the full edge-history invariant for induction. Depths are 40/72 for FP-003, 24 for FP-015 (plan 8, increased so CS_HOLD is reachable from reset), and 20/40 for FP-019 (DIV=1 covers a complete frame). FP-010 depth is 24 (plan 10) so reset during CS_HOLD is reachable; FP-017 depth is 8 (plan 4) so the synchronizer release event is reachable.
+    status: accepted
+  - id: S6-A10
+    text: FP-005 does not assert rdata == $past(rdata) for a pop-when-empty, because spi_fifo.rdata is a combinational read of mem[rd_ptr] and legitimately changes after an earlier valid pop or a concurrent push into the same empty entry. The harness instead proves pop_ok == 0 and next-cycle rd_ptr stability on underflow, which is the meaningful no-consumption invariant. This is a harness/property correction, not an RTL waiver.
+    status: accepted
+  - id: S6-A11
+    text: FP-007 is proven at the APB register level with free frame_complete, rx_push_ok and tx_push_ok, so both event and no-event sides are reachable. The full-top rx_push = frame_complete connection is a direct continuous assignment; the RX-full discard event is covered by directed/random VS-058/VS-059 in simulation.
+    status: accepted
+  - id: S6-A12
+    text: FP-010's next-cycle reset check is triggered by the reset-assertion event (past rst_sync_n high, current rst_sync_n low); the real synchronizer holds rst_sync_n low for the following cycle(s). The same-cycle no-completion/no-push/no-TX_DONE assertions are checked on every low cycle. FP-019 excludes the continuing-boundary drive cycle when the newly latched CPHA is 0, where the old CPHA=1 last sample edge coincides with the next frame's first-bit drive.
+    status: accepted
+  - id: S6-A13
+    text: S6-Q1 is resolved in favor of enable_eff. fp_014 uses enable_eff in the IDLE-start antecedent and asserts start == (state == IDLE && enable_eff && !tx_empty), so a same-cycle CTRL 0-to-1 ENABLE write is included in the proven start condition rather than excluded.
+    status: accepted
+  - id: S6-A14
+    text: The formal suite is 24 sby runs covering FP-001..FP-019 plus the FP-001 recovery companion; all 24 pass. FP-001/FP-002/FP-004/FP-005/FP-006/FP-007/FP-008/FP-009/FP-010/FP-012/FP-013/FP-014/FP-016/FP-017/FP-018 closed by k-induction; FP-003/FP-015/FP-019 are bounded proofs. The per-property logs are formal/FP-*.log and the generated pass summary is formal/formal_summary.log.
     status: accepted
 open_questions:
   - id: S6-Q1
     question: "FP-014's antecedent uses cfg_enable for the IDLE-start check, while G2-R1 permits a same-cycle CTRL 0-to-1 ENABLE write to start a frame. The Phase 3 formal harness must either use enable_eff (the RTL start condition) or exclude the same-cycle CTRL-write cycle from the measured IDLE cycle."
-    status: open
+    status: resolved
     needed_from: verif-planner
     origin: S5-Q1
-    resolution: null
+    resolution: "Resolved in S6 Phase 3. fp_014 uses enable_eff in the IDLE-start antecedent and additionally asserts start == (state == IDLE && enable_eff && !tx_empty). The same-cycle CTRL 0-to-1 ENABLE write is therefore included in the proven start condition, not excluded. See formal/README.md and formal/FP-014.log."
   - id: S6-Q2
     question: "CX-004/rx_full0_discard and CX-004/rx_full1_push are logically unreachable under F-030 and the S2-A1/G2-R1 pre-cycle FIFO policy. Approve the two proposed waivers in coverage_waivers_proposed.md, or correct the CX-004 cross definition in a new G3-reviewed coverage revision."
-    status: open
+    status: waived
     needed_from: verif-planner
     origin: S6 Phase 2b coverage analysis
-    resolution: null
+    waived_by: "G3 reviewer"
+    waived_at: '2026-12-10T07:57:29+08:00'
+    resolution: "Approved both CX-004 impossible bins: rx_full0_discard and rx_full1_push. Coverage is 102/104 cross bins hit plus 2 approved waivers; S8 records the disposition."
 evidence:
   - kind: command
     path: sim/results/smoke.log
@@ -147,7 +422,7 @@ evidence:
   - kind: command
     path: sim/results/full_directed.log
     command: scripts/tb_make.sh SPI_MASTER full-directed
-    note: 'Result: PASS. 38/38 tests pass (8 targeted coverage tests + 30 full-suite tests), 0 fail/skip. Coverage: 217/217 functional bins, 102/104 cross bins, unknown 0; the two open CX-004 bins are proposed for waiver in coverage_waivers_proposed.md.'
+    note: 'Result: PASS. 38/38 tests pass (8 targeted coverage tests + 30 full-suite tests), 0 fail/skip. Coverage: 217/217 functional bins, 102/104 cross bins hit plus 2 approved CX-004 waivers; unknown 0.'
   - kind: command
     path: sim/results/full_seeds.log
     command: scripts/tb_make.sh SPI_MASTER full-seeds
@@ -156,6 +431,16 @@ evidence:
     path: sim/results/full.log
     command: scripts/tb_make.sh SPI_MASTER full
     note: 'Result: PASS. 38 directed tests plus 120 seeds; final combined line FULL: PASS (directed suite + seeds); coverage 217/217 functional and 102/104 cross.'
+  - kind: command
+    path: formal/formal_summary.log
+    command: python3 -m rtlctl formal SPI_MASTER
+    note: 'Result: PASS. 24/24 sby runs pass: FP-001, FP-001-recovery, FP-002_div0/div1, FP-003_div0/div1, FP-004, FP-005, FP-006, FP-007, FP-008, FP-009, FP-010, FP-011, FP-012_div0/div1, FP-013, FP-014, FP-015, FP-016, FP-017, FP-018, FP-019_div0/div1. Toolchain: Yosys 0.71+218, SBY v0.71-7-gb21f778.'
+  - kind: check
+    path: formal/README.md
+    note: 'Formal methodology: real RTL flattened and probe-promoted in Yosys, immediate assertions with explicit previous-cycle registers (native Yosys 0.71 rejects assert property), per-property mode/depth, bmc fallback for FP-003/FP-015/FP-019, FP-005 rdata correction, FP-010 reset-event guard, FP-019 boundary-drive exclusion, and S6-Q1 resolution.'
+  - kind: check
+    path: formal/FP-014.log
+    note: 'All 19 must-pass properties pass. FP-003/FP-015/FP-019 are bounded proofs; the remaining 16 properties (plus FP-001 recovery) closed by k-induction. Per-property logs are formal/FP-*.log; the sby work directories are regenerated artifacts.'
   - kind: check
     path: tb/spi_slave.py
     note: 'External MISO status: implemented and exercised through VS-030 (all modes), VS-031/random-MISO, VS-033, and VS-067; the slave drives only spi_miso and never reads RTL internals.'
@@ -164,7 +449,7 @@ evidence:
     note: 'VS coverage: all executable VS-001..VS-067 IDs appear in directed test docstrings; VS-023/VS-044 are source/interface analysis checks.'
   - kind: check
     path: coverage_waivers_proposed.md
-    note: 'Open cross bins: exactly CX-004/rx_full0_discard and CX-004/rx_full1_push. Both are logically impossible under F-030 and pre-cycle FIFO qualification; proposed waivers await verif-planner/G3, not marked waived by the TB. W-COV-001 remains approved metadata and all 24 registered CX-001 bins are hit.'
+    note: 'Approved cross-bin waivers: CX-004/rx_full0_discard and CX-004/rx_full1_push were approved by the G3/ACCEPT reviewer on 2026-12-10. Both are logically impossible under F-030 and pre-cycle FIFO qualification; they remain registered in coverage.yaml. Coverage accounting: 217/217 functional, 102/104 cross hits + 2 approved waivers. W-COV-001 remains approved metadata and all 24 registered CX-001 bins are hit.'
   - kind: command
     path: null
     command: python3 -m rtlctl validate SPI_MASTER

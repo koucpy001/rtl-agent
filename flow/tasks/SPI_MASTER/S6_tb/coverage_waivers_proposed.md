@@ -1,7 +1,11 @@
-# Proposed coverage waivers — SPI_MASTER S6 Phase 2b
+# Approved coverage waivers — SPI_MASTER S6 Phase 2b/3
 
-Status: **proposed only**. These bins are not marked waived by the TB engineer.
-Approval is required from the verif-planner and the G3/ACCEPT review.
+Status: **approved** by the G3/ACCEPT reviewer on **2026-12-10**.
+
+Approval record: both proposals below were approved as logically impossible
+under F-030 and the G2-approved pre-cycle FIFO policy. They are counted as
+approved waivers in the S6/S8 coverage disposition; the bins remain registered
+in `S4_vplan/coverage.yaml` and are not deleted.
 
 The authoritative inventory is `S4_vplan/coverage.yaml`; this file records two
 CX-004 cross bins that the directed/random suite cannot reach under the frozen
@@ -10,8 +14,8 @@ specification and G2-approved microarchitecture.
 ## Current closure state
 
 - Functional: `217/217` bins hit.
-- Cross: `102/104` bins hit; `unknown = 0`.
-- Open: the two bins below.
+- Cross: `102/104` bins hit plus `2` approved waivers (`104/104` accounting).
+- Open: none.
 - `W-COV-001` remains approved metadata for the unregistered
   `mode_change_during_burst_cpol_flip` special case. It does not cover either
   CX-004 bin below; all 24 registered CX-001 mode/div bins are hit.
@@ -38,10 +42,10 @@ forbids a same-cycle bypass from changing this qualification.
   `test_spi_cov_cx004_cx007_rx_full`; no sequence produces a discard at
   occupancy < 16.
 
-**Proposed owner:** `verif-planner`
-**Proposed review point:** G3 / ACCEPT
-**Proposed disposition:** waive this cross bin as logically impossible; do not
-delete it from `coverage.yaml`.
+**Owner:** `verif-planner`
+**Review point:** G3 / ACCEPT
+**Approved disposition:** waive this cross bin as logically impossible; the bin
+remains in `coverage.yaml`.
 
 ## CW-PROP-002 — `CX-004/rx_full1_push`
 
@@ -64,13 +68,13 @@ always discard, never push.
   `test_spi_cov_cx004_cx007_rx_full`; the same-cycle `RX_DATA` read case is
   covered by VS-010 / `test_spi_full.test_vs010_rx_read_at_completion_full`.
 
-**Proposed owner:** `verif-planner`
-**Proposed review point:** G3 / ACCEPT
-**Proposed disposition:** waive this cross bin as logically impossible; do not
-delete it from `coverage.yaml`.
+**Owner:** `verif-planner`
+**Review point:** G3 / ACCEPT
+**Approved disposition:** waive this cross bin as logically impossible; the bin
+remains in `coverage.yaml`.
 
-## Requested decision
+## Approval record
 
-Approve both proposed waivers, or direct the verif-planner to correct the
-CX-004 cross definition in a new G3-reviewed coverage revision. The TB will not
-mark either bin waived and will not edit `S4_vplan/coverage.yaml`.
+Both `CW-PROP-001` and `CW-PROP-002` were approved by the G3/ACCEPT reviewer on
+2026-12-10. No `coverage.yaml` change is required; the two bins remain
+registered and S8 records the disposition.

@@ -1,0 +1,20 @@
+[options]
+mode bmc
+depth 40
+
+[engines]
+smtbmc
+
+[script]
+script gen_engine.ys
+design -reset
+read_json engine_dut.json
+read -formal -sv formal_engine_env.sv fp_019.sv
+chparam -set DIV 1 fp_019
+prep -top fp_019
+
+[files]
+../../S5_rtl/rtl/core/spi_engine.sv
+gen_engine.ys
+formal_engine_env.sv
+fp_019.sv

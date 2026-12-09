@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-10T07:56:52" hostname="VM-0-9-ubuntu" package="FP-012_div1" id="0" name="default" tests="9" errors="0" failures="0" time="1" skipped="3">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+</testcase>
+<testcase classname="default" name="Property COVER in fp_012 at fp_012.sv:100.7-100.44" time="0" type="COVER" location="fp_012.sv:100.7-100.44" id="_witness_.check_fp_012_sv_100_cover_58">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property COVER in fp_012 at fp_012.sv:101.7-101.43" time="0" type="COVER" location="fp_012.sv:101.7-101.43" id="_witness_.check_fp_012_sv_101_cover_61">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property COVER in fp_012 at fp_012.sv:102.7-102.50" time="0" type="COVER" location="fp_012.sv:102.7-102.50" id="_witness_.check_fp_012_sv_102_cover_64">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_012 at fp_012.sv:91.9-91.36" time="0" type="ASSERT" location="fp_012.sv:91.9-91.36" id="_witness_.check_fp_012_sv_91_assert_46">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_012 at fp_012.sv:92.9-92.34" time="0" type="ASSERT" location="fp_012.sv:92.9-92.34" id="_witness_.check_fp_012_sv_92_assert_48">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_012 at fp_012.sv:93.9-93.44" time="0" type="ASSERT" location="fp_012.sv:93.9-93.44" id="_witness_.check_fp_012_sv_93_assert_50">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_012 at fp_012.sv:96.9-96.38" time="0" type="ASSERT" location="fp_012.sv:96.9-96.38" id="_witness_.check_fp_012_sv_96_assert_52">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_012 at fp_012.sv:97.9-97.36" time="0" type="ASSERT" location="fp_012.sv:97.9-97.36" id="_witness_.check_fp_012_sv_97_assert_54">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_012 at fp_012.sv:98.9-98.46" time="0" type="ASSERT" location="fp_012.sv:98.9-98.46" id="_witness_.check_fp_012_sv_98_assert_56">
+</testcase>
+<system-out>SBY  7:56:50 [FP-012_div1] Removing directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-012_div1'.
+SBY  7:56:50 [FP-012_div1] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/../../S5_rtl/rtl/core/spi_engine.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-012_div1/src/spi_engine.sv'.
+SBY  7:56:50 [FP-012_div1] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/gen_engine.ys' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-012_div1/src/gen_engine.ys'.
+SBY  7:56:50 [FP-012_div1] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/formal_engine_env.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-012_div1/src/formal_engine_env.sv'.
+SBY  7:56:50 [FP-012_div1] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/fp_012.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-012_div1/src/fp_012.sv'.
+SBY  7:56:50 [FP-012_div1] engine_0: smtbmc
+SBY  7:56:50 [FP-012_div1] base: starting process &quot;cd FP-012_div1/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY  7:56:50 [FP-012_div1] base: finished (returncode=0)
+SBY  7:56:50 [FP-012_div1] prep: starting process &quot;cd FP-012_div1/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY  7:56:51 [FP-012_div1] prep: finished (returncode=0)
+SBY  7:56:51 [FP-012_div1] smt2: starting process &quot;cd FP-012_div1/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY  7:56:51 [FP-012_div1] smt2: finished (returncode=0)
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: starting process &quot;cd FP-012_div1; yosys-smtbmc --presat --unroll --noprogress -t 40  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY  7:56:51 [FP-012_div1] engine_0.induction: starting process &quot;cd FP-012_div1; yosys-smtbmc --presat --unroll -i --noprogress -t 40  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2&quot;
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY  7:56:51 [FP-012_div1] engine_0.induction: ##   0:00:00  Solver: yices
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  7:56:51 [FP-012_div1] engine_0.induction: ##   0:00:00  Trying induction in step 40..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  7:56:51 [FP-012_div1] engine_0.induction: ##   0:00:00  Trying induction in step 39..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY  7:56:51 [FP-012_div1] engine_0.induction: ##   0:00:00  Trying induction in step 38..
+SBY  7:56:51 [FP-012_div1] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  7:56:51 [FP-012_div1] engine_0.induction: ##   0:00:00  Status: passed
+SBY  7:56:51 [FP-012_div1] engine_0.induction: finished (returncode=0)
+SBY  7:56:51 [FP-012_div1] engine_0.induction: Status returned by engine for induction: pass
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 14..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 14..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 15..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 15..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 16..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 16..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 17..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 17..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 18..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 18..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 19..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 19..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 20..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 20..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 21..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 21..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 22..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 22..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 23..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 23..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 24..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 24..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 25..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 25..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 26..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 26..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 27..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 27..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 28..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 28..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 29..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 29..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 30..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 30..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 31..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 31..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 32..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 32..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 33..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 33..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 34..
+SBY  7:56:51 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 34..
+SBY  7:56:52 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 35..
+SBY  7:56:52 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 35..
+SBY  7:56:52 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 36..
+SBY  7:56:52 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 36..
+SBY  7:56:52 [FP-012_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 37..
+SBY  7:56:52 [FP-012_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 37..
+SBY  7:56:52 [FP-012_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 38..
+SBY  7:56:52 [FP-012_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 38..
+SBY  7:56:52 [FP-012_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 39..
+SBY  7:56:52 [FP-012_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 39..
+SBY  7:56:52 [FP-012_div1] engine_0.basecase: ##   0:00:01  Status: passed
+SBY  7:56:52 [FP-012_div1] engine_0.basecase: finished (returncode=0)
+SBY  7:56:52 [FP-012_div1] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  7:56:52 [FP-012_div1] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY  7:56:52 [FP-012_div1] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY  7:56:52 [FP-012_div1] summary: engine_0 (smtbmc) returned pass for basecase
+SBY  7:56:52 [FP-012_div1] summary: engine_0 (smtbmc) returned pass for induction
+SBY  7:56:52 [FP-012_div1] summary: engine_0 did not produce any traces
+SBY  7:56:52 [FP-012_div1] summary: successful proof by k-induction.
+SBY  7:56:52 [FP-012_div1] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

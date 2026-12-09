@@ -1,0 +1,11 @@
+# running in FP-010/src/
+script gen_top.ys
+design -reset
+read_json top_dut.json
+read -formal -sv formal_top_env.sv fp_010.sv
+prep -top fp_010
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

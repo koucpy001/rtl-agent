@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-10T07:56:47" hostname="VM-0-9-ubuntu" package="FP-008" id="0" name="default" tests="5" errors="0" failures="0" time="0" skipped="3">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_008 at fp_008.sv:106.7-106.74" time="0" type="ASSERT" location="fp_008.sv:106.7-106.74" id="_witness_.check_fp_008_sv_106_assert_6">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_008 at fp_008.sv:108.9-108.58" time="0" type="ASSERT" location="fp_008.sv:108.9-108.58" id="_witness_.check_fp_008_sv_108_assert_14">
+</testcase>
+<testcase classname="default" name="Property COVER in fp_008 at fp_008.sv:110.7-110.51" time="0" type="COVER" location="fp_008.sv:110.7-110.51" id="_witness_.check_fp_008_sv_110_cover_17">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property COVER in fp_008 at fp_008.sv:111.7-111.35" time="0" type="COVER" location="fp_008.sv:111.7-111.35" id="_witness_.check_fp_008_sv_111_cover_21">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property COVER in fp_008 at fp_008.sv:112.7-112.35" time="0" type="COVER" location="fp_008.sv:112.7-112.35" id="_witness_.check_fp_008_sv_112_cover_23">
+<skipped />
+</testcase>
+<system-out>SBY  7:56:47 [FP-008] Removing directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-008'.
+SBY  7:56:47 [FP-008] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/../../S5_rtl/rtl/core/spi_apb_regs.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-008/src/spi_apb_regs.sv'.
+SBY  7:56:47 [FP-008] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/gen_apb.ys' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-008/src/gen_apb.ys'.
+SBY  7:56:47 [FP-008] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/formal_apb_env.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-008/src/formal_apb_env.sv'.
+SBY  7:56:47 [FP-008] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/fp_008.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-008/src/fp_008.sv'.
+SBY  7:56:47 [FP-008] engine_0: smtbmc
+SBY  7:56:47 [FP-008] base: starting process &quot;cd FP-008/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY  7:56:47 [FP-008] base: finished (returncode=0)
+SBY  7:56:47 [FP-008] prep: starting process &quot;cd FP-008/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY  7:56:47 [FP-008] prep: finished (returncode=0)
+SBY  7:56:47 [FP-008] smt2: starting process &quot;cd FP-008/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY  7:56:47 [FP-008] smt2: finished (returncode=0)
+SBY  7:56:47 [FP-008] engine_0.basecase: starting process &quot;cd FP-008; yosys-smtbmc --presat --unroll --noprogress -t 10  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY  7:56:47 [FP-008] engine_0.induction: starting process &quot;cd FP-008; yosys-smtbmc --presat --unroll -i --noprogress -t 10  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2&quot;
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY  7:56:47 [FP-008] engine_0.induction: ##   0:00:00  Solver: yices
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  7:56:47 [FP-008] engine_0.induction: ##   0:00:00  Trying induction in step 10..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  7:56:47 [FP-008] engine_0.induction: ##   0:00:00  Trying induction in step 9..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  7:56:47 [FP-008] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  7:56:47 [FP-008] engine_0.induction: ##   0:00:00  Status: passed
+SBY  7:56:47 [FP-008] engine_0.induction: finished (returncode=0)
+SBY  7:56:47 [FP-008] engine_0.induction: Status returned by engine for induction: pass
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY  7:56:47 [FP-008] engine_0.basecase: ##   0:00:00  Status: passed
+SBY  7:56:47 [FP-008] engine_0.basecase: finished (returncode=0)
+SBY  7:56:47 [FP-008] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  7:56:47 [FP-008] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  7:56:47 [FP-008] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  7:56:47 [FP-008] summary: engine_0 (smtbmc) returned pass for basecase
+SBY  7:56:47 [FP-008] summary: engine_0 (smtbmc) returned pass for induction
+SBY  7:56:47 [FP-008] summary: engine_0 did not produce any traces
+SBY  7:56:47 [FP-008] summary: successful proof by k-induction.
+SBY  7:56:47 [FP-008] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

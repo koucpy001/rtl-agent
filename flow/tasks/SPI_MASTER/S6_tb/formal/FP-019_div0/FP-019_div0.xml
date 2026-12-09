@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-10T07:56:55" hostname="VM-0-9-ubuntu" package="FP-019_div0" id="0" name="default" tests="6" errors="0" failures="0" time="0" skipped="3">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_019 at fp_019.sv:83.21-83.46" time="0" type="ASSERT" location="fp_019.sv:83.21-83.46" id="_witness_.check_fp_019_sv_83_assert_6">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_019 at fp_019.sv:84.20-84.52" time="0" type="ASSERT" location="fp_019.sv:84.20-84.52" id="_witness_.check_fp_019_sv_84_assert_8">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_019 at fp_019.sv:85.26-85.58" time="0" type="ASSERT" location="fp_019.sv:85.26-85.58" id="_witness_.check_fp_019_sv_85_assert_10">
+</testcase>
+<testcase classname="default" name="Property COVER in fp_019 at fp_019.sv:86.7-86.55" time="0" type="COVER" location="fp_019.sv:86.7-86.55" id="_witness_.check_fp_019_sv_86_cover_12">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property COVER in fp_019 at fp_019.sv:87.7-87.69" time="0" type="COVER" location="fp_019.sv:87.7-87.69" id="_witness_.check_fp_019_sv_87_cover_16">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property COVER in fp_019 at fp_019.sv:88.7-88.76" time="0" type="COVER" location="fp_019.sv:88.7-88.76" id="_witness_.check_fp_019_sv_88_cover_21">
+<skipped />
+</testcase>
+<system-out>SBY  7:56:55 [FP-019_div0] Removing directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-019_div0'.
+SBY  7:56:55 [FP-019_div0] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/../../S5_rtl/rtl/core/spi_engine.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-019_div0/src/spi_engine.sv'.
+SBY  7:56:55 [FP-019_div0] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/gen_engine.ys' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-019_div0/src/gen_engine.ys'.
+SBY  7:56:55 [FP-019_div0] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/formal_engine_env.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-019_div0/src/formal_engine_env.sv'.
+SBY  7:56:55 [FP-019_div0] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/fp_019.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-019_div0/src/fp_019.sv'.
+SBY  7:56:55 [FP-019_div0] engine_0: smtbmc
+SBY  7:56:55 [FP-019_div0] base: starting process &quot;cd FP-019_div0/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY  7:56:55 [FP-019_div0] base: finished (returncode=0)
+SBY  7:56:55 [FP-019_div0] prep: starting process &quot;cd FP-019_div0/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY  7:56:55 [FP-019_div0] prep: finished (returncode=0)
+SBY  7:56:55 [FP-019_div0] smt2: starting process &quot;cd FP-019_div0/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY  7:56:55 [FP-019_div0] smt2: finished (returncode=0)
+SBY  7:56:55 [FP-019_div0] engine_0: starting process &quot;cd FP-019_div0; yosys-smtbmc --presat --unroll --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Solver: yices
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 12..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 13..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 13..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 14..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 14..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 15..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 15..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 16..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 16..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 17..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 17..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 18..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 18..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 19..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 19..
+SBY  7:56:55 [FP-019_div0] engine_0: ##   0:00:00  Status: passed
+SBY  7:56:55 [FP-019_div0] engine_0: finished (returncode=0)
+SBY  7:56:55 [FP-019_div0] engine_0: Status returned by engine: pass
+SBY  7:56:55 [FP-019_div0] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  7:56:55 [FP-019_div0] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  7:56:55 [FP-019_div0] summary: engine_0 (smtbmc) returned pass
+SBY  7:56:55 [FP-019_div0] summary: engine_0 did not produce any traces
+SBY  7:56:55 [FP-019_div0] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

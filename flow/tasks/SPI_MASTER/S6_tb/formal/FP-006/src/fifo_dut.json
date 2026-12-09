@@ -1,0 +1,4419 @@
+{
+  "creator": "Yosys 0.71+218 (git sha1 6291ebf7e, Release, Clang /usr/bin/clang++ 21.1.8)",
+  "modules": {
+    "spi_fifo": {
+      "attributes": {
+        "hdlname": "spi_fifo",
+        "dynports": "00000000000000000000000000000001",
+        "top": "00000000000000000000000000000001",
+        "src": "spi_fifo.sv:8.1-70.10"
+      },
+      "parameter_default_values": {
+        "DEPTH": "00000000000000000000000000010000",
+        "DW": "00000000000000000000000000001000",
+        "LEVEL_W": "00000000000000000000000000000101",
+        "PTR_W": "00000000000000000000000000000100"
+      },
+      "ports": {
+        "PCLK": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "rst_sync_n": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "push": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "push_data": {
+          "direction": "input",
+          "bits": [ 5, 6, 7, 8, 9, 10, 11, 12 ]
+        },
+        "pop": {
+          "direction": "input",
+          "bits": [ 13 ]
+        },
+        "rdata": {
+          "direction": "output",
+          "bits": [ 14, 15, 16, 17, 18, 19, 20, 21 ]
+        },
+        "full": {
+          "direction": "output",
+          "bits": [ 22 ]
+        },
+        "empty": {
+          "direction": "output",
+          "bits": [ 23 ]
+        },
+        "level": {
+          "direction": "output",
+          "bits": [ 24, 25, 26, 27, 28 ]
+        },
+        "level_next": {
+          "direction": "output",
+          "bits": [ 29, 30, 31, 32, 33 ]
+        },
+        "push_ok": {
+          "direction": "output",
+          "bits": [ 34 ]
+        },
+        "pop_ok": {
+          "direction": "output",
+          "bits": [ 35 ]
+        },
+        "wr_ptr_o": {
+          "direction": "output",
+          "bits": [ 36, 37, 38, 39 ]
+        },
+        "rd_ptr_o": {
+          "direction": "output",
+          "bits": [ 40, 41, 42, 43 ]
+        }
+      },
+      "cells": {
+        "$auto$proc_dff.cc:221:proc_dff$257": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 44 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$262": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 45 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$267": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 46 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$272": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 47 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$277": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 48 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$282": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 49 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$287": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 50 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$292": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 51 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$297": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 52 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$302": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 53 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$307": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 54 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$312": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 55 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$317": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 56 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$322": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 57 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$327": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 58 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$332": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 59 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$337": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 60 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$342": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 61 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$347": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 62 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$352": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 63 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$357": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 64 ]
+          }
+        },
+        "$auto$proc_dff.cc:221:proc_dff$362": {
+          "hide_name": 1,
+          "type": "$not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 65 ]
+          }
+        },
+        "$procdff$261": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000000000000000000000010000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000100000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97 ],
+            "Q": [ 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97 ]
+          }
+        },
+        "$procdff$266": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "0000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 98, 99, 100, 101 ],
+            "Q": [ 36, 37, 38, 39 ]
+          }
+        },
+        "$procdff$271": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "0000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 102, 103, 104, 105 ],
+            "Q": [ 40, 41, 42, 43 ]
+          }
+        },
+        "$procdff$276": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000101"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 29, 30, 31, 32, 33 ],
+            "Q": [ 24, 25, 26, 27, 28 ]
+          }
+        },
+        "$procdff$281": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 106, 107, 108, 109, 110, 111, 112, 113 ],
+            "Q": [ 114, 115, 116, 117, 118, 119, 120, 121 ]
+          }
+        },
+        "$procdff$286": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 122, 123, 124, 125, 126, 127, 128, 129 ],
+            "Q": [ 130, 131, 132, 133, 134, 135, 136, 137 ]
+          }
+        },
+        "$procdff$291": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 138, 139, 140, 141, 142, 143, 144, 145 ],
+            "Q": [ 146, 147, 148, 149, 150, 151, 152, 153 ]
+          }
+        },
+        "$procdff$296": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 154, 155, 156, 157, 158, 159, 160, 161 ],
+            "Q": [ 162, 163, 164, 165, 166, 167, 168, 169 ]
+          }
+        },
+        "$procdff$301": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 170, 171, 172, 173, 174, 175, 176, 177 ],
+            "Q": [ 178, 179, 180, 181, 182, 183, 184, 185 ]
+          }
+        },
+        "$procdff$306": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 186, 187, 188, 189, 190, 191, 192, 193 ],
+            "Q": [ 194, 195, 196, 197, 198, 199, 200, 201 ]
+          }
+        },
+        "$procdff$311": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 202, 203, 204, 205, 206, 207, 208, 209 ],
+            "Q": [ 210, 211, 212, 213, 214, 215, 216, 217 ]
+          }
+        },
+        "$procdff$316": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 218, 219, 220, 221, 222, 223, 224, 225 ],
+            "Q": [ 226, 227, 228, 229, 230, 231, 232, 233 ]
+          }
+        },
+        "$procdff$321": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 234, 235, 236, 237, 238, 239, 240, 241 ],
+            "Q": [ 242, 243, 244, 245, 246, 247, 248, 249 ]
+          }
+        },
+        "$procdff$326": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 250, 251, 252, 253, 254, 255, 256, 257 ],
+            "Q": [ 258, 259, 260, 261, 262, 263, 264, 265 ]
+          }
+        },
+        "$procdff$331": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 266, 267, 268, 269, 270, 271, 272, 273 ],
+            "Q": [ 274, 275, 276, 277, 278, 279, 280, 281 ]
+          }
+        },
+        "$procdff$336": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 282, 283, 284, 285, 286, 287, 288, 289 ],
+            "Q": [ 290, 291, 292, 293, 294, 295, 296, 297 ]
+          }
+        },
+        "$procdff$341": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 298, 299, 300, 301, 302, 303, 304, 305 ],
+            "Q": [ 306, 307, 308, 309, 310, 311, 312, 313 ]
+          }
+        },
+        "$procdff$346": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 314, 315, 316, 317, 318, 319, 320, 321 ],
+            "Q": [ 322, 323, 324, 325, 326, 327, 328, 329 ]
+          }
+        },
+        "$procdff$351": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 330, 331, 332, 333, 334, 335, 336, 337 ],
+            "Q": [ 338, 339, 340, 341, 342, 343, 344, 345 ]
+          }
+        },
+        "$procdff$356": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "00000000",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ 346, 347, 348, 349, 350, 351, 352, 353 ],
+            "Q": [ 354, 355, 356, 357, 358, 359, 360, 361 ]
+          }
+        },
+        "$procdff$361": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "xxxx",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ "x", "x", "x", "x" ],
+            "Q": [ 362, 363, 364, 365 ]
+          }
+        },
+        "$procdff$366": {
+          "hide_name": 1,
+          "type": "$adff",
+          "parameters": {
+            "ARST_POLARITY": "00000000000000000000000000000000",
+            "ARST_VALUE": "xxxxxxxx",
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:50.3-68.6"
+          },
+          "port_directions": {
+            "ARST": "input",
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "ARST": [ 3 ],
+            "CLK": [ 2 ],
+            "D": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "Q": [ 366, 367, 368, 369, 370, 371, 372, 373 ]
+          }
+        },
+        "$procmux$104": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 258, 259, 260, 261, 262, 263, 264, 265 ],
+            "B": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "S": [ 374 ],
+            "Y": [ 375, 376, 377, 378, 379, 380, 381, 382 ]
+          }
+        },
+        "$procmux$105_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36, 37, 38, 39 ],
+            "B": [ "1", "0", "0", "1" ],
+            "Y": [ 374 ]
+          }
+        },
+        "$procmux$106": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 258, 259, 260, 261, 262, 263, 264, 265 ],
+            "B": [ 375, 376, 377, 378, 379, 380, 381, 382 ],
+            "S": [ 34 ],
+            "Y": [ 250, 251, 252, 253, 254, 255, 256, 257 ]
+          }
+        },
+        "$procmux$116": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 242, 243, 244, 245, 246, 247, 248, 249 ],
+            "B": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "S": [ 383 ],
+            "Y": [ 384, 385, 386, 387, 388, 389, 390, 391 ]
+          }
+        },
+        "$procmux$117_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36, 37, 38, 39 ],
+            "B": [ "0", "0", "0", "1" ],
+            "Y": [ 383 ]
+          }
+        },
+        "$procmux$118": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 242, 243, 244, 245, 246, 247, 248, 249 ],
+            "B": [ 384, 385, 386, 387, 388, 389, 390, 391 ],
+            "S": [ 34 ],
+            "Y": [ 234, 235, 236, 237, 238, 239, 240, 241 ]
+          }
+        },
+        "$procmux$129": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 226, 227, 228, 229, 230, 231, 232, 233 ],
+            "B": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "S": [ 392 ],
+            "Y": [ 393, 394, 395, 396, 397, 398, 399, 400 ]
+          }
+        },
+        "$procmux$130_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36, 37, 38, 39 ],
+            "B": [ "1", "1", "1", "0" ],
+            "Y": [ 392 ]
+          }
+        },
+        "$procmux$131": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 226, 227, 228, 229, 230, 231, 232, 233 ],
+            "B": [ 393, 394, 395, 396, 397, 398, 399, 400 ],
+            "S": [ 34 ],
+            "Y": [ 218, 219, 220, 221, 222, 223, 224, 225 ]
+          }
+        },
+        "$procmux$143": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 210, 211, 212, 213, 214, 215, 216, 217 ],
+            "B": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "S": [ 401 ],
+            "Y": [ 402, 403, 404, 405, 406, 407, 408, 409 ]
+          }
+        },
+        "$procmux$144_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36, 37, 38, 39 ],
+            "B": [ "0", "1", "1", "0" ],
+            "Y": [ 401 ]
+          }
+        },
+        "$procmux$145": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 210, 211, 212, 213, 214, 215, 216, 217 ],
+            "B": [ 402, 403, 404, 405, 406, 407, 408, 409 ],
+            "S": [ 34 ],
+            "Y": [ 202, 203, 204, 205, 206, 207, 208, 209 ]
+          }
+        },
+        "$procmux$158": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 194, 195, 196, 197, 198, 199, 200, 201 ],
+            "B": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "S": [ 410 ],
+            "Y": [ 411, 412, 413, 414, 415, 416, 417, 418 ]
+          }
+        },
+        "$procmux$159_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36, 37, 38, 39 ],
+            "B": [ "1", "0", "1", "0" ],
+            "Y": [ 410 ]
+          }
+        },
+        "$procmux$160": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 194, 195, 196, 197, 198, 199, 200, 201 ],
+            "B": [ 411, 412, 413, 414, 415, 416, 417, 418 ],
+            "S": [ 34 ],
+            "Y": [ 186, 187, 188, 189, 190, 191, 192, 193 ]
+          }
+        },
+        "$procmux$174": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 178, 179, 180, 181, 182, 183, 184, 185 ],
+            "B": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "S": [ 419 ],
+            "Y": [ 420, 421, 422, 423, 424, 425, 426, 427 ]
+          }
+        },
+        "$procmux$175_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36, 37, 38, 39 ],
+            "B": [ "0", "0", "1", "0" ],
+            "Y": [ 419 ]
+          }
+        },
+        "$procmux$176": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 178, 179, 180, 181, 182, 183, 184, 185 ],
+            "B": [ 420, 421, 422, 423, 424, 425, 426, 427 ],
+            "S": [ 34 ],
+            "Y": [ 170, 171, 172, 173, 174, 175, 176, 177 ]
+          }
+        },
+        "$procmux$191": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 162, 163, 164, 165, 166, 167, 168, 169 ],
+            "B": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "S": [ 428 ],
+            "Y": [ 429, 430, 431, 432, 433, 434, 435, 436 ]
+          }
+        },
+        "$procmux$192_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36, 37, 38, 39 ],
+            "B": [ "1", "1", "0", "0" ],
+            "Y": [ 428 ]
+          }
+        },
+        "$procmux$193": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 162, 163, 164, 165, 166, 167, 168, 169 ],
+            "B": [ 429, 430, 431, 432, 433, 434, 435, 436 ],
+            "S": [ 34 ],
+            "Y": [ 154, 155, 156, 157, 158, 159, 160, 161 ]
+          }
+        },
+        "$procmux$209": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 146, 147, 148, 149, 150, 151, 152, 153 ],
+            "B": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "S": [ 437 ],
+            "Y": [ 438, 439, 440, 441, 442, 443, 444, 445 ]
+          }
+        },
+        "$procmux$210_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36, 37, 38, 39 ],
+            "B": [ "0", "1", "0", "0" ],
+            "Y": [ 437 ]
+          }
+        },
+        "$procmux$211": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 146, 147, 148, 149, 150, 151, 152, 153 ],
+            "B": [ 438, 439, 440, 441, 442, 443, 444, 445 ],
+            "S": [ 34 ],
+            "Y": [ 138, 139, 140, 141, 142, 143, 144, 145 ]
+          }
+        },
+        "$procmux$228": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 130, 131, 132, 133, 134, 135, 136, 137 ],
+            "B": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "S": [ 446 ],
+            "Y": [ 447, 448, 449, 450, 451, 452, 453, 454 ]
+          }
+        },
+        "$procmux$229_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36, 37, 38, 39 ],
+            "B": [ "1", "0", "0", "0" ],
+            "Y": [ 446 ]
+          }
+        },
+        "$procmux$230": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 130, 131, 132, 133, 134, 135, 136, 137 ],
+            "B": [ 447, 448, 449, 450, 451, 452, 453, 454 ],
+            "S": [ 34 ],
+            "Y": [ 122, 123, 124, 125, 126, 127, 128, 129 ]
+          }
+        },
+        "$procmux$248": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 114, 115, 116, 117, 118, 119, 120, 121 ],
+            "B": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "S": [ 455 ],
+            "Y": [ 456, 457, 458, 459, 460, 461, 462, 463 ]
+          }
+        },
+        "$procmux$249_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36, 37, 38, 39 ],
+            "Y": [ 455 ]
+          }
+        },
+        "$procmux$250": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 114, 115, 116, 117, 118, 119, 120, 121 ],
+            "B": [ 456, 457, 458, 459, 460, 461, 462, 463 ],
+            "S": [ 34 ],
+            "Y": [ 106, 107, 108, 109, 110, 111, 112, 113 ]
+          }
+        },
+        "$procmux$252": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "spi_fifo.sv:63.11-63.17|spi_fifo.sv:63.7-65.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40, 41, 42, 43 ],
+            "B": [ 464, 465, 466, 467 ],
+            "S": [ 35 ],
+            "Y": [ 102, 103, 104, 105 ]
+          }
+        },
+        "$procmux$255": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36, 37, 38, 39 ],
+            "B": [ 468, 469, 470, 471 ],
+            "S": [ 34 ],
+            "Y": [ 98, 99, 100, 101 ]
+          }
+        },
+        "$procmux$29": {
+          "hide_name": 1,
+          "type": "$pmux",
+          "parameters": {
+            "S_WIDTH": "00000000000000000000000000010000",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:48.23-48.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "x", "x", "x", "x", "x", "x", "x", "x" ],
+            "B": [ 354, 355, 356, 357, 358, 359, 360, 361, 338, 339, 340, 341, 342, 343, 344, 345, 322, 323, 324, 325, 326, 327, 328, 329, 306, 307, 308, 309, 310, 311, 312, 313, 290, 291, 292, 293, 294, 295, 296, 297, 274, 275, 276, 277, 278, 279, 280, 281, 258, 259, 260, 261, 262, 263, 264, 265, 242, 243, 244, 245, 246, 247, 248, 249, 226, 227, 228, 229, 230, 231, 232, 233, 210, 211, 212, 213, 214, 215, 216, 217, 194, 195, 196, 197, 198, 199, 200, 201, 178, 179, 180, 181, 182, 183, 184, 185, 162, 163, 164, 165, 166, 167, 168, 169, 146, 147, 148, 149, 150, 151, 152, 153, 130, 131, 132, 133, 134, 135, 136, 137, 114, 115, 116, 117, 118, 119, 120, 121 ],
+            "S": [ 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487 ],
+            "Y": [ 14, 15, 16, 17, 18, 19, 20, 21 ]
+          }
+        },
+        "$procmux$30_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:48.23-48.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40, 41, 42, 43 ],
+            "B": [ "1", "1", "1", "1" ],
+            "Y": [ 472 ]
+          }
+        },
+        "$procmux$31_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:48.23-48.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40, 41, 42, 43 ],
+            "B": [ "0", "1", "1", "1" ],
+            "Y": [ 473 ]
+          }
+        },
+        "$procmux$32_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:48.23-48.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40, 41, 42, 43 ],
+            "B": [ "1", "0", "1", "1" ],
+            "Y": [ 474 ]
+          }
+        },
+        "$procmux$33_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:48.23-48.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40, 41, 42, 43 ],
+            "B": [ "0", "0", "1", "1" ],
+            "Y": [ 475 ]
+          }
+        },
+        "$procmux$34_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:48.23-48.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40, 41, 42, 43 ],
+            "B": [ "1", "1", "0", "1" ],
+            "Y": [ 476 ]
+          }
+        },
+        "$procmux$35_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:48.23-48.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40, 41, 42, 43 ],
+            "B": [ "0", "1", "0", "1" ],
+            "Y": [ 477 ]
+          }
+        },
+        "$procmux$36_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:48.23-48.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40, 41, 42, 43 ],
+            "B": [ "1", "0", "0", "1" ],
+            "Y": [ 478 ]
+          }
+        },
+        "$procmux$37_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:48.23-48.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40, 41, 42, 43 ],
+            "B": [ "0", "0", "0", "1" ],
+            "Y": [ 479 ]
+          }
+        },
+        "$procmux$38_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:48.23-48.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40, 41, 42, 43 ],
+            "B": [ "1", "1", "1", "0" ],
+            "Y": [ 480 ]
+          }
+        },
+        "$procmux$39_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:48.23-48.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40, 41, 42, 43 ],
+            "B": [ "0", "1", "1", "0" ],
+            "Y": [ 481 ]
+          }
+        },
+        "$procmux$40_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:48.23-48.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40, 41, 42, 43 ],
+            "B": [ "1", "0", "1", "0" ],
+            "Y": [ 482 ]
+          }
+        },
+        "$procmux$41_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:48.23-48.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40, 41, 42, 43 ],
+            "B": [ "0", "0", "1", "0" ],
+            "Y": [ 483 ]
+          }
+        },
+        "$procmux$42_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:48.23-48.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40, 41, 42, 43 ],
+            "B": [ "1", "1", "0", "0" ],
+            "Y": [ 484 ]
+          }
+        },
+        "$procmux$43_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:48.23-48.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40, 41, 42, 43 ],
+            "B": [ "0", "1", "0", "0" ],
+            "Y": [ 485 ]
+          }
+        },
+        "$procmux$44_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:48.23-48.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40, 41, 42, 43 ],
+            "B": [ "1", "0", "0", "0" ],
+            "Y": [ 486 ]
+          }
+        },
+        "$procmux$45_CMP0": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:48.23-48.26"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40, 41, 42, 43 ],
+            "Y": [ 487 ]
+          }
+        },
+        "$procmux$47": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 362, 363, 364, 365 ],
+            "B": [ 36, 37, 38, 39 ],
+            "S": [ 34 ],
+            "Y": [ 488, 489, 490, 491 ]
+          }
+        },
+        "$procmux$50": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 366, 367, 368, 369, 370, 371, 372, 373 ],
+            "B": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "S": [ 34 ],
+            "Y": [ 492, 493, 494, 495, 496, 497, 498, 499 ]
+          }
+        },
+        "$procmux$53": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 354, 355, 356, 357, 358, 359, 360, 361 ],
+            "B": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "S": [ 500 ],
+            "Y": [ 501, 502, 503, 504, 505, 506, 507, 508 ]
+          }
+        },
+        "$procmux$54_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36, 37, 38, 39 ],
+            "B": [ "1", "1", "1", "1" ],
+            "Y": [ 500 ]
+          }
+        },
+        "$procmux$55": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 354, 355, 356, 357, 358, 359, 360, 361 ],
+            "B": [ 501, 502, 503, 504, 505, 506, 507, 508 ],
+            "S": [ 34 ],
+            "Y": [ 346, 347, 348, 349, 350, 351, 352, 353 ]
+          }
+        },
+        "$procmux$59": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 338, 339, 340, 341, 342, 343, 344, 345 ],
+            "B": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "S": [ 509 ],
+            "Y": [ 510, 511, 512, 513, 514, 515, 516, 517 ]
+          }
+        },
+        "$procmux$60_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36, 37, 38, 39 ],
+            "B": [ "0", "1", "1", "1" ],
+            "Y": [ 509 ]
+          }
+        },
+        "$procmux$61": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 338, 339, 340, 341, 342, 343, 344, 345 ],
+            "B": [ 510, 511, 512, 513, 514, 515, 516, 517 ],
+            "S": [ 34 ],
+            "Y": [ 330, 331, 332, 333, 334, 335, 336, 337 ]
+          }
+        },
+        "$procmux$66": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 322, 323, 324, 325, 326, 327, 328, 329 ],
+            "B": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "S": [ 518 ],
+            "Y": [ 519, 520, 521, 522, 523, 524, 525, 526 ]
+          }
+        },
+        "$procmux$67_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36, 37, 38, 39 ],
+            "B": [ "1", "0", "1", "1" ],
+            "Y": [ 518 ]
+          }
+        },
+        "$procmux$68": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 322, 323, 324, 325, 326, 327, 328, 329 ],
+            "B": [ 519, 520, 521, 522, 523, 524, 525, 526 ],
+            "S": [ 34 ],
+            "Y": [ 314, 315, 316, 317, 318, 319, 320, 321 ]
+          }
+        },
+        "$procmux$74": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 306, 307, 308, 309, 310, 311, 312, 313 ],
+            "B": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "S": [ 527 ],
+            "Y": [ 528, 529, 530, 531, 532, 533, 534, 535 ]
+          }
+        },
+        "$procmux$75_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36, 37, 38, 39 ],
+            "B": [ "0", "0", "1", "1" ],
+            "Y": [ 527 ]
+          }
+        },
+        "$procmux$76": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 306, 307, 308, 309, 310, 311, 312, 313 ],
+            "B": [ 528, 529, 530, 531, 532, 533, 534, 535 ],
+            "S": [ 34 ],
+            "Y": [ 298, 299, 300, 301, 302, 303, 304, 305 ]
+          }
+        },
+        "$procmux$83": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 290, 291, 292, 293, 294, 295, 296, 297 ],
+            "B": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "S": [ 536 ],
+            "Y": [ 537, 538, 539, 540, 541, 542, 543, 544 ]
+          }
+        },
+        "$procmux$84_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36, 37, 38, 39 ],
+            "B": [ "1", "1", "0", "1" ],
+            "Y": [ 536 ]
+          }
+        },
+        "$procmux$85": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 290, 291, 292, 293, 294, 295, 296, 297 ],
+            "B": [ 537, 538, 539, 540, 541, 542, 543, 544 ],
+            "S": [ 34 ],
+            "Y": [ 282, 283, 284, 285, 286, 287, 288, 289 ]
+          }
+        },
+        "$procmux$93": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 274, 275, 276, 277, 278, 279, 280, 281 ],
+            "B": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+            "S": [ 545 ],
+            "Y": [ 546, 547, 548, 549, 550, 551, 552, 553 ]
+          }
+        },
+        "$procmux$94_CMP0": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36, 37, 38, 39 ],
+            "B": [ "0", "1", "0", "1" ],
+            "Y": [ 545 ]
+          }
+        },
+        "$procmux$95": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "full_case": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:59.11-59.18|spi_fifo.sv:59.7-62.10"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 274, 275, 276, 277, 278, 279, 280, 281 ],
+            "B": [ 546, 547, 548, 549, 550, 551, 552, 553 ],
+            "S": [ 34 ],
+            "Y": [ 266, 267, 268, 269, 270, 271, 272, 273 ]
+          }
+        },
+        "$spi_fifo.sv:41$logic_and$4": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_fifo.sv:41.23-41.41"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "B": [ 4 ],
+            "Y": [ 554 ]
+          }
+        },
+        "$spi_fifo.sv:41$logic_and$6": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_fifo.sv:41.23-41.68"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 554 ],
+            "B": [ 555 ],
+            "Y": [ 34 ]
+          }
+        },
+        "$spi_fifo.sv:41$ne$5": {
+          "hide_name": 1,
+          "type": "$ne",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000101",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000101",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_fifo.sv:41.46-41.67"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 24, 25, 26, 27, 28 ],
+            "B": [ "0", "0", "0", "0", "1" ],
+            "Y": [ 555 ]
+          }
+        },
+        "$spi_fifo.sv:42$logic_and$7": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_fifo.sv:42.23-42.40"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "B": [ 13 ],
+            "Y": [ 556 ]
+          }
+        },
+        "$spi_fifo.sv:42$logic_and$9": {
+          "hide_name": 1,
+          "type": "$logic_and",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_fifo.sv:42.23-42.68"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 556 ],
+            "B": [ 557 ],
+            "Y": [ 35 ]
+          }
+        },
+        "$spi_fifo.sv:42$ne$8": {
+          "hide_name": 1,
+          "type": "$reduce_bool",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000101",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_fifo.sv:42.46-42.67"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 24, 25, 26, 27, 28 ],
+            "Y": [ 557 ]
+          }
+        },
+        "$spi_fifo.sv:43$add$11": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000101",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000101",
+            "Y_WIDTH": "00000000000000000000000000000101"
+          },
+          "attributes": {
+            "src": "spi_fifo.sv:43.23-43.56"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 24, 25, 26, 27, 28 ],
+            "B": [ 558, 559, 560, 561, 562 ],
+            "Y": [ 563, 564, 565, 566, 567 ]
+          }
+        },
+        "$spi_fifo.sv:43$sub$13": {
+          "hide_name": 1,
+          "type": "$sub",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000101",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000101",
+            "Y_WIDTH": "00000000000000000000000000000101"
+          },
+          "attributes": {
+            "src": "spi_fifo.sv:43.23-44.56"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 563, 564, 565, 566, 567 ],
+            "B": [ 568, 569, 570, 571, 572 ],
+            "Y": [ 29, 30, 31, 32, 33 ]
+          }
+        },
+        "$spi_fifo.sv:43$ternary$10": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000101"
+          },
+          "attributes": {
+            "src": "spi_fifo.sv:43.34-43.55"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0" ],
+            "B": [ "1", "0", "0", "0", "0" ],
+            "S": [ 34 ],
+            "Y": [ 558, 559, 560, 561, 562 ]
+          }
+        },
+        "$spi_fifo.sv:44$ternary$12": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000101"
+          },
+          "attributes": {
+            "src": "spi_fifo.sv:44.34-44.55"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ "0", "0", "0", "0", "0" ],
+            "B": [ "1", "0", "0", "0", "0" ],
+            "S": [ 35 ],
+            "Y": [ 568, 569, 570, 571, 572 ]
+          }
+        },
+        "$spi_fifo.sv:45$eq$14": {
+          "hide_name": 1,
+          "type": "$eq",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000101",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000101",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_fifo.sv:45.24-45.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 24, 25, 26, 27, 28 ],
+            "B": [ "0", "0", "0", "0", "1" ],
+            "Y": [ 22 ]
+          }
+        },
+        "$spi_fifo.sv:46$eq$15": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000101",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_fifo.sv:46.24-46.45"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 24, 25, 26, 27, 28 ],
+            "Y": [ 23 ]
+          }
+        },
+        "$spi_fifo.sv:51$logic_not$19": {
+          "hide_name": 1,
+          "type": "$logic_not",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000001",
+            "Y_WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "spi_fifo.sv:51.9-51.20"
+          },
+          "port_directions": {
+            "A": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 3 ],
+            "Y": [ 573 ]
+          }
+        },
+        "$spi_fifo.sv:61$add$24": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "spi_fifo.sv:61.24-61.37"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 36, 37, 38, 39 ],
+            "B": [ "1", "0", "0", "0" ],
+            "Y": [ 468, 469, 470, 471 ]
+          }
+        },
+        "$spi_fifo.sv:64$add$25": {
+          "hide_name": 1,
+          "type": "$add",
+          "parameters": {
+            "A_SIGNED": "00000000000000000000000000000000",
+            "A_WIDTH": "00000000000000000000000000000100",
+            "B_SIGNED": "00000000000000000000000000000000",
+            "B_WIDTH": "00000000000000000000000000000100",
+            "Y_WIDTH": "00000000000000000000000000000100"
+          },
+          "attributes": {
+            "src": "spi_fifo.sv:64.19-64.32"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 40, 41, 42, 43 ],
+            "B": [ "1", "0", "0", "0" ],
+            "Y": [ 464, 465, 466, 467 ]
+          }
+        }
+      },
+      "netnames": {
+        "$0$mem2reg_rd$\\mem$spi_fifo.sv:48$2_DATA[7:0]$27": {
+          "hide_name": 1,
+          "bits": [ 14, 15, 16, 17, 18, 19, 20, 21 ],
+          "attributes": {
+            "src": "spi_fifo.sv:48.23-48.26"
+          }
+        },
+        "$0$mem2reg_wr$\\mem$spi_fifo.sv:60$3_ADDR[3:0]$17": {
+          "hide_name": 1,
+          "bits": [ 488, 489, 490, 491 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0$mem2reg_wr$\\mem$spi_fifo.sv:60$3_DATA[7:0]$18": {
+          "hide_name": 1,
+          "bits": [ 492, 493, 494, 495, 496, 497, 498, 499 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\i[31:0]": {
+          "hide_name": 1,
+          "bits": [ 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\level_q[4:0]": {
+          "hide_name": 1,
+          "bits": [ 29, 30, 31, 32, 33 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\mem[0][7:0]": {
+          "hide_name": 1,
+          "bits": [ 106, 107, 108, 109, 110, 111, 112, 113 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\mem[10][7:0]": {
+          "hide_name": 1,
+          "bits": [ 266, 267, 268, 269, 270, 271, 272, 273 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\mem[11][7:0]": {
+          "hide_name": 1,
+          "bits": [ 282, 283, 284, 285, 286, 287, 288, 289 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\mem[12][7:0]": {
+          "hide_name": 1,
+          "bits": [ 298, 299, 300, 301, 302, 303, 304, 305 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\mem[13][7:0]": {
+          "hide_name": 1,
+          "bits": [ 314, 315, 316, 317, 318, 319, 320, 321 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\mem[14][7:0]": {
+          "hide_name": 1,
+          "bits": [ 330, 331, 332, 333, 334, 335, 336, 337 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\mem[15][7:0]": {
+          "hide_name": 1,
+          "bits": [ 346, 347, 348, 349, 350, 351, 352, 353 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\mem[1][7:0]": {
+          "hide_name": 1,
+          "bits": [ 122, 123, 124, 125, 126, 127, 128, 129 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\mem[2][7:0]": {
+          "hide_name": 1,
+          "bits": [ 138, 139, 140, 141, 142, 143, 144, 145 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\mem[3][7:0]": {
+          "hide_name": 1,
+          "bits": [ 154, 155, 156, 157, 158, 159, 160, 161 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\mem[4][7:0]": {
+          "hide_name": 1,
+          "bits": [ 170, 171, 172, 173, 174, 175, 176, 177 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\mem[5][7:0]": {
+          "hide_name": 1,
+          "bits": [ 186, 187, 188, 189, 190, 191, 192, 193 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\mem[6][7:0]": {
+          "hide_name": 1,
+          "bits": [ 202, 203, 204, 205, 206, 207, 208, 209 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\mem[7][7:0]": {
+          "hide_name": 1,
+          "bits": [ 218, 219, 220, 221, 222, 223, 224, 225 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\mem[8][7:0]": {
+          "hide_name": 1,
+          "bits": [ 234, 235, 236, 237, 238, 239, 240, 241 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\mem[9][7:0]": {
+          "hide_name": 1,
+          "bits": [ 250, 251, 252, 253, 254, 255, 256, 257 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\rd_ptr[3:0]": {
+          "hide_name": 1,
+          "bits": [ 102, 103, 104, 105 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$0\\wr_ptr[3:0]": {
+          "hide_name": 1,
+          "bits": [ 98, 99, 100, 101 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$1$mem2reg_rd$\\mem$spi_fifo.sv:48$2_DATA[7:0]$28": {
+          "hide_name": 1,
+          "bits": [ 14, 15, 16, 17, 18, 19, 20, 21 ],
+          "attributes": {
+            "src": "spi_fifo.sv:48.23-48.26"
+          }
+        },
+        "$1$mem2reg_wr$\\mem$spi_fifo.sv:60$3_ADDR[3:0]$20": {
+          "hide_name": 1,
+          "bits": [ 488, 489, 490, 491 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$1$mem2reg_wr$\\mem$spi_fifo.sv:60$3_DATA[7:0]$21": {
+          "hide_name": 1,
+          "bits": [ 492, 493, 494, 495, 496, 497, 498, 499 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$1\\i[31:0]": {
+          "hide_name": 1,
+          "bits": [ 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$2$mem2reg_wr$\\mem$spi_fifo.sv:60$3_ADDR[3:0]$22": {
+          "hide_name": 1,
+          "bits": [ 488, 489, 490, 491 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$2$mem2reg_wr$\\mem$spi_fifo.sv:60$3_DATA[7:0]$23": {
+          "hide_name": 1,
+          "bits": [ 492, 493, 494, 495, 496, 497, 498, 499 ],
+          "attributes": {
+            "src": "spi_fifo.sv:50.3-68.6"
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$258": {
+          "hide_name": 1,
+          "bits": [ 44 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$263": {
+          "hide_name": 1,
+          "bits": [ 45 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$268": {
+          "hide_name": 1,
+          "bits": [ 46 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$273": {
+          "hide_name": 1,
+          "bits": [ 47 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$278": {
+          "hide_name": 1,
+          "bits": [ 48 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$283": {
+          "hide_name": 1,
+          "bits": [ 49 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$288": {
+          "hide_name": 1,
+          "bits": [ 50 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$293": {
+          "hide_name": 1,
+          "bits": [ 51 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$298": {
+          "hide_name": 1,
+          "bits": [ 52 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$303": {
+          "hide_name": 1,
+          "bits": [ 53 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$308": {
+          "hide_name": 1,
+          "bits": [ 54 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$313": {
+          "hide_name": 1,
+          "bits": [ 55 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$318": {
+          "hide_name": 1,
+          "bits": [ 56 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$323": {
+          "hide_name": 1,
+          "bits": [ 57 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$328": {
+          "hide_name": 1,
+          "bits": [ 58 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$333": {
+          "hide_name": 1,
+          "bits": [ 59 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$338": {
+          "hide_name": 1,
+          "bits": [ 60 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$343": {
+          "hide_name": 1,
+          "bits": [ 61 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$348": {
+          "hide_name": 1,
+          "bits": [ 62 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$353": {
+          "hide_name": 1,
+          "bits": [ 63 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$358": {
+          "hide_name": 1,
+          "bits": [ 64 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3198:Not$363": {
+          "hide_name": 1,
+          "bits": [ 65 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$260": {
+          "hide_name": 1,
+          "bits": [ 44 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$265": {
+          "hide_name": 1,
+          "bits": [ 45 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$270": {
+          "hide_name": 1,
+          "bits": [ 46 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$275": {
+          "hide_name": 1,
+          "bits": [ 47 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$280": {
+          "hide_name": 1,
+          "bits": [ 48 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$285": {
+          "hide_name": 1,
+          "bits": [ 49 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$290": {
+          "hide_name": 1,
+          "bits": [ 50 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$295": {
+          "hide_name": 1,
+          "bits": [ 51 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$300": {
+          "hide_name": 1,
+          "bits": [ 52 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$305": {
+          "hide_name": 1,
+          "bits": [ 53 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$310": {
+          "hide_name": 1,
+          "bits": [ 54 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$315": {
+          "hide_name": 1,
+          "bits": [ 55 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$320": {
+          "hide_name": 1,
+          "bits": [ 56 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$325": {
+          "hide_name": 1,
+          "bits": [ 57 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$330": {
+          "hide_name": 1,
+          "bits": [ 58 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$335": {
+          "hide_name": 1,
+          "bits": [ 59 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$340": {
+          "hide_name": 1,
+          "bits": [ 60 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$345": {
+          "hide_name": 1,
+          "bits": [ 61 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$350": {
+          "hide_name": 1,
+          "bits": [ 62 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$355": {
+          "hide_name": 1,
+          "bits": [ 63 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$360": {
+          "hide_name": 1,
+          "bits": [ 64 ],
+          "attributes": {
+          }
+        },
+        "$auto$rtlil.cc:3202:ReduceOr$365": {
+          "hide_name": 1,
+          "bits": [ 65 ],
+          "attributes": {
+          }
+        },
+        "$mem2reg_rd$\\mem$spi_fifo.sv:48$2_ADDR": {
+          "hide_name": 1,
+          "bits": [ 40, 41, 42, 43 ],
+          "attributes": {
+            "src": "spi_fifo.sv:48.23-48.26"
+          }
+        },
+        "$mem2reg_rd$\\mem$spi_fifo.sv:48$2_DATA": {
+          "hide_name": 1,
+          "bits": [ 14, 15, 16, 17, 18, 19, 20, 21 ],
+          "attributes": {
+            "src": "spi_fifo.sv:48.23-48.26"
+          }
+        },
+        "$mem2reg_wr$\\mem$spi_fifo.sv:60$3_ADDR": {
+          "hide_name": 1,
+          "bits": [ 362, 363, 364, 365 ],
+          "attributes": {
+            "nosync": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          }
+        },
+        "$mem2reg_wr$\\mem$spi_fifo.sv:60$3_DATA": {
+          "hide_name": 1,
+          "bits": [ 366, 367, 368, 369, 370, 371, 372, 373 ],
+          "attributes": {
+            "nosync": "00000000000000000000000000000001",
+            "src": "spi_fifo.sv:60.9-60.33"
+          }
+        },
+        "$procmux$104_Y": {
+          "hide_name": 1,
+          "bits": [ 375, 376, 377, 378, 379, 380, 381, 382 ],
+          "attributes": {
+          }
+        },
+        "$procmux$105_CMP": {
+          "hide_name": 1,
+          "bits": [ 374 ],
+          "attributes": {
+          }
+        },
+        "$procmux$106_Y": {
+          "hide_name": 1,
+          "bits": [ 250, 251, 252, 253, 254, 255, 256, 257 ],
+          "attributes": {
+          }
+        },
+        "$procmux$107_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$116_Y": {
+          "hide_name": 1,
+          "bits": [ 384, 385, 386, 387, 388, 389, 390, 391 ],
+          "attributes": {
+          }
+        },
+        "$procmux$117_CMP": {
+          "hide_name": 1,
+          "bits": [ 383 ],
+          "attributes": {
+          }
+        },
+        "$procmux$118_Y": {
+          "hide_name": 1,
+          "bits": [ 234, 235, 236, 237, 238, 239, 240, 241 ],
+          "attributes": {
+          }
+        },
+        "$procmux$119_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$129_Y": {
+          "hide_name": 1,
+          "bits": [ 393, 394, 395, 396, 397, 398, 399, 400 ],
+          "attributes": {
+          }
+        },
+        "$procmux$130_CMP": {
+          "hide_name": 1,
+          "bits": [ 392 ],
+          "attributes": {
+          }
+        },
+        "$procmux$131_Y": {
+          "hide_name": 1,
+          "bits": [ 218, 219, 220, 221, 222, 223, 224, 225 ],
+          "attributes": {
+          }
+        },
+        "$procmux$132_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$143_Y": {
+          "hide_name": 1,
+          "bits": [ 402, 403, 404, 405, 406, 407, 408, 409 ],
+          "attributes": {
+          }
+        },
+        "$procmux$144_CMP": {
+          "hide_name": 1,
+          "bits": [ 401 ],
+          "attributes": {
+          }
+        },
+        "$procmux$145_Y": {
+          "hide_name": 1,
+          "bits": [ 202, 203, 204, 205, 206, 207, 208, 209 ],
+          "attributes": {
+          }
+        },
+        "$procmux$146_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$158_Y": {
+          "hide_name": 1,
+          "bits": [ 411, 412, 413, 414, 415, 416, 417, 418 ],
+          "attributes": {
+          }
+        },
+        "$procmux$159_CMP": {
+          "hide_name": 1,
+          "bits": [ 410 ],
+          "attributes": {
+          }
+        },
+        "$procmux$160_Y": {
+          "hide_name": 1,
+          "bits": [ 186, 187, 188, 189, 190, 191, 192, 193 ],
+          "attributes": {
+          }
+        },
+        "$procmux$161_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$174_Y": {
+          "hide_name": 1,
+          "bits": [ 420, 421, 422, 423, 424, 425, 426, 427 ],
+          "attributes": {
+          }
+        },
+        "$procmux$175_CMP": {
+          "hide_name": 1,
+          "bits": [ 419 ],
+          "attributes": {
+          }
+        },
+        "$procmux$176_Y": {
+          "hide_name": 1,
+          "bits": [ 170, 171, 172, 173, 174, 175, 176, 177 ],
+          "attributes": {
+          }
+        },
+        "$procmux$177_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$191_Y": {
+          "hide_name": 1,
+          "bits": [ 429, 430, 431, 432, 433, 434, 435, 436 ],
+          "attributes": {
+          }
+        },
+        "$procmux$192_CMP": {
+          "hide_name": 1,
+          "bits": [ 428 ],
+          "attributes": {
+          }
+        },
+        "$procmux$193_Y": {
+          "hide_name": 1,
+          "bits": [ 154, 155, 156, 157, 158, 159, 160, 161 ],
+          "attributes": {
+          }
+        },
+        "$procmux$194_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$209_Y": {
+          "hide_name": 1,
+          "bits": [ 438, 439, 440, 441, 442, 443, 444, 445 ],
+          "attributes": {
+          }
+        },
+        "$procmux$210_CMP": {
+          "hide_name": 1,
+          "bits": [ 437 ],
+          "attributes": {
+          }
+        },
+        "$procmux$211_Y": {
+          "hide_name": 1,
+          "bits": [ 138, 139, 140, 141, 142, 143, 144, 145 ],
+          "attributes": {
+          }
+        },
+        "$procmux$212_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$228_Y": {
+          "hide_name": 1,
+          "bits": [ 447, 448, 449, 450, 451, 452, 453, 454 ],
+          "attributes": {
+          }
+        },
+        "$procmux$229_CMP": {
+          "hide_name": 1,
+          "bits": [ 446 ],
+          "attributes": {
+          }
+        },
+        "$procmux$230_Y": {
+          "hide_name": 1,
+          "bits": [ 122, 123, 124, 125, 126, 127, 128, 129 ],
+          "attributes": {
+          }
+        },
+        "$procmux$231_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$248_Y": {
+          "hide_name": 1,
+          "bits": [ 456, 457, 458, 459, 460, 461, 462, 463 ],
+          "attributes": {
+          }
+        },
+        "$procmux$249_CMP": {
+          "hide_name": 1,
+          "bits": [ 455 ],
+          "attributes": {
+          }
+        },
+        "$procmux$250_Y": {
+          "hide_name": 1,
+          "bits": [ 106, 107, 108, 109, 110, 111, 112, 113 ],
+          "attributes": {
+          }
+        },
+        "$procmux$251_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$252_Y": {
+          "hide_name": 1,
+          "bits": [ 102, 103, 104, 105 ],
+          "attributes": {
+          }
+        },
+        "$procmux$253_CMP": {
+          "hide_name": 1,
+          "bits": [ 35 ],
+          "attributes": {
+          }
+        },
+        "$procmux$255_Y": {
+          "hide_name": 1,
+          "bits": [ 98, 99, 100, 101 ],
+          "attributes": {
+          }
+        },
+        "$procmux$256_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$29_Y": {
+          "hide_name": 1,
+          "bits": [ 14, 15, 16, 17, 18, 19, 20, 21 ],
+          "attributes": {
+          }
+        },
+        "$procmux$30_CMP": {
+          "hide_name": 1,
+          "bits": [ 472 ],
+          "attributes": {
+          }
+        },
+        "$procmux$31_CMP": {
+          "hide_name": 1,
+          "bits": [ 473 ],
+          "attributes": {
+          }
+        },
+        "$procmux$32_CMP": {
+          "hide_name": 1,
+          "bits": [ 474 ],
+          "attributes": {
+          }
+        },
+        "$procmux$33_CMP": {
+          "hide_name": 1,
+          "bits": [ 475 ],
+          "attributes": {
+          }
+        },
+        "$procmux$34_CMP": {
+          "hide_name": 1,
+          "bits": [ 476 ],
+          "attributes": {
+          }
+        },
+        "$procmux$35_CMP": {
+          "hide_name": 1,
+          "bits": [ 477 ],
+          "attributes": {
+          }
+        },
+        "$procmux$36_CMP": {
+          "hide_name": 1,
+          "bits": [ 478 ],
+          "attributes": {
+          }
+        },
+        "$procmux$37_CMP": {
+          "hide_name": 1,
+          "bits": [ 479 ],
+          "attributes": {
+          }
+        },
+        "$procmux$38_CMP": {
+          "hide_name": 1,
+          "bits": [ 480 ],
+          "attributes": {
+          }
+        },
+        "$procmux$39_CMP": {
+          "hide_name": 1,
+          "bits": [ 481 ],
+          "attributes": {
+          }
+        },
+        "$procmux$40_CMP": {
+          "hide_name": 1,
+          "bits": [ 482 ],
+          "attributes": {
+          }
+        },
+        "$procmux$41_CMP": {
+          "hide_name": 1,
+          "bits": [ 483 ],
+          "attributes": {
+          }
+        },
+        "$procmux$42_CMP": {
+          "hide_name": 1,
+          "bits": [ 484 ],
+          "attributes": {
+          }
+        },
+        "$procmux$43_CMP": {
+          "hide_name": 1,
+          "bits": [ 485 ],
+          "attributes": {
+          }
+        },
+        "$procmux$44_CMP": {
+          "hide_name": 1,
+          "bits": [ 486 ],
+          "attributes": {
+          }
+        },
+        "$procmux$45_CMP": {
+          "hide_name": 1,
+          "bits": [ 487 ],
+          "attributes": {
+          }
+        },
+        "$procmux$47_Y": {
+          "hide_name": 1,
+          "bits": [ 488, 489, 490, 491 ],
+          "attributes": {
+          }
+        },
+        "$procmux$48_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$50_Y": {
+          "hide_name": 1,
+          "bits": [ 492, 493, 494, 495, 496, 497, 498, 499 ],
+          "attributes": {
+          }
+        },
+        "$procmux$51_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$53_Y": {
+          "hide_name": 1,
+          "bits": [ 501, 502, 503, 504, 505, 506, 507, 508 ],
+          "attributes": {
+          }
+        },
+        "$procmux$54_CMP": {
+          "hide_name": 1,
+          "bits": [ 500 ],
+          "attributes": {
+          }
+        },
+        "$procmux$55_Y": {
+          "hide_name": 1,
+          "bits": [ 346, 347, 348, 349, 350, 351, 352, 353 ],
+          "attributes": {
+          }
+        },
+        "$procmux$56_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$59_Y": {
+          "hide_name": 1,
+          "bits": [ 510, 511, 512, 513, 514, 515, 516, 517 ],
+          "attributes": {
+          }
+        },
+        "$procmux$60_CMP": {
+          "hide_name": 1,
+          "bits": [ 509 ],
+          "attributes": {
+          }
+        },
+        "$procmux$61_Y": {
+          "hide_name": 1,
+          "bits": [ 330, 331, 332, 333, 334, 335, 336, 337 ],
+          "attributes": {
+          }
+        },
+        "$procmux$62_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$66_Y": {
+          "hide_name": 1,
+          "bits": [ 519, 520, 521, 522, 523, 524, 525, 526 ],
+          "attributes": {
+          }
+        },
+        "$procmux$67_CMP": {
+          "hide_name": 1,
+          "bits": [ 518 ],
+          "attributes": {
+          }
+        },
+        "$procmux$68_Y": {
+          "hide_name": 1,
+          "bits": [ 314, 315, 316, 317, 318, 319, 320, 321 ],
+          "attributes": {
+          }
+        },
+        "$procmux$69_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$74_Y": {
+          "hide_name": 1,
+          "bits": [ 528, 529, 530, 531, 532, 533, 534, 535 ],
+          "attributes": {
+          }
+        },
+        "$procmux$75_CMP": {
+          "hide_name": 1,
+          "bits": [ 527 ],
+          "attributes": {
+          }
+        },
+        "$procmux$76_Y": {
+          "hide_name": 1,
+          "bits": [ 298, 299, 300, 301, 302, 303, 304, 305 ],
+          "attributes": {
+          }
+        },
+        "$procmux$77_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$83_Y": {
+          "hide_name": 1,
+          "bits": [ 537, 538, 539, 540, 541, 542, 543, 544 ],
+          "attributes": {
+          }
+        },
+        "$procmux$84_CMP": {
+          "hide_name": 1,
+          "bits": [ 536 ],
+          "attributes": {
+          }
+        },
+        "$procmux$85_Y": {
+          "hide_name": 1,
+          "bits": [ 282, 283, 284, 285, 286, 287, 288, 289 ],
+          "attributes": {
+          }
+        },
+        "$procmux$86_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$procmux$93_Y": {
+          "hide_name": 1,
+          "bits": [ 546, 547, 548, 549, 550, 551, 552, 553 ],
+          "attributes": {
+          }
+        },
+        "$procmux$94_CMP": {
+          "hide_name": 1,
+          "bits": [ 545 ],
+          "attributes": {
+          }
+        },
+        "$procmux$95_Y": {
+          "hide_name": 1,
+          "bits": [ 266, 267, 268, 269, 270, 271, 272, 273 ],
+          "attributes": {
+          }
+        },
+        "$procmux$96_CMP": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+          }
+        },
+        "$spi_fifo.sv:41$logic_and$4_Y": {
+          "hide_name": 1,
+          "bits": [ 554 ],
+          "attributes": {
+            "src": "spi_fifo.sv:41.23-41.41"
+          }
+        },
+        "$spi_fifo.sv:41$logic_and$6_Y": {
+          "hide_name": 1,
+          "bits": [ 34 ],
+          "attributes": {
+            "src": "spi_fifo.sv:41.23-41.68"
+          }
+        },
+        "$spi_fifo.sv:41$ne$5_Y": {
+          "hide_name": 1,
+          "bits": [ 555 ],
+          "attributes": {
+            "src": "spi_fifo.sv:41.46-41.67"
+          }
+        },
+        "$spi_fifo.sv:42$logic_and$7_Y": {
+          "hide_name": 1,
+          "bits": [ 556 ],
+          "attributes": {
+            "src": "spi_fifo.sv:42.23-42.40"
+          }
+        },
+        "$spi_fifo.sv:42$logic_and$9_Y": {
+          "hide_name": 1,
+          "bits": [ 35 ],
+          "attributes": {
+            "src": "spi_fifo.sv:42.23-42.68"
+          }
+        },
+        "$spi_fifo.sv:42$ne$8_Y": {
+          "hide_name": 1,
+          "bits": [ 557 ],
+          "attributes": {
+            "src": "spi_fifo.sv:42.46-42.67"
+          }
+        },
+        "$spi_fifo.sv:43$add$11_Y": {
+          "hide_name": 1,
+          "bits": [ 563, 564, 565, 566, 567 ],
+          "attributes": {
+            "src": "spi_fifo.sv:43.23-43.56"
+          }
+        },
+        "$spi_fifo.sv:43$sub$13_Y": {
+          "hide_name": 1,
+          "bits": [ 29, 30, 31, 32, 33 ],
+          "attributes": {
+            "src": "spi_fifo.sv:43.23-44.56"
+          }
+        },
+        "$spi_fifo.sv:43$ternary$10_Y": {
+          "hide_name": 1,
+          "bits": [ 558, 559, 560, 561, 562 ],
+          "attributes": {
+            "src": "spi_fifo.sv:43.34-43.55"
+          }
+        },
+        "$spi_fifo.sv:44$ternary$12_Y": {
+          "hide_name": 1,
+          "bits": [ 568, 569, 570, 571, 572 ],
+          "attributes": {
+            "src": "spi_fifo.sv:44.34-44.55"
+          }
+        },
+        "$spi_fifo.sv:45$eq$14_Y": {
+          "hide_name": 1,
+          "bits": [ 22 ],
+          "attributes": {
+            "src": "spi_fifo.sv:45.24-45.45"
+          }
+        },
+        "$spi_fifo.sv:46$eq$15_Y": {
+          "hide_name": 1,
+          "bits": [ 23 ],
+          "attributes": {
+            "src": "spi_fifo.sv:46.24-46.45"
+          }
+        },
+        "$spi_fifo.sv:51$logic_not$19_Y": {
+          "hide_name": 1,
+          "bits": [ 573 ],
+          "attributes": {
+            "src": "spi_fifo.sv:51.9-51.20"
+          }
+        },
+        "$spi_fifo.sv:61$add$24_Y": {
+          "hide_name": 1,
+          "bits": [ 468, 469, 470, 471 ],
+          "attributes": {
+            "src": "spi_fifo.sv:61.24-61.37"
+          }
+        },
+        "$spi_fifo.sv:64$add$25_Y": {
+          "hide_name": 1,
+          "bits": [ 464, 465, 466, 467 ],
+          "attributes": {
+            "src": "spi_fifo.sv:64.19-64.32"
+          }
+        },
+        "PCLK": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "spi_fifo.sv:14.32-14.36"
+          }
+        },
+        "empty": {
+          "hide_name": 0,
+          "bits": [ 23 ],
+          "attributes": {
+            "src": "spi_fifo.sv:21.32-21.37"
+          }
+        },
+        "full": {
+          "hide_name": 0,
+          "bits": [ 22 ],
+          "attributes": {
+            "src": "spi_fifo.sv:20.32-20.36"
+          }
+        },
+        "i": {
+          "hide_name": 0,
+          "bits": [ 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97 ],
+          "signed": 1,
+          "attributes": {
+            "src": "spi_fifo.sv:37.11-37.12"
+          }
+        },
+        "level": {
+          "hide_name": 0,
+          "bits": [ 24, 25, 26, 27, 28 ],
+          "attributes": {
+            "src": "spi_fifo.sv:22.32-22.37"
+          }
+        },
+        "level_next": {
+          "hide_name": 0,
+          "bits": [ 29, 30, 31, 32, 33 ],
+          "attributes": {
+            "src": "spi_fifo.sv:23.32-23.42"
+          }
+        },
+        "level_q": {
+          "hide_name": 0,
+          "bits": [ 24, 25, 26, 27, 28 ],
+          "attributes": {
+            "src": "spi_fifo.sv:35.23-35.30"
+          }
+        },
+        "mem[0]": {
+          "hide_name": 0,
+          "bits": [ 114, 115, 116, 117, 118, 119, 120, 121 ],
+          "attributes": {
+            "src": "spi_fifo.sv:32.23-32.26"
+          }
+        },
+        "mem[10]": {
+          "hide_name": 0,
+          "bits": [ 274, 275, 276, 277, 278, 279, 280, 281 ],
+          "attributes": {
+            "src": "spi_fifo.sv:32.23-32.26"
+          }
+        },
+        "mem[11]": {
+          "hide_name": 0,
+          "bits": [ 290, 291, 292, 293, 294, 295, 296, 297 ],
+          "attributes": {
+            "src": "spi_fifo.sv:32.23-32.26"
+          }
+        },
+        "mem[12]": {
+          "hide_name": 0,
+          "bits": [ 306, 307, 308, 309, 310, 311, 312, 313 ],
+          "attributes": {
+            "src": "spi_fifo.sv:32.23-32.26"
+          }
+        },
+        "mem[13]": {
+          "hide_name": 0,
+          "bits": [ 322, 323, 324, 325, 326, 327, 328, 329 ],
+          "attributes": {
+            "src": "spi_fifo.sv:32.23-32.26"
+          }
+        },
+        "mem[14]": {
+          "hide_name": 0,
+          "bits": [ 338, 339, 340, 341, 342, 343, 344, 345 ],
+          "attributes": {
+            "src": "spi_fifo.sv:32.23-32.26"
+          }
+        },
+        "mem[15]": {
+          "hide_name": 0,
+          "bits": [ 354, 355, 356, 357, 358, 359, 360, 361 ],
+          "attributes": {
+            "src": "spi_fifo.sv:32.23-32.26"
+          }
+        },
+        "mem[1]": {
+          "hide_name": 0,
+          "bits": [ 130, 131, 132, 133, 134, 135, 136, 137 ],
+          "attributes": {
+            "src": "spi_fifo.sv:32.23-32.26"
+          }
+        },
+        "mem[2]": {
+          "hide_name": 0,
+          "bits": [ 146, 147, 148, 149, 150, 151, 152, 153 ],
+          "attributes": {
+            "src": "spi_fifo.sv:32.23-32.26"
+          }
+        },
+        "mem[3]": {
+          "hide_name": 0,
+          "bits": [ 162, 163, 164, 165, 166, 167, 168, 169 ],
+          "attributes": {
+            "src": "spi_fifo.sv:32.23-32.26"
+          }
+        },
+        "mem[4]": {
+          "hide_name": 0,
+          "bits": [ 178, 179, 180, 181, 182, 183, 184, 185 ],
+          "attributes": {
+            "src": "spi_fifo.sv:32.23-32.26"
+          }
+        },
+        "mem[5]": {
+          "hide_name": 0,
+          "bits": [ 194, 195, 196, 197, 198, 199, 200, 201 ],
+          "attributes": {
+            "src": "spi_fifo.sv:32.23-32.26"
+          }
+        },
+        "mem[6]": {
+          "hide_name": 0,
+          "bits": [ 210, 211, 212, 213, 214, 215, 216, 217 ],
+          "attributes": {
+            "src": "spi_fifo.sv:32.23-32.26"
+          }
+        },
+        "mem[7]": {
+          "hide_name": 0,
+          "bits": [ 226, 227, 228, 229, 230, 231, 232, 233 ],
+          "attributes": {
+            "src": "spi_fifo.sv:32.23-32.26"
+          }
+        },
+        "mem[8]": {
+          "hide_name": 0,
+          "bits": [ 242, 243, 244, 245, 246, 247, 248, 249 ],
+          "attributes": {
+            "src": "spi_fifo.sv:32.23-32.26"
+          }
+        },
+        "mem[9]": {
+          "hide_name": 0,
+          "bits": [ 258, 259, 260, 261, 262, 263, 264, 265 ],
+          "attributes": {
+            "src": "spi_fifo.sv:32.23-32.26"
+          }
+        },
+        "pop": {
+          "hide_name": 0,
+          "bits": [ 13 ],
+          "attributes": {
+            "src": "spi_fifo.sv:18.32-18.35"
+          }
+        },
+        "pop_ok": {
+          "hide_name": 0,
+          "bits": [ 35 ],
+          "attributes": {
+            "src": "spi_fifo.sv:25.32-25.38"
+          }
+        },
+        "push": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "spi_fifo.sv:16.32-16.36"
+          }
+        },
+        "push_data": {
+          "hide_name": 0,
+          "bits": [ 5, 6, 7, 8, 9, 10, 11, 12 ],
+          "attributes": {
+            "src": "spi_fifo.sv:17.32-17.41"
+          }
+        },
+        "push_ok": {
+          "hide_name": 0,
+          "bits": [ 34 ],
+          "attributes": {
+            "src": "spi_fifo.sv:24.32-24.39"
+          }
+        },
+        "rd_ptr_o": {
+          "hide_name": 0,
+          "bits": [ 40, 41, 42, 43 ],
+          "attributes": {
+            "src": "spi_fifo.sv:34.23-34.29"
+          }
+        },
+        "rdata": {
+          "hide_name": 0,
+          "bits": [ 14, 15, 16, 17, 18, 19, 20, 21 ],
+          "attributes": {
+            "src": "spi_fifo.sv:19.32-19.37"
+          }
+        },
+        "rst_sync_n": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "spi_fifo.sv:15.32-15.42"
+          }
+        },
+        "wr_ptr_o": {
+          "hide_name": 0,
+          "bits": [ 36, 37, 38, 39 ],
+          "attributes": {
+            "src": "spi_fifo.sv:33.23-33.29"
+          }
+        }
+      }
+    }
+  }
+}
