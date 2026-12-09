@@ -1,0 +1,273 @@
+# Register map for SPI_MASTER.
+# Authoritative companion to spec.md. All offsets are byte offsets.
+# Field bit 0 is the least-significant bit of the 32-bit register.
+block: SPI_MASTER
+bus: APB3
+address_width: 12
+data_width: 32
+address_alignment: 4
+endianness: little
+read_wait_states: 0
+write_wait_states: 0
+pslverr: tied_low
+reserved_read: "0x0000_0000"
+reserved_write: ignored
+side_effect_timing: "Rising PCLK edge with PSEL=1, PENABLE=1, PREADY=1"
+
+notes:
+  - "Every register is 32 bits wide and occupies a 4-byte aligned offset."
+  - "Reserved bits read as 0 and ignore writes."
+  - "A write to a read-only field is ignored; a read of a write-only field returns 0 and has no side effect."
+  - "W1C: writing 1 clears the bit, writing 0 leaves it unchanged, and reading has no effect. A set event in the same PCLK cycle as a W1C write leaves the flag set."
+  - "TX_THRESH condition: TX_LEVEL <= TX_THRESH. RX_THRESH condition: RX_LEVEL >= RX_THRESH."
+  - "Threshold writes change the comparison value immediately but do not themselves set the corresponding flag."
+
+registers:
+  - name: CTRL
+    offset: "0x000"
+    access: RW
+    reset: "0x0000_0000"
+    description: "Block enable, SPI mode, and loopback control."
+    fields:
+      - name: ENABLE
+        bits: "0"
+        access: RW
+        reset: "0"
+        description: "1 = enabled. A 1-to-0 write requests an orderly stop after the current frame; FIFOs are retained."
+      - name: MODE
+        bits: "2:1"
+        access: RW
+        reset: "0"
+        description: "SPI mode. MODE[1]=CPOL, MODE[0]=CPHA. Values 0-3 select modes 0-3. Latched at frame start."
+      - name: LOOPBACK
+        bits: "3"
+        access: RW
+        reset: "0"
+        description: "1 = internal loopback: the receive sampler input is spi_mosi instead of spi_miso. Latched at frame start."
+    side_effects:
+      - "ENABLE 1-to-0: complete the current frame, start no new frame while ENABLE remains 0, deassert spi_cs_n at the end of that frame, retain both FIFOs."
+      - "ENABLE 0-to-1: allow a frame to start when the TX FIFO is non-empty."
+      - "MODE and LOOPBACK writes take effect at the next frame start."
+    reserved: "31:4"
+
+  - name: CLK_DIV
+    offset: "0x004"
+    access: RW
+    reset: "0x0000_0000"
+    description: "Integer SCLK divider."
+    fields:
+      - name: DIV
+        bits: "15:0"
+        access: RW
+        reset: "0x0000"
+        description: "SCLK half-period is (DIV + 1) PCLK cycles. f_sclk = f_pclk / (2 * (DIV + 1)). DIV=0 gives PCLK/2. Latched at frame start."
+    side_effects:
+      - "A DIV write takes effect at the next frame start; it does not alter the frame in progress."
+    reserved: "31:16"
+
+  - name: STATUS
+    offset: "0x008"
+    access: RO
+    reset: "0x0000_0014"
+    description: "Live status and FIFO occupancy. Reading has no side effect."
+    fields:
+      - name: BUSY
+        bits: "0"
+        access: RO
+        reset: "0"
+        description: "1 while a frame is active or spi_cs_n is low; 0 when idle."
+      - name: TX_FULL
+        bits: "1"
+        access: RO
+        reset: "0"
+        description: "1 when TX_LEVEL = 16."
+      - name: TX_EMPTY
+        bits: "2"
+        access: RO
+        reset: "1"
+        description: "1 when TX_LEVEL = 0."
+      - name: RX_FULL
+        bits: "3"
+        access: RO
+        reset: "0"
+        description: "1 when RX_LEVEL = 16."
+      - name: RX_EMPTY
+        bits: "4"
+        access: RO
+        reset: "1"
+        description: "1 when RX_LEVEL = 0."
+      - name: TX_LEVEL
+        bits: "9:5"
+        access: RO
+        reset: "0"
+        description: "Exact TX FIFO occupancy, 0 to 16."
+      - name: RX_LEVEL
+        bits: "14:10"
+        access: RO
+        reset: "0"
+        description: "Exact RX FIFO occupancy, 0 to 16."
+    side_effects: []
+    reserved: "31:15"
+
+  - name: INT_EN
+    offset: "0x00C"
+    access: RW
+    reset: "0x0000_0000"
+    description: "Interrupt source enables. A flag is visible in INT_STATUS regardless of its enable bit."
+    fields:
+      - name: TX_THRESH
+        bits: "0"
+        access: RW
+        reset: "0"
+        description: "1 = enable the TX threshold interrupt."
+      - name: RX_THRESH
+        bits: "1"
+        access: RW
+        reset: "0"
+        description: "1 = enable the RX threshold interrupt."
+      - name: TX_DONE
+        bits: "2"
+        access: RW
+        reset: "0"
+        description: "1 = enable the transfer-done interrupt."
+      - name: TX_OVF
+        bits: "3"
+        access: RW
+        reset: "0"
+        description: "1 = enable the TX overflow interrupt."
+      - name: RX_OVF
+        bits: "4"
+        access: RW
+        reset: "0"
+        description: "1 = enable the RX overflow interrupt."
+    side_effects: []
+    reserved: "31:5"
+
+  - name: INT_STATUS
+    offset: "0x010"
+    access: W1C
+    reset: "0x0000_0000"
+    description: "Sticky interrupt flags. Reading returns the flags; writing 1 clears the selected flags."
+    fields:
+      - name: TX_THRESH
+        bits: "0"
+        access: W1C
+        reset: "0"
+        description: "Set when a TX FIFO pop changes TX_LEVEL <= TX_THRESH from false to true."
+      - name: RX_THRESH
+        bits: "1"
+        access: W1C
+        reset: "0"
+        description: "Set when an RX FIFO push changes RX_LEVEL >= RX_THRESH from false to true."
+      - name: TX_DONE
+        bits: "2"
+        access: W1C
+        reset: "0"
+        description: "Set when a frame completes after the eighth bit is sampled."
+      - name: TX_OVF
+        bits: "3"
+        access: W1C
+        reset: "0"
+        description: "Set when a TX_DATA write is ignored because the TX FIFO is full."
+      - name: RX_OVF
+        bits: "4"
+        access: W1C
+        reset: "0"
+        description: "Set when a received byte is discarded because the RX FIFO is full."
+    side_effects:
+      - "Writing 1 to a bit clears that flag; writing 0 leaves it unchanged; reading has no effect."
+      - "A set event in the same PCLK cycle as a W1C write leaves the flag set."
+    reserved: "31:5"
+
+  - name: TX_DATA
+    offset: "0x014"
+    access: WO
+    reset: "0x0000_0000"
+    description: "TX FIFO push port. Reads return 0 and have no side effect."
+    fields:
+      - name: DATA
+        bits: "7:0"
+        access: WO
+        reset: "0x00"
+        description: "Byte written into the TX FIFO."
+    side_effects:
+      - "A write pushes DATA[7:0] into the TX FIFO when the FIFO is not full."
+      - "A write while the TX FIFO is full is ignored and sets INT_STATUS.TX_OVF."
+      - "Writes are accepted while CTRL.ENABLE = 0 so software can preload the FIFO."
+    reserved: "31:8"
+
+  - name: RX_DATA
+    offset: "0x018"
+    access: RO
+    reset: "0x0000_0000"
+    description: "RX FIFO pop port. A read pops the oldest byte when the FIFO is not empty."
+    fields:
+      - name: DATA
+        bits: "7:0"
+        access: RO
+        reset: "0x00"
+        description: "Oldest received byte."
+    side_effects:
+      - "A read pops the oldest RX FIFO byte when the FIFO is not empty."
+      - "A read while the RX FIFO is empty returns 0x00, leaves the FIFO unchanged, and sets no flag."
+      - "Writes are ignored."
+    reserved: "31:8"
+
+  - name: TX_THRESH
+    offset: "0x01C"
+    access: RW
+    reset: "0x0000_0000"
+    description: "TX FIFO threshold for the TX_THRESH interrupt."
+    fields:
+      - name: THRESH
+        bits: "4:0"
+        access: RW
+        reset: "0"
+        description: "TX threshold. The condition TX_LEVEL <= THRESH sets INT_STATUS.TX_THRESH on a false-to-true transition. Values 17-31 make the condition permanently true."
+    side_effects:
+      - "A threshold write changes the comparison value immediately but does not itself set INT_STATUS.TX_THRESH."
+    reserved: "31:5"
+
+  - name: RX_THRESH
+    offset: "0x020"
+    access: RW
+    reset: "0x0000_0001"
+    description: "RX FIFO threshold for the RX_THRESH interrupt."
+    fields:
+      - name: THRESH
+        bits: "4:0"
+        access: RW
+        reset: "1"
+        description: "RX threshold. The condition RX_LEVEL >= THRESH sets INT_STATUS.RX_THRESH on a false-to-true transition. Values 17-31 make the condition permanently false."
+    side_effects:
+      - "A threshold write changes the comparison value immediately but does not itself set INT_STATUS.RX_THRESH."
+    reserved: "31:5"
+
+reserved_regions:
+  - range: "0x024-0xFFF"
+    read: "0x0000_0000"
+    write: ignored
+    description: "Unmapped address space. Reads return 0; writes have no side effect."
+
+interrupt_sources:
+  - bit: 0
+    name: TX_THRESH
+    source: "TX FIFO pop causes TX_LEVEL <= TX_THRESH to become true."
+  - bit: 1
+    name: RX_THRESH
+    source: "RX FIFO push causes RX_LEVEL >= RX_THRESH to become true."
+  - bit: 2
+    name: TX_DONE
+    source: "An 8-bit frame completes after the eighth bit is sampled."
+  - bit: 3
+    name: TX_OVF
+    source: "A TX_DATA write is ignored because the TX FIFO is full."
+  - bit: 4
+    name: RX_OVF
+    source: "A received byte is discarded because the RX FIFO is full."
+irq:
+  signal: spi_irq
+  polarity: active_high
+  type: level
+  equation: "spi_irq = |(INT_STATUS & INT_EN)"
+  reset: 0

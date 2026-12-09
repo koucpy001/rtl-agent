@@ -1,14 +1,180 @@
 task: SPI_MASTER
 stage: S1_spec
 owner: spec-modeler
-status: draft
+status: ready_for_review
 gate: G1
-version: 1
+version: 9
 created_at: '2026-12-09T02:31:55+00:00'
-updated_at: '2026-12-09T02:31:55+00:00'
-inputs: []
-outputs: []
-assumptions: []
-open_questions: []
-evidence: []
+updated_at: '2026-12-09T03:57:44+00:00'
+inputs:
+- path: ../task.yaml
+  sha256: 7026756b7d2c9ac04e41b5d3048f27ac67e9b9df61316331763e76026bda6a61
+- path: ../S0_intake/manifest.yaml
+  sha256: 20e2476c4d7c87da5b5d3fec623b852ded2442e093611a084cec30e7ddc06ec3
+outputs:
+- path: spec.md
+  sha256: 6ca16ee650fa1d69318a9b2bbf2eb2589876ed7b2a34bb233648c36ca6eec5ea
+- path: regmap.yaml
+  sha256: a9165f759d9ebf6488d48ad9d4f9be10b3259583c681332e7b786025da3ef46c
+- path: model.py
+  sha256: 7f81575c69a8b4c7c63c1ccb5ac91c134741ec476c247e14717fef494c13decc
+- path: open_questions.md
+  sha256: 8fece997d0ddb16434b5180d074a1c4660d8af630071ea17798a76533149f784
+assumptions:
+- 'A1: The APB3 master is compliant and does not hold PENABLE across multiple access
+  phases; APB4 signals are not present.'
+- 'A2: PCLK is the only clock; spi_miso is synchronous to PCLK because spi_sclk is
+  derived from PCLK, so no synchronizer is required.'
+- 'A3: The target PCLK frequency is 50 MHz; S1 does not claim timing closure.'
+- 'A4: Frames are 8 bits and MSB first; LSB-first is not configurable (see Q9).'
+- 'A5: Exactly one chip select exists and it is active low.'
+- 'A6: FIFO depths are fixed at 16 entries by 8 bits; there is no DMA handshake.'
+- 'A7: Loopback is an internal mux at the receive sampler; spi_mosi is still driven
+  to the external pin (see Q8).'
+- 'A8: PRESETn assertion is asynchronous and deassertion is synchronous to PCLK.'
+- 'A9: CTRL.MODE, CTRL.LOOPBACK, and CLK_DIV.DIV are latched at frame start; software
+  changes them while BUSY=0 (see Q11).'
+- 'A10: spi_irq is active-high level (see Q10).'
+- 'A11: Reserved bits read as 0 and ignore writes.'
+- 'A12: Scan, DFT, power management, and clock gating are out of scope.'
+- 'A13: PADDR is a byte address; implemented registers are at 4-byte offsets.'
+- 'A14: PSLVERR is tied low and invalid accesses are ignored (see Q7).'
+open_questions:
+- id: Q1
+  question: 'Confirm the SCLK divider width and encoding: 16-bit DIV with half-period
+    (DIV + 1) PCLK cycles, f_sclk = f_pclk / (2 * (DIV + 1)), maximum PCLK/2 at DIV=0.'
+  status: resolved
+  needed_from: human
+  resolution: Accepted proposed default at G1.
+  resolved_at: '2026-12-09T03:15:00+00:00'
+  proposed_default: 16-bit CLK_DIV.DIV at bits 15:0, reset 0; half-period (DIV + 1)
+    PCLK cycles.
+  impact: CLK_DIV field width and reset value, F-013, divider coverage and minimum-SCLK
+    tests.
+- id: Q2
+  question: Confirm that spi_cs_n stays low across consecutive frames while the TX
+    FIFO is non-empty at frame boundaries, with no per-frame CS pulse.
+  status: resolved
+  needed_from: human
+  resolution: Accepted proposed default at G1.
+  resolved_at: '2026-12-09T03:15:00+00:00'
+  proposed_default: CS stays low for a FIFO burst and deasserts one SCLK half-period
+    after the last SCLK edge when the TX FIFO is empty.
+  impact: F-016 and F-022, CS waveform assertions, throughput, and slave compatibility.
+- id: Q3
+  question: Confirm that the transfer-done interrupt sets after every completed 8-bit
+    frame rather than once per burst.
+  status: resolved
+  needed_from: human
+  resolution: Accepted proposed default at G1. TX_DONE sets at frame completion, in
+    the same PCLK cycle as the RX push/discard, after the final SCLK edge.
+  resolved_at: '2026-12-09T03:15:00+00:00'
+  proposed_default: TX_DONE is a sticky per-frame flag set at frame completion, in
+    the same PCLK cycle as the RX push/discard, after the final SCLK edge; a burst
+    can set it up to 16 times.
+  impact: F-036, interrupt tests, ISR rate, and software batching.
+- id: Q4
+  question: 'Confirm the error interrupt sources: TX_OVF on a full-FIFO write and
+    RX_OVF on a full-FIFO frame completion, with separate W1C bits; RX empty read
+    returns 0 with no flag.'
+  status: resolved
+  needed_from: human
+  resolution: Accepted proposed default at G1.
+  resolved_at: '2026-12-09T03:15:00+00:00'
+  proposed_default: Separate INT_STATUS/INT_EN bits TX_OVF and RX_OVF; no RX underflow
+    error; no APB error flag.
+  impact: INT_STATUS and INT_EN field definitions, error injection tests, and ISR
+    software.
+- id: Q5
+  question: 'Confirm ENABLE=0 behavior: complete the current frame, start no new frame
+    while disabled, retain both FIFOs, and accept TX_DATA preload while disabled.'
+  status: resolved
+  needed_from: human
+  resolution: Accepted proposed default at G1.
+  resolved_at: '2026-12-09T03:15:00+00:00'
+  proposed_default: Orderly stop after the current frame; FIFOs retained; only reset
+    clears the FIFOs; preload allowed.
+  impact: F-024, F-032, F-033, disable/recovery tests, and software sequencing.
+- id: Q6
+  question: 'Confirm interrupt flag semantics: event-sticky on false-to-true threshold
+    conditions, W1C, set wins over clear, threshold writes do not set flags, TX_THRESH
+    reset 0, RX_THRESH reset 1.'
+  status: resolved
+  needed_from: human
+  resolution: Accepted proposed default at G1.
+  resolved_at: '2026-12-09T03:15:00+00:00'
+  proposed_default: Event on FIFO-level-induced false-to-true transition; W1C; set
+    priority; no reassert while the condition stays true; reset thresholds 0 and 1.
+  impact: F-035, F-038, F-041, threshold reset values, and ISR tests.
+- id: Q7
+  question: Confirm that PSLVERR is tied low and that unmapped, reserved, unaligned,
+    RO-write, and WO-read accesses are ignored without side effects.
+  status: resolved
+  needed_from: human
+  resolution: Accepted proposed default at G1.
+  resolved_at: '2026-12-09T03:15:00+00:00'
+  proposed_default: PSLVERR tied low; all invalid accesses read 0 and have no side
+    effect.
+  impact: F-003, F-004, F-046, APB error tests, and whether an APB error flag is added.
+- id: Q8
+  question: 'Confirm CTRL.LOOPBACK at bit 3: internal mux from spi_mosi to the receive
+    sampler, spi_mosi still drives the pin, and the selection is latched at frame
+    start.'
+  status: resolved
+  needed_from: human
+  resolution: Accepted proposed default at G1.
+  resolved_at: '2026-12-09T03:15:00+00:00'
+  proposed_default: CTRL.LOOPBACK bit 3; internal receive-path mux; latched at frame
+    start; RX byte equals TX byte unless RX_OVF discards it.
+  impact: CTRL field map, F-021, F-026, and loopback tests.
+- id: Q9
+  question: Confirm fixed MSB-first bit order, with no LSB-first control bit.
+  status: resolved
+  needed_from: human
+  resolution: Accepted proposed default at G1.
+  resolved_at: '2026-12-09T03:15:00+00:00'
+  proposed_default: Fixed MSB-first order; no LSB-first field in CTRL.
+  impact: F-017, F-019, F-020, bit-order tests, and CTRL register map if a control
+    bit is added.
+- id: Q10
+  question: Confirm that spi_irq is an active-high level output equal to the OR of
+    INT_STATUS and INT_EN, with reset value 0.
+  status: resolved
+  needed_from: human
+  resolution: Accepted proposed default at G1.
+  resolved_at: '2026-12-09T03:15:00+00:00'
+  proposed_default: Active-high level; spi_irq = |(INT_STATUS & INT_EN); reset 0;
+    not open-drain and not a pulse.
+  impact: Signal table, F-040, interrupt integration, and verification.
+- id: Q11
+  question: Confirm that CTRL.MODE, CTRL.LOOPBACK, and CLK_DIV.DIV are latched at
+    frame start, so writes during BUSY affect only subsequent frames.
+  status: resolved
+  needed_from: human
+  resolution: Accepted proposed default at G1.
+  resolved_at: '2026-12-09T03:15:00+00:00'
+  proposed_default: Latch configuration at every frame start; the current frame is
+    unchanged; software changes configuration while BUSY=0.
+  impact: F-015, F-026, config-race tests, and software sequencing.
+evidence:
+- kind: review
+  path: spec.md
+  note: G1 specification with F-001..F-048, interface contract, timing, reset, error
+    behavior, prohibited behavior, and traceability; includes the review fixes for
+    F-025 frame-boundary CS behavior, A2 MISO sampling, and F-036 TX_DONE timing.
+- kind: review
+  path: regmap.yaml
+  note: Register map with 9 registers, explicit reserved bits and address region,
+    side effects, and interrupt definitions.
+- kind: model-selftest
+  path: evidence/model_selftest.log
+  note: Executed python flow/tasks/SPI_MASTER/S1_spec/model.py; self-test passed.
+- kind: register-map-check
+  path: evidence/regmap_check.log
+  note: Executed evidence/check_regmap.py; offsets aligned and unique, all register
+    bits covered once, reset values consistent.
+- kind: review
+  path: open_questions.md
+  note: 11 G1 questions resolved with accepted proposed defaults; resolutions and
+    Q3 timing clarification are mirrored in this manifest.
 blockers: []
