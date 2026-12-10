@@ -18,6 +18,16 @@ BY="${1:?usage: scripts/approve_vlg_reuse.sh \"<reviewer>\" [\"<note>\"]}"
 NOTE="${2:-Inherited from the frozen SPI_MASTER artifacts; reuse declaration only, no new design content.}"
 
 for GATE in G1 G2 G3; do
+  STATUS="$(python3 - "$GATE" <<'PY'
+import sys, yaml
+gate = sys.argv[1]
+print(yaml.safe_load(open("flow/tasks/SPI_MASTER_VLG/gates.yaml"))["gates"][gate].get("status"))
+PY
+)"
+  if [ "$STATUS" = "approved" ]; then
+    echo "$GATE already approved; skipping"
+    continue
+  fi
   python3 -m rtlctl review "$TASK" "$GATE"
   python3 -m rtlctl gate "$TASK" "$GATE" \
     --by "$BY" \

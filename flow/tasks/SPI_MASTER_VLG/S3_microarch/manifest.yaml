@@ -17,7 +17,7 @@ inputs:
   sha256: e0df66bc674b2235c0cfbbb69da95a8eef0b77ed95fb8f218d045a832578d67f
 - path: ../../SPI_MASTER/S3_microarch/coding_plan.md
   sha256: f8a61723caaa704af35f82870b7d4eac2f5562d721ca13fb339a1f40c4efb706
-- path: ../../SPI_MASTER/g2_disposition.md
+- path: ../../SPI_MASTER/S3_microarch/g2_disposition.md
   sha256: 9fb5bb21e3d609d4e85a02595c70fe2c07b904fae75c1b9b3a94732e135ba147
 - path: ../../SPI_MASTER/gates.yaml
   sha256: 97c06a73ec3349ecfecaafd1959ad7b336d88704f167e8c7a57c251ecf3effc4
@@ -77,7 +77,7 @@ evidence:
   sha256: f8a61723caaa704af35f82870b7d4eac2f5562d721ca13fb339a1f40c4efb706
   note: G2-approved SPI_MASTER coding plan; SHA-256 matches the copied coding_plan.md.
 - kind: disposition
-  path: ../../SPI_MASTER/g2_disposition.md
+  path: ../../SPI_MASTER/S3_microarch/g2_disposition.md
   sha256: 9fb5bb21e3d609d4e85a02595c70fe2c07b904fae75c1b9b3a94732e135ba147
   note: G2 reviewer accepted G2-R1..G2-R8 and the P6b timing-budget clarification;
     no RTL, timing, register-map, or G1 interface change.
