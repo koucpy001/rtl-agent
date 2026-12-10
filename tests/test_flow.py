@@ -15,7 +15,7 @@ from rtlctl.contract import (
     task_dir,
     write_yaml,
 )
-from rtlctl.gates import approve_gate, load_gates
+from rtlctl.gates import approve_gate, inherit_gates, load_gates
 from rtlctl.manifest import validate_task
 from rtlctl.review import write_review
 from rtlctl.tasks import init_task
@@ -56,11 +56,36 @@ class FlowTest(unittest.TestCase):
         write_yaml(path, data)
 
     def _approve(self, task: str, gate: str) -> None:
-        approve_gate(task, gate, approved_by="reviewer", root=self.root)
+        approve_gate(
+            task,
+            gate,
+            approved_by="reviewer",
+            root=self.root,
+            allow_no_review="unit test gate",
+        )
 
     def _init(self, task: str = "SPI_TEST", **kwargs: object) -> Path:
         kwargs.setdefault("doc_language", "zh-CN")
         return init_task(task, root=self.root, **kwargs)  # type: ignore[arg-type]
+
+    def _set_inherits(self, task: str, source: str, gates: list[str]) -> None:
+        path = task_dir(task, self.root) / "task.yaml"
+        data = load_yaml(path)
+        data["inherits"] = [
+            {
+                "from": source,
+                "gates": gates,
+                "stages": [
+                    {
+                        "G1": "S1_spec",
+                        "G2": "S3_microarch",
+                        "G3": "S4_vplan",
+                    }.get(gate, "S8_signoff")
+                    for gate in gates
+                ],
+            }
+        ]
+        write_yaml(path, data)
 
     def test_init_and_validate(self) -> None:
         self._init()
@@ -84,6 +109,8 @@ class FlowTest(unittest.TestCase):
         )
         self.assertIn("gate 顺序", readme)
         self.assertTrue(data["review_policy"]["design_grilling"])
+        self.assertTrue(data["review_policy"]["strict_evidence"])
+        self.assertEqual(data["inherits"], [])
 
     def test_review_requires_grill_record(self) -> None:
         self._init()
@@ -280,6 +307,127 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(code, 1)
         data = load_yaml(manifest_path("SPI_TEST", "S1_spec", self.root))
         self.assertEqual(data["status"], "draft")
+
+    def test_gate_requires_review_report(self) -> None:
+        self._init()
+        self._ready("SPI_TEST", "S1_spec", S1_FILES)
+        with self.assertRaisesRegex(ValueError, "requires a review report"):
+            approve_gate(
+                "SPI_TEST", "G1", approved_by="reviewer", root=self.root
+            )
+
+    def test_gate_records_review_exception(self) -> None:
+        self._init()
+        self._ready("SPI_TEST", "S1_spec", S1_FILES)
+        approve_gate(
+            "SPI_TEST",
+            "G1",
+            approved_by="reviewer",
+            root=self.root,
+            allow_no_review="legacy gate, no report exists",
+        )
+        record = load_gates("SPI_TEST", self.root)["gates"]["G1"]
+        self.assertEqual(record["status"], "approved")
+        self.assertEqual(record["review_exception"], "legacy gate, no report exists")
+
+    def test_context_changes_do_not_break_validate(self) -> None:
+        self._init()
+        self._ready("SPI_TEST", "S1_spec", S1_FILES)
+        path = manifest_path("SPI_TEST", "S1_spec", self.root)
+        data = load_yaml(path)
+        data["context"] = [{"path": "../gates.yaml"}]
+        write_yaml(path, data)
+
+        self._approve("SPI_TEST", "G1")
+        # The gate approval rewrote gates.yaml; context has no hash, so the
+        # contract must still validate.
+        self.assertEqual(validate_task("SPI_TEST", self.root), [])
+
+    def test_missing_context_path_is_reported(self) -> None:
+        self._init()
+        self._ready("SPI_TEST", "S1_spec", S1_FILES)
+        path = manifest_path("SPI_TEST", "S1_spec", self.root)
+        data = load_yaml(path)
+        data["context"] = [{"path": "../does_not_exist.yaml"}]
+        write_yaml(path, data)
+        errors = validate_task("SPI_TEST", self.root)
+        self.assertTrue(any("context path does not exist" in error for error in errors))
+
+    def test_strict_evidence_rejects_volatile_output(self) -> None:
+        self._init()
+        self._ready("SPI_TEST", "S1_spec", [*S1_FILES, "run.log"])
+        errors = validate_task("SPI_TEST", self.root)
+        self.assertTrue(
+            any("volatile file must be evidence" in error for error in errors)
+        )
+
+    def test_inherit_requires_approved_source_gate(self) -> None:
+        self._init("SOURCE_TASK")
+        self._init("DERIVED_TASK")
+        self._set_inherits("DERIVED_TASK", "SOURCE_TASK", ["G1", "G2", "G3"])
+        with self.assertRaisesRegex(ValueError, "not approved"):
+            inherit_gates("DERIVED_TASK", root=self.root)
+
+    def test_inherited_gates_satisfy_gate_order(self) -> None:
+        self._init("SOURCE_TASK")
+        self._ready("SOURCE_TASK", "S1_spec", S1_FILES)
+        self._approve("SOURCE_TASK", "G1")
+        self._ready("SOURCE_TASK", "S3_microarch", S3_FILES)
+        self._approve("SOURCE_TASK", "G2")
+        self._ready("SOURCE_TASK", "S4_vplan", S4_FILES)
+        self._approve("SOURCE_TASK", "G3")
+
+        self._init("DERIVED_TASK")
+        self._set_inherits("DERIVED_TASK", "SOURCE_TASK", ["G1", "G2", "G3"])
+        records = inherit_gates("DERIVED_TASK", root=self.root)
+        self.assertEqual([row["gate"] for row in records], ["G1", "G2", "G3"])
+        gates = load_gates("DERIVED_TASK", self.root)["gates"]
+        self.assertEqual(gates["G1"]["status"], "inherited")
+        self.assertEqual(gates["G1"]["inherited_from"], "SOURCE_TASK")
+
+        _, review = write_review("DERIVED_TASK", "G1", root=self.root)
+        self.assertEqual(review["mode"], "inherited")
+        self.assertEqual(review["recommendation"], "PASS")
+
+        self._ready(
+            "DERIVED_TASK",
+            "S8_signoff",
+            ["signoff.md", "evidence.md", "tool_report.md"],
+        )
+        self._approve("DERIVED_TASK", "ACCEPT")
+        self.assertEqual(
+            load_gates("DERIVED_TASK", self.root)["gates"]["ACCEPT"]["status"],
+            "approved",
+        )
+        self.assertEqual(validate_task("DERIVED_TASK", self.root), [])
+
+    def test_inherited_gate_staleness_is_detected(self) -> None:
+        self._init("SOURCE_TASK")
+        self._ready("SOURCE_TASK", "S1_spec", S1_FILES)
+        self._approve("SOURCE_TASK", "G1")
+        self._ready("SOURCE_TASK", "S3_microarch", S3_FILES)
+        self._approve("SOURCE_TASK", "G2")
+        self._ready("SOURCE_TASK", "S4_vplan", S4_FILES)
+        self._approve("SOURCE_TASK", "G3")
+
+        self._init("DERIVED_TASK")
+        self._set_inherits("DERIVED_TASK", "SOURCE_TASK", ["G1", "G2", "G3"])
+        inherit_gates("DERIVED_TASK", root=self.root)
+
+        path = manifest_path("SOURCE_TASK", "S1_spec", self.root)
+        data = load_yaml(path)
+        data["assumptions"] = ["source changed after inheritance"]
+        write_yaml(path, data)
+
+        errors = validate_task("DERIVED_TASK", self.root)
+        self.assertTrue(any("inherited G1 is STALE" in error for error in errors))
+
+    def test_inherit_rejects_accept(self) -> None:
+        self._init("SOURCE_TASK")
+        self._init("DERIVED_TASK")
+        self._set_inherits("DERIVED_TASK", "SOURCE_TASK", ["ACCEPT"])
+        with self.assertRaisesRegex(ValueError, "ACCEPT cannot be inherited"):
+            inherit_gates("DERIVED_TASK", root=self.root)
 
 
 if __name__ == "__main__":

@@ -129,7 +129,23 @@ scripts/approve_gate.sh SPI_MASTER G3 "G3 reviewer" \
   reviews/G3-review.md
 ```
 
-`rtlctl gate` 不在任何 agent 的 shell 白名单中；`FAIL` 报告不能进入 gate。
+`rtlctl gate` 不在任何 agent 的 shell 白名单中；`FAIL` 报告不能进入 gate。`--review-report` 默认必填，例外必须用 `--allow-no-review "<reason>"` 记录原因。
+
+派生任务复用已批准阶段：
+
+```yaml
+# task.yaml
+inherits:
+  - from: SOURCE_TASK
+    gates: [G1, G2, G3]
+    stages: [S1_spec, S2_arch, S3_microarch, S4_vplan]
+```
+
+```bash
+python -m rtlctl inherit MY_TASK
+```
+
+只有 G1/G2/G3 可继承；ACCEPT 始终人工批准；源 manifest/review 变化会使继承 STALE。
 
 ## 工具链
 

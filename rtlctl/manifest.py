@@ -36,6 +36,18 @@ REQUIRED_FIELDS = [
     "blockers",
 ]
 
+# Files that change on every rerun belong in `evidence`, never in `outputs`.
+VOLATILE_SUFFIXES = {
+    ".log",
+    ".vcd",
+    ".fst",
+    ".sqlite",
+    ".xml",
+    ".out",
+    ".jou",
+    ".rpt",
+}
+
 
 def new_manifest(task: str, stage_id: str, owner: str | None = None) -> dict[str, Any]:
     stage = STAGE_BY_ID[stage_id]
@@ -50,6 +62,7 @@ def new_manifest(task: str, stage_id: str, owner: str | None = None) -> dict[str
         "created_at": stamp,
         "updated_at": stamp,
         "inputs": [],
+        "context": [],
         "outputs": [],
         "assumptions": [],
         "open_questions": [],
@@ -70,6 +83,129 @@ def output_paths(data: dict[str, Any]) -> list[str]:
         elif isinstance(item, dict) and isinstance(item.get("path"), str):
             paths.append(item["path"])
     return paths
+
+
+def context_paths(data: dict[str, Any]) -> list[str]:
+    paths: list[str] = []
+    for item in _items(data.get("context")):
+        if isinstance(item, str):
+            paths.append(item)
+        elif isinstance(item, dict) and isinstance(item.get("path"), str):
+            paths.append(item["path"])
+    return paths
+
+
+def volatile_outputs(data: dict[str, Any]) -> list[str]:
+    return [
+        path
+        for path in output_paths(data)
+        if Path(path).suffix.lower() in VOLATILE_SUFFIXES
+    ]
+
+
+def _task_policy(task: str, root: Path | None) -> dict[str, Any]:
+    path = task_dir(task, root) / "task.yaml"
+    if not path.is_file():
+        return {}
+    try:
+        data = load_yaml(path)
+    except Exception:  # noqa: BLE001 - reported elsewhere
+        return {}
+    policy = data.get("review_policy")
+    return policy if isinstance(policy, dict) else {}
+
+
+def inherited_gate_declarations(
+    task: str, root: Path | None = None
+) -> list[tuple[str, str]]:
+    """Return (source_task, gate) pairs declared in task.yaml `inherits`."""
+    path = task_dir(task, root) / "task.yaml"
+    if not path.is_file():
+        return []
+    try:
+        data = load_yaml(path)
+    except Exception:  # noqa: BLE001 - reported elsewhere
+        return []
+    result: list[tuple[str, str]] = []
+    for entry in _items(data.get("inherits")):
+        if not isinstance(entry, dict):
+            continue
+        source = entry.get("from")
+        gates = entry.get("gates")
+        if isinstance(source, str) and isinstance(gates, list):
+            for gate in gates:
+                if isinstance(gate, str):
+                    result.append((source, gate))
+    return result
+
+
+def inherited_gate_errors(task: str, root: Path | None = None) -> list[str]:
+    """Check that inherited gates still point at approved source artifacts."""
+    errors: list[str] = []
+    gates_path = task_dir(task, root) / "gates.yaml"
+    if not gates_path.is_file():
+        return errors
+    try:
+        gates = load_yaml(gates_path).get("gates", {})
+    except Exception as exc:  # noqa: BLE001
+        return [f"cannot parse gates.yaml: {exc}"]
+
+    declared = set(inherited_gate_declarations(task, root))
+    for gate, record in gates.items():
+        if not isinstance(record, dict) or record.get("status") != "inherited":
+            continue
+        source = record.get("inherited_from")
+        source_gate = record.get("source_gate") or gate
+        if not isinstance(source, str) or not isinstance(source_gate, str):
+            errors.append(f"inherited {gate} is missing inherited_from/source_gate")
+            continue
+        if (source, gate) not in declared:
+            errors.append(
+                f"inherited {gate} is not declared in task.yaml inherits: {source}"
+            )
+        source_dir = task_dir(source, root)
+        source_gates_path = source_dir / "gates.yaml"
+        if not source_gates_path.is_file():
+            errors.append(f"inherited {gate} source has no gates.yaml: {source}")
+            continue
+        try:
+            source_gates = load_yaml(source_gates_path).get("gates", {})
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"inherited {gate} cannot parse source gates: {exc}")
+            continue
+        source_record = source_gates.get(source_gate, {})
+        if source_record.get("status") != "approved":
+            errors.append(
+                f"inherited {gate} source gate {source}:{source_gate} is "
+                f"{source_record.get('status')!r}, not approved"
+            )
+            continue
+        stage_id = {
+            "G1": "S1_spec",
+            "G2": "S3_microarch",
+            "G3": "S4_vplan",
+        }.get(source_gate)
+        if stage_id is None:
+            errors.append(f"inherited {gate} has unsupported source gate {source_gate}")
+            continue
+        source_manifest = stage_dir(source, stage_id, root) / "manifest.yaml"
+        if not source_manifest.is_file():
+            errors.append(f"inherited {gate} source manifest is missing: {source_manifest}")
+            continue
+        actual = sha256_file(source_manifest)
+        recorded = record.get("source_manifest_sha256")
+        if recorded != actual:
+            errors.append(f"inherited {gate} is STALE: source manifest changed")
+        if source_record.get("manifest_sha256") != actual:
+            errors.append(f"inherited {gate} is STALE: source gate approval is stale")
+        review_hash = record.get("source_review_sha256")
+        if review_hash:
+            source_review = source_dir / "reviews" / f"{source_gate}-review.md"
+            if not source_review.is_file():
+                errors.append(f"inherited {gate} source review report is missing")
+            elif sha256_file(source_review) != review_hash:
+                errors.append(f"inherited {gate} is STALE: source review changed")
+    return errors
 
 
 def unresolved_questions(data: dict[str, Any]) -> list[str]:
@@ -134,6 +270,9 @@ def validate_manifest_data(
         if not isinstance(data.get(field), list):
             errors.append(f"{field} must be a list")
 
+    if "context" in data and not isinstance(data.get("context"), list):
+        errors.append("context must be a list")
+
     for item in data.get("open_questions", []):
         if isinstance(item, dict) and str(item.get("status", "open")).lower() == "waived":
             if not item.get("waived_by"):
@@ -167,6 +306,10 @@ def validate_task(task: str, root: Path | None = None) -> list[str]:
         return [f"task directory not found: {relative(tdir, root)}"]
     if not (tdir / "task.yaml").exists():
         errors.append("missing task.yaml")
+    else:
+        errors.extend(inherited_gate_errors(task, root))
+
+    strict_evidence = bool(_task_policy(task, root).get("strict_evidence"))
 
     for stage in STAGES:
         stage_path = stage_dir(task, stage["id"], root)
@@ -181,6 +324,19 @@ def validate_task(task: str, root: Path | None = None) -> list[str]:
         data = load_yaml(manifest_path(task, stage["id"], root))
         status = data.get("status")
         if status in {"ready_for_review", "approved"}:
+            for rel in context_paths(data):
+                target = stage_path / rel
+                if not target.exists():
+                    errors.append(
+                        f"{stage['id']}: context path does not exist: "
+                        f"{relative(target, root)}"
+                    )
+            if strict_evidence:
+                for rel in volatile_outputs(data):
+                    errors.append(
+                        f"{stage['id']}: volatile file must be evidence, not "
+                        f"output: {rel}"
+                    )
             for item in data.get("outputs", []):
                 if isinstance(item, str):
                     rel = item

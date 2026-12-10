@@ -92,6 +92,34 @@ v1 中 HLS/IP 旁路只到“契约 + 方法 + 模板”，不跑真实工具；
 - `FAIL` 报告必须打回 owner，不能进入 gate；
 - 人批准时带上 `--review-report reviews/<gate>-review.md`，`gates.yaml` 记录报告路径和 sha256；
 - 报告是证据，不是批准；gate 仍然 human-only。
+- `rtlctl gate` 默认要求 review report；只有显式 `--allow-no-review "<reason>"` 才能例外，reason 写入 `gates.yaml`。
+
+### Gate 继承
+
+派生任务可在 `task.yaml` 声明：
+
+```yaml
+inherits:
+  - from: SOURCE_TASK
+    gates: [G1, G2, G3]
+    stages: [S1_spec, S2_arch, S3_microarch, S4_vplan]
+```
+
+人确认复用范围后，由 orchestrator 运行 `python -m rtlctl inherit <task>`。规则：
+
+- 只有 G1/G2/G3 可以继承，ACCEPT 必须人工批准；
+- 源 gate 必须 `approved`，且源 manifest/review 哈希与批准记录一致；
+- `inherited` 在 gate 顺序检查中等价于 `approved`；
+- 源文件变化或派生任务改接口/寄存器/微架构/must-pass 范围时继承失效，必须回到对应 gate；
+- `validate` 会把 stale inheritance 报错，`review` 为 inherited gate 生成继承报告。
+
+### 输入、上下文与证据
+
+- `inputs`：不可变输入，记录 sha256；S8 审计用于发现漂移。
+- `context`：可变记录（`task.yaml`、`gates.yaml`），只检查存在性，不记录哈希。
+- `outputs`：稳定产物，记录 sha256；复跑不应改变。
+- `evidence`：运行日志、波形、coverage.dat、工具 stdout，只检查存在性。
+- 新任务启用 `review_policy.strict_evidence: true`，`validate` 拒绝把 `.log/.vcd/.fst/.xml` 等易变文件放进 `outputs`。
 
 ## 5. 产物与契约
 

@@ -15,6 +15,16 @@ doc_language:
 
 review_policy:
   design_grilling: true
+  strict_evidence: true
+
+# Gate inheritance. G1/G2/G3 only; the source gate must already be approved.
+# Changing the interface, register map, microarchitecture, or must-pass scope
+# voids inheritance and requires returning to the corresponding gate.
+inherits: []
+# inherits:
+#   - from: SOURCE_TASK
+#     gates: [G1, G2, G3]
+#     stages: [S1_spec, S2_arch, S3_microarch, S4_vplan]
 
 scope:
   in_scope: []

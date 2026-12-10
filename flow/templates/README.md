@@ -54,3 +54,23 @@ doc_language:
 ```
 
 `rtlctl init` requires `--doc-language`; there is no default.
+
+## Manifest semantics
+
+| Field | Purpose | Validation |
+|---|---|---|
+| `inputs` | Immutable inputs, snapshotted at stage start | sha256 drift reported by audit |
+| `context` | Mutable records such as `../gates.yaml` | existence only |
+| `outputs` | Stable products (source, config, deterministic reports) | sha256 checked by `validate` |
+| `evidence` | Run logs, waveforms, coverage.dat, tool stdout | existence only |
+
+New tasks set `review_policy.strict_evidence: true`; `validate` rejects
+`.log/.vcd/.fst/.xml/.sqlite/...` in `outputs`. Rerunning a test must not
+require refreshing output hashes.
+
+## Gate inheritance
+
+A derived task declares `inherits` in `task.yaml` and records it with
+`python -m rtlctl inherit <TASK>`. Only G1/G2/G3 can be inherited; ACCEPT is
+always human-approved. `gates.yaml` records the source task, source manifest
+hash, and source review hash. `validate` reports `STALE` if the source changes.

@@ -12,6 +12,14 @@ inputs:
   - path: ../S0_intake/task.yaml
     sha256: null
 
+# Mutable records: existence only, no sha256.
+# Put gates.yaml and task.yaml here so gate approvals do not self-reference.
+context:
+  - path: ../gates.yaml
+
+# Stable products: source, config, deterministic reports. Hashed; reruns must
+# not change them. Run logs, coverage.dat, waveforms, and tool stdout belong in
+# `evidence`, never in `outputs`.
 outputs:
   - path: spec.md
     sha256: null

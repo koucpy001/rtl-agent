@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from .contract import STATUSES, STAGE_BY_ID, load_yaml, manifest_path, now_iso, write_yaml
-from .gates import approve_gate, block_stage, load_gates, unblock_stage
+from .gates import approve_gate, block_stage, inherit_gates, load_gates, unblock_stage
 from .manifest import output_paths, stage_summary, validate_task
 from .report import write_report
 from .review import write_review
@@ -47,7 +47,17 @@ def cmd_status(args: argparse.Namespace) -> int:
             f"{row['stage']:<14} {row['owner']:<18} {row['status']:<18} "
             f"{row['gate']:<7} {row['open_questions']:>2} {row['blockers']:>2}  {row['updated_at']}"
         )
-    print("gates:", ", ".join(f"{gate}={gates['gates'][gate]['status']}" for gate in gates["gates"]))
+    print("gates:", ", ".join(
+        (
+            f"{gate}={record['status']}"
+            + (
+                f"({record.get('inherited_from')})"
+                if record.get("status") == "inherited"
+                else ""
+            )
+        )
+        for gate, record in gates["gates"].items()
+    ))
     return 0
 
 
@@ -110,11 +120,22 @@ def cmd_gate(args: argparse.Namespace) -> int:
             note=args.note,
             allow_open_questions=args.allow_open_questions,
             review_report=args.review_report,
+            allow_no_review=args.allow_no_review,
         )
     except ValueError as exc:
         _print_error(str(exc))
         return 1
     print(json.dumps(result, indent=2))
+    return 0
+
+
+def cmd_inherit(args: argparse.Namespace) -> int:
+    try:
+        records = inherit_gates(args.task, note=args.note)
+    except (ValueError, OSError) as exc:
+        _print_error(str(exc))
+        return 1
+    print(json.dumps(records, indent=2))
     return 0
 
 
@@ -262,7 +283,20 @@ def build_parser() -> argparse.ArgumentParser:
     gate.add_argument("--note", default=None)
     gate.add_argument("--allow-open-questions", action="store_true")
     gate.add_argument("--review-report", default=None)
+    gate.add_argument(
+        "--allow-no-review",
+        default=None,
+        metavar="REASON",
+        help="Explicit exception: approve without a review report and record the reason.",
+    )
     gate.set_defaults(func=cmd_gate)
+
+    inherit = sub.add_parser(
+        "inherit", help="record inherited gates declared in task.yaml"
+    )
+    inherit.add_argument("task")
+    inherit.add_argument("--note", default=None)
+    inherit.set_defaults(func=cmd_inherit)
 
     block = sub.add_parser("block", help="record a blocker and stop the stage")
     block.add_argument("task")

@@ -13,6 +13,13 @@ inputs:
   - path: ../S0_intake/task.yaml
     sha256: null
 
+# 可变记录：只检查存在性，不记录 sha256。
+# gates.yaml、task.yaml 放这里，避免 gate 批准后出现哈希自引用。
+context:
+  - path: ../gates.yaml
+
+# 稳定产物：源码、配置、确定性报告。带 sha256，复跑不应变化。
+# 运行日志、coverage.dat、波形、工具 stdout 一律放 evidence，不进 outputs。
 outputs:
   - path: spec.md
     sha256: null

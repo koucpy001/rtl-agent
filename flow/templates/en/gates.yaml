@@ -1,26 +1,59 @@
+# Gate record template. rtlctl owns the real file.
+# approved: human approval; records approved_by/at, manifest_sha256, and
+# review_report/review_sha256.
+# inherited: G1/G2/G3 only, written by `rtlctl inherit`; keeps the source
+# gate hashes so staleness is detectable.
+# An approval without a review report must record review_exception.
 task: TASK_ID
 gates:
   G1:
-    status: pending
+    status: pending         # pending | approved | inherited
     approved_by: null
     approved_at: null
     note: null
     manifest_sha256: null
+    review_report: null
+    review_sha256: null
+    review_exception: null
+    inherited_from: null
+    source_gate: null
+    source_manifest_sha256: null
+    source_review_sha256: null
+    inherited_at: null
   G2:
     status: pending
     approved_by: null
     approved_at: null
     note: null
     manifest_sha256: null
+    review_report: null
+    review_sha256: null
+    review_exception: null
+    inherited_from: null
+    source_gate: null
+    source_manifest_sha256: null
+    source_review_sha256: null
+    inherited_at: null
   G3:
     status: pending
     approved_by: null
     approved_at: null
     note: null
     manifest_sha256: null
+    review_report: null
+    review_sha256: null
+    review_exception: null
+    inherited_from: null
+    source_gate: null
+    source_manifest_sha256: null
+    source_review_sha256: null
+    inherited_at: null
   ACCEPT:
     status: pending
     approved_by: null
     approved_at: null
     note: null
     manifest_sha256: null
+    review_report: null
+    review_sha256: null
+    review_exception: null

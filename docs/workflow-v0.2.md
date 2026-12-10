@@ -39,6 +39,17 @@ v0.2 必须是一个**与 SPI_MASTER 无关**的通用 RTL 设计工作流。核
 
 S5 RTL 和 S6 TB 没有“设计无关”的代码模板；它们由 `rtl-coding`、`rtl-cocotb-tb` skills 生成，模板只提供文档结构和检查单。
 
+### 0.2 P0 实现状态
+
+| 项 | 状态 | 落点 |
+|---|---|---|
+| W-01 gate inheritance | 已实现 | `task.yaml inherits`、`rtlctl inherit`、`gates.yaml status=inherited`、stale 检查、继承 review |
+| W-02 input/context | 已实现 | `manifest.context`、只查存在性；`validate` 仍只哈希 outputs |
+| W-03 stable/volatile | 已实现 | 模板注释、`review_policy.strict_evidence`、易变输出校验 |
+| W-05 review 必填 | 已实现 | `rtlctl gate` 默认要求 `--review-report`；`--allow-no-review` 记录 exception |
+
+W-04 `rtlctl trace` 与 W-08 S0 task brief 不在本次 P0 范围，留到下一轮；本次验收聚焦“无 SPI 依赖 + AXI-Lite 全流程”。
+
 ## 1. 目标
 
 1. 派生/复用任务不再重复走 G1/G2/G3。

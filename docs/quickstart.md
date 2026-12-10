@@ -71,6 +71,27 @@ python -m rtlctl gate MY_BLOCK G1 --by "<reviewer>" \
 
 顺序：G1 → G2 → G3 → ACCEPT。`rtlctl gate` 不在任何 agent 的 shell 白名单中。
 
+`rtlctl gate` 默认要求 `--review-report`；只有显式 `--allow-no-review "<reason>"` 才能例外，原因会写入 `gates.yaml`。新任务的 `review_policy.strict_evidence: true` 会阻止把 `.log/.vcd/.fst/.xml` 放进 `outputs`。
+
+派生任务复用已批准的上游阶段：
+
+```yaml
+# task.yaml
+inherits:
+  - from: SOURCE_TASK
+    gates: [G1, G2, G3]
+    stages: [S1_spec, S2_arch, S3_microarch, S4_vplan]
+```
+
+```bash
+python -m rtlctl inherit MY_BLOCK
+python -m rtlctl status MY_BLOCK   # G1=inherited(SOURCE_TASK)
+```
+
+继承只适用于 G1/G2/G3；ACCEPT 必须人工批准。源 manifest/review 变化后继承会变 STALE，`validate` 直接报错。
+
+`manifest.yaml` 里 `inputs` 是不可变输入（有 sha256），`context` 是可变记录（只查存在性，例如 `../gates.yaml`），`outputs` 是稳定产物，运行日志放 `evidence`。复跑 smoke/full/coverage 后不需要手工刷新输出哈希。
+
 ## 6. 设计拷问
 
 S1-S4 默认要求 `grill.md`（`review_policy.design_grilling: true`）。在 `ready_for_review` 前：

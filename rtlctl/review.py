@@ -17,11 +17,18 @@ from .contract import (
     now_iso,
     project_root,
     relative,
+    sha256_file,
     stage_dir,
     task_dir,
 )
 from .gates import load_gates
-from .manifest import open_blockers, unresolved_questions, validate_task
+from .manifest import (
+    context_paths,
+    inherited_gate_declarations,
+    open_blockers,
+    unresolved_questions,
+    validate_task,
+)
 
 
 def _check(checks: list[dict[str, str]], name: str, ok: bool, detail: str = "") -> None:
@@ -32,6 +39,151 @@ def _check(checks: list[dict[str, str]], name: str, ok: bool, detail: str = "") 
             "detail": detail or ("ok" if ok else "failed"),
         }
     )
+
+
+def _inherited_review(
+    task: str,
+    gate: str,
+    root: Path,
+    report_path: Path | None,
+    record: dict[str, Any],
+) -> dict[str, Any]:
+    """One-page review for a gate inherited from another task."""
+    source = record.get("inherited_from")
+    source_gate = record.get("source_gate") or gate
+    checks: list[dict[str, str]] = []
+    declared = inherited_gate_declarations(task, root)
+    _check(
+        checks,
+        "inheritance declared in task.yaml",
+        (source, gate) in declared,
+        f"{source}:{gate}" if (source, gate) in declared else "not declared",
+    )
+
+    source_dir = task_dir(source, root) if isinstance(source, str) else None
+    source_gates: dict[str, Any] = {}
+    if source_dir is not None:
+        source_gates_path = source_dir / "gates.yaml"
+        _check(checks, "source gates.yaml present", source_gates_path.is_file())
+        if source_gates_path.is_file():
+            try:
+                source_gates = load_yaml(source_gates_path).get("gates", {})
+            except Exception as exc:  # noqa: BLE001
+                _check(checks, "source gates.yaml parses", False, str(exc))
+
+    source_record = source_gates.get(source_gate, {})
+    _check(
+        checks,
+        "source gate approved",
+        source_record.get("status") == "approved",
+        f"status={source_record.get('status')!r}",
+    )
+
+    stage_id = GATE_STAGE.get(source_gate)
+    source_manifest = (
+        manifest_path(source, stage_id, root)
+        if source_dir is not None and stage_id is not None
+        else None
+    )
+    source_hash = (
+        sha256_file(source_manifest)
+        if source_manifest is not None and source_manifest.is_file()
+        else None
+    )
+    _check(checks, "source manifest present", source_hash is not None)
+    _check(
+        checks,
+        "source manifest hash matches inherited record",
+        source_hash is not None
+        and source_hash == record.get("source_manifest_sha256"),
+        "match" if source_hash == record.get("source_manifest_sha256") else "STALE",
+    )
+    _check(
+        checks,
+        "source gate approval is current",
+        source_hash is not None and source_record.get("manifest_sha256") == source_hash,
+        "match" if source_record.get("manifest_sha256") == source_hash else "STALE",
+    )
+
+    source_review_hash = record.get("source_review_sha256")
+    if source_review_hash:
+        source_review = source_dir / "reviews" / f"{source_gate}-review.md" if source_dir else None
+        actual = (
+            sha256_file(source_review)
+            if source_review is not None and source_review.is_file()
+            else None
+        )
+        _check(
+            checks,
+            "source review report matches inherited record",
+            actual == source_review_hash,
+            "match" if actual == source_review_hash else "STALE",
+        )
+
+    failed = [check for check in checks if check["result"] == "FAIL"]
+    recommendation = "FAIL" if failed else "PASS"
+    report_rel = (
+        relative(report_path, root)
+        if report_path is not None
+        else f"flow/tasks/{task}/reviews/{gate}-review.md"
+    )
+
+    lines: list[str] = []
+    lines.append(f"# {gate} review report: {task}")
+    lines.append("")
+    lines.append("| Field | Value |")
+    lines.append("|---|---|")
+    lines.append(f"| Task | `{task}` |")
+    lines.append(f"| Gate | `{gate}` |")
+    lines.append(f"| Mode | `inherited` |")
+    lines.append(f"| Source | `{source}` / `{source_gate}` |")
+    lines.append(f"| Generated | `{now_iso()}` |")
+    lines.append(f"| Recommendation | **{recommendation}** |")
+    lines.append(f"| Report path | `{report_rel}` |")
+    lines.append("")
+    lines.append("## Recommendation")
+    lines.append("")
+    lines.append(f"**{recommendation}**")
+    lines.append("")
+    if failed:
+        lines.append("Inheritance is stale or undeclared; do not proceed past this gate.")
+    else:
+        lines.append(
+            "The inherited gate still matches the approved source artifacts. "
+            "Inheritance is not a new approval and needs no additional human gate."
+        )
+    lines.append("")
+    lines.append("## Deterministic checks")
+    lines.append("")
+    lines.append("| Check | Result | Detail |")
+    lines.append("|---|---|---|")
+    for check in checks:
+        lines.append(
+            f"| {check['check']} | {check['result']} | {check['detail']} |"
+        )
+    lines.append("")
+    lines.append("## Invalidation rule")
+    lines.append("")
+    lines.append(
+        "If the source manifest or review changes, re-run the source gate and "
+        "`rtlctl inherit`; if the derived task changes the interface, register "
+        "map, microarchitecture, or must-pass scope, inheritance is void and the "
+        "task must return to G1/G2/G3."
+    )
+    lines.append("")
+
+    return {
+        "task": task,
+        "gate": gate,
+        "stage": GATE_STAGE[gate],
+        "mode": "inherited",
+        "recommendation": recommendation,
+        "checks": checks,
+        "questions": [],
+        "blockers": [],
+        "evidence": [],
+        "text": "\n".join(lines),
+    }
 
 
 def build_review(
@@ -71,11 +223,16 @@ def build_review(
             task_data = {}
 
     gates = load_gates(task, root)
+    if gates["gates"][gate].get("status") == "inherited":
+        return _inherited_review(
+            task, gate, root, report_path, gates["gates"][gate]
+        )
+
     index = GATE_ORDER.index(gate)
     pending = [
         previous
         for previous in GATE_ORDER[:index]
-        if gates["gates"][previous].get("status") != "approved"
+        if gates["gates"][previous].get("status") not in {"approved", "inherited"}
     ]
     _check(
         checks,
@@ -123,6 +280,16 @@ def build_review(
         "required outputs present",
         not missing_outputs,
         ", ".join(missing_outputs) or "ok",
+    )
+
+    context_missing = [
+        rel for rel in context_paths(data) if not (sdir / rel).exists()
+    ]
+    _check(
+        checks,
+        "context paths present",
+        not context_missing,
+        ", ".join(context_missing) or "ok",
     )
 
     policy = task_data.get("review_policy")

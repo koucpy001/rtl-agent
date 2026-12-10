@@ -62,6 +62,7 @@ python -m rtlctl stage <TASK> <STAGE> --set ready_for_review
 python -m rtlctl block <TASK> <STAGE> --reason "..." --owner <AGENT>
 python -m rtlctl unblock <TASK> <STAGE> --resolution "..."
 python -m rtlctl review <TASK> <GATE>
+python -m rtlctl inherit <TASK>
 python -m rtlctl report <TASK>
 ```
 
@@ -71,6 +72,17 @@ python -m rtlctl report <TASK>
 python -m rtlctl gate <TASK> <GATE> --by "<reviewer>" \
   --review-report reviews/<GATE>-review.md
 ```
+
+`--review-report` 是默认必填；只有显式 `--allow-no-review "<reason>"` 才能例外，原因写入 `gates.yaml`。
+
+派生任务先在 `task.yaml` 声明 `inherits`，再由 orchestrator 运行 `rtlctl inherit`：
+
+```bash
+python -m rtlctl inherit <TASK>
+python -m rtlctl status <TASK>   # G1=inherited(SOURCE_TASK)
+```
+
+只有 G1/G2/G3 可以继承；ACCEPT 始终人工批准。源 manifest/review 变化后 `validate` 会报 STALE。
 
 ## 模板
 
