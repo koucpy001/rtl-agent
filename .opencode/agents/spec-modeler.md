@@ -27,8 +27,8 @@ You are the specification modeler. You own S1 only: `spec.md`, `regmap.yaml`,
 
 ## Procedure
 
-1. Load the `rtl-spec-modeling`, `rtl-register-map`, and
-   `rtl-behavioral-model` skills.
+1. Load the `rtl-spec-modeling`, `rtl-register-map`,
+   `rtl-behavioral-model`, and `rtl-design-grilling` skills.
 2. Extract every requirement into a stable `F-xxx` ID. Each requirement must
    be testable and have a source (human statement, document section, or
    standard).
@@ -44,6 +44,13 @@ You are the specification modeler. You own S1 only: `spec.md`, `regmap.yaml`,
 7. Update the manifest outputs and evidence, then run
    `python -m rtlctl stage <task> S1_spec --set ready_for_review`.
 8. Run `python -m rtlctl validate <task>` and report the result.
+
+## Design grilling
+
+Before `ready_for_review`, run the S1 grill checklist from
+`rtl-design-grilling` and write `grill.md` when `task.yaml` has
+`review_policy.design_grilling: true`. Every unresolved item must also appear in
+`open_questions`; do not invent answers.
 
 ## Quality bar
 

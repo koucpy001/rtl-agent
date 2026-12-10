@@ -79,6 +79,27 @@ class FlowTest(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("gate 顺序", readme)
+        self.assertTrue(data["review_policy"]["design_grilling"])
+
+    def test_review_requires_grill_record(self) -> None:
+        init_task("SPI_TEST", root=self.root)
+        self._ready("SPI_TEST", "S1_spec", S1_FILES)
+
+        _, result = write_review("SPI_TEST", "G1", root=self.root)
+        self.assertEqual(result["recommendation"], "FAIL")
+        self.assertTrue(
+            any(
+                check["check"] == "design grilling record"
+                and check["result"] == "FAIL"
+                for check in result["checks"]
+            )
+        )
+
+        (stage_dir("SPI_TEST", "S1_spec", self.root) / "grill.md").write_text(
+            "# grill\n", encoding="utf-8"
+        )
+        _, result = write_review("SPI_TEST", "G1", root=self.root)
+        self.assertEqual(result["recommendation"], "PASS")
 
     def test_init_can_select_english_design_language(self) -> None:
         init_task("SPI_TEST", doc_language="en", root=self.root)
@@ -204,6 +225,9 @@ class FlowTest(unittest.TestCase):
     def test_review_pass_and_gate_records_report(self) -> None:
         init_task("SPI_TEST", root=self.root)
         self._ready("SPI_TEST", "S1_spec", S1_FILES)
+        (stage_dir("SPI_TEST", "S1_spec", self.root) / "grill.md").write_text(
+            "# grill\n", encoding="utf-8"
+        )
         report, result = write_review("SPI_TEST", "G1", root=self.root)
         self.assertEqual(result["recommendation"], "PASS")
         self.assertTrue(report.is_file())
@@ -222,6 +246,9 @@ class FlowTest(unittest.TestCase):
     def test_gate_refuses_fail_review(self) -> None:
         init_task("SPI_TEST", root=self.root)
         self._ready("SPI_TEST", "S1_spec", S1_FILES)
+        (stage_dir("SPI_TEST", "S1_spec", self.root) / "grill.md").write_text(
+            "# grill\n", encoding="utf-8"
+        )
         (stage_dir("SPI_TEST", "S1_spec", self.root) / "spec.md").write_text(
             "changed after the hash was recorded\n", encoding="utf-8"
         )

@@ -190,6 +190,22 @@ draft -> in_progress -> ready_for_review -> approved
 | 握手/溢出/死锁/仲裁 | 有界形式证明 |
 | 吞吐、延迟 | 参考模型 + 性能分析 |
 
+### 设计拷问
+
+S1-S4 是设计讨论和方案确认阶段，也是最便宜的错误发现点。每个阶段在
+`ready_for_review` 前用 `rtl-design-grilling` 跑一遍问题清单：
+
+| 阶段 | 拷问重点 | 产物 |
+|---|---|---|
+| S1 | 需求歧义、接口、寄存器、复位/错误、假设 | `grill.md` |
+| S2 | 方案空间、性能/面积假设、被否方案、重评估条件 | `grill.md` |
+| S3 | FSM 非法态、FIFO 边界、同周期优先级、时序、验证钩子 | `grill.md` |
+| S4 | must-pass 范围、覆盖 bin、形式假设、证据路径、waiver | `grill.md` |
+
+`task.yaml` 的 `review_policy.design_grilling: true` 时，gate review 会检查
+`grill.md` 是否存在；未决问题必须同时进入 `open_questions`，不能静默选择。
+人工也可以在任何阶段说“grill me”，用内置 `grilling` skill 做交互式压力测试。
+
 ### 技术栈
 
 - Python 参考模型；
@@ -270,7 +286,7 @@ PPA 作为背景记录，不作为流程效率的唯一考核，因为受工艺�
 ## 11. v1 范围
 
 - 全角色框架：12 个 agent（10 专业 + 1 gate-reviewer + 1 orchestrator）；
-- 26 个 task skills；
+- 27 个 task skills；
 - `rtlctl` 状态机、manifest 校验、gate、工具入口、报告；
 - SPI Master 单模块贯通：APB3、单 CS、8-bit、4 模式、16 深 FIFO、中断、内部 loopback；
 - HLS/IP/存量优化：契约 + 方法 + 模板，不跑真实工具。

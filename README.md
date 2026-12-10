@@ -12,7 +12,7 @@ S0 受理 -> S1 规格 -> G1 -> S2 架构 -> S3 微架构 -> G2
 ```
 
 - 10 个专业 subagent + 1 个 gate-reviewer + 1 个 orchestrator；
-- 26 个 task-level skills；
+- 27 个 task-level skills；
 - `rtlctl` 管理 manifest、gate、报告和 EDA 工具入口；
 - v1 样板：SPI Master（APB3、单 CS、8-bit、4 模式、16 深 FIFO、中断、loopback）。
 
@@ -22,7 +22,7 @@ S0 受理 -> S1 规格 -> G1 -> S2 架构 -> S3 微架构 -> G2
 |---|---|
 | 流程/契约/模板 | 已建立 |
 | Agent 定义（12 个） | 已建立 |
-| Skills（26 个） | 已建立 |
+| Skills（27 个） | 已建立 |
 | `rtlctl` + 单元测试 | 已建立，13 个契约测试通过 |
 | SPI_MASTER S0 | 已批准 |
 | SPI_MASTER S1 | G1 已批准（2026-12-09） |
@@ -68,7 +68,7 @@ python -m rtlctl init MY_BLOCK --type greenfield --title "My block" --brief "...
 ```text
 .opencode/
   agents/            12 个 agent 定义
-  skills/            26 个 task-level skills
+  skills/            27 个 task-level skills
 docs/
   methodology.md     方法论主文档
   roles-raci.md      RACI 与权限矩阵

@@ -1,6 +1,6 @@
 # Skill 索引
 
-共 26 个 task-level skills。Agent 的 prompt 只保留角色和硬规则；具体方法、检查单和模板在这里。
+共 27 个 task-level skills。Agent 的 prompt 只保留角色和硬规则；具体方法、检查单和模板在这里。
 
 | # | Skill ID | 主要使用 Agent | 触发时机 |
 |---:|---|---|---|
@@ -30,6 +30,7 @@
 | 24 | `rtl-hls` | hls-engineer | HLS 路径 |
 | 25 | `rtl-ip-reuse` | ip-integrator | IP 复用 |
 | 26 | `rtl-signoff-report` | signoff-auditor | S8 签核报告 |
+| 27 | `rtl-design-grilling` | spec-modeler、arch-explorer、microarchitect、verif-planner | S1-S4 设计决策拷问；gate 前写 `grill.md` |
 
 ## 加载方式
 

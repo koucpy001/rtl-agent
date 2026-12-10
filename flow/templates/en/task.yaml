@@ -6,6 +6,16 @@ brief: "One paragraph describing the requested function and why it matters."
 created_at: "YYYY-MM-DDTHH:MM:SS+00:00"
 owner: rtl-orchestrator
 
+doc_language:
+  design: en
+  workflow: en
+  code: en
+  review: en
+  user_facing: en
+
+review_policy:
+  design_grilling: true
+
 scope:
   in_scope: []
   out_of_scope: []

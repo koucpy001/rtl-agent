@@ -17,6 +17,10 @@ doc_language:
   review: en              # gate 审核报告
   user_facing: zh-CN      # README、验收结论、集成说明；跟随 design
 
+# 设计拷问。true 时 S1-S4 在 ready_for_review 前必须写 grill.md。
+review_policy:
+  design_grilling: true
+
 scope:
   in_scope: []
   out_of_scope: []

@@ -62,6 +62,14 @@ def build_review(
     else:
         _check(checks, "manifest parses", False, "missing manifest")
 
+    task_data: dict[str, Any] = {}
+    task_yaml_path = tdir / "task.yaml"
+    if task_yaml_path.is_file():
+        try:
+            task_data = load_yaml(task_yaml_path)
+        except Exception:  # noqa: BLE001 - an unreadable task.yaml is reported by validate
+            task_data = {}
+
     gates = load_gates(task, root)
     index = GATE_ORDER.index(gate)
     pending = [
@@ -116,6 +124,24 @@ def build_review(
         not missing_outputs,
         ", ".join(missing_outputs) or "ok",
     )
+
+    policy = task_data.get("review_policy")
+    grill_required = bool(
+        isinstance(policy, dict) and policy.get("design_grilling")
+    )
+    if grill_required and stage_id in {
+        "S1_spec",
+        "S2_arch",
+        "S3_microarch",
+        "S4_vplan",
+    }:
+        grill = sdir / "grill.md"
+        _check(
+            checks,
+            "design grilling record",
+            grill.is_file(),
+            "grill.md present" if grill.is_file() else "grill.md missing",
+        )
 
     evidence_rows: list[dict[str, Any]] = []
     for item in data.get("evidence", []):

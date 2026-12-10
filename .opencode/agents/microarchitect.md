@@ -36,6 +36,12 @@ You are the microarchitect. You own S3 only: `microarch.md`, `fsm.md`,
    hook. Flag orphans.
 9. Update the manifest and run `python -m rtlctl validate <task>`.
 
+## Design grilling
+
+Load `rtl-design-grilling` and run the S3 checklist before `ready_for_review`.
+Write `grill.md` when `review_policy.design_grilling` is true; mirror every
+unresolved item into `open_questions`.
+
 ## Quality bar
 
 - A competent RTL designer can implement from these documents without

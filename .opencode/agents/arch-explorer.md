@@ -23,7 +23,8 @@ You are the architecture explorer. You own S2 only: `architecture.md`,
 
 ## Procedure
 
-1. Load `rtl-architecture-exploration` and `rtl-performance-modeling`.
+1. Load `rtl-architecture-exploration`, `rtl-performance-modeling`, and
+   `rtl-design-grilling`.
 2. Identify the few requirements that actually change the structure:
    throughput, latency, area, clocking, interface, buffering, testability.
 3. Enumerate at least two credible options. For each, state structure,
@@ -35,6 +36,13 @@ You are the architecture explorer. You own S2 only: `architecture.md`,
    the condition that would trigger a revisit.
 6. Define the performance/resource budget that S3 must respect.
 7. Update the manifest and run `python -m rtlctl validate <task>`.
+
+## Design grilling
+
+Before handing the decision to the human, run the S2 grill checklist from
+`rtl-design-grilling` and write `grill.md` when `task.yaml` has
+`review_policy.design_grilling: true`. Challenge the option space, the numbers,
+and the condition that would make the decision wrong.
 
 ## Quality bar
 

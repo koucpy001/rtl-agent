@@ -57,6 +57,9 @@ def init_task(
             "review": "en",
             "user_facing": doc_language,
         },
+        "review_policy": {
+            "design_grilling": True,
+        },
         "scope": {},
         "constraints": {},
         "dod": [],

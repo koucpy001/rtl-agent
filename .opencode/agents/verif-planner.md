@@ -36,6 +36,12 @@ You are the verification planner. You own S4 only: `vplan.yaml`,
 7. Define hard signoff gates and the evidence required for each must-pass item.
 8. Update the manifest and run `python -m rtlctl validate <task>`.
 
+## Design grilling
+
+Load `rtl-design-grilling` and run the S4 checklist before `ready_for_review`.
+Write `grill.md` when `review_policy.design_grilling` is true; challenge the
+must-pass scope, coverage bins, formal assumptions, and evidence paths.
+
 ## Quality bar
 
 - Every must-pass item has an evidence path or a documented waiver.
