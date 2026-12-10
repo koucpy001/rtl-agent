@@ -1,0 +1,19 @@
+[options]
+mode prove
+depth 10
+
+[engines]
+smtbmc
+
+[script]
+script gen_apb.ys
+design -reset
+read_json apb_dut.json
+read -formal -sv formal_apb_env.sv fp_008.sv
+prep -top fp_008
+
+[files]
+../../S5_rtl/rtl/core/spi_apb_regs.v
+gen_apb.ys
+formal_apb_env.sv
+fp_008.sv
