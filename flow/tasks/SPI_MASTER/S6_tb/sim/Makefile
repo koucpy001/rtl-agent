@@ -37,6 +37,14 @@ export PYTHONPATH := $(S6_DIR):$(TB_DIR):$(PYTHONPATH)
 
 include $(shell cocotb-config --makefiles)/Makefile.sim
 
+# Coverage-specific additions.  These are empty for the existing smoke/full
+# targets, so their compile/run command lines are unchanged.  The coverage
+# target overrides them on the sub-make command line.
+COVERAGE_ARGS ?=
+COVERAGE_SIM_ARGS ?=
+COMPILE_ARGS += $(COVERAGE_ARGS)
+SIM_ARGS += $(COVERAGE_SIM_ARGS)
+
 # Optional waveform dump: set WAVES=1.  VCD is used because the installed OSS
 # CAD Suite FST writer needs lz4 headers that are not part of this toolchain.
 # The generated Verilator executable writes dump.vcd; the smoke failure path
@@ -46,7 +54,7 @@ COMPILE_ARGS += --trace --trace-structs
 SIM_ARGS += --trace
 endif
 
-RESULTS_DIR := results
+RESULTS_DIR ?= results
 SMOKE_LOG := $(RESULTS_DIR)/smoke.log
 SMOKE_SEEDS := seeds_smoke.txt
 FULL_SEEDS := seeds_full.txt
@@ -55,8 +63,18 @@ FULL_DIRECTED_LOG := $(RESULTS_DIR)/full_directed.log
 FULL_SEEDS_LOG := $(RESULTS_DIR)/full_seeds.log
 FULL_LOG := $(RESULTS_DIR)/full.log
 ARTIFACTS_DIR := ../artifacts
+# All coverage artifacts derive from RESULTS_DIR.  Pass
+# RESULTS_DIR=S8_signoff/evidence/<dir> for a later re-run so the hashed S6
+# results/ artifacts are not touched.
+COV_DIR := $(RESULTS_DIR)/coverage
+COV_DATA := $(abspath $(COV_DIR)/coverage.dat)
+COV_MERGED := $(COV_DIR)/coverage_merged.dat
+COV_LOG := $(COV_DIR)/coverage.log
+COV_XML := $(COV_DIR)/coverage.xml
+COV_REPORT := $(RESULTS_DIR)/coverage_line_toggle.txt
+VERILATOR_COVERAGE ?= verilator_coverage
 
-.PHONY: smoke full full-directed full-seeds run clean-stale
+.PHONY: smoke full full-directed full-seeds run clean-stale coverage coverage-report coverage-annotate summaries clean-coverage
 
 smoke:
 	@mkdir -p $(RESULTS_DIR)
@@ -144,6 +162,71 @@ full-seeds:
 		fi; \
 	done; \
 	echo "FULL SEEDS: PASS ($$(echo $$seeds | wc -w) seed(s))" | tee -a $(FULL_SEEDS_LOG)
+
+# Line/toggle coverage run.  Uses a separate SIM_BUILD and results/coverage
+# directory so the raw smoke/full logs and results.xml are not overwritten.
+# Compile-time flags are appended via COMPILE_ARGS; the runtime coverage-file
+# plusarg is delivered via SIM_ARGS.  The report is generated from the merged
+# Verilator coverage database; no numbers are hand-entered.
+coverage:
+	@mkdir -p $(COV_DIR)
+	@set -o pipefail; \
+	: > $(COV_LOG); \
+	if $(MAKE) --no-print-directory sim \
+		MODULE=test_spi_coverage,test_spi_full \
+		COCOTB_RANDOM_SEED=1 \
+		COCOTB_RESULTS_FILE=$(COV_XML) \
+		SIM_BUILD=sim_build_cov \
+		COVERAGE_ARGS="--coverage-line --coverage-toggle" \
+		COVERAGE_SIM_ARGS="+verilator+coverage+file+$(COV_DATA)" \
+		>>$(COV_LOG) 2>&1; then \
+		echo "COVERAGE SIM: PASS" | tee -a $(COV_LOG); \
+	else \
+		echo "COVERAGE SIM: FAIL" | tee -a $(COV_LOG); \
+		exit 1; \
+	fi
+	@if [ ! -f $(COV_DATA) ] && [ -f coverage.dat ]; then \
+		cp coverage.dat $(COV_DATA); \
+	fi
+	@test -f $(COV_DATA) || (echo "ERROR: $(COV_DATA) missing" >&2 && exit 1)
+	@$(VERILATOR_COVERAGE) --write $(COV_MERGED) $(COV_DATA)
+	@$(MAKE) --no-print-directory coverage-report
+	@echo "COVERAGE: PASS ($(COV_REPORT))" | tee -a $(COV_LOG)
+
+coverage-report:
+	@test -f $(COV_MERGED) || (echo "ERROR: $(COV_MERGED) missing" >&2 && exit 1)
+	@{ \
+		echo "# SPI_MASTER line/toggle coverage"; \
+		echo "# Command: make -C $(CURDIR) coverage"; \
+		echo "# Verilator: $$(verilator --version 2>/dev/null | head -1)"; \
+		echo "# Raw data: $(COV_DATA)"; \
+		echo "# Merge: $(VERILATOR_COVERAGE) --write $(COV_MERGED) $(COV_DATA)"; \
+		echo "# Report: $(VERILATOR_COVERAGE) --report summary,hier $(COV_MERGED)"; \
+		echo "# Targets: line >= 95%, toggle >= 85%"; \
+		echo "# Per-file table: the Design Unit Coverage Summary below is per RTL file"; \
+		echo "# (spi_apb_regs.sv, spi_engine.sv, spi_fifo.sv, spi_master_top.sv, spi_reset_sync.sv)."; \
+		echo "# The hierarchy report is collapsed by the tool and is not per-instance."; \
+		echo "#"; \
+		$(VERILATOR_COVERAGE) --report summary,hier $(COV_MERGED); \
+	} > $(COV_REPORT)
+	@echo "COVERAGE REPORT: $(COV_REPORT)"
+
+coverage-annotate:
+	@test -f $(COV_MERGED) || (echo "ERROR: $(COV_MERGED) missing" >&2 && exit 1)
+	@$(VERILATOR_COVERAGE) --annotate $(COV_DIR)/annotated $(COV_MERGED)
+	@echo "COVERAGE ANNOTATE: $(COV_DIR)/annotated"
+
+# Generate the named S6 evidence summaries from the existing raw logs.  This
+# does not rerun any simulation.  Provenance is recorded explicitly so the
+# evidence states whether smoke/full were rerun in this addendum.
+SUMMARIZE_ARGS ?=
+summaries:
+	@python3 summarize.py $(SUMMARIZE_ARGS)
+
+# Remove only the coverage build directory; the coverage evidence under
+# results/coverage/ and the line/toggle report are retained.
+clean-coverage:
+	@$(RM) -rf sim_build_cov
 
 run:
 	$(MAKE) sim COCOTB_RANDOM_SEED=$(SEED) COCOTB_TEST_FILTER="$(TEST)"
