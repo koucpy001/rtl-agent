@@ -1,0 +1,27 @@
+tool: Yosys 0.71+218 (git sha1 6291ebf7e, Release, Clang /usr/bin/clang++ 21.1.8)
+sby:  SBY v0.71-7-gb21f778
+command: python3 -m rtlctl formal SPI_MASTER_VLG
+FP-001-recovery.sby: pass
+FP-001.sby: pass
+FP-002_div0.sby: pass
+FP-002_div1.sby: pass
+FP-003_div0.sby: pass
+FP-003_div1.sby: pass
+FP-004.sby: pass
+FP-005.sby: pass
+FP-006.sby: pass
+FP-007.sby: pass
+FP-008.sby: pass
+FP-009.sby: pass
+FP-010.sby: pass
+FP-011.sby: pass
+FP-012_div0.sby: pass
+FP-012_div1.sby: pass
+FP-013.sby: pass
+FP-014.sby: pass
+FP-015.sby: pass
+FP-016.sby: pass
+FP-017.sby: pass
+FP-018.sby: pass
+FP-019_div0.sby: pass
+FP-019_div1.sby: pass

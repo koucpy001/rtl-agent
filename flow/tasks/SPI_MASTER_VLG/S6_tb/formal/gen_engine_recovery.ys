@@ -1,0 +1,29 @@
+# Recovery companion DUT: the real engine with the state FF D input reconnected
+# to a harness input for a one-cycle illegal-state injection.  The RTL
+# next-state logic is unchanged and remains visible as state_next_o.
+read -formal spi_engine.v
+hierarchy -top spi_engine
+proc
+cd spi_engine
+
+rename -output state           state_o
+rename -output state_next      state_next_o
+rename -output div_cnt         div_cnt_o
+rename -output div_q           div_q_o
+rename -output half_edge       half_edge_o
+rename -output mode_q          mode_q_o
+rename -output loopback_q      loopback_q_o
+rename -output tx_shift        tx_shift_o
+rename -output rx_shift        rx_shift_o
+rename -output sclk_q          sclk_q_o
+rename -output mosi_q          mosi_q_o
+rename -output cs_n_q          cs_n_q_o
+
+# Reconnect the state flip-flop D port to a harness-driven input.  The cell is
+# the always_ff block at spi_engine.sv:161.  Rename it first so the port
+# connection is independent of proc's private numbering.
+rename $procdff$248 state_ff
+add -input state_next_in 2
+connect -port state_ff D state_next_in
+
+write_json engine_recovery_dut.json

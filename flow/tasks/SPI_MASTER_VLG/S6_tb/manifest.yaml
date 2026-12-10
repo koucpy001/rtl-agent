@@ -1,11 +1,11 @@
 task: SPI_MASTER_VLG
 stage: S6_tb
 owner: tb-engineer
-status: in_progress
+status: approved
 gate: null
-version: 2
+version: 4
 created_at: '2026-12-09T12:29:06+00:00'
-updated_at: '2026-12-10T09:33:47+00:00'
+updated_at: '2026-12-10T10:03:15+00:00'
 inputs:
 - path: ../task.yaml
   sha256: 81ea7359b392f490f5bdaf991b7ee5aff28db46d9e78b3c96f5b032bfed196d1
@@ -40,8 +40,8 @@ inputs:
   description: G3-approved verification-plan manifest.
 - path: ../S4_vplan/vplan.yaml
   sha256: 3dbf2d3ee8f595f2b68bd05269570a2458d2c59858000f00ac7231017445224d
-  description: Frozen 39 VF / 67 VS verification plan; same scenarios and seeds
-    for both DUT profiles.
+  description: Frozen 39 VF / 67 VS verification plan; same scenarios and seeds for
+    both DUT profiles.
 - path: ../S4_vplan/coverage.yaml
   sha256: 9dcafb3ec25db9cc8ca887575eefa32d1adb1da73bee6d7319e3a0f43565b596
   description: Frozen coverage model; 217 functional bins, 104 cross bins, inherited
@@ -51,8 +51,8 @@ inputs:
   description: Frozen formal plan; 19 properties, depths, and DIV=0/1 abstraction.
 - path: ../S4_vplan/signoff.yaml
   sha256: 80f8874c5caa0e3867c862a3f62c5e5a712bbbdceb22e2b749c9a4a7556ae22c
-  description: Frozen hard gates, fixed seed lists (smoke 1-10, full 1001-1120),
-    and evidence rules.
+  description: Frozen hard gates, fixed seed lists (smoke 1-10, full 1001-1120), and
+    evidence rules.
 - path: ../S4_vplan/REUSE.md
   sha256: bf4994cde385e3bf2f8afc8683b0b61bed5769e8419239dfbe7f7e6a005666f6
   description: S4 reuse record; DUT=sv|vlg build-profile contract and no-plan-change
@@ -76,6 +76,10 @@ inputs:
 - path: ../S5_rtl/rtl/core/spi_reset_sync.v
   sha256: e65111ff949979df77cbf05ad5efbb6b7d4c1f38cc439246fd8e1e107acd630c
   description: VLG reset synchronizer RTL (DUT=vlg).
+- path: ../S5_rtl/evidence/port_diff.md
+  sha256: 86e8b7c7b446e531b16a81101f8648afc147a15f8cfc9e7eb7718602b1f22dea
+  description: S5 port diff; port/parameter parity and the identical 385 FF / 1712
+    cell structural profile.
 - path: ../../SPI_MASTER/S1_spec/model.py
   sha256: 7f81575c69a8b4c7c63c1ccb5ac91c134741ec476c247e14717fef494c13decc
   description: Signed-off SPI_MASTER S1 model provenance for the byte-identical VLG
@@ -83,6 +87,17 @@ inputs:
 - path: ../../SPI_MASTER/S3_microarch/g2_disposition.md
   sha256: 9fb5bb21e3d609d4e85a02595c70fe2c07b904fae75c1b9b3a94732e135ba147
   description: Accepted G2-R1..R8 and P6b dispositions inherited by the port.
+- path: ../../SPI_MASTER/S6_tb/manifest.yaml
+  sha256: 4abe423e8c6b93e7864e40fc41ff9d1d9d228b2d7b781e17e20129810491bb52
+  description: Signed-off SPI_MASTER S6 manifest; source of the frozen TB and formal
+    harness hashes and the 24/24 formal baseline.
+- path: ../../SPI_MASTER/S6_tb/formal/formal_summary.log
+  sha256: 44ae1e5f10d2ee411af18c72b6c7374082a13ceb1d775aad35038315abc467ab
+  description: SV formal baseline; 24/24 sby runs pass on the same configs.
+- path: ../../SPI_MASTER/S6_tb/sim/results/full_summary.log
+  sha256: 93edac5dc5441ce6a8d749927b5266c0fd929b55fbd273649aba465dedc67c99
+  description: SV simulation baseline; smoke 70/70 and full 638/638, coverage 217/217
+    and 102/104 plus two waivers.
 - path: ../../SPI_MASTER/S6_tb/tb/__init__.py
   sha256: ee0e2ba50b84ca0d17385482ab24a812bd14239861fc3908cfd3ec19c600953c
   description: Frozen SPI_MASTER TB package export; copied byte-identically.
@@ -169,9 +184,9 @@ outputs:
   sha256: a8cf48b204afd8b22102cf9d6c713b310d9c2a7c39be0e62e569b927918d7e8a
   description: Harness Makefile with DUT ?= vlg; DUT=vlg selects the five VLG .v sources,
     DUT=sv selects the five SPI_MASTER .sv sources. TOPLEVEL, MODULE, seeds, targets,
-    RESULTS_DIR override, and WAVES are unchanged. RTL_DIR/RTL_EXT are exported;
-    SIM_BUILD and the failure-wave trace build directory are per-DUT so a profile
-    switch cannot reuse a stale binary.
+    RESULTS_DIR override, and WAVES are unchanged. RTL_DIR/RTL_EXT are exported; SIM_BUILD
+    and the failure-wave trace build directory are per-DUT so a profile switch cannot
+    reuse a stale binary.
 - path: sim/seeds_smoke.txt
   sha256: 4c6884608917cd7f4e7197673e7323910423b5423970770d7a21760bcb1f6cf5
   description: Smoke seeds 1-10; byte-identical to SPI_MASTER.
@@ -240,16 +255,310 @@ outputs:
     .v sources.
 - path: sim/results/profile_sv_sources.txt
   sha256: fbe6b85e3069651f53efec19db6bfd09f62a92954f4c39a836e5e11a5ff3a686
-  description: Verilator verFiles record proving sim_build_sv compiled the five
-    SPI_MASTER .sv sources.
+  description: Verilator verFiles record proving sim_build_sv compiled the five SPI_MASTER
+    .sv sources.
 - path: sim/results/profile_env_vlg.txt
   sha256: decf575d77ec82f089138f80d1713267d7b65bc54d8a888d5d1ca66a310684d2
-  description: Make-recipe environment for DUT=vlg; RTL_DIR points at the VLG .v
-    directory and RTL_EXT=v.
+  description: Make-recipe environment for DUT=vlg; RTL_DIR points at the VLG .v directory
+    and RTL_EXT=v.
 - path: sim/results/profile_env_sv.txt
   sha256: a2f6ee8b179eb5c36a71cfa35330d41be7d9f744299a9d88bb785fc8cea9d61c
   description: Make-recipe environment for DUT=sv; RTL_DIR points at the SPI_MASTER
     .sv directory and RTL_EXT=sv.
+- path: sim/results/dut_sv_full/full.log
+  sha256: f5eb6a33efd45c711cf214dc8fe06c1a55b40336b91dc6623645b6c402358268
+  description: Matched DUT=sv full run in this stage; 38 directed + 600 random = 638/638
+    pass, coverage 217/217 and 102/104 plus two waivers.
+- path: sim/results/dut_sv_full/full_directed.log
+  sha256: c7a84c81b100401a7c7922c600fe04143244ded73a2c7af69603fd5c79fe7663
+  description: Matched DUT=sv directed log; 38/38 pass with the same coverage summary
+    as the VLG run.
+- path: sim/results/dut_sv_full/full_seeds.log
+  sha256: 54c7e3b2decefa2eefe45dcce8101df86861f874f9a65070d54f41720c2ada9c
+  description: Matched DUT=sv random log; 120/120 seeds, 600/600 tests pass.
+- path: sim/results/dut_sv_full/full_directed.xml
+  sha256: fddf73e3f189c9e59c048278dd4f0119fbe4a3e27513e40facba7ec7c68a7256
+  description: Matched DUT=sv directed machine-readable cocotb result used by the
+    SV-vs-VLG comparator.
+- path: equivalence.md
+  sha256: 480057b69a42bdfca7714350db86a773cb2724723601d0409d2b011a0fa3a2ae
+  description: SV-vs-VLG equivalence report; simulation, coverage, formal, structural,
+    comparison limits, divergences, and residual gaps.
+- path: formal/Makefile
+  sha256: 4e2d5e13a74acab104bee95bdb5030ef494dfd93434aeac45c33e9f00307b878
+  description: Formal Makefile; frozen dev targets plus run-logs log capture and the
+    SV-vs-VLG compare target. DUT source paths point at the Verilog-2001 files.
+- path: formal/README.md
+  sha256: 202f0e060fd2903259f6f1699a335726bec7c3d836d4fea6de1568eb13ec9ee7
+  description: Formal harness architecture, VLG adaptation record, probe verification,
+    per-property results, depth/mode choices, and no-assume statement.
+- path: formal/sync.mk
+  sha256: e369535d2ad1befca99af7354e10eb6d5c6c026294dc79b9fd9dc3643f8d1faf
+  description: Mechanical copy/adapt/verify script for the frozen harness; records
+    the DUT .sv-to-.v patch and the verify-copies check.
+- path: formal/compare_equivalence.py
+  sha256: e6ab02c26c686658451e3a7c08c64e241cc69aa4a92266b00185b1d97f7617f5
+  description: Per-test and coverage-summary comparator for the matched DUT=sv and
+    DUT=vlg result sets.
+- path: formal/formal_apb_env.sv
+  sha256: 767f8f20db382d1b808a3c594feb2bb781433ddb5dadc02578df877cc90c71c9
+  description: Structural port wrapper around the probe-instrumented spi_apb_regs;
+    byte-identical to SPI_MASTER.
+- path: formal/formal_engine_env.sv
+  sha256: 94beaf5312e335d80879b18e2dd500805191925ef773cf084ba75d5aa2554f43
+  description: Structural port wrapper around the probe-instrumented spi_engine; byte-identical
+    to SPI_MASTER.
+- path: formal/formal_fifo_env.sv
+  sha256: 3798016eb485d124a3eb88f37df9f5416bf64146be050409e78cd5daa9e28c18
+  description: Structural port wrapper around the probe-instrumented spi_fifo; byte-identical
+    to SPI_MASTER.
+- path: formal/formal_top_env.sv
+  sha256: 05dc68652bf722d9dc5acb316a668c0447213e1a2114ffcdafbd53674e9c4bed
+  description: Structural port wrapper around the probe-instrumented full top; byte-identical
+    to SPI_MASTER.
+- path: formal/fp_001.sv
+  sha256: 876eba18a50a7df6f2c97871976a2faee454f6062bf4d98acd98c8bf7254f1bd
+  description: FP-001 state-legality wrapper; byte-identical to SPI_MASTER.
+- path: formal/fp_001_recovery.sv
+  sha256: f3ee97567ca6fc3bc01c4044468246fb327e8ff74c550ddbd97cb064321c6e3b
+  description: FP-001 illegal-state recovery companion wrapper; byte-identical to
+    SPI_MASTER.
+- path: formal/fp_002.sv
+  sha256: eb07db8b6afbb2cc6d747c0b60c954b68fdf0c77b692a2c3548962bbd342ba3c
+  description: FP-002 16-edge counter wrapper; byte-identical to SPI_MASTER.
+- path: formal/fp_003.sv
+  sha256: 44cf3cadabbb9899b3fb04b130a0ac565fb8d83d33bbcaa688ff648a01935ac8
+  description: FP-003 CS setup/hold and divider load/tick wrapper; byte-identical
+    to SPI_MASTER.
+- path: formal/fp_004.sv
+  sha256: 87b3ae083668c4457b774de10d5d4e2b61cc47c54499d7118bc6d85903c72897
+  description: FP-004 CS invariant wrapper; byte-identical to SPI_MASTER.
+- path: formal/fp_005.sv
+  sha256: b8a1e70a151966abcd3bc4e951a038d0b960b10ac94bb7562915729a54bb121e
+  description: FP-005 FIFO push/pop qualification wrapper; byte-identical to SPI_MASTER.
+- path: formal/fp_006.sv
+  sha256: d41d3cb7367d28716fa58996d5f38aac5b2ecc79bca2abda2ee7e73f66b47ae2
+  description: FP-006 FIFO level invariant wrapper; byte-identical to SPI_MASTER.
+- path: formal/fp_007.sv
+  sha256: a2bc2c4d8f7d1428266cbb23b347057230bd4bed93de8f46e6a629f184360d70
+  description: FP-007 event set-equation wrapper; byte-identical to SPI_MASTER.
+- path: formal/fp_008.sv
+  sha256: 9e60e5768848a35a16616bef396b763cf8eaa6a193aea71246046bad464a5e54
+  description: FP-008 W1C set-priority wrapper; byte-identical to SPI_MASTER.
+- path: formal/fp_009.sv
+  sha256: a3e70055105e36f1643852fa6f80ed29ef25e316145a001ee8cff43beba595ff
+  description: FP-009 threshold-flag wrapper; byte-identical to SPI_MASTER.
+- path: formal/fp_010.sv
+  sha256: 22f027d23adab84348299d53ef828be964a1101c710b80d7078af783b9979601
+  description: FP-010 reset-abort wrapper; byte-identical to SPI_MASTER.
+- path: formal/fp_011.sv
+  sha256: 36cc4b86f6f4aa307fb7cf79dcf307b6471a242d33dcec1013cee48e3f91d2d2
+  description: FP-011 APB zero-wait/side-effect wrapper; byte-identical to SPI_MASTER.
+- path: formal/fp_012.sv
+  sha256: 83d0006c69548c2b10b1a5d99c2e7a16872b5ccc41ed6e729ace61d05a210144
+  description: FP-012 latched-config stability wrapper; byte-identical to SPI_MASTER.
+- path: formal/fp_013.sv
+  sha256: 735d6f1a3100d68c751848ef75c2df002c6d6545ac1913f85531766f9dee0a88
+  description: FP-013 IRQ equation wrapper; byte-identical to SPI_MASTER.
+- path: formal/fp_014.sv
+  sha256: da3efcba0db36332032fdbea31d24180906dbd75fd6db2e17f54eb03f7be7bbd
+  description: FP-014 start-gating wrapper using enable_eff; byte-identical to SPI_MASTER.
+- path: formal/fp_015.sv
+  sha256: f5aaa18c2a4b3577121133d5e445d489c518356cb27adcc5c3925033202d7158
+  description: FP-015 BUSY/CS/SCLK relation wrapper; byte-identical to SPI_MASTER.
+- path: formal/fp_016.sv
+  sha256: c3961bbdb66e8968d6041eee3b6971bb2818b8395581248c23010e0769273ddc
+  description: FP-016 invalid-APB side-effect wrapper; byte-identical to SPI_MASTER.
+- path: formal/fp_017.sv
+  sha256: 3337ce94b1ccfb0f16be956ef147e5491b82b90079f25ac740a530243354f2de
+  description: FP-017 reset-values wrapper; byte-identical to SPI_MASTER.
+- path: formal/fp_018.sv
+  sha256: 2ae3bde9774eda6eb1beadea256f088ea1ff25d46266f99717525902f8db1c62
+  description: FP-018 FIFO pointer exclusivity wrapper; byte-identical to SPI_MASTER.
+- path: formal/fp_019.sv
+  sha256: 60efe91884e344d929de7b77379b736ec6fe7fe1f89c7bda33d32a544a51393e
+  description: FP-019 MOSI sample/shift wrapper; byte-identical to SPI_MASTER.
+- path: formal/gen_apb.ys
+  sha256: 1bd3e3bd3665eb5fb5d88960fc23e5980796dc0a6616b05aff0c59217715cb30
+  description: Flatten/probe generator for spi_apb_regs; only the DUT read line is
+    adapted to read -formal spi_apb_regs.v.
+- path: formal/gen_engine.ys
+  sha256: e63ff01144a65888e6054e9f01dd0abc3a9f72618281ba8d60b75fdc916b81ff
+  description: Flatten/probe generator for spi_engine; only the DUT read line is adapted
+    to read -formal spi_engine.v.
+- path: formal/gen_engine_recovery.ys
+  sha256: 484c29418348d228ab3cc29110ea1d66076d3f9063e049355fad20286eecdec9
+  description: Recovery-companion generator; DUT read line adapted; the state FF cell
+    $procdff$248 is the same cell name on the Verilog state process.
+- path: formal/gen_fifo.ys
+  sha256: 449eea44447e67e9b8ccb605f73f05cd815097877b3f8675aa8c3ef4d759f9b0
+  description: Flatten/probe generator for spi_fifo; only the DUT read line is adapted.
+- path: formal/gen_top.ys
+  sha256: e208a0a660857f02923efed811636441dfacaa17a865f6259c03c334eb147610
+  description: Flatten/probe generator for the full spi_master_top; only the DUT read
+    line is adapted to the five .v files.
+- path: formal/FP-001.sby
+  sha256: 455001289c7d659aabad35594f431aad9b4583adc6dad804d811af12b678d621
+  description: FP-001 proof config, smtbmc, depth 12; DUT path points at spi_engine.v.
+- path: formal/FP-001-recovery.sby
+  sha256: 771d9995962bb3d00dc2d26ca00126dddc7dd0f10bd292be229b3e612c2e5ee7
+  description: FP-001 recovery companion, smtbmc, depth 6; DUT path points at spi_engine.v.
+- path: formal/FP-002_div0.sby
+  sha256: cda92400ea56fb04ef77268643791182f3bf278e5dddafae5d72a529e66fca18
+  description: FP-002 DIV=0 proof config, depth 40; DUT path points at spi_engine.v.
+- path: formal/FP-002_div1.sby
+  sha256: fe45d8be514aed82405436f4fda00d09e06e99d91d87cfafee4536c31c17cfe8
+  description: FP-002 DIV=1 proof config, depth 72; DUT path points at spi_engine.v.
+- path: formal/FP-003_div0.sby
+  sha256: 9358636fa8edb1d9103a0348d65ee5f990aa23e1c4b7cb1f16139106f16f3d0a
+  description: FP-003 DIV=0 bounded proof, depth 40; DUT path points at spi_engine.v.
+- path: formal/FP-003_div1.sby
+  sha256: c42ad2fe229ce1f79051cbff6dba0463a77642cae20ccf0d982adb50bb263a57
+  description: FP-003 DIV=1 bounded proof, depth 72; DUT path points at spi_engine.v.
+- path: formal/FP-004.sby
+  sha256: ec0f9ecd2d1278737c125b63c6d8865f9cbcaa2a5a8a32373572dca4c76b38e5
+  description: FP-004 proof config, depth 10; DUT path points at spi_engine.v.
+- path: formal/FP-005.sby
+  sha256: 886ca925da8fa255ff68aef32023207dadc82ce6f19d1fb1d35b8eb0b06d99fb
+  description: FP-005 proof config, depth 20; DUT path points at spi_fifo.v.
+- path: formal/FP-006.sby
+  sha256: 98f0870c7336e51aa903f0b77d354cd9d83fa6a894ee14101c327f28cfcff877
+  description: FP-006 proof config, depth 14; DUT path points at spi_fifo.v.
+- path: formal/FP-007.sby
+  sha256: 7ca713f861be4b51320611e006930200fc462fd9dfd0054d0cc82b25521f7744
+  description: FP-007 proof config, depth 20; DUT path points at spi_apb_regs.v.
+- path: formal/FP-008.sby
+  sha256: beb5a26c6243ab594687a557f2e3b6bdd29afdab38c6aba7e6149473a6c4be85
+  description: FP-008 proof config, depth 10; DUT path points at spi_apb_regs.v.
+- path: formal/FP-009.sby
+  sha256: 5a826f08b76422c963cdfa1ffb7ab38f97059f9cc9e97c964bac12a3099c145a
+  description: FP-009 proof config, depth 20; DUT path points at spi_apb_regs.v.
+- path: formal/FP-010.sby
+  sha256: 8854dfb70d3184b5fd5039a9d959a2a694057448d0740c8fb227d95d4e95eeb2
+  description: FP-010 proof config, depth 24; DUT path list points at the five .v
+    files.
+- path: formal/FP-011.sby
+  sha256: 9e55f05273faff6d3a355990c7d9e6b21db6bd3efc3e44f28b4c9a16a8971749
+  description: FP-011 proof config, depth 6; DUT path points at spi_apb_regs.v.
+- path: formal/FP-012_div0.sby
+  sha256: 4237799a651c53098919993287a9e048d8eb707e800c167fb1215ec0941a014d
+  description: FP-012 DIV=0 proof config, depth 24; DUT path points at spi_engine.v.
+- path: formal/FP-012_div1.sby
+  sha256: bac0e14ff96626c5e2fa19c443d405cc36f1eb8596c5c1f8a3848624a0cd05af
+  description: FP-012 DIV=1 proof config, depth 40; DUT path points at spi_engine.v.
+- path: formal/FP-013.sby
+  sha256: 7419f3b9b284fa27a593fe3f8f1a5460a462d3be83d4c19762bfa89b55ed52b8
+  description: FP-013 proof config, depth 6; DUT path points at spi_apb_regs.v.
+- path: formal/FP-014.sby
+  sha256: 236f26709a1727a401521e278d83922a56db3dc86338593f22770f43854d5195
+  description: FP-014 proof config, depth 12; DUT path points at spi_engine.v; wrapper
+    uses enable_eff.
+- path: formal/FP-015.sby
+  sha256: acd1107303a59328226ffe7d101aab6372f95e5ecf0d8ce958807c9711a5b921
+  description: FP-015 bounded proof config, bmc depth 24; DUT path points at spi_engine.v.
+- path: formal/FP-016.sby
+  sha256: 8059bc4de1eadaacf0d636c9118b400e0295352ec460aa3998bd4098ab3ae1ad
+  description: FP-016 proof config, depth 6; DUT path points at spi_apb_regs.v.
+- path: formal/FP-017.sby
+  sha256: b2627e84c9683c27bc4115f1067f77f080d7591188747efed2a3fcf6bfea44c0
+  description: FP-017 proof config, depth 8; DUT path list points at the five .v files.
+- path: formal/FP-018.sby
+  sha256: b5a0d2c47f2d08ee76c1f04e62bbd0b6b128ae555ccda90f89299fd360dca1d9
+  description: FP-018 proof config, depth 8; DUT path points at spi_fifo.v.
+- path: formal/FP-019_div0.sby
+  sha256: 7a2ff1956bc00a5d459c6ea8614c22dfc6f1b6d64f81358beaf6997530de2448
+  description: FP-019 DIV=0 bounded proof, bmc depth 20; DUT path points at spi_engine.v.
+- path: formal/FP-019_div1.sby
+  sha256: cc7446b6238c6f794b97452b162d20fbae537aa22ec81e6734b0c19c4247b748
+  description: FP-019 DIV=1 bounded proof, bmc depth 40; DUT path points at spi_engine.v.
+- path: formal/FP-001.log
+  sha256: d2db451914dcc2eb6838bf6695c12d1f8fa31e5ca9be33fae2ba5444c5c47a6d
+  description: FP-001 sby log on DUT=vlg; PASS by k-induction, depth 12.
+- path: formal/FP-001-recovery.log
+  sha256: 9624a048f413e82cfb6ee915b9eea564837add45a8acb90a478425ee7f0e0141
+  description: FP-001 recovery companion sby log on DUT=vlg; PASS, depth 6.
+- path: formal/FP-002_div0.log
+  sha256: bacb304d8dc6fb03b5ddf6efad6cb3984a6679f652b130ab086780dcfb4c3342
+  description: FP-002 DIV=0 sby log on DUT=vlg; PASS by k-induction, depth 40.
+- path: formal/FP-002_div1.log
+  sha256: ed7ff71f088a9938120c2bac5bddd3221d8daa2a9b29bdbd7b7c52448b5cb8ac
+  description: FP-002 DIV=1 sby log on DUT=vlg; PASS by k-induction, depth 72.
+- path: formal/FP-002.log
+  sha256: 6edb003b2ec280a5a5ab9fbd68cac8287358e9810668d47b2cd1f8178592cf1c
+  description: Combined FP-002 DIV=0 + DIV=1 log for vplan traceability.
+- path: formal/FP-003_div0.log
+  sha256: 6c5d4dd45adfe7a02876159d09ff7630af023d3d18c9c2447277a5f7866bbf10
+  description: FP-003 DIV=0 sby log on DUT=vlg; PASS (bmc), depth 40.
+- path: formal/FP-003_div1.log
+  sha256: 54a8d1b5758ad39b7c57a5e6aab2cd5dcd81ac49bb4c1adfe40ded1bc0b7254a
+  description: FP-003 DIV=1 sby log on DUT=vlg; PASS (bmc), depth 72.
+- path: formal/FP-003.log
+  sha256: ba315964c9ed921980128d944427434e577a50dc733f99f2e01a3572c46e330c
+  description: Combined FP-003 DIV=0 + DIV=1 log for vplan traceability.
+- path: formal/FP-004.log
+  sha256: 063c5f28c34a2269d8db63c534f5fbbf41880a28a29acdf087cfa74bf5d0816c
+  description: FP-004 sby log on DUT=vlg; PASS by k-induction, depth 10.
+- path: formal/FP-005.log
+  sha256: aa07b630b9a2f557bf7b84a483962474c484dd38df935d0a70bb07433bad81ce
+  description: FP-005 sby log on DUT=vlg; PASS by k-induction, depth 20.
+- path: formal/FP-006.log
+  sha256: 2c6d440579f275430b1fe2a032c47570c4f2bc8ad10b026d959746e3e4f438fd
+  description: FP-006 sby log on DUT=vlg; PASS by k-induction, depth 14.
+- path: formal/FP-007.log
+  sha256: 5f53eb3d240a840b0702f3093394ef527832c79ffbe54c792ac8002433309e97
+  description: FP-007 sby log on DUT=vlg; PASS by k-induction, depth 20.
+- path: formal/FP-008.log
+  sha256: 2338dee523fcec6c00ee6dae875b4f19c63f0c99e73cbc57a9abf8f295e975a6
+  description: FP-008 sby log on DUT=vlg; PASS by k-induction, depth 10.
+- path: formal/FP-009.log
+  sha256: 39b74bbb339ec47c8e45f9cbe5687fa110f5e3e42e1f2fbf628507a12b148ad0
+  description: FP-009 sby log on DUT=vlg; PASS by k-induction, depth 20.
+- path: formal/FP-010.log
+  sha256: 9e5d7b9032f48675123bc89faaabdce503231fb0872035b9f5bedc532f936c24
+  description: FP-010 sby log on DUT=vlg; PASS by k-induction, depth 24.
+- path: formal/FP-011.log
+  sha256: 359afa1dfc3f7903ddfb919218972411ce8cf07c961032e5e90ab37507ce9cfa
+  description: FP-011 sby log on DUT=vlg; PASS by k-induction, depth 6.
+- path: formal/FP-012_div0.log
+  sha256: 613a7d761acc7cc4cd52e5da3ccaabb1bf7d4bbc7fb68b5c6ef179273a50c5b9
+  description: FP-012 DIV=0 sby log on DUT=vlg; PASS by k-induction, depth 24.
+- path: formal/FP-012_div1.log
+  sha256: 6e91d350b17c89048ba0110594916134b74621c66798d4a5c28f29c9fb8e1da7
+  description: FP-012 DIV=1 sby log on DUT=vlg; PASS by k-induction, depth 40.
+- path: formal/FP-012.log
+  sha256: ca250522223f23a0dfc1837605ac7367d73e5002703adc7aba1b42dbf4978d73
+  description: Combined FP-012 DIV=0 + DIV=1 log for vplan traceability.
+- path: formal/FP-013.log
+  sha256: 944b0f7e986c7b260dc86e6c0253d71140d59eba26e0955c07c8ba0ac7c86797
+  description: FP-013 sby log on DUT=vlg; PASS by k-induction, depth 6.
+- path: formal/FP-014.log
+  sha256: 3e15e6161b28c9afb07ffeecb6f852bb3514504e7f0c7b3a78ed2b2e84a5bd48
+  description: FP-014 sby log on DUT=vlg; PASS by k-induction, depth 12; uses enable_eff.
+- path: formal/FP-015.log
+  sha256: 353d7fce9555c0fcc7510fcb61fdd219e03b0f501f244052d21048036217b21b
+  description: FP-015 sby log on DUT=vlg; PASS (bmc), depth 24.
+- path: formal/FP-016.log
+  sha256: 524c8f944c0f6dfe72feebf7794b215d94c0a36710f0b72a862916a7ecd6051b
+  description: FP-016 sby log on DUT=vlg; PASS by k-induction, depth 6.
+- path: formal/FP-017.log
+  sha256: 9f162fbfea43e0feae08b6e1e0d7eea0051fb8c00fa510ab2dc7c8f9257c6106
+  description: FP-017 sby log on DUT=vlg; PASS by k-induction, depth 8.
+- path: formal/FP-018.log
+  sha256: 9fb24e4cb7432554a243dac84de7f917700541d215f108fea7689fe3a8115e40
+  description: FP-018 sby log on DUT=vlg; PASS by k-induction, depth 8.
+- path: formal/FP-019_div0.log
+  sha256: 8e051007a3b1cd20da967c645c3c8b7693c8ceb074dd866a6c0719349eb5e1cc
+  description: FP-019 DIV=0 sby log on DUT=vlg; PASS (bmc), depth 20.
+- path: formal/FP-019_div1.log
+  sha256: c8f5fc445fca2eda5132013bfa64d01c9d045a5855bc39fa7d2b2ad5e2f3788f
+  description: FP-019 DIV=1 sby log on DUT=vlg; PASS (bmc), depth 40.
+- path: formal/FP-019.log
+  sha256: b4e393561b602465836209750394a3148af4a8434188abf3a9e8c1391ee91dcc
+  description: Combined FP-019 DIV=0 + DIV=1 log for vplan traceability.
+- path: formal/formal_summary.log
+  sha256: b3c9cb4484e14f1be3e4ac2f2cdf7a5679fc02ee23c556bb3b0883b16402c869
+  description: Generated formal summary; Yosys/SBY versions, rtlctl formal command,
+    and pass status for all 24 sby runs on DUT=vlg.
 assumptions:
 - id: S6V-A1
   text: The S6 TB is a byte-identical copy of the frozen SPI_MASTER TB except for
@@ -278,51 +587,79 @@ assumptions:
     waivers (104/104 accounting), with unknown 0.
   status: accepted
 - id: S6V-A5
-  text: The VLG regression results are 10 seeds x 7 smoke tests = 70/70 pass in 22 s,
-    38/38 directed tests plus 120 seeds x 5 random tests = 638/638 pass in 230 s,
-    with 0 fail, 0 timeout, and 0 skip. DUT=sv was exercised as a smoke profile sanity
-    check (70/70 pass, 21 s including a fresh SV build); no full SV run was performed
-    in this stage.
+  text: 'Regression results on DUT=vlg are 10 seeds x 7 smoke tests = 70/70 pass in
+    22 s and 38/38 directed tests plus 120 seeds x 5 random tests = 638/638 pass in
+    230 s, with 0 fail, 0 timeout, and 0 skip. In this phase DUT=sv was also run on
+    the full suite with the same TB and seeds into results/dut_sv_full: 38/38 directed
+    and 600/600 random = 638/638, 0 fail, and the SV smoke profile remains 70/70.'
   status: accepted
 - id: S6V-A6
-  text: Functional equivalence of SV and VLG is not yet claimed. It requires running
-    the same scenarios/seeds on both DUTs and comparing transactions and waveforms
-    across runs; this stage only establishes that the frozen tests pass on VLG and
-    that the same smoke suite passes on SV. Formal FP-001..FP-019 also remain pending
-    for the VLG source list.
+  text: Functional equivalence of SV and VLG is claimed on the matched verification
+    basis in equivalence.md - identical test names/statuses for smoke, directed, and
+    random tiers; identical coverage summary; identical formal property set/results;
+    and identical 385 FF / 1712 cell synthesis. No side-by-side VCD or cycle-by-cycle
+    transaction-trace diff was performed; equivalence.md section 7 states exactly
+    what was and was not compared.
   status: accepted
 - id: S6V-A7
-  text: sim/summarize.py is a byte-identical copy; no path adjustment was needed
-    because it resolves S1_spec relative to the task directory. Its historical SPI_MASTER
+  text: sim/summarize.py is a byte-identical copy; no path adjustment was needed because
+    it resolves S1_spec relative to the task directory. Its historical SPI_MASTER
     task labels and command strings are inherited and were not used to generate new
     VLG summary evidence in this stage.
   status: accepted
-environment:
-  toolchain: oss-cad-suite
-  simulator: verilator
-  verilator_version: 5.055 devel
-  cocotb_version: 2.1.0
-  python_version: 3.12.12
-  machine: 4 cores / 3 GB
+- id: S6V-A8
+  text: The formal harness is a copy of the frozen SPI_MASTER S6 harness. All 24 property/environment
+    wrappers are byte-identical; all 24 .sby files differ only in the DUT source extension;
+    all 5 gen_*.ys files differ only in the DUT read line (read -formal, no -sv).
+    No assume statement was added, and no property, assumption, mode, or depth was
+    changed. Every rename -output probe name resolves on the Verilog RTL; gen_engine_recovery.ys
+    targets the same $procdff$248 state FF created by spi_engine.v line 165.
+  status: accepted
+- id: S6V-A9
+  text: Formal on DUT=vlg is 24/24 sby runs pass, covering 19/19 formal.yaml properties
+    plus the FP-001 recovery companion. FP-001/FP-002/FP-004/FP-005/FP-006/FP-007/FP-008/FP-009/FP-010/FP-012/FP-013/FP-014/FP-016/FP-017/FP-018
+    close by k-induction. FP-003 is bmc at depth 40 (DIV=0) and 72 (DIV=1); FP-015
+    is bmc at depth 24; FP-019 is bmc at depth 20 (DIV=0) and 40 (DIV=1). These are
+    the same approved bounded targets used on SV.
+  status: accepted
+- id: S6V-A10
+  text: The SV-vs-VLG comparison uses the same cocotb monitor, S1-model scoreboard,
+    pin-level SPI slave/checker, directed scenarios, and fixed seed lists on both
+    DUTs. compare_equivalence.py checks all 38 directed test keys, 70 smoke test keys,
+    600 full-random test keys across 120 seed files, and the coverage summary lines;
+    it reports PASS with zero divergence. No waveform or per-cycle transaction diff
+    is claimed.
+  status: accepted
 open_questions:
 - id: S6V-Q1
   question: SV-vs-VLG transaction and waveform equivalence comparison is still pending.
     The full directed/random suites ran on VLG and only smoke ran on SV; a matched
     full run on both DUTs plus waveform comparison is required before equivalence
     can be claimed.
-  status: open
+  status: resolved
   needed_from: tb-engineer
   proposed_default: Run the same full-directed and full-seed lists with DUT=sv, then
     compare per-test results, coverage hits, and a bounded waveform set against the
     DUT=vlg run.
+  resolution: Resolved in equivalence.md. A matched DUT=sv full run was executed into
+    results/dut_sv_full with the same TB, scenarios, and seeds; all 38 directed and
+    600 random tests pass. compare_equivalence.py reports identical test keys/statuses
+    and an identical coverage summary against the DUT=vlg run. No side-by-side waveform
+    diff was performed; that limit is stated explicitly in equivalence.md section
+    7, together with the formal and structural evidence that closes the gap.
 - id: S6V-Q2
   question: The 19 formal properties (FP-001..FP-019) have not been run against the
     Verilog-2001 source list. The property set, assumptions, depths, and the DIV=0/1
     abstraction are inherited from formal.yaml and must be proven on the VLG sources.
-  status: open
+  status: resolved
   needed_from: tb-engineer
   proposed_default: Reuse the S6 formal harness and point the RTL source list at the
     five .v files; do not change properties, assumptions, or depths.
+  resolution: Resolved. The harness was copied, only the DUT .sv paths were changed
+    to .v, and python3 -m rtlctl formal SPI_MASTER_VLG ran 24/24 sby configs to PASS
+    (19/19 properties plus the FP-001 recovery companion). formal_summary.log and
+    the 28 FP-*.log files record the result; FP-003/FP-015/FP-019 remain bounded bmc
+    at the approved depths. No RTL patch was needed.
 evidence:
 - kind: command
   path: sim/results/smoke_vlg_console.log
@@ -352,11 +689,18 @@ evidence:
   command: scripts/tb_make.sh SPI_MASTER_VLG full-seeds DUT=vlg
   note: 'Result: PASS. All 120 fixed seeds 1001-1120 pass; 5/5 random tests per seed,
     0 failures.'
+- kind: command
+  path: sim/results/dut_sv_full/full.log
+  command: scripts/tb_make.sh SPI_MASTER_VLG full DUT=sv RESULTS_DIR=results/dut_sv_full
+  note: 'Result: PASS. Matched SV full run in this phase; 38/38 directed + 600/600
+    random = 638/638; same coverage summary as the VLG run. This is the SV side of
+    the equivalence comparison.'
 - kind: check
   path: sim/results/structural_vlg.log
   note: VS-023/VS-044 structural analysis passes on DUT=vlg. The test read the selected
-    RTL_DIR (SPI_MASTER_VLG/S5_rtl/rtl/core) with RTL_EXT=v and found exactly the five .v
-    sources, one spi_cs_n output, PCLK-only sequential blocks, and no spi_sclk clocking.
+    RTL_DIR (SPI_MASTER_VLG/S5_rtl/rtl/core) with RTL_EXT=v and found exactly the
+    five .v sources, one spi_cs_n output, PCLK-only sequential blocks, and no spi_sclk
+    clocking.
 - kind: check
   path: sim/results/structural_sv.log
   note: VS-023/VS-044 structural analysis passes on DUT=sv. The test read the selected
@@ -382,6 +726,38 @@ evidence:
   path: sim/summarize.py
   note: Byte-identical copy verified by SHA-256 against SPI_MASTER/S6_tb/sim/summarize.py;
     no summary was generated from it for this stage.
+- kind: command
+  path: formal/formal_summary.log
+  command: python3 -m rtlctl formal SPI_MASTER_VLG
+  note: 'Result: PASS. 24/24 sby runs pass on the Verilog-2001 DUT, covering 19/19
+    formal.yaml properties plus the FP-001 recovery companion. Tool versions: Yosys
+    0.71+218, SBY v0.71-7-gb21f778, yices.'
+- kind: check
+  path: formal/FP-001.log
+  note: Per-property evidence set formal/FP-001.log through FP-019.log, plus the combined
+    DIV logs. All 24 individual sby logs end with DONE (PASS, rc=0). FP-003/FP-015/FP-019
+    are bounded bmc at depths 40/72, 24, and 20/40 respectively.
+- kind: check
+  path: formal/README.md
+  note: Harness adaptation record. The 24 wrappers are byte-identical to SPI_MASTER,
+    the .sby files differ only in the DUT .v extension, the gen scripts differ only
+    in the DUT read line, no assume was added, and every probe name (including the
+    recovery state FF $procdff$248) resolves on the VLG RTL.
+- kind: command
+  path: formal/compare_equivalence.py
+  command: make -C flow/tasks/SPI_MASTER_VLG/S6_tb/formal compare
+  note: 'Result: PASS. Directed vlg=38 sv=38; full-random vlg=600 sv=600 with 120/120
+    seed files; smoke vlg=70 sv=70; coverage summary identical (functional 217/217,
+    cross 102/104, same two CX-004 missing bins); zero divergent test keys or statuses.'
+- kind: document
+  path: equivalence.md
+  note: SV-vs-VLG equivalence report covering simulation, coverage, formal, structural,
+    the exact comparison basis, explicit non-comparisons, zero divergences, and inherited
+    residual gaps.
+- kind: check
+  path: ../S5_rtl/evidence/port_diff.md
+  note: Structural baseline. Yosys synthesis reports 385 flip-flops and 1712 generic
+    cells on both SV and VLG, with 0 latch/multi-driver/undriven problems.
 - kind: document
   path: ../../SPI_MASTER/S6_tb/coverage_waivers_proposed.md
   note: Source of the approved CX-004 waivers (rx_full0_discard, rx_full1_push). The

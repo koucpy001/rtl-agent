@@ -1,0 +1,12 @@
+# Generate a formal DUT for spi_fifo with the pointer registers promoted to
+# outputs.  The level/full/empty/push_ok/pop_ok/level_next ports are already
+# exposed by the RTL.
+read -formal spi_fifo.v
+hierarchy -top spi_fifo
+proc
+cd spi_fifo
+
+rename -output wr_ptr wr_ptr_o
+rename -output rd_ptr rd_ptr_o
+
+write_json fifo_dut.json

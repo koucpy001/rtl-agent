@@ -1,0 +1,11 @@
+# running in FP-003_div0/src/
+script gen_engine.ys
+design -reset
+read_json engine_dut.json
+read -formal -sv formal_engine_env.sv fp_003.sv
+prep -top fp_003
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

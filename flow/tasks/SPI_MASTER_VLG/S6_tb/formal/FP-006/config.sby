@@ -1,0 +1,19 @@
+[options]
+mode prove
+depth 14
+
+[engines]
+smtbmc
+
+[script]
+script gen_fifo.ys
+design -reset
+read_json fifo_dut.json
+read -formal -sv formal_fifo_env.sv fp_006.sv
+prep -top fp_006
+
+[files]
+../../S5_rtl/rtl/core/spi_fifo.v
+gen_fifo.ys
+formal_fifo_env.sv
+fp_006.sv

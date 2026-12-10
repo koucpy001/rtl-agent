@@ -1,0 +1,11 @@
+# running in FP-005/src/
+script gen_fifo.ys
+design -reset
+read_json fifo_dut.json
+read -formal -sv formal_fifo_env.sv fp_005.sv
+prep -top fp_005
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

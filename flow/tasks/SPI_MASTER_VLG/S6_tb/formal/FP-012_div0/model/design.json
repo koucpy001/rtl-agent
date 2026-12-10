@@ -1,0 +1,2524 @@
+{
+  "$schema": "https://raw.githubusercontent.com/YosysHQ/yosys/main/misc/jny.schema.json",
+  "generator": "Yosys 0.71+218 (git sha1 6291ebf7e, Release, Clang /usr/bin/clang++ 21.1.8)",
+  "version": "0.0.1",
+  "invocation": "write_jny -no-connections ../model/design.json ",
+  "features": ["attributes", "properties"],
+  "modules": [
+      {
+        "name": "formal_engine_env",
+        "cell_sorts": [
+          {
+            "type": "spi_engine",
+            "ports": [
+                {
+                  "name": "PCLK",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "apb_ctrl_wdata",
+                  "direction": "io",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "apb_ctrl_wr",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "apb_div_wdata",
+                  "direction": "io",
+                  "range": [16, 0]
+                },
+                {
+                  "name": "apb_div_wr",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "busy",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "cfg_div",
+                  "direction": "io",
+                  "range": [16, 0]
+                },
+                {
+                  "name": "cfg_enable",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "cfg_loopback",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "cfg_mode",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "continue_run_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "cpha_eff_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "cpol_eff_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "cs_n_q_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "div_cnt_o",
+                  "direction": "",
+                  "range": [16, 0]
+                },
+                {
+                  "name": "div_eff_o",
+                  "direction": "",
+                  "range": [16, 0]
+                },
+                {
+                  "name": "div_q_o",
+                  "direction": "",
+                  "range": [16, 0]
+                },
+                {
+                  "name": "enable_eff_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "frame_complete",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "half_edge_o",
+                  "direction": "",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "half_tick_h_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "half_tick_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "is_sample_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "is_shift_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "last_edge_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "loopback_eff_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "loopback_q_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "mode_eff_o",
+                  "direction": "",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "mode_q_o",
+                  "direction": "",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "mosi_q_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "rst_sync_n",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "rx_push_data",
+                  "direction": "",
+                  "range": [8, 0]
+                },
+                {
+                  "name": "rx_shift_o",
+                  "direction": "",
+                  "range": [8, 0]
+                },
+                {
+                  "name": "sclk_q_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "spi_cs_n",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "spi_miso",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "spi_mosi",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "spi_sclk",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "start_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "state_next_o",
+                  "direction": "",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "state_o",
+                  "direction": "",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "tx_empty",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "tx_pop",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "tx_rdata",
+                  "direction": "io",
+                  "range": [8, 0]
+                },
+                {
+                  "name": "tx_shift_en_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "tx_shift_o",
+                  "direction": "",
+                  "range": [8, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "u_dut",
+                  "attributes": {
+                    "module_not_derived": "00000000000000000000000000000001",
+                    "src": "formal_engine_env.sv:59.14-106.4"
+                  },
+                  "parameters": {
+
+                  }
+                }
+            ]
+          }
+        ],
+        "attributes": {
+            "hdlname": "formal_engine_env",
+            "src": "formal_engine_env.sv:5.1-108.10"
+        }
+      },
+      {
+        "name": "fp_012",
+        "cell_sorts": [
+          {
+            "type": "formal_engine_env",
+            "ports": [
+                {
+                  "name": "PCLK",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "apb_ctrl_wdata",
+                  "direction": "io",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "apb_ctrl_wr",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "apb_div_wdata",
+                  "direction": "io",
+                  "range": [16, 0]
+                },
+                {
+                  "name": "apb_div_wr",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "busy",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "cfg_div",
+                  "direction": "io",
+                  "range": [16, 0]
+                },
+                {
+                  "name": "cfg_enable",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "cfg_loopback",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "cfg_mode",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "continue_run",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "cpha_eff",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "cpol_eff",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "cs_n_q",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "div_cnt",
+                  "direction": "",
+                  "range": [16, 0]
+                },
+                {
+                  "name": "div_eff",
+                  "direction": "",
+                  "range": [16, 0]
+                },
+                {
+                  "name": "div_q",
+                  "direction": "",
+                  "range": [16, 0]
+                },
+                {
+                  "name": "enable_eff",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "frame_complete",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "half_edge",
+                  "direction": "",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "half_tick",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "half_tick_h",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "is_sample",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "is_shift",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "last_edge",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "loopback_eff",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "loopback_q",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "mode_eff",
+                  "direction": "",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "mode_q",
+                  "direction": "",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "mosi_q",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "rst_sync_n",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "rx_push_data",
+                  "direction": "",
+                  "range": [8, 0]
+                },
+                {
+                  "name": "rx_shift",
+                  "direction": "",
+                  "range": [8, 0]
+                },
+                {
+                  "name": "sclk_q",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "spi_cs_n",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "spi_miso",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "spi_mosi",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "spi_sclk",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "start",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "state",
+                  "direction": "",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "state_next",
+                  "direction": "",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "tx_empty",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "tx_pop",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "tx_rdata",
+                  "direction": "io",
+                  "range": [8, 0]
+                },
+                {
+                  "name": "tx_shift",
+                  "direction": "",
+                  "range": [8, 0]
+                },
+                {
+                  "name": "tx_shift_en",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "u_env",
+                  "attributes": {
+                    "module_not_derived": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:57.21-77.4"
+                  },
+                  "parameters": {
+
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$mux",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "S",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$procmux$45",
+                  "attributes": {
+                    "src": "fp_012.sv:89.9-89.14|fp_012.sv:89.5-103.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$55",
+                  "attributes": {
+                    "src": "fp_012.sv:95.11-95.30|fp_012.sv:95.7-99.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$57",
+                  "attributes": {
+                    "src": "fp_012.sv:89.9-89.14|fp_012.sv:89.5-103.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$61",
+                  "attributes": {
+                    "src": "fp_012.sv:89.9-89.14|fp_012.sv:89.5-103.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$67",
+                  "attributes": {
+                    "src": "fp_012.sv:90.11-90.26|fp_012.sv:90.7-94.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$71",
+                  "attributes": {
+                    "src": "fp_012.sv:17.9-17.25|fp_012.sv:17.5-17.53"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$dff",
+            "ports": [
+                {
+                  "name": "CLK",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "D",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Q",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$procdff$73",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:88.3-115.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$74",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:88.3-115.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$75",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:88.3-115.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$procdff$76",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:88.3-115.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000010000"
+                  }
+                },
+                {
+                  "name": "$procdff$77",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:88.3-115.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$78",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:88.3-115.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$procdff$79",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:88.3-115.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000010000"
+                  }
+                },
+                {
+                  "name": "$procdff$80",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:88.3-115.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$81",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:16.3-18.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$ne",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$fp_012.sv:17$ne$3",
+                  "attributes": {
+                    "src": "fp_012.sv:17.9-17.25"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$add",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [2, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$fp_012.sv:17$add$4",
+                  "attributes": {
+                    "src": "fp_012.sv:17.38-17.52"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000010"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$logic_not",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$fp_012.sv:106$logic_not$31",
+                  "attributes": {
+                    "src": "fp_012.sv:106.27-106.52"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$eq",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$fp_012.sv:102$eq$26",
+                  "attributes": {
+                    "src": "fp_012.sv:102.32-102.49"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$fp_012.sv:107$eq$33",
+                  "attributes": {
+                    "src": "fp_012.sv:107.38-107.52"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$fp_012.sv:15$eq$1",
+                  "attributes": {
+                    "src": "fp_012.sv:15.19-15.35"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$fp_012.sv:91$eq$7",
+                  "attributes": {
+                    "src": "fp_012.sv:91.17-91.35"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$fp_012.sv:92$eq$9",
+                  "attributes": {
+                    "src": "fp_012.sv:92.17-92.33"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000010000",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000010000",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$fp_012.sv:93$eq$11",
+                  "attributes": {
+                    "src": "fp_012.sv:93.17-93.43"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$fp_012.sv:96$eq$13",
+                  "attributes": {
+                    "src": "fp_012.sv:96.17-96.37"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$fp_012.sv:97$eq$15",
+                  "attributes": {
+                    "src": "fp_012.sv:97.17-97.35"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000010000",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000010000",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$fp_012.sv:98$eq$17",
+                  "attributes": {
+                    "src": "fp_012.sv:98.17-98.45"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$check",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "ARGS",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "EN",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "TRG",
+                  "direction": "io",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "_witness_.check_fp_012_sv_100_cover_18",
+                  "attributes": {
+                    "hdlname": "_witness_ check_fp_012_sv_100_cover_18",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:100.7-100.44"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "cover",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111001",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_fp_012_sv_101_cover_21",
+                  "attributes": {
+                    "hdlname": "_witness_ check_fp_012_sv_101_cover_21",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:101.7-101.43"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "cover",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111000",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_fp_012_sv_102_cover_24",
+                  "attributes": {
+                    "hdlname": "_witness_ check_fp_012_sv_102_cover_24",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:102.7-102.50"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "cover",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111110111",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_fp_012_sv_91_assert_6",
+                  "attributes": {
+                    "hdlname": "_witness_ check_fp_012_sv_91_assert_6",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:91.9-91.36"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111111",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_fp_012_sv_92_assert_8",
+                  "attributes": {
+                    "hdlname": "_witness_ check_fp_012_sv_92_assert_8",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:92.9-92.34"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111110",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_fp_012_sv_93_assert_10",
+                  "attributes": {
+                    "hdlname": "_witness_ check_fp_012_sv_93_assert_10",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:93.9-93.44"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111101",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_fp_012_sv_96_assert_12",
+                  "attributes": {
+                    "hdlname": "_witness_ check_fp_012_sv_96_assert_12",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:96.9-96.38"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111100",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_fp_012_sv_97_assert_14",
+                  "attributes": {
+                    "hdlname": "_witness_ check_fp_012_sv_97_assert_14",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:97.9-97.36"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111011",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_fp_012_sv_98_assert_16",
+                  "attributes": {
+                    "hdlname": "_witness_ check_fp_012_sv_98_assert_16",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "fp_012.sv:98.9-98.46"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111010",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$logic_and",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$fp_012.sv:100$logic_and$20",
+                  "attributes": {
+                    "src": "fp_012.sv:100.14-100.43"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$fp_012.sv:101$logic_and$23",
+                  "attributes": {
+                    "src": "fp_012.sv:101.14-101.42"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$fp_012.sv:102$logic_and$27",
+                  "attributes": {
+                    "src": "fp_012.sv:102.14-102.49"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$fp_012.sv:105$logic_and$32",
+                  "attributes": {
+                    "src": "fp_012.sv:105.24-106.52"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$fp_012.sv:106$logic_and$30",
+                  "attributes": {
+                    "src": "fp_012.sv:106.29-106.51"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$fp_012.sv:107$logic_and$34",
+                  "attributes": {
+                    "src": "fp_012.sv:107.28-107.53"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$fp_012.sv:107$logic_and$35",
+                  "attributes": {
+                    "src": "fp_012.sv:107.28-108.36"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$fp_012.sv:107$logic_and$36",
+                  "attributes": {
+                    "src": "fp_012.sv:107.28-108.49"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$fp_012.sv:107$logic_and$37",
+                  "attributes": {
+                    "src": "fp_012.sv:107.28-108.63"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          }
+        ],
+        "attributes": {
+            "keep": "00000000000000000000000000000001",
+            "hdlname": "fp_012",
+            "top": "00000000000000000000000000000001",
+            "src": "fp_012.sv:3.1-116.10"
+        }
+      },
+      {
+        "name": "spi_engine",
+        "cell_sorts": [
+          {
+            "type": "$sub",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [16, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [16, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$spi_engine.v:189$sub$48",
+                  "attributes": {
+                    "src": "spi_engine.v:189.20-189.35"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000010000",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000010000"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$logic_or",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$spi_engine.v:137$logic_or$35",
+                  "attributes": {
+                    "src": "spi_engine.v:137.22-137.63"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$not",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$spi_engine.v:130$not$20",
+                  "attributes": {
+                    "src": "spi_engine.v:130.17-130.27"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:134$eq$26",
+                  "attributes": {
+                    "src": "spi_engine.v:134.25-134.42"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:297$not$104",
+                  "attributes": {
+                    "src": "spi_engine.v:297.17-297.24"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$logic_and",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$spi_engine.v:122$logic_and$7",
+                  "attributes": {
+                    "src": "spi_engine.v:122.20-122.52"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:122$logic_and$9",
+                  "attributes": {
+                    "src": "spi_engine.v:122.20-122.65"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:123$logic_and$11",
+                  "attributes": {
+                    "src": "spi_engine.v:123.20-123.43"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:125$logic_and$14",
+                  "attributes": {
+                    "src": "spi_engine.v:125.19-125.69"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:126$logic_and$17",
+                  "attributes": {
+                    "src": "spi_engine.v:126.19-126.70"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:132$logic_and$25",
+                  "attributes": {
+                    "src": "spi_engine.v:132.19-133.67"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:132$logic_and$30",
+                  "attributes": {
+                    "src": "spi_engine.v:132.19-134.67"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:133$logic_and$23",
+                  "attributes": {
+                    "src": "spi_engine.v:133.24-133.66"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:134$logic_and$28",
+                  "attributes": {
+                    "src": "spi_engine.v:134.24-134.66"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:136$logic_and$32",
+                  "attributes": {
+                    "src": "spi_engine.v:136.22-136.55"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:136$logic_and$33",
+                  "attributes": {
+                    "src": "spi_engine.v:136.22-136.68"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:137$logic_and$34",
+                  "attributes": {
+                    "src": "spi_engine.v:137.32-137.62"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:147$logic_and$39",
+                  "attributes": {
+                    "src": "spi_engine.v:147.13-147.35"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:183$logic_and$47",
+                  "attributes": {
+                    "src": "spi_engine.v:183.13-183.38"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:228$logic_and$59",
+                  "attributes": {
+                    "src": "spi_engine.v:228.11-228.49"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:230$logic_and$60",
+                  "attributes": {
+                    "src": "spi_engine.v:230.20-230.44"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:246$logic_and$72",
+                  "attributes": {
+                    "src": "spi_engine.v:246.18-247.37"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:246$logic_and$74",
+                  "attributes": {
+                    "src": "spi_engine.v:246.18-247.60"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:249$logic_and$77",
+                  "attributes": {
+                    "src": "spi_engine.v:249.18-249.64"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:251$logic_and$79",
+                  "attributes": {
+                    "src": "spi_engine.v:251.18-251.52"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:266$logic_and$88",
+                  "attributes": {
+                    "src": "spi_engine.v:266.18-266.62"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$logic_not",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$procmux$193_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:142.17-142.17|spi_engine.v:142.5-159.12"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:122$logic_not$8",
+                  "attributes": {
+                    "src": "spi_engine.v:122.56-122.65"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:125$eq$13",
+                  "attributes": {
+                    "src": "spi_engine.v:125.44-125.68"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000010000",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:133$eq$22",
+                  "attributes": {
+                    "src": "spi_engine.v:133.48-133.65"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:133$logic_not$24",
+                  "attributes": {
+                    "src": "spi_engine.v:133.22-133.67"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:134$logic_not$29",
+                  "attributes": {
+                    "src": "spi_engine.v:134.22-134.67"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:308$eq$107",
+                  "attributes": {
+                    "src": "spi_engine.v:308.18-308.39"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$add",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [4, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$spi_engine.v:212$add$54",
+                  "attributes": {
+                    "src": "spi_engine.v:212.22-212.38"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$pmux",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [6, 0]
+                },
+                {
+                  "name": "S",
+                  "direction": "io",
+                  "range": [3, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [2, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$procmux$190",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:152.10-152.10|spi_engine.v:142.5-159.12"
+                  },
+                  "parameters": {
+                    "S_WIDTH": "00000000000000000000000000000011",
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$eq",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$procmux$188_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:145.10-145.10|spi_engine.v:142.5-159.12"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$191_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:152.10-152.10|spi_engine.v:142.5-159.12"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:127$eq$18",
+                  "attributes": {
+                    "src": "spi_engine.v:127.20-127.37"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:129$eq$19",
+                  "attributes": {
+                    "src": "spi_engine.v:129.18-129.43"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$reduce_bool",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$spi_engine.v:315$ne$108",
+                  "attributes": {
+                    "src": "spi_engine.v:315.23-315.39"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$mux",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "S",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$procmux$111",
+                  "attributes": {
+                    "src": "spi_engine.v:296.18-296.49|spi_engine.v:296.14-298.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$114",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:294.18-294.78|spi_engine.v:294.14-298.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$117",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:292.18-292.23|spi_engine.v:292.14-298.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$119",
+                  "attributes": {
+                    "src": "spi_engine.v:279.18-279.89|spi_engine.v:279.14-283.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$121",
+                  "attributes": {
+                    "src": "spi_engine.v:279.18-279.89|spi_engine.v:279.14-283.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$procmux$123",
+                  "attributes": {
+                    "src": "spi_engine.v:279.18-279.89|spi_engine.v:279.14-283.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000010000"
+                  }
+                },
+                {
+                  "name": "$procmux$125",
+                  "attributes": {
+                    "src": "spi_engine.v:266.18-266.62|spi_engine.v:266.14-268.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$128",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:264.18-264.78|spi_engine.v:264.14-268.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$131",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:262.18-262.23|spi_engine.v:262.14-268.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$133",
+                  "attributes": {
+                    "src": "spi_engine.v:251.18-251.52|spi_engine.v:251.14-253.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$136",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:249.18-249.64|spi_engine.v:249.14-253.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$139",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:246.18-247.60|spi_engine.v:246.14-253.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$142",
+                  "attributes": {
+                    "src": "spi_engine.v:243.11-243.20|spi_engine.v:243.7-245.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$144",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:242.18-242.89|spi_engine.v:242.14-253.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$146",
+                  "attributes": {
+                    "src": "spi_engine.v:230.20-230.44|spi_engine.v:230.16-232.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$149",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:228.11-228.49|spi_engine.v:228.7-232.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$151",
+                  "attributes": {
+                    "src": "spi_engine.v:227.18-227.36|spi_engine.v:227.14-233.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$154",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:225.18-225.23|spi_engine.v:225.14-233.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procmux$157",
+                  "attributes": {
+                    "src": "spi_engine.v:211.11-211.20|spi_engine.v:211.7-213.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$procmux$159",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:210.18-210.36|spi_engine.v:210.14-216.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$procmux$162",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:208.18-208.23|spi_engine.v:208.14-216.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$procmux$166",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:192.11-192.22|spi_engine.v:192.7-196.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000010000"
+                  }
+                },
+                {
+                  "name": "$procmux$168",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:191.18-191.37|spi_engine.v:191.14-199.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000010000"
+                  }
+                },
+                {
+                  "name": "$procmux$173",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:183.13-183.38|spi_engine.v:183.9-187.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000010000"
+                  }
+                },
+                {
+                  "name": "$procmux$175",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:182.11-182.20|spi_engine.v:182.7-190.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000010000"
+                  }
+                },
+                {
+                  "name": "$procmux$177",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:181.18-181.36|spi_engine.v:181.14-199.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000010000"
+                  }
+                },
+                {
+                  "name": "$procmux$180",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:179.18-179.23|spi_engine.v:179.14-199.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000010000"
+                  }
+                },
+                {
+                  "name": "$procmux$185",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "spi_engine.v:147.13-147.35|spi_engine.v:147.9-151.12"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:115$ternary$2",
+                  "attributes": {
+                    "src": "spi_engine.v:115.20-115.66"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:116$ternary$3",
+                  "attributes": {
+                    "src": "spi_engine.v:116.20-116.64"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:119$ternary$4",
+                  "attributes": {
+                    "src": "spi_engine.v:119.20-119.68"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:120$ternary$5",
+                  "attributes": {
+                    "src": "spi_engine.v:120.20-120.64"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000010000"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:139$ternary$36",
+                  "attributes": {
+                    "src": "spi_engine.v:139.20-139.50"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:140$ternary$37",
+                  "attributes": {
+                    "src": "spi_engine.v:140.20-140.75"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:144$ternary$38",
+                  "attributes": {
+                    "src": "spi_engine.v:144.22-144.49"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:148$ternary$40",
+                  "attributes": {
+                    "src": "spi_engine.v:148.24-148.61"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:154$ternary$41",
+                  "attributes": {
+                    "src": "spi_engine.v:154.22-154.56"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$spi_engine.v:316$ternary$110",
+                  "attributes": {
+                    "src": "spi_engine.v:316.22-316.63"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$adff",
+            "ports": [
+                {
+                  "name": "ARST",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "CLK",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "D",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Q",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$procdff$198",
+                  "attributes": {
+                    "src": "spi_engine.v:304.3-310.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "1",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$203",
+                  "attributes": {
+                    "src": "spi_engine.v:289.3-299.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$208",
+                  "attributes": {
+                    "src": "spi_engine.v:274.3-284.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0000000000000000",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000010000"
+                  }
+                },
+                {
+                  "name": "$procdff$213",
+                  "attributes": {
+                    "src": "spi_engine.v:274.3-284.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "00",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$procdff$218",
+                  "attributes": {
+                    "src": "spi_engine.v:274.3-284.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$223",
+                  "attributes": {
+                    "src": "spi_engine.v:259.3-269.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "00000000",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procdff$228",
+                  "attributes": {
+                    "src": "spi_engine.v:239.3-254.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$233",
+                  "attributes": {
+                    "src": "spi_engine.v:222.3-234.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "00000000",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$procdff$238",
+                  "attributes": {
+                    "src": "spi_engine.v:205.3-217.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0000",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$procdff$243",
+                  "attributes": {
+                    "src": "spi_engine.v:176.3-200.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0000000000000000",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000010000"
+                  }
+                },
+                {
+                  "name": "$procdff$248",
+                  "attributes": {
+                    "src": "spi_engine.v:165.3-171.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "00",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                }
+            ]
+          }
+        ],
+        "attributes": {
+            "dynports": "00000000000000000000000000000001",
+            "hdlname": "spi_engine",
+            "src": "spi_engine.v:19.1-321.10"
+        }
+      }
+  ]
+}

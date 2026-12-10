@@ -1,0 +1,25 @@
+# Generate a formal DUT for the full spi_master_top.  The top is flattened and
+# the internal state needed by the reset/property harness is promoted to
+# outputs.  This is the real RTL after Yosys elaboration, not a rewritten copy.
+read -formal spi_master_top.v spi_apb_regs.v spi_fifo.v spi_engine.v spi_reset_sync.v
+hierarchy -top spi_master_top
+proc
+cd spi_master_top
+flatten
+
+rename -output rst_sync_n              rst_sync_n_o
+rename -output frame_complete          frame_complete_o
+rename -output rx_push_ok              rx_push_ok_o
+rename -output u_engine.state          engine_state_o
+rename -output u_apb_regs.int_en_q     int_en_q_o
+rename -output u_apb_regs.int_status_q int_status_q_o
+rename -output u_apb_regs.tx_thresh_q  tx_thresh_q_o
+rename -output u_apb_regs.rx_thresh_q  rx_thresh_q_o
+rename -output u_apb_regs.tx_done_set  tx_done_set_o
+rename -output u_apb_regs.rx_ovf_set   rx_ovf_set_o
+rename -output u_apb_regs.tx_ovf_set   tx_ovf_set_o
+rename -output u_apb_regs.tx_push      tx_push_o
+rename -output u_tx_fifo.level_q       tx_level_q_o
+rename -output u_rx_fifo.level_q       rx_level_q_o
+
+write_json top_dut.json
