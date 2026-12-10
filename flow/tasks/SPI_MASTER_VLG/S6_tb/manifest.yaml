@@ -1,14 +1,389 @@
 task: SPI_MASTER_VLG
 stage: S6_tb
 owner: tb-engineer
-status: draft
+status: in_progress
 gate: null
-version: 1
+version: 2
 created_at: '2026-12-09T12:29:06+00:00'
-updated_at: '2026-12-09T12:29:06+00:00'
-inputs: []
-outputs: []
-assumptions: []
-open_questions: []
-evidence: []
+updated_at: '2026-12-10T09:33:47+00:00'
+inputs:
+- path: ../task.yaml
+  sha256: 81ea7359b392f490f5bdaf991b7ee5aff28db46d9e78b3c96f5b032bfed196d1
+  description: SPI_MASTER_VLG task brief; Verilog-2001 port scope and DUT build-profile
+    constraint.
+- path: ../gates.yaml
+  sha256: 5a0b5320b4bc8bc682ad499b579cd8a9ada1238168d3c1ad6a146ed0ca1f8313
+  description: VLG gate records; G1/G2/G3 approved, ACCEPT pending.
+- path: ../S0_intake/manifest.yaml
+  sha256: 139ae31b68c651559963671424458903271b71217a94e3561fcfebadac5166a8
+  description: S0 intake; Q-VLG-1 resolved as the DUT=sv|vlg build profile.
+- path: ../S1_spec/manifest.yaml
+  sha256: 9f891ac76da3ed04212957f39fcd18e975063b5e617bd9e80547fb8724a67a9c
+  description: S1 spec reuse manifest.
+- path: ../S1_spec/spec.md
+  sha256: 6ca16ee650fa1d69318a9b2bbf2eb2589876ed7b2a34bb233648c36ca6eec5ea
+  description: G1-frozen SPI_MASTER specification F-001..F-048.
+- path: ../S1_spec/regmap.yaml
+  sha256: a9165f759d9ebf6488d48ad9d4f9be10b3259583c681332e7b786025da3ef46c
+  description: G1-frozen register map.
+- path: ../S1_spec/model.py
+  sha256: 7f81575c69a8b4c7c63c1ccb5ac91c134741ec476c247e14717fef494c13decc
+  description: G1-frozen transaction-level reference model used by the scoreboard.
+- path: ../S2_arch/manifest.yaml
+  sha256: 2fcb00178bd38445dcd6976affdf87d487a6fb76c1f1c2ac3c38ffda3a118fab
+  description: S2 architecture reuse manifest.
+- path: ../S3_microarch/manifest.yaml
+  sha256: a25b268ef26c4420369aa0c703d9145bc83cbcc4dfede9d286b878c342cb3c17
+  description: S3 microarchitecture reuse manifest; G2-R1..R8 apply unchanged.
+- path: ../S4_vplan/manifest.yaml
+  sha256: dfae2895d6429f273530f2acb0b4853dc0f9ac5808e0c729fcd7fe76b9c07da9
+  description: G3-approved verification-plan manifest.
+- path: ../S4_vplan/vplan.yaml
+  sha256: 3dbf2d3ee8f595f2b68bd05269570a2458d2c59858000f00ac7231017445224d
+  description: Frozen 39 VF / 67 VS verification plan; same scenarios and seeds
+    for both DUT profiles.
+- path: ../S4_vplan/coverage.yaml
+  sha256: 9dcafb3ec25db9cc8ca887575eefa32d1adb1da73bee6d7319e3a0f43565b596
+  description: Frozen coverage model; 217 functional bins, 104 cross bins, inherited
+    waivers.
+- path: ../S4_vplan/formal.yaml
+  sha256: 42acba309dde157bd0365ad405f8b6908c950a5bad01ea21dfa41e493b8c467b
+  description: Frozen formal plan; 19 properties, depths, and DIV=0/1 abstraction.
+- path: ../S4_vplan/signoff.yaml
+  sha256: 80f8874c5caa0e3867c862a3f62c5e5a712bbbdceb22e2b749c9a4a7556ae22c
+  description: Frozen hard gates, fixed seed lists (smoke 1-10, full 1001-1120),
+    and evidence rules.
+- path: ../S4_vplan/REUSE.md
+  sha256: bf4994cde385e3bf2f8afc8683b0b61bed5769e8419239dfbe7f7e6a005666f6
+  description: S4 reuse record; DUT=sv|vlg build-profile contract and no-plan-change
+    statement.
+- path: ../S5_rtl/manifest.yaml
+  sha256: 6a314f234aa1c3e97c03feae9d3efa06d0130189086bb375d0cea527c1284866
+  description: Approved S5 Verilog-2001 port manifest; 0 lint errors, Yosys 0 problems,
+    Icarus -g2001 pass.
+- path: ../S5_rtl/rtl/core/spi_master_top.v
+  sha256: ffce312ba6cdab8f4be4dad199ac4b5c03d70b17553d7597349a3304e8bc4a1b
+  description: VLG top-level RTL (DUT=vlg).
+- path: ../S5_rtl/rtl/core/spi_apb_regs.v
+  sha256: b9cc40b59b618124fd1f31ee9ba07b56376c4668c0f32078e129b78f30e15514
+  description: VLG APB/register file RTL (DUT=vlg).
+- path: ../S5_rtl/rtl/core/spi_fifo.v
+  sha256: 2b94e6044101b6545c6f0f5d72241fa537de3fc28145770e2df962c4696ac155
+  description: VLG 16x8 FIFO RTL (DUT=vlg).
+- path: ../S5_rtl/rtl/core/spi_engine.v
+  sha256: a6d74411f9e95837ba730a2efba471de7a9ca1f5105c991ebaa66e84235c8f69
+  description: VLG frame engine RTL (DUT=vlg).
+- path: ../S5_rtl/rtl/core/spi_reset_sync.v
+  sha256: e65111ff949979df77cbf05ad5efbb6b7d4c1f38cc439246fd8e1e107acd630c
+  description: VLG reset synchronizer RTL (DUT=vlg).
+- path: ../../SPI_MASTER/S1_spec/model.py
+  sha256: 7f81575c69a8b4c7c63c1ccb5ac91c134741ec476c247e14717fef494c13decc
+  description: Signed-off SPI_MASTER S1 model provenance for the byte-identical VLG
+    copy.
+- path: ../../SPI_MASTER/S3_microarch/g2_disposition.md
+  sha256: 9fb5bb21e3d609d4e85a02595c70fe2c07b904fae75c1b9b3a94732e135ba147
+  description: Accepted G2-R1..R8 and P6b dispositions inherited by the port.
+- path: ../../SPI_MASTER/S6_tb/tb/__init__.py
+  sha256: ee0e2ba50b84ca0d17385482ab24a812bd14239861fc3908cfd3ec19c600953c
+  description: Frozen SPI_MASTER TB package export; copied byte-identically.
+- path: ../../SPI_MASTER/S6_tb/tb/apb_driver.py
+  sha256: 74dc41a3d719dd7ea6dab023496abf4b7a2e848c8eed59b9866966b06c5e84ac
+  description: Frozen SPI_MASTER APB driver; copied byte-identically.
+- path: ../../SPI_MASTER/S6_tb/tb/coverage_model.py
+  sha256: 7adc6feea2655016038aad0082aa279e80e5257b58e038332c6801b0bc345a8d
+  description: Frozen coverage-bin inventory and hit API; copied byte-identically.
+- path: ../../SPI_MASTER/S6_tb/tb/scoreboard.py
+  sha256: 3647bd51d331ca0f0335a212f12664fa069be1746cb1e8a50fc645d298401207
+  description: Frozen S1-model scoreboard; copied byte-identically.
+- path: ../../SPI_MASTER/S6_tb/tb/spi_monitor.py
+  sha256: d7d709bae237debc11da1e371ccb275f3bfa30b4e37fdcb02cd9a91df81d7bca
+  description: Frozen pin-level SPI monitor; copied byte-identically.
+- path: ../../SPI_MASTER/S6_tb/tb/spi_slave.py
+  sha256: d3904fa55d116fb5a080a3bb0a204abfdedec77b6eab892959d16aec57c29782
+  description: Frozen external SPI slave; copied byte-identically.
+- path: ../../SPI_MASTER/S6_tb/tb/tb_env.py
+  sha256: e2a118331af673c5788c63b4cd6023a967a7f86f4eb22a927ef98ac8d7023d02
+  description: Frozen cocotb environment; copied byte-identically.
+- path: ../../SPI_MASTER/S6_tb/tb/test_spi_coverage.py
+  sha256: f59584ded2e60e17c5be1ac952c3eefafad025a740ccf6fabfbeb2c876f2926b
+  description: Frozen targeted coverage tests; copied byte-identically.
+- path: ../../SPI_MASTER/S6_tb/tb/test_spi_smoke.py
+  sha256: 741d08ae0f3982ab0602865d52134a04e2f37fe9d45ec78936d6b448af4e52a2
+  description: Frozen smoke tests; copied byte-identically.
+- path: ../../SPI_MASTER/S6_tb/tb/test_spi_full.py
+  sha256: c2ade4de4284620283b3364a4950bb31cbe1b89bf4fb52760f82dc7a61be7d4f
+  description: Frozen full/directed tests; source of the VLG copy. Only the VS-023/VS-044
+    structural analysis was adapted for RTL_DIR/RTL_EXT.
+- path: ../../SPI_MASTER/S6_tb/sim/Makefile
+  sha256: 4d23078d024cf6bfa7f08b0875ab49885d6325d64e7bb598ed9fb5519646ecf2
+  description: Frozen harness Makefile; source of the VLG DUT-profile Makefile.
+- path: ../../SPI_MASTER/S6_tb/sim/seeds_smoke.txt
+  sha256: 4c6884608917cd7f4e7197673e7323910423b5423970770d7a21760bcb1f6cf5
+  description: Fixed smoke seeds 1-10; copied byte-identically.
+- path: ../../SPI_MASTER/S6_tb/sim/seeds_full.txt
+  sha256: db9d800193dc82a1ab44e4aad9af358e4f27243dcb66e863a6dc483ed68061d5
+  description: Fixed full seeds 1001-1120; copied byte-identically.
+- path: ../../SPI_MASTER/S6_tb/sim/summarize.py
+  sha256: 4c0d2e6ecd374016d68465412210b3280f77294387fe9e407f53c60a14fd34c3
+  description: Frozen evidence summarizer; copied byte-identically.
+- path: ../../SPI_MASTER/S6_tb/coverage_waivers_proposed.md
+  sha256: c8e6aed39a6c53a22e3f5271199f4235f7faab8d350ad7aea07dff0c7402d54b
+  description: Approved SPI_MASTER S6 CX-004 waiver record inherited unchanged.
+outputs:
+- path: tb
+  description: Cocotb package copied from the frozen SPI_MASTER TB; all modules are
+    byte-identical except test_spi_full.py, where only the VS-023/VS-044 source-selection
+    analysis was adapted.
+- path: tb/__init__.py
+  sha256: ee0e2ba50b84ca0d17385482ab24a812bd14239861fc3908cfd3ec19c600953c
+  description: Package exports; copied byte-identically.
+- path: tb/apb_driver.py
+  sha256: 74dc41a3d719dd7ea6dab023496abf4b7a2e848c8eed59b9866966b06c5e84ac
+  description: APB3 driver; copied byte-identically.
+- path: tb/coverage_model.py
+  sha256: 7adc6feea2655016038aad0082aa279e80e5257b58e038332c6801b0bc345a8d
+  description: 217 functional / 104 cross bin inventory; copied byte-identically.
+- path: tb/scoreboard.py
+  sha256: 3647bd51d331ca0f0335a212f12664fa069be1746cb1e8a50fc645d298401207
+  description: S1-model scoreboard; copied byte-identically and loads ../S1_spec/model.py.
+- path: tb/spi_monitor.py
+  sha256: d7d709bae237debc11da1e371ccb275f3bfa30b4e37fdcb02cd9a91df81d7bca
+  description: Pin-level SPI monitor; copied byte-identically.
+- path: tb/spi_slave.py
+  sha256: d3904fa55d116fb5a080a3bb0a204abfdedec77b6eab892959d16aec57c29782
+  description: External SPI slave; copied byte-identically.
+- path: tb/tb_env.py
+  sha256: e2a118331af673c5788c63b4cd6023a967a7f86f4eb22a927ef98ac8d7023d02
+  description: Cocotb environment; copied byte-identically.
+- path: tb/test_spi_coverage.py
+  sha256: f59584ded2e60e17c5be1ac952c3eefafad025a740ccf6fabfbeb2c876f2926b
+  description: 8 targeted coverage tests; copied byte-identically.
+- path: tb/test_spi_smoke.py
+  sha256: 741d08ae0f3982ab0602865d52134a04e2f37fe9d45ec78936d6b448af4e52a2
+  description: 7 smoke tests; copied byte-identically.
+- path: tb/test_spi_full.py
+  sha256: b3c74a1150f2660e38cc76fb436d8fc18b62f751ffb0c043f84a90c8c4786e2e
+  description: 30 full/directed tests; only test_vs023_vs044_single_clock_one_cs_analysis
+    reads RTL_DIR/RTL_EXT (safe local default v) instead of hardcoded .sv paths.
+- path: sim/Makefile
+  sha256: a8cf48b204afd8b22102cf9d6c713b310d9c2a7c39be0e62e569b927918d7e8a
+  description: Harness Makefile with DUT ?= vlg; DUT=vlg selects the five VLG .v sources,
+    DUT=sv selects the five SPI_MASTER .sv sources. TOPLEVEL, MODULE, seeds, targets,
+    RESULTS_DIR override, and WAVES are unchanged. RTL_DIR/RTL_EXT are exported;
+    SIM_BUILD and the failure-wave trace build directory are per-DUT so a profile
+    switch cannot reuse a stale binary.
+- path: sim/seeds_smoke.txt
+  sha256: 4c6884608917cd7f4e7197673e7323910423b5423970770d7a21760bcb1f6cf5
+  description: Smoke seeds 1-10; byte-identical to SPI_MASTER.
+- path: sim/seeds_full.txt
+  sha256: db9d800193dc82a1ab44e4aad9af358e4f27243dcb66e863a6dc483ed68061d5
+  description: Full seeds 1001-1120; byte-identical to SPI_MASTER.
+- path: sim/summarize.py
+  sha256: 4c0d2e6ecd374016d68465412210b3280f77294387fe9e407f53c60a14fd34c3
+  description: Evidence summarizer; byte-identical copy (no path change needed; its
+    historical SPI_MASTER labels are inherited).
+- path: sim/results/smoke.log
+  sha256: e1112359cab00142bde7d993cb2f5a2766cda5fedff961e7bc891bc59a2b0055
+  description: VLG smoke raw log; 10 seeds x 7 tests, 70/70 pass, 0 fail/skip, final
+    SMOKE PASS.
+- path: sim/results/smoke_vlg_console.log
+  sha256: fe1a451196a2f57fc0a4fdf745dc7928407fba35d1c8dfb03ccaee249efcdb85
+  description: VLG smoke command console; confirms make target and final SMOKE PASS.
+- path: sim/results/smoke_vlg_wall.txt
+  sha256: 8fdf9efb82ec4a2cce8d6bcee59e15606e385d211a19473c1be3e167aacb13ec
+  description: VLG smoke wall time; 22 s.
+- path: sim/results/dut_sv/smoke.log
+  sha256: 0d0b096bdc703de918c908d9622d3aedc4c7b6e17802348c8b4a4f3715c9e51c
+  description: SV-profile smoke raw log; 10 seeds x 7 tests, 70/70 pass, 0 fail/skip.
+- path: sim/results/dut_sv/console.log
+  sha256: fe1a451196a2f57fc0a4fdf745dc7928407fba35d1c8dfb03ccaee249efcdb85
+  description: SV-profile smoke console; confirms DUT=sv profile run.
+- path: sim/results/smoke_sv_console.log
+  sha256: fe1a451196a2f57fc0a4fdf745dc7928407fba35d1c8dfb03ccaee249efcdb85
+  description: SV-profile smoke command console.
+- path: sim/results/smoke_sv_wall.txt
+  sha256: 57b61150ebb7a34540fc35995d0cdec4ebf0d6e41a53131ec60ed1bf1bd23ef8
+  description: SV-profile smoke wall time; 21 s including a fresh SV build.
+- path: sim/results/full_directed.log
+  sha256: 5632d452fcaa632bcf5e26621882b0e82dd863b05af70883311dcb25792d7acf
+  description: VLG full directed log; 38/38 tests pass, 0 fail/skip, coverage 217/217
+    functional and 102/104 cross with two approved CX-004 waivers.
+- path: sim/results/full_directed.xml
+  sha256: be565dae768bdc83bfc4284b61c77ab1bb5d0036b748e2ab2554915815758d25
+  description: VLG full directed machine-readable cocotb result.
+- path: sim/results/full_seeds.log
+  sha256: c6bdffb30b88e413d7b489807038e4e911528f6e83c7d86ddedba8375a934777
+  description: VLG full random log; 120/120 seeds pass, 5/5 random tests per seed,
+    600/600 tests.
+- path: sim/results/full.log
+  sha256: ca86817d9f2b96db568e3922063b5851d7ef182af3dd18abb877a3887829c5ba
+  description: VLG combined full log; 38 directed + 600 random = 638/638 pass, final
+    FULL PASS, coverage summary included.
+- path: sim/results/full_vlg_console.log
+  sha256: e1191d37c879d663ff2f1b54a92093276b63f04329be80f997d914d8dc51a528
+  description: VLG full command console; confirms FULL DIRECTED PASS, FULL SEEDS PASS,
+    FULL PASS.
+- path: sim/results/full_vlg_wall.txt
+  sha256: e1999024d66cb27622326e8f9f64430d31572fd357c95f1fa88452502f5a72c0
+  description: VLG full wall time; 230 s.
+- path: sim/results/structural_vlg.log
+  sha256: 37a612da697831a3c082e20488aaa88b6ddd0d4facc2071ea3353f2d7006b145
+  description: VS-023/VS-044 structural test on DUT=vlg; reads the five .v files via
+    RTL_DIR/RTL_EXT and passes.
+- path: sim/results/structural_sv.log
+  sha256: 6ae52daaa75074acc16b92cf820c307a314b56cec0295cf366cc9d5b22cea7e7
+  description: VS-023/VS-044 structural test on DUT=sv; reads the five .sv files via
+    RTL_DIR/RTL_EXT and passes.
+- path: sim/results/profile_vlg_sources.txt
+  sha256: b6ccf55e52b03585f80177b436a9c4d982fce684d0a587686966027f38b08bab
+  description: Verilator verFiles record proving sim_build_vlg compiled the five VLG
+    .v sources.
+- path: sim/results/profile_sv_sources.txt
+  sha256: fbe6b85e3069651f53efec19db6bfd09f62a92954f4c39a836e5e11a5ff3a686
+  description: Verilator verFiles record proving sim_build_sv compiled the five
+    SPI_MASTER .sv sources.
+- path: sim/results/profile_env_vlg.txt
+  sha256: decf575d77ec82f089138f80d1713267d7b65bc54d8a888d5d1ca66a310684d2
+  description: Make-recipe environment for DUT=vlg; RTL_DIR points at the VLG .v
+    directory and RTL_EXT=v.
+- path: sim/results/profile_env_sv.txt
+  sha256: a2f6ee8b179eb5c36a71cfa35330d41be7d9f744299a9d88bb785fc8cea9d61c
+  description: Make-recipe environment for DUT=sv; RTL_DIR points at the SPI_MASTER
+    .sv directory and RTL_EXT=sv.
+assumptions:
+- id: S6V-A1
+  text: The S6 TB is a byte-identical copy of the frozen SPI_MASTER TB except for
+    two DUT-profile changes - sim/Makefile source selection and the VS-023/VS-044
+    structural analysis in test_spi_full.py. All other .py files, both seed lists,
+    and summarize.py match their SPI_MASTER sources by SHA-256.
+  status: accepted
+- id: S6V-A2
+  text: The DUT=sv|vlg profile switches only the RTL source list. Test modules, seeds,
+    scoreboard, assertions, coverage bins, and pass/fail criteria are unchanged. Per-DUT
+    SIM_BUILD prevents a DUT switch from reusing a binary compiled from the other
+    source list; RTL_DIR and RTL_EXT are exported to cocotb.
+  status: accepted
+- id: S6V-A3
+  text: The structural check is not weakened. DUT=sv retains the exact output-logic
+    spi_cs_n text check. DUT=vlg accepts always @* as the always_comb equivalent but
+    still requires every sequential block to use posedge PCLK with negedge rst_sync_n
+    or negedge PRESETn, forbids posedge/negedge spi_sclk, and requires exactly one
+    spi_cs_n output declaration and no spi_cs_n2.
+  status: accepted
+- id: S6V-A4
+  text: Coverage bins and waivers are inherited unchanged. The two CX-004 cross bins
+    rx_full0_discard and rx_full1_push remain approved waivers from the SPI_MASTER
+    S6 disposition; W-COV-001/W-COV-002 remain as approved at S4. The VLG full directed
+    run reports 217/217 functional bins and 102/104 cross hits plus the two approved
+    waivers (104/104 accounting), with unknown 0.
+  status: accepted
+- id: S6V-A5
+  text: The VLG regression results are 10 seeds x 7 smoke tests = 70/70 pass in 22 s,
+    38/38 directed tests plus 120 seeds x 5 random tests = 638/638 pass in 230 s,
+    with 0 fail, 0 timeout, and 0 skip. DUT=sv was exercised as a smoke profile sanity
+    check (70/70 pass, 21 s including a fresh SV build); no full SV run was performed
+    in this stage.
+  status: accepted
+- id: S6V-A6
+  text: Functional equivalence of SV and VLG is not yet claimed. It requires running
+    the same scenarios/seeds on both DUTs and comparing transactions and waveforms
+    across runs; this stage only establishes that the frozen tests pass on VLG and
+    that the same smoke suite passes on SV. Formal FP-001..FP-019 also remain pending
+    for the VLG source list.
+  status: accepted
+- id: S6V-A7
+  text: sim/summarize.py is a byte-identical copy; no path adjustment was needed
+    because it resolves S1_spec relative to the task directory. Its historical SPI_MASTER
+    task labels and command strings are inherited and were not used to generate new
+    VLG summary evidence in this stage.
+  status: accepted
+environment:
+  toolchain: oss-cad-suite
+  simulator: verilator
+  verilator_version: 5.055 devel
+  cocotb_version: 2.1.0
+  python_version: 3.12.12
+  machine: 4 cores / 3 GB
+open_questions:
+- id: S6V-Q1
+  question: SV-vs-VLG transaction and waveform equivalence comparison is still pending.
+    The full directed/random suites ran on VLG and only smoke ran on SV; a matched
+    full run on both DUTs plus waveform comparison is required before equivalence
+    can be claimed.
+  status: open
+  needed_from: tb-engineer
+  proposed_default: Run the same full-directed and full-seed lists with DUT=sv, then
+    compare per-test results, coverage hits, and a bounded waveform set against the
+    DUT=vlg run.
+- id: S6V-Q2
+  question: The 19 formal properties (FP-001..FP-019) have not been run against the
+    Verilog-2001 source list. The property set, assumptions, depths, and the DIV=0/1
+    abstraction are inherited from formal.yaml and must be proven on the VLG sources.
+  status: open
+  needed_from: tb-engineer
+  proposed_default: Reuse the S6 formal harness and point the RTL source list at the
+    five .v files; do not change properties, assumptions, or depths.
+evidence:
+- kind: command
+  path: sim/results/smoke_vlg_console.log
+  command: scripts/tb_make.sh SPI_MASTER_VLG smoke DUT=vlg
+  note: 'Result: PASS. 10 fixed smoke seeds (1-10); each seed TESTS=7 PASS=7 FAIL=0
+    SKIP=0; final SMOKE PASS. Wall time 22 s. Raw log: sim/results/smoke.log.'
+- kind: command
+  path: sim/results/smoke_sv_console.log
+  command: scripts/tb_make.sh SPI_MASTER_VLG smoke DUT=sv RESULTS_DIR=results/dut_sv
+  note: 'Result: PASS (profile sanity). The run built sim_build_sv from the five SPI_MASTER
+    .sv sources; 10 seeds x 7 tests = 70/70 pass, 0 fail/skip. Wall time 21 s. Raw
+    log: sim/results/dut_sv/smoke.log.'
+- kind: command
+  path: sim/results/full_vlg_console.log
+  command: scripts/tb_make.sh SPI_MASTER_VLG full DUT=vlg
+  note: 'Result: PASS. Full directed 38/38 pass; full seeds 120/120 seeds pass at
+    5/5 tests each (600/600); combined 638/638, 0 fail/timeout/skip; final FULL PASS.
+    Wall time 230 s.'
+- kind: command
+  path: sim/results/full_directed.log
+  command: scripts/tb_make.sh SPI_MASTER_VLG full-directed DUT=vlg
+  note: 'Result: PASS. 8 targeted coverage tests + 30 full-suite tests = 38/38. Coverage
+    summary: functional 217/217, cross 102/104, unknown 0; MISSING CX-004 rx_full0_discard,
+    rx_full1_push, both approved waivers.'
+- kind: command
+  path: sim/results/full_seeds.log
+  command: scripts/tb_make.sh SPI_MASTER_VLG full-seeds DUT=vlg
+  note: 'Result: PASS. All 120 fixed seeds 1001-1120 pass; 5/5 random tests per seed,
+    0 failures.'
+- kind: check
+  path: sim/results/structural_vlg.log
+  note: VS-023/VS-044 structural analysis passes on DUT=vlg. The test read the selected
+    RTL_DIR (SPI_MASTER_VLG/S5_rtl/rtl/core) with RTL_EXT=v and found exactly the five .v
+    sources, one spi_cs_n output, PCLK-only sequential blocks, and no spi_sclk clocking.
+- kind: check
+  path: sim/results/structural_sv.log
+  note: VS-023/VS-044 structural analysis passes on DUT=sv. The test read the selected
+    RTL_DIR (SPI_MASTER/S5_rtl/rtl/core) with RTL_EXT=sv and retained the exact output
+    logic spi_cs_n check.
+- kind: check
+  path: sim/results/profile_vlg_sources.txt
+  note: Verilator verFiles record showing sim_build_vlg compiled spi_master_top.v,
+    spi_apb_regs.v, spi_fifo.v, spi_engine.v, and spi_reset_sync.v from SPI_MASTER_VLG.
+- kind: check
+  path: sim/results/profile_sv_sources.txt
+  note: Verilator verFiles record showing sim_build_sv compiled the five .sv sources
+    from SPI_MASTER, proving DUT=sv selects the signed-off SV DUT.
+- kind: check
+  path: sim/results/profile_env_vlg.txt
+  note: Exported make environment for DUT=vlg; RTL_DIR=SPI_MASTER_VLG/S5_rtl/rtl/core
+    and RTL_EXT=v, so the cocotb structural test reads the selected VLG sources.
+- kind: check
+  path: sim/results/profile_env_sv.txt
+  note: Exported make environment for DUT=sv; RTL_DIR=SPI_MASTER/S5_rtl/rtl/core and
+    RTL_EXT=sv, so the cocotb structural test reads the selected SV sources.
+- kind: check
+  path: sim/summarize.py
+  note: Byte-identical copy verified by SHA-256 against SPI_MASTER/S6_tb/sim/summarize.py;
+    no summary was generated from it for this stage.
+- kind: document
+  path: ../../SPI_MASTER/S6_tb/coverage_waivers_proposed.md
+  note: Source of the approved CX-004 waivers (rx_full0_discard, rx_full1_push). The
+    VLG coverage model and bins are unchanged; no new VLG waiver is introduced.
 blockers: []

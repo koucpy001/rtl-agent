@@ -1,0 +1,2 @@
+command: scripts/tb_make.sh SPI_MASTER_VLG smoke DUT=sv RESULTS_DIR=results/dut_sv
+wall_seconds: 21

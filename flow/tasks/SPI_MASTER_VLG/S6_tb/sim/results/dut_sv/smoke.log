@@ -1,0 +1,506 @@
+===== SMOKE SEED 1 =====
+rm -f results/dut_sv/seed1.xml
+mkdir -p sim_build_sv
+/data/opencode/tools/oss-cad-suite/bin/verilator -cc --exe -Mdir sim_build_sv --top-module spi_master_top --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/libs -L/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator"  --timing -Wno-fatal /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_master_top.sv /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_apb_regs.sv /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_fifo.sv /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_engine.sv /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_reset_sync.sv /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-573-g822dc1e5a (mod)
+- Verilator: Built from 0.196 MB sources in 7 modules, into 0.225 MB in 6 C++ files needing 0.000 MB
+- Verilator: Walltime 0.035 s (elab=0.004, cvt=0.019, bld=0.000); cpu 0.035 s on 1 threads; allocated 23.250 MB
+make -C sim_build_sv  -f Vtop.mk
+g++  -I.  -MMD -I/data/opencode/tools/oss-cad-suite/share/verilator/include -I/data/opencode/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -Os  -c -o verilator.o /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+g++ -Os -I. -MMD -I/data/opencode/tools/oss-cad-suite/share/verilator/include -I/data/opencode/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"  -c -o verilated.o /data/opencode/tools/oss-cad-suite/share/verilator/include/verilated.cpp
+g++ -Os -I. -MMD -I/data/opencode/tools/oss-cad-suite/share/verilator/include -I/data/opencode/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"  -c -o verilated_dpi.o /data/opencode/tools/oss-cad-suite/share/verilator/include/verilated_dpi.cpp
+g++ -Os -I. -MMD -I/data/opencode/tools/oss-cad-suite/share/verilator/include -I/data/opencode/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"  -c -o verilated_vpi.o /data/opencode/tools/oss-cad-suite/share/verilator/include/verilated_vpi.cpp
+g++ -Os -I. -MMD -I/data/opencode/tools/oss-cad-suite/share/verilator/include -I/data/opencode/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"  -c -o verilated_threads.o /data/opencode/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp
+python3 /data/opencode/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__Dpi.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp
+g++ -Os -I. -MMD -I/data/opencode/tools/oss-cad-suite/share/verilator/include -I/data/opencode/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"  -c -o Vtop__ALL.o Vtop__ALL.cpp
+g++    -rdynamic verilator.o verilated.o verilated_dpi.o verilated_vpi.o verilated_threads.o Vtop__ALL.a   -Wl,-rpath,/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/libs -L/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator  -pthread -lpthread -latomic -ldl   -o Vtop
+rm Vtop__ALL.verilator_deplist.tmp
+rm -f results/dut_sv/seed1.xml
+COCOTB_TEST_MODULES=test_spi_smoke COCOTB_TESTCASE=  COCOTB_TOPLEVEL=spi_master_top TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=1      \
+         sim_build_sv/Vtop  --timing -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /data/opencode/rtl-agent/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_spi_smoke.test_reset_values_and_apb_registers (1/7)
+                                                            VS-001, VS-002, VS-003, VS-004, VS-005, VS-011: reset values and APB rules.
+  1125.00ns INFO     cocotb.regression                  test_spi_smoke.test_reset_values_and_apb_registers passed
+  1125.00ns INFO     cocotb.regression                  running test_spi_smoke.test_loopback_single_frame_all_modes (2/7)
+                                                            VS-026, VS-027, VS-032: one loopback frame in each SPI mode, modes 0-3.
+  3510.00ns INFO     cocotb.regression                  test_spi_smoke.test_loopback_single_frame_all_modes passed
+  3510.00ns INFO     cocotb.regression                  running test_spi_smoke.test_two_frame_cs_low_burst (3/7)
+                                                            VS-034, VS-035: two loopback frames keep CS low and complete normally.
+  4425.00ns INFO     cocotb.regression                  test_spi_smoke.test_two_frame_cs_low_burst passed
+  4425.00ns INFO     cocotb.regression                  running test_spi_smoke.test_fifo_levels_full_empty_and_overflow (4/7)
+                                                            VS-046, VS-048, VS-049: exact levels, full/empty flags, TX/RX overflow.
+  8460.00ns INFO     cocotb.regression                  test_spi_smoke.test_fifo_levels_full_empty_and_overflow passed
+  8460.00ns INFO     cocotb.regression                  running test_spi_smoke.test_tx_done_interrupt (5/7)
+                                                            VS-058, VS-061: TX_DONE sets at frame completion, IRQ is level, W1C clears.
+  8925.00ns INFO     cocotb.regression                  test_spi_smoke.test_tx_done_interrupt passed
+  8925.00ns INFO     cocotb.regression                  running test_spi_smoke.test_enable_zero_orderly_stop (6/7)
+                                                            VS-040, VS-042, VS-050: ENABLE=0 completes the frame, retains FIFO data.
+ 11270.00ns INFO     cocotb.regression                  test_spi_smoke.test_enable_zero_orderly_stop passed
+ 11270.00ns INFO     cocotb.regression                  running test_spi_smoke.test_seeded_random_apb (7/7)
+                                                            VS-007 seed smoke: random APB traffic with no frame activity, model-checked.
+ 16135.01ns INFO     cocotb.regression                  test_spi_smoke.test_seeded_random_apb passed
+ 16135.01ns INFO     cocotb.regression                  *****************************************************************************************************************
+                                                        ** TEST                                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************************
+                                                        ** test_spi_smoke.test_reset_values_and_apb_registers        PASS        1125.00           0.01      99995.77  **
+                                                        ** test_spi_smoke.test_loopback_single_frame_all_modes       PASS        2385.00           0.02     147165.26  **
+                                                        ** test_spi_smoke.test_two_frame_cs_low_burst                PASS         915.00           0.01     154002.63  **
+                                                        ** test_spi_smoke.test_fifo_levels_full_empty_and_overflow   PASS        4035.00           0.03     141745.83  **
+                                                        ** test_spi_smoke.test_tx_done_interrupt                     PASS         465.00           0.00     123257.52  **
+                                                        ** test_spi_smoke.test_enable_zero_orderly_stop              PASS        2345.00           0.01     170452.12  **
+                                                        ** test_spi_smoke.test_seeded_random_apb                     PASS        4865.00           0.05     104320.18  **
+                                                        *****************************************************************************************************************
+                                                        ** TESTS=7 PASS=7 FAIL=0 SKIP=0                                         16135.01           0.13     126116.33  **
+                                                        *****************************************************************************************************************
+- (null):0: Verilog $finish
+PASS seed 1
+===== SMOKE SEED 2 =====
+rm -f results/dut_sv/seed2.xml
+rm -f results/dut_sv/seed2.xml
+COCOTB_TEST_MODULES=test_spi_smoke COCOTB_TESTCASE=  COCOTB_TOPLEVEL=spi_master_top TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=2      \
+         sim_build_sv/Vtop  --timing -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /data/opencode/rtl-agent/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 2
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_spi_smoke.test_reset_values_and_apb_registers (1/7)
+                                                            VS-001, VS-002, VS-003, VS-004, VS-005, VS-011: reset values and APB rules.
+  1125.00ns INFO     cocotb.regression                  test_spi_smoke.test_reset_values_and_apb_registers passed
+  1125.00ns INFO     cocotb.regression                  running test_spi_smoke.test_loopback_single_frame_all_modes (2/7)
+                                                            VS-026, VS-027, VS-032: one loopback frame in each SPI mode, modes 0-3.
+  3510.00ns INFO     cocotb.regression                  test_spi_smoke.test_loopback_single_frame_all_modes passed
+  3510.00ns INFO     cocotb.regression                  running test_spi_smoke.test_two_frame_cs_low_burst (3/7)
+                                                            VS-034, VS-035: two loopback frames keep CS low and complete normally.
+  4425.00ns INFO     cocotb.regression                  test_spi_smoke.test_two_frame_cs_low_burst passed
+  4425.00ns INFO     cocotb.regression                  running test_spi_smoke.test_fifo_levels_full_empty_and_overflow (4/7)
+                                                            VS-046, VS-048, VS-049: exact levels, full/empty flags, TX/RX overflow.
+  8460.00ns INFO     cocotb.regression                  test_spi_smoke.test_fifo_levels_full_empty_and_overflow passed
+  8460.00ns INFO     cocotb.regression                  running test_spi_smoke.test_tx_done_interrupt (5/7)
+                                                            VS-058, VS-061: TX_DONE sets at frame completion, IRQ is level, W1C clears.
+  8925.00ns INFO     cocotb.regression                  test_spi_smoke.test_tx_done_interrupt passed
+  8925.00ns INFO     cocotb.regression                  running test_spi_smoke.test_enable_zero_orderly_stop (6/7)
+                                                            VS-040, VS-042, VS-050: ENABLE=0 completes the frame, retains FIFO data.
+ 11270.00ns INFO     cocotb.regression                  test_spi_smoke.test_enable_zero_orderly_stop passed
+ 11270.00ns INFO     cocotb.regression                  running test_spi_smoke.test_seeded_random_apb (7/7)
+                                                            VS-007 seed smoke: random APB traffic with no frame activity, model-checked.
+ 16135.01ns INFO     cocotb.regression                  test_spi_smoke.test_seeded_random_apb passed
+ 16135.01ns INFO     cocotb.regression                  *****************************************************************************************************************
+                                                        ** TEST                                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************************
+                                                        ** test_spi_smoke.test_reset_values_and_apb_registers        PASS        1125.00           0.01     100195.19  **
+                                                        ** test_spi_smoke.test_loopback_single_frame_all_modes       PASS        2385.00           0.02     149521.34  **
+                                                        ** test_spi_smoke.test_two_frame_cs_low_burst                PASS         915.00           0.01     151012.55  **
+                                                        ** test_spi_smoke.test_fifo_levels_full_empty_and_overflow   PASS        4035.00           0.03     143764.92  **
+                                                        ** test_spi_smoke.test_tx_done_interrupt                     PASS         465.00           0.00     122082.83  **
+                                                        ** test_spi_smoke.test_enable_zero_orderly_stop              PASS        2345.00           0.01     170233.19  **
+                                                        ** test_spi_smoke.test_seeded_random_apb                     PASS        4865.00           0.05     104838.13  **
+                                                        *****************************************************************************************************************
+                                                        ** TESTS=7 PASS=7 FAIL=0 SKIP=0                                         16135.01           0.13     126750.77  **
+                                                        *****************************************************************************************************************
+- (null):0: Verilog $finish
+PASS seed 2
+===== SMOKE SEED 3 =====
+rm -f results/dut_sv/seed3.xml
+rm -f results/dut_sv/seed3.xml
+COCOTB_TEST_MODULES=test_spi_smoke COCOTB_TESTCASE=  COCOTB_TOPLEVEL=spi_master_top TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=3      \
+         sim_build_sv/Vtop  --timing -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /data/opencode/rtl-agent/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 3
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_spi_smoke.test_reset_values_and_apb_registers (1/7)
+                                                            VS-001, VS-002, VS-003, VS-004, VS-005, VS-011: reset values and APB rules.
+  1125.00ns INFO     cocotb.regression                  test_spi_smoke.test_reset_values_and_apb_registers passed
+  1125.00ns INFO     cocotb.regression                  running test_spi_smoke.test_loopback_single_frame_all_modes (2/7)
+                                                            VS-026, VS-027, VS-032: one loopback frame in each SPI mode, modes 0-3.
+  3510.00ns INFO     cocotb.regression                  test_spi_smoke.test_loopback_single_frame_all_modes passed
+  3510.00ns INFO     cocotb.regression                  running test_spi_smoke.test_two_frame_cs_low_burst (3/7)
+                                                            VS-034, VS-035: two loopback frames keep CS low and complete normally.
+  4425.00ns INFO     cocotb.regression                  test_spi_smoke.test_two_frame_cs_low_burst passed
+  4425.00ns INFO     cocotb.regression                  running test_spi_smoke.test_fifo_levels_full_empty_and_overflow (4/7)
+                                                            VS-046, VS-048, VS-049: exact levels, full/empty flags, TX/RX overflow.
+  8460.00ns INFO     cocotb.regression                  test_spi_smoke.test_fifo_levels_full_empty_and_overflow passed
+  8460.00ns INFO     cocotb.regression                  running test_spi_smoke.test_tx_done_interrupt (5/7)
+                                                            VS-058, VS-061: TX_DONE sets at frame completion, IRQ is level, W1C clears.
+  8925.00ns INFO     cocotb.regression                  test_spi_smoke.test_tx_done_interrupt passed
+  8925.00ns INFO     cocotb.regression                  running test_spi_smoke.test_enable_zero_orderly_stop (6/7)
+                                                            VS-040, VS-042, VS-050: ENABLE=0 completes the frame, retains FIFO data.
+ 11270.00ns INFO     cocotb.regression                  test_spi_smoke.test_enable_zero_orderly_stop passed
+ 11270.00ns INFO     cocotb.regression                  running test_spi_smoke.test_seeded_random_apb (7/7)
+                                                            VS-007 seed smoke: random APB traffic with no frame activity, model-checked.
+ 16135.01ns INFO     cocotb.regression                  test_spi_smoke.test_seeded_random_apb passed
+ 16135.01ns INFO     cocotb.regression                  *****************************************************************************************************************
+                                                        ** TEST                                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************************
+                                                        ** test_spi_smoke.test_reset_values_and_apb_registers        PASS        1125.00           0.01      98428.00  **
+                                                        ** test_spi_smoke.test_loopback_single_frame_all_modes       PASS        2385.00           0.02     148372.18  **
+                                                        ** test_spi_smoke.test_two_frame_cs_low_burst                PASS         915.00           0.01     154438.57  **
+                                                        ** test_spi_smoke.test_fifo_levels_full_empty_and_overflow   PASS        4035.00           0.03     142175.32  **
+                                                        ** test_spi_smoke.test_tx_done_interrupt                     PASS         465.00           0.00     123568.27  **
+                                                        ** test_spi_smoke.test_enable_zero_orderly_stop              PASS        2345.00           0.01     168514.87  **
+                                                        ** test_spi_smoke.test_seeded_random_apb                     PASS        4865.00           0.05     105016.95  **
+                                                        *****************************************************************************************************************
+                                                        ** TESTS=7 PASS=7 FAIL=0 SKIP=0                                         16135.01           0.13     126282.38  **
+                                                        *****************************************************************************************************************
+- (null):0: Verilog $finish
+PASS seed 3
+===== SMOKE SEED 4 =====
+rm -f results/dut_sv/seed4.xml
+rm -f results/dut_sv/seed4.xml
+COCOTB_TEST_MODULES=test_spi_smoke COCOTB_TESTCASE=  COCOTB_TOPLEVEL=spi_master_top TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=4      \
+         sim_build_sv/Vtop  --timing -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /data/opencode/rtl-agent/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 4
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_spi_smoke.test_reset_values_and_apb_registers (1/7)
+                                                            VS-001, VS-002, VS-003, VS-004, VS-005, VS-011: reset values and APB rules.
+  1125.00ns INFO     cocotb.regression                  test_spi_smoke.test_reset_values_and_apb_registers passed
+  1125.00ns INFO     cocotb.regression                  running test_spi_smoke.test_loopback_single_frame_all_modes (2/7)
+                                                            VS-026, VS-027, VS-032: one loopback frame in each SPI mode, modes 0-3.
+  3510.00ns INFO     cocotb.regression                  test_spi_smoke.test_loopback_single_frame_all_modes passed
+  3510.00ns INFO     cocotb.regression                  running test_spi_smoke.test_two_frame_cs_low_burst (3/7)
+                                                            VS-034, VS-035: two loopback frames keep CS low and complete normally.
+  4425.00ns INFO     cocotb.regression                  test_spi_smoke.test_two_frame_cs_low_burst passed
+  4425.00ns INFO     cocotb.regression                  running test_spi_smoke.test_fifo_levels_full_empty_and_overflow (4/7)
+                                                            VS-046, VS-048, VS-049: exact levels, full/empty flags, TX/RX overflow.
+  8460.00ns INFO     cocotb.regression                  test_spi_smoke.test_fifo_levels_full_empty_and_overflow passed
+  8460.00ns INFO     cocotb.regression                  running test_spi_smoke.test_tx_done_interrupt (5/7)
+                                                            VS-058, VS-061: TX_DONE sets at frame completion, IRQ is level, W1C clears.
+  8925.00ns INFO     cocotb.regression                  test_spi_smoke.test_tx_done_interrupt passed
+  8925.00ns INFO     cocotb.regression                  running test_spi_smoke.test_enable_zero_orderly_stop (6/7)
+                                                            VS-040, VS-042, VS-050: ENABLE=0 completes the frame, retains FIFO data.
+ 11270.00ns INFO     cocotb.regression                  test_spi_smoke.test_enable_zero_orderly_stop passed
+ 11270.00ns INFO     cocotb.regression                  running test_spi_smoke.test_seeded_random_apb (7/7)
+                                                            VS-007 seed smoke: random APB traffic with no frame activity, model-checked.
+ 16135.01ns INFO     cocotb.regression                  test_spi_smoke.test_seeded_random_apb passed
+ 16135.01ns INFO     cocotb.regression                  *****************************************************************************************************************
+                                                        ** TEST                                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************************
+                                                        ** test_spi_smoke.test_reset_values_and_apb_registers        PASS        1125.00           0.01      99514.38  **
+                                                        ** test_spi_smoke.test_loopback_single_frame_all_modes       PASS        2385.00           0.02     148046.91  **
+                                                        ** test_spi_smoke.test_two_frame_cs_low_burst                PASS         915.00           0.01     155615.89  **
+                                                        ** test_spi_smoke.test_fifo_levels_full_empty_and_overflow   PASS        4035.00           0.03     143445.55  **
+                                                        ** test_spi_smoke.test_tx_done_interrupt                     PASS         465.00           0.00     124256.03  **
+                                                        ** test_spi_smoke.test_enable_zero_orderly_stop              PASS        2345.00           0.01     171203.55  **
+                                                        ** test_spi_smoke.test_seeded_random_apb                     PASS        4865.00           0.05     106198.37  **
+                                                        *****************************************************************************************************************
+                                                        ** TESTS=7 PASS=7 FAIL=0 SKIP=0                                         16135.01           0.13     127381.92  **
+                                                        *****************************************************************************************************************
+- (null):0: Verilog $finish
+PASS seed 4
+===== SMOKE SEED 5 =====
+rm -f results/dut_sv/seed5.xml
+rm -f results/dut_sv/seed5.xml
+COCOTB_TEST_MODULES=test_spi_smoke COCOTB_TESTCASE=  COCOTB_TOPLEVEL=spi_master_top TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=5      \
+         sim_build_sv/Vtop  --timing -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /data/opencode/rtl-agent/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 5
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_spi_smoke.test_reset_values_and_apb_registers (1/7)
+                                                            VS-001, VS-002, VS-003, VS-004, VS-005, VS-011: reset values and APB rules.
+  1125.00ns INFO     cocotb.regression                  test_spi_smoke.test_reset_values_and_apb_registers passed
+  1125.00ns INFO     cocotb.regression                  running test_spi_smoke.test_loopback_single_frame_all_modes (2/7)
+                                                            VS-026, VS-027, VS-032: one loopback frame in each SPI mode, modes 0-3.
+  3510.00ns INFO     cocotb.regression                  test_spi_smoke.test_loopback_single_frame_all_modes passed
+  3510.00ns INFO     cocotb.regression                  running test_spi_smoke.test_two_frame_cs_low_burst (3/7)
+                                                            VS-034, VS-035: two loopback frames keep CS low and complete normally.
+  4425.00ns INFO     cocotb.regression                  test_spi_smoke.test_two_frame_cs_low_burst passed
+  4425.00ns INFO     cocotb.regression                  running test_spi_smoke.test_fifo_levels_full_empty_and_overflow (4/7)
+                                                            VS-046, VS-048, VS-049: exact levels, full/empty flags, TX/RX overflow.
+  8460.00ns INFO     cocotb.regression                  test_spi_smoke.test_fifo_levels_full_empty_and_overflow passed
+  8460.00ns INFO     cocotb.regression                  running test_spi_smoke.test_tx_done_interrupt (5/7)
+                                                            VS-058, VS-061: TX_DONE sets at frame completion, IRQ is level, W1C clears.
+  8925.00ns INFO     cocotb.regression                  test_spi_smoke.test_tx_done_interrupt passed
+  8925.00ns INFO     cocotb.regression                  running test_spi_smoke.test_enable_zero_orderly_stop (6/7)
+                                                            VS-040, VS-042, VS-050: ENABLE=0 completes the frame, retains FIFO data.
+ 11270.00ns INFO     cocotb.regression                  test_spi_smoke.test_enable_zero_orderly_stop passed
+ 11270.00ns INFO     cocotb.regression                  running test_spi_smoke.test_seeded_random_apb (7/7)
+                                                            VS-007 seed smoke: random APB traffic with no frame activity, model-checked.
+ 16135.01ns INFO     cocotb.regression                  test_spi_smoke.test_seeded_random_apb passed
+ 16135.01ns INFO     cocotb.regression                  *****************************************************************************************************************
+                                                        ** TEST                                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************************
+                                                        ** test_spi_smoke.test_reset_values_and_apb_registers        PASS        1125.00           0.01      99683.47  **
+                                                        ** test_spi_smoke.test_loopback_single_frame_all_modes       PASS        2385.00           0.02     147660.84  **
+                                                        ** test_spi_smoke.test_two_frame_cs_low_burst                PASS         915.00           0.01     156111.19  **
+                                                        ** test_spi_smoke.test_fifo_levels_full_empty_and_overflow   PASS        4035.00           0.03     144292.09  **
+                                                        ** test_spi_smoke.test_tx_done_interrupt                     PASS         465.00           0.00     120926.95  **
+                                                        ** test_spi_smoke.test_enable_zero_orderly_stop              PASS        2345.00           0.01     171129.21  **
+                                                        ** test_spi_smoke.test_seeded_random_apb                     PASS        4865.00           0.05     105448.98  **
+                                                        *****************************************************************************************************************
+                                                        ** TESTS=7 PASS=7 FAIL=0 SKIP=0                                         16135.01           0.13     127187.61  **
+                                                        *****************************************************************************************************************
+- (null):0: Verilog $finish
+PASS seed 5
+===== SMOKE SEED 6 =====
+rm -f results/dut_sv/seed6.xml
+rm -f results/dut_sv/seed6.xml
+COCOTB_TEST_MODULES=test_spi_smoke COCOTB_TESTCASE=  COCOTB_TOPLEVEL=spi_master_top TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=6      \
+         sim_build_sv/Vtop  --timing -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /data/opencode/rtl-agent/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 6
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_spi_smoke.test_reset_values_and_apb_registers (1/7)
+                                                            VS-001, VS-002, VS-003, VS-004, VS-005, VS-011: reset values and APB rules.
+  1125.00ns INFO     cocotb.regression                  test_spi_smoke.test_reset_values_and_apb_registers passed
+  1125.00ns INFO     cocotb.regression                  running test_spi_smoke.test_loopback_single_frame_all_modes (2/7)
+                                                            VS-026, VS-027, VS-032: one loopback frame in each SPI mode, modes 0-3.
+  3510.00ns INFO     cocotb.regression                  test_spi_smoke.test_loopback_single_frame_all_modes passed
+  3510.00ns INFO     cocotb.regression                  running test_spi_smoke.test_two_frame_cs_low_burst (3/7)
+                                                            VS-034, VS-035: two loopback frames keep CS low and complete normally.
+  4425.00ns INFO     cocotb.regression                  test_spi_smoke.test_two_frame_cs_low_burst passed
+  4425.00ns INFO     cocotb.regression                  running test_spi_smoke.test_fifo_levels_full_empty_and_overflow (4/7)
+                                                            VS-046, VS-048, VS-049: exact levels, full/empty flags, TX/RX overflow.
+  8460.00ns INFO     cocotb.regression                  test_spi_smoke.test_fifo_levels_full_empty_and_overflow passed
+  8460.00ns INFO     cocotb.regression                  running test_spi_smoke.test_tx_done_interrupt (5/7)
+                                                            VS-058, VS-061: TX_DONE sets at frame completion, IRQ is level, W1C clears.
+  8925.00ns INFO     cocotb.regression                  test_spi_smoke.test_tx_done_interrupt passed
+  8925.00ns INFO     cocotb.regression                  running test_spi_smoke.test_enable_zero_orderly_stop (6/7)
+                                                            VS-040, VS-042, VS-050: ENABLE=0 completes the frame, retains FIFO data.
+ 11270.00ns INFO     cocotb.regression                  test_spi_smoke.test_enable_zero_orderly_stop passed
+ 11270.00ns INFO     cocotb.regression                  running test_spi_smoke.test_seeded_random_apb (7/7)
+                                                            VS-007 seed smoke: random APB traffic with no frame activity, model-checked.
+ 16135.01ns INFO     cocotb.regression                  test_spi_smoke.test_seeded_random_apb passed
+ 16135.01ns INFO     cocotb.regression                  *****************************************************************************************************************
+                                                        ** TEST                                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************************
+                                                        ** test_spi_smoke.test_reset_values_and_apb_registers        PASS        1125.00           0.01      97872.00  **
+                                                        ** test_spi_smoke.test_loopback_single_frame_all_modes       PASS        2385.00           0.02     145727.42  **
+                                                        ** test_spi_smoke.test_two_frame_cs_low_burst                PASS         915.00           0.01     154246.85  **
+                                                        ** test_spi_smoke.test_fifo_levels_full_empty_and_overflow   PASS        4035.00           0.03     138561.30  **
+                                                        ** test_spi_smoke.test_tx_done_interrupt                     PASS         465.00           0.00     124047.13  **
+                                                        ** test_spi_smoke.test_enable_zero_orderly_stop              PASS        2345.00           0.01     158273.47  **
+                                                        ** test_spi_smoke.test_seeded_random_apb                     PASS        4865.00           0.05     102378.36  **
+                                                        *****************************************************************************************************************
+                                                        ** TESTS=7 PASS=7 FAIL=0 SKIP=0                                         16135.01           0.13     123230.07  **
+                                                        *****************************************************************************************************************
+- (null):0: Verilog $finish
+PASS seed 6
+===== SMOKE SEED 7 =====
+rm -f results/dut_sv/seed7.xml
+rm -f results/dut_sv/seed7.xml
+COCOTB_TEST_MODULES=test_spi_smoke COCOTB_TESTCASE=  COCOTB_TOPLEVEL=spi_master_top TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=7      \
+         sim_build_sv/Vtop  --timing -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /data/opencode/rtl-agent/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 7
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_spi_smoke.test_reset_values_and_apb_registers (1/7)
+                                                            VS-001, VS-002, VS-003, VS-004, VS-005, VS-011: reset values and APB rules.
+  1125.00ns INFO     cocotb.regression                  test_spi_smoke.test_reset_values_and_apb_registers passed
+  1125.00ns INFO     cocotb.regression                  running test_spi_smoke.test_loopback_single_frame_all_modes (2/7)
+                                                            VS-026, VS-027, VS-032: one loopback frame in each SPI mode, modes 0-3.
+  3510.00ns INFO     cocotb.regression                  test_spi_smoke.test_loopback_single_frame_all_modes passed
+  3510.00ns INFO     cocotb.regression                  running test_spi_smoke.test_two_frame_cs_low_burst (3/7)
+                                                            VS-034, VS-035: two loopback frames keep CS low and complete normally.
+  4425.00ns INFO     cocotb.regression                  test_spi_smoke.test_two_frame_cs_low_burst passed
+  4425.00ns INFO     cocotb.regression                  running test_spi_smoke.test_fifo_levels_full_empty_and_overflow (4/7)
+                                                            VS-046, VS-048, VS-049: exact levels, full/empty flags, TX/RX overflow.
+  8460.00ns INFO     cocotb.regression                  test_spi_smoke.test_fifo_levels_full_empty_and_overflow passed
+  8460.00ns INFO     cocotb.regression                  running test_spi_smoke.test_tx_done_interrupt (5/7)
+                                                            VS-058, VS-061: TX_DONE sets at frame completion, IRQ is level, W1C clears.
+  8925.00ns INFO     cocotb.regression                  test_spi_smoke.test_tx_done_interrupt passed
+  8925.00ns INFO     cocotb.regression                  running test_spi_smoke.test_enable_zero_orderly_stop (6/7)
+                                                            VS-040, VS-042, VS-050: ENABLE=0 completes the frame, retains FIFO data.
+ 11270.00ns INFO     cocotb.regression                  test_spi_smoke.test_enable_zero_orderly_stop passed
+ 11270.00ns INFO     cocotb.regression                  running test_spi_smoke.test_seeded_random_apb (7/7)
+                                                            VS-007 seed smoke: random APB traffic with no frame activity, model-checked.
+ 16135.01ns INFO     cocotb.regression                  test_spi_smoke.test_seeded_random_apb passed
+ 16135.01ns INFO     cocotb.regression                  *****************************************************************************************************************
+                                                        ** TEST                                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************************
+                                                        ** test_spi_smoke.test_reset_values_and_apb_registers        PASS        1125.00           0.01      96342.09  **
+                                                        ** test_spi_smoke.test_loopback_single_frame_all_modes       PASS        2385.00           0.02     147633.64  **
+                                                        ** test_spi_smoke.test_two_frame_cs_low_burst                PASS         915.00           0.01     153620.04  **
+                                                        ** test_spi_smoke.test_fifo_levels_full_empty_and_overflow   PASS        4035.00           0.03     139855.88  **
+                                                        ** test_spi_smoke.test_tx_done_interrupt                     PASS         465.00           0.00     123147.25  **
+                                                        ** test_spi_smoke.test_enable_zero_orderly_stop              PASS        2345.00           0.01     171453.88  **
+                                                        ** test_spi_smoke.test_seeded_random_apb                     PASS        4865.00           0.05     103912.34  **
+                                                        *****************************************************************************************************************
+                                                        ** TESTS=7 PASS=7 FAIL=0 SKIP=0                                         16135.01           0.13     125269.59  **
+                                                        *****************************************************************************************************************
+- (null):0: Verilog $finish
+PASS seed 7
+===== SMOKE SEED 8 =====
+rm -f results/dut_sv/seed8.xml
+rm -f results/dut_sv/seed8.xml
+COCOTB_TEST_MODULES=test_spi_smoke COCOTB_TESTCASE=  COCOTB_TOPLEVEL=spi_master_top TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=8      \
+         sim_build_sv/Vtop  --timing -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /data/opencode/rtl-agent/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 8
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_spi_smoke.test_reset_values_and_apb_registers (1/7)
+                                                            VS-001, VS-002, VS-003, VS-004, VS-005, VS-011: reset values and APB rules.
+  1125.00ns INFO     cocotb.regression                  test_spi_smoke.test_reset_values_and_apb_registers passed
+  1125.00ns INFO     cocotb.regression                  running test_spi_smoke.test_loopback_single_frame_all_modes (2/7)
+                                                            VS-026, VS-027, VS-032: one loopback frame in each SPI mode, modes 0-3.
+  3510.00ns INFO     cocotb.regression                  test_spi_smoke.test_loopback_single_frame_all_modes passed
+  3510.00ns INFO     cocotb.regression                  running test_spi_smoke.test_two_frame_cs_low_burst (3/7)
+                                                            VS-034, VS-035: two loopback frames keep CS low and complete normally.
+  4425.00ns INFO     cocotb.regression                  test_spi_smoke.test_two_frame_cs_low_burst passed
+  4425.00ns INFO     cocotb.regression                  running test_spi_smoke.test_fifo_levels_full_empty_and_overflow (4/7)
+                                                            VS-046, VS-048, VS-049: exact levels, full/empty flags, TX/RX overflow.
+  8460.00ns INFO     cocotb.regression                  test_spi_smoke.test_fifo_levels_full_empty_and_overflow passed
+  8460.00ns INFO     cocotb.regression                  running test_spi_smoke.test_tx_done_interrupt (5/7)
+                                                            VS-058, VS-061: TX_DONE sets at frame completion, IRQ is level, W1C clears.
+  8925.00ns INFO     cocotb.regression                  test_spi_smoke.test_tx_done_interrupt passed
+  8925.00ns INFO     cocotb.regression                  running test_spi_smoke.test_enable_zero_orderly_stop (6/7)
+                                                            VS-040, VS-042, VS-050: ENABLE=0 completes the frame, retains FIFO data.
+ 11270.00ns INFO     cocotb.regression                  test_spi_smoke.test_enable_zero_orderly_stop passed
+ 11270.00ns INFO     cocotb.regression                  running test_spi_smoke.test_seeded_random_apb (7/7)
+                                                            VS-007 seed smoke: random APB traffic with no frame activity, model-checked.
+ 16135.01ns INFO     cocotb.regression                  test_spi_smoke.test_seeded_random_apb passed
+ 16135.01ns INFO     cocotb.regression                  *****************************************************************************************************************
+                                                        ** TEST                                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************************
+                                                        ** test_spi_smoke.test_reset_values_and_apb_registers        PASS        1125.00           0.01      99202.29  **
+                                                        ** test_spi_smoke.test_loopback_single_frame_all_modes       PASS        2385.00           0.02     149032.70  **
+                                                        ** test_spi_smoke.test_two_frame_cs_low_burst                PASS         915.00           0.01     153825.19  **
+                                                        ** test_spi_smoke.test_fifo_levels_full_empty_and_overflow   PASS        4035.00           0.03     143430.07  **
+                                                        ** test_spi_smoke.test_tx_done_interrupt                     PASS         465.00           0.00     124569.49  **
+                                                        ** test_spi_smoke.test_enable_zero_orderly_stop              PASS        2345.00           0.01     172731.07  **
+                                                        ** test_spi_smoke.test_seeded_random_apb                     PASS        4865.00           0.05     106153.47  **
+                                                        *****************************************************************************************************************
+                                                        ** TESTS=7 PASS=7 FAIL=0 SKIP=0                                         16135.01           0.13     127569.76  **
+                                                        *****************************************************************************************************************
+- (null):0: Verilog $finish
+PASS seed 8
+===== SMOKE SEED 9 =====
+rm -f results/dut_sv/seed9.xml
+rm -f results/dut_sv/seed9.xml
+COCOTB_TEST_MODULES=test_spi_smoke COCOTB_TESTCASE=  COCOTB_TOPLEVEL=spi_master_top TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=9      \
+         sim_build_sv/Vtop  --timing -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /data/opencode/rtl-agent/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 9
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_spi_smoke.test_reset_values_and_apb_registers (1/7)
+                                                            VS-001, VS-002, VS-003, VS-004, VS-005, VS-011: reset values and APB rules.
+  1125.00ns INFO     cocotb.regression                  test_spi_smoke.test_reset_values_and_apb_registers passed
+  1125.00ns INFO     cocotb.regression                  running test_spi_smoke.test_loopback_single_frame_all_modes (2/7)
+                                                            VS-026, VS-027, VS-032: one loopback frame in each SPI mode, modes 0-3.
+  3510.00ns INFO     cocotb.regression                  test_spi_smoke.test_loopback_single_frame_all_modes passed
+  3510.00ns INFO     cocotb.regression                  running test_spi_smoke.test_two_frame_cs_low_burst (3/7)
+                                                            VS-034, VS-035: two loopback frames keep CS low and complete normally.
+  4425.00ns INFO     cocotb.regression                  test_spi_smoke.test_two_frame_cs_low_burst passed
+  4425.00ns INFO     cocotb.regression                  running test_spi_smoke.test_fifo_levels_full_empty_and_overflow (4/7)
+                                                            VS-046, VS-048, VS-049: exact levels, full/empty flags, TX/RX overflow.
+  8460.00ns INFO     cocotb.regression                  test_spi_smoke.test_fifo_levels_full_empty_and_overflow passed
+  8460.00ns INFO     cocotb.regression                  running test_spi_smoke.test_tx_done_interrupt (5/7)
+                                                            VS-058, VS-061: TX_DONE sets at frame completion, IRQ is level, W1C clears.
+  8925.00ns INFO     cocotb.regression                  test_spi_smoke.test_tx_done_interrupt passed
+  8925.00ns INFO     cocotb.regression                  running test_spi_smoke.test_enable_zero_orderly_stop (6/7)
+                                                            VS-040, VS-042, VS-050: ENABLE=0 completes the frame, retains FIFO data.
+ 11270.00ns INFO     cocotb.regression                  test_spi_smoke.test_enable_zero_orderly_stop passed
+ 11270.00ns INFO     cocotb.regression                  running test_spi_smoke.test_seeded_random_apb (7/7)
+                                                            VS-007 seed smoke: random APB traffic with no frame activity, model-checked.
+ 16135.01ns INFO     cocotb.regression                  test_spi_smoke.test_seeded_random_apb passed
+ 16135.01ns INFO     cocotb.regression                  *****************************************************************************************************************
+                                                        ** TEST                                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************************
+                                                        ** test_spi_smoke.test_reset_values_and_apb_registers        PASS        1125.00           0.01     100083.82  **
+                                                        ** test_spi_smoke.test_loopback_single_frame_all_modes       PASS        2385.00           0.02     148386.96  **
+                                                        ** test_spi_smoke.test_two_frame_cs_low_burst                PASS         915.00           0.01     153549.75  **
+                                                        ** test_spi_smoke.test_fifo_levels_full_empty_and_overflow   PASS        4035.00           0.03     144286.46  **
+                                                        ** test_spi_smoke.test_tx_done_interrupt                     PASS         465.00           0.00     124370.59  **
+                                                        ** test_spi_smoke.test_enable_zero_orderly_stop              PASS        2345.00           0.01     172185.06  **
+                                                        ** test_spi_smoke.test_seeded_random_apb                     PASS        4865.00           0.05     106770.85  **
+                                                        *****************************************************************************************************************
+                                                        ** TESTS=7 PASS=7 FAIL=0 SKIP=0                                         16135.01           0.13     127986.47  **
+                                                        *****************************************************************************************************************
+- (null):0: Verilog $finish
+PASS seed 9
+===== SMOKE SEED 10 =====
+rm -f results/dut_sv/seed10.xml
+rm -f results/dut_sv/seed10.xml
+COCOTB_TEST_MODULES=test_spi_smoke COCOTB_TESTCASE=  COCOTB_TOPLEVEL=spi_master_top TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=10      \
+         sim_build_sv/Vtop  --timing -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /data/opencode/rtl-agent/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 10
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_spi_smoke.test_reset_values_and_apb_registers (1/7)
+                                                            VS-001, VS-002, VS-003, VS-004, VS-005, VS-011: reset values and APB rules.
+  1125.00ns INFO     cocotb.regression                  test_spi_smoke.test_reset_values_and_apb_registers passed
+  1125.00ns INFO     cocotb.regression                  running test_spi_smoke.test_loopback_single_frame_all_modes (2/7)
+                                                            VS-026, VS-027, VS-032: one loopback frame in each SPI mode, modes 0-3.
+  3510.00ns INFO     cocotb.regression                  test_spi_smoke.test_loopback_single_frame_all_modes passed
+  3510.00ns INFO     cocotb.regression                  running test_spi_smoke.test_two_frame_cs_low_burst (3/7)
+                                                            VS-034, VS-035: two loopback frames keep CS low and complete normally.
+  4425.00ns INFO     cocotb.regression                  test_spi_smoke.test_two_frame_cs_low_burst passed
+  4425.00ns INFO     cocotb.regression                  running test_spi_smoke.test_fifo_levels_full_empty_and_overflow (4/7)
+                                                            VS-046, VS-048, VS-049: exact levels, full/empty flags, TX/RX overflow.
+  8460.00ns INFO     cocotb.regression                  test_spi_smoke.test_fifo_levels_full_empty_and_overflow passed
+  8460.00ns INFO     cocotb.regression                  running test_spi_smoke.test_tx_done_interrupt (5/7)
+                                                            VS-058, VS-061: TX_DONE sets at frame completion, IRQ is level, W1C clears.
+  8925.00ns INFO     cocotb.regression                  test_spi_smoke.test_tx_done_interrupt passed
+  8925.00ns INFO     cocotb.regression                  running test_spi_smoke.test_enable_zero_orderly_stop (6/7)
+                                                            VS-040, VS-042, VS-050: ENABLE=0 completes the frame, retains FIFO data.
+ 11270.00ns INFO     cocotb.regression                  test_spi_smoke.test_enable_zero_orderly_stop passed
+ 11270.00ns INFO     cocotb.regression                  running test_spi_smoke.test_seeded_random_apb (7/7)
+                                                            VS-007 seed smoke: random APB traffic with no frame activity, model-checked.
+ 16135.01ns INFO     cocotb.regression                  test_spi_smoke.test_seeded_random_apb passed
+ 16135.01ns INFO     cocotb.regression                  *****************************************************************************************************************
+                                                        ** TEST                                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************************
+                                                        ** test_spi_smoke.test_reset_values_and_apb_registers        PASS        1125.00           0.01      99500.63  **
+                                                        ** test_spi_smoke.test_loopback_single_frame_all_modes       PASS        2385.00           0.02     148265.07  **
+                                                        ** test_spi_smoke.test_two_frame_cs_low_burst                PASS         915.00           0.01     154396.77  **
+                                                        ** test_spi_smoke.test_fifo_levels_full_empty_and_overflow   PASS        4035.00           0.03     145247.46  **
+                                                        ** test_spi_smoke.test_tx_done_interrupt                     PASS         465.00           0.00     123842.28  **
+                                                        ** test_spi_smoke.test_enable_zero_orderly_stop              PASS        2345.00           0.01     170477.84  **
+                                                        ** test_spi_smoke.test_seeded_random_apb                     PASS        4865.00           0.05     107735.10  **
+                                                        *****************************************************************************************************************
+                                                        ** TESTS=7 PASS=7 FAIL=0 SKIP=0                                         16135.01           0.13     128452.02  **
+                                                        *****************************************************************************************************************
+- (null):0: Verilog $finish
+PASS seed 10
+SMOKE: PASS (all seeds in seeds_smoke.txt)

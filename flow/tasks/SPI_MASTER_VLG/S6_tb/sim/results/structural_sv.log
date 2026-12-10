@@ -1,0 +1,28 @@
+make[1]: Entering directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/sim'
+make sim COCOTB_RANDOM_SEED=1 COCOTB_TEST_FILTER="test_vs023_vs044_single_clock_one_cs_analysis"
+make[2]: Entering directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/sim'
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_spi_full COCOTB_TESTCASE= COCOTB_TEST_FILTER=test_vs023_vs044_single_clock_one_cs_analysis COCOTB_TOPLEVEL=spi_master_top TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=1      \
+         sim_build_sv/Vtop  --timing -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /data/opencode/rtl-agent/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_spi_full.test_vs023_vs044_single_clock_one_cs_analysis (1/1)
+                                                            VS-023, VS-044: single clock/no CDC and exactly one chip-select output.
+     0.00ns INFO     cocotb.regression                  test_spi_full.test_vs023_vs044_single_clock_one_cs_analysis passed
+     0.00ns INFO     cocotb.regression                  *********************************************************************************************************************
+                                                        ** TEST                                                         STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************************************
+                                                        ** test_spi_full.test_vs023_vs044_single_clock_one_cs_analysis   PASS           0.00           0.00          0.00  **
+                                                        *********************************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                                                 0.00           0.00          0.00  **
+                                                        *********************************************************************************************************************
+- (null):0: Verilog $finish
+make[2]: Leaving directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/sim'
+make[1]: Leaving directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/sim'

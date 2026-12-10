@@ -1,0 +1,2 @@
+command: scripts/tb_make.sh SPI_MASTER_VLG full DUT=vlg
+wall_seconds: 230
