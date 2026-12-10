@@ -1,0 +1,50 @@
+# SPI_MASTER line/toggle coverage
+# Command: make -C /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/sim coverage
+# Verilator: Verilator 5.055 devel rev v5.054-573-g822dc1e5a (mod)
+# Raw data: /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S8_signoff/evidence/coverage/coverage/coverage.dat
+# Merge: verilator_coverage --write /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S8_signoff/evidence/coverage/coverage/coverage_merged.dat /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S8_signoff/evidence/coverage/coverage/coverage.dat
+# Report: verilator_coverage --report summary,hier /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S8_signoff/evidence/coverage/coverage/coverage_merged.dat
+# Targets: line >= 95%, toggle >= 85%
+# Per-file table: the Design Unit Coverage Summary below is per RTL file
+# (spi_apb_regs.sv, spi_engine.sv, spi_fifo.sv, spi_master_top.sv, spi_reset_sync.sv).
+# The hierarchy report is collapsed by the tool and is not per-instance.
+#
+Coverage Summary:
+  line      :  99.0% ( 103/ 104)
+  toggle    :  92.1% (1601/1738)
+  branch    :   0.0% (   0/   0)
+  expr      :   0.0% (   0/   0)
+  fsm_state :   0.0% (   0/   0)
+  fsm_arc   :   0.0% (   0/   0)
+Note: hierarchy report contains collapsed hierarchy paths; it is not precise per-instance coverage.
+Hierarchy Coverage Summary:
+  spi_master_top
+    line      :  99.0% ( 103/ 104)
+    toggle    :  92.1% (1601/1738)
+  spi_master_top.u_*x_fifo
+    line      : 100.0% (  8/  8)
+    toggle    : 100.0% (350/350)
+  spi_master_top.u_apb_regs
+    line      : 100.0% ( 28/ 28)
+    toggle    :  88.3% (505/572)
+  spi_master_top.u_engine
+    line      :  98.5% ( 64/ 65)
+    toggle    : 100.0% (338/338)
+  spi_master_top.u_reset_sync
+    line      : 100.0% ( 3/ 3)
+    toggle    : 100.0% (10/10)
+Design Unit Coverage Summary:
+  spi_apb_regs
+    line      : 100.0% ( 28/ 28)
+    toggle    :  88.3% (505/572)
+  spi_engine
+    line      :  98.5% ( 64/ 65)
+    toggle    : 100.0% (338/338)
+  spi_fifo
+    line      : 100.0% (  8/  8)
+    toggle    : 100.0% (350/350)
+  spi_master_top
+    toggle    :  85.0% (398/468)
+  spi_reset_sync
+    line      : 100.0% ( 3/ 3)
+    toggle    : 100.0% (10/10)

@@ -1,14 +1,191 @@
 task: SPI_MASTER
 stage: S8_signoff
 owner: signoff-auditor
-status: draft
+status: ready_for_review
 gate: ACCEPT
-version: 1
+version: 3
 created_at: '2026-12-09T02:31:55+00:00'
-updated_at: '2026-12-09T02:31:55+00:00'
-inputs: []
-outputs: []
-assumptions: []
+updated_at: '2026-12-10T01:06:33+00:00'
+inputs:
+- path: ../gates.yaml
+  sha256: b46b64e1638bb0ba481948aa290b858ec6f082169371c89923e8f5a29b77ba95
+- path: ../S1_spec/spec.md
+  sha256: 6ca16ee650fa1d69318a9b2bbf2eb2589876ed7b2a34bb233648c36ca6eec5ea
+- path: ../S1_spec/regmap.yaml
+  sha256: a9165f759d9ebf6488d48ad9d4f9be10b3259583c681332e7b786025da3ef46c
+- path: ../S1_spec/model.py
+  sha256: 7f81575c69a8b4c7c63c1ccb5ac91c134741ec476c247e14717fef494c13decc
+- path: ../S4_vplan/vplan.yaml
+  sha256: 3dbf2d3ee8f595f2b68bd05269570a2458d2c59858000f00ac7231017445224d
+- path: ../S4_vplan/coverage.yaml
+  sha256: 9dcafb3ec25db9cc8ca887575eefa32d1adb1da73bee6d7319e3a0f43565b596
+- path: ../S4_vplan/formal.yaml
+  sha256: 42acba309dde157bd0365ad405f8b6908c950a5bad01ea21dfa41e493b8c467b
+- path: ../S4_vplan/signoff.yaml
+  sha256: 80f8874c5caa0e3867c862a3f62c5e5a712bbbdceb22e2b749c9a4a7556ae22c
+- path: ../S5_rtl/manifest.yaml
+  sha256: 5df9e00a541b216e22f60bd4cd38287c7e34736b4e453dcd672321ce46161cd0
+- path: ../S6_tb/manifest.yaml
+  sha256: 4abe423e8c6b93e7864e40fc41ff9d1d9d228b2d7b781e17e20129810491bb52
+- path: ../S7_debug/manifest.yaml
+  sha256: 8022edd2c1f53b96f4414652afe20a129a403868700ec054fa02e2096f716d53
+- path: evidence/hash_audit_post.log
+  sha256: 4f75aab0965cb02fe96e442f18e7c62742403586b642d5f351d6b2f078953fb4
+- path: evidence/lint.log
+  sha256: 2ed43b9ae26395057b031f5ad6af76ec1fdd6ec1c3b02f32d90be9504a79cb96
+- path: evidence/synth.log
+  sha256: d9826c382181490c4b266db9ad48c5048fb54e1dcceeead525220b481afd9c74
+- path: evidence/formal_rerun.log
+  sha256: 9271db2b78d21afeecfbc21101ee63aedc574eb4189c11f2d90ab997bca19429
+- path: evidence/sim_smoke/smoke.log
+  sha256: acc26e6afadaec3103ce67f2d87c8237821775d83ac73fd0bf9987d56fcd173f
+- path: evidence/sim_full/full.log
+  sha256: 1824fd06dbb8612605131c3ad5736afd697c7c4f628ac610bb97e4dd1fab057b
+- path: evidence/coverage/coverage_line_toggle.txt
+  sha256: cc5bd783804cfc1b328c5a9dc66dbb5184e5d3d3d0cc38373ffd6a1b08782cc7
+- path: evidence/model_selftest.log
+  sha256: 081a1d02d4f1581fd339871db9c5f5c6a3bbe3decca661989d69f966017aa3c3
+- path: evidence/icarus.log
+  sha256: 97c99d3ad4870bd51923878810873835a8b52008baadd447ff023ccdfb897acc
+- path: evidence/icarus_retry.log
+  sha256: 8d41ae0191685905fa5073f9ba2897574b143e8c580231feee019830b70edbc6
+- path: evidence/delivery_build.log
+  sha256: f16dee5da9747d18b21cec432d9535a7b18c1cfc267e5052e630b8825f17dae3
+- path: ../../../../deliver/SPI_MASTER/SHA256SUMS
+  sha256: ec656ca62607a075ad9cedfea57a797214cc5963f4e1b26d0253c8be03001d13
+outputs:
+- path: signoff.md
+  sha256: 4b579acf01c7be127032c840d83ad5b18ca28c36c7f63891a7eeaa384b71f248
+  description: S8 signoff report with scope, gate history, HG evidence, regression/static/coverage/formal,
+    integration notes, residual risks, and the Chinese acceptance summary.
+- path: evidence.md
+  sha256: f49bae74a878304d5ad9ea358289f75fb3ea6cc13bbae788729e9763b8dfbf1a
+  description: Evidence index with gate/hash audit, F/VF traceability, HG evidence,
+    coverage/formal/waiver tables, reproduction, residual risks, and gaps.
+- path: tool_report.md
+  sha256: eccef276a13d8b4880fb14b70354e3c978e8c1b56360df26020bb51e67524268
+  description: Tool versions, exact commands, lint/synth/formal/coverage summaries,
+    Icarus attempt, delivery hash verification, and anchor map.
+- path: evidence/audit_hashes_test.py
+  sha256: ef53b272af8d3d9e160d8024348b6b55765b4e4ce5a4ed2ab6e2364f6111f38e
+  description: Independent S0-S7 manifest/gate hash audit; run via python3 -m unittest.
+- path: evidence/audit_traceability_test.py
+  sha256: 4d4524c7c4c8557aa9f8b63d8f597a3841df98cecdb9c67d09592bfbea886da7
+  description: F/VF/evidence-path traceability audit; run via python3 -m unittest.
+- path: evidence/model_selftest_test.py
+  sha256: bb55b3873b05a0f8660c0547b7040b43e365471dc97b023991e81bfd24567da9
+  description: Wrapper that imports S1 model.py and runs its selftest under the unittest-only
+    shell policy.
+- path: evidence/build_delivery_test.py
+  sha256: 8e97f80ed058d20e96c93d0095416d11d1825ca6fbcd0d9fe1aa3d04d5586244
+  description: Byte-for-byte delivery copy, manifest hash verification, and SHA256SUMS
+    generation.
+assumptions:
+- S8 is an independent audit. No RTL, TB, spec, plan, or other stage manifest was
+  edited.
+- Verilator 5.055 is the signoff simulator. Icarus is compatibility-only; the S8 Icarus
+  attempt failed at cocotb Python embedding and is reported as not run (R-009).
+- FP-003/FP-015/FP-019 are bounded bmc proofs. FP-015 bmc depth 24 is the plan-specified
+  fallback; ACCEPT must explicitly re-accept it (GAP-FORMAL-01).
+- The vplan per-scenario VS-*.log and per-domain assertions_*.log evidence names were
+  not materialized; the S8 evidence index supplies the concrete full_directed.log
+  test names and assertions.log (GAP-DOC-01/02).
+- Waiver records have human approval and review points but no explicit expiry field;
+  ACCEPT is the revalidation point (GAP-WAIVER-01).
+- Functional/cross coverage closure is from the 38-test directed suite; the 120 random
+  seed processes are not aggregated. The directed suite alone closes all bins (OBS-03).
+- 50 MHz timing closure is not claimed; Yosys cell counts and the S3 estimate are
+  reported, not STA.
+- The delivery view preserves the S6-relative tree so the unmodified Makefile runs
+  from deliver/SPI_MASTER/S6_tb/sim; rtl/ and tb/ are convenience copies.
 open_questions: []
-evidence: []
+evidence:
+- kind: gate-record
+  path: ../gates.yaml
+  note: G1/G2/G3 approved in order with manifest hashes; G3 review report hash matches;
+    ACCEPT pending.
+- kind: review
+  path: ../reviews/G3-review.md
+  note: G3 deterministic review report; recommendation PASS; hash matches gates.yaml.
+- kind: command
+  path: evidence/lint.log
+  command: python3 -m rtlctl lint SPI_MASTER
+  note: Pass (exit 0); 0 errors, 0 warnings.
+- kind: command
+  path: evidence/synth.log
+  command: python3 -m rtlctl synth SPI_MASTER --top spi_master_top
+  note: Pass (exit 0); Yosys CHECK 0 problems; 1712 cells, 385 FF; planned memory-to-registers
+    warning only.
+- kind: command
+  path: evidence/formal_rerun.log
+  command: python3 -m rtlctl formal SPI_MASTER
+  note: 24/24 sby runs pass; 19/19 properties; FP-003/FP-015/FP-019 bounded bmc.
+- kind: command
+  path: evidence/sim_smoke/smoke.log
+  command: scripts/tb_make.sh SPI_MASTER smoke RESULTS_DIR=.../sim_smoke ARTIFACTS_DIR=.../artifacts
+  note: 10 seeds, 70/70 tests pass; 0 fail/timeout/skip; SMOKE PASS.
+- kind: command
+  path: evidence/sim_full/full.log
+  command: scripts/tb_make.sh SPI_MASTER full RESULTS_DIR=.../sim_full ARTIFACTS_DIR=.../artifacts
+  note: 38 directed + 120 seeds; 638/638 pass; 0 fail/timeout/skip; FULL PASS.
+- kind: command
+  path: evidence/coverage/coverage_line_toggle.txt
+  command: scripts/tb_make.sh SPI_MASTER coverage RESULTS_DIR=.../coverage
+  note: Line 99.0% (103/104), toggle 92.1% (1601/1738); functional 217/217, cross
+    102/104 + 2 approved waivers.
+- kind: command
+  path: evidence/model_selftest.log
+  command: python3 -m unittest discover ... -p 'model_selftest_test.py' -v
+  note: S1 model self-test PASS.
+- kind: audit
+  path: evidence/hash_audit_post.log
+  command: python3 -m unittest discover ... -p 'audit_hashes_test.py' -v
+  note: 143/143 S0-S7 hashed outputs match; gate hashes match; ACCEPT pending; no
+    S6/S7 artifact modified by S8.
+- kind: audit
+  path: evidence/traceability_audit.log
+  command: python3 -m unittest discover ... -p 'audit_traceability_test.py' -v
+  note: 48/48 F mapped, 39/39 VF must-pass with scenarios/evidence; all non-template
+    evidence paths exist or are S8-owned.
+- kind: audit
+  path: evidence/delivery_build.log
+  command: python3 -m unittest discover ... -p 'build_delivery_test.py' -v
+  note: 41 manifest-backed files copied byte-for-byte; all hashes match S1/S5/S6 manifests;
+    SHA256SUMS written.
+- kind: evidence
+  path: ../../../../deliver/SPI_MASTER/SHA256SUMS
+  note: 41 delivered-file hashes; covers rtl/, tb/, S5_rtl/, S6_tb/, S1_spec/model.py,
+    regmap.yaml, README.md.
+- kind: check
+  path: ../S6_tb/sim/results/regression_counts.yaml
+  note: Machine-readable counts smoke 70/70, directed 38/38, seeds 600/600, full 638/638;
+    0 fail/timeout/skip.
+- kind: check
+  path: ../S6_tb/sim/results/coverage_functional.txt
+  note: 217/217 functional bins hit.
+- kind: check
+  path: ../S6_tb/sim/results/coverage_cross.txt
+  note: 102/104 cross hits plus two approved CX-004 waivers; no unwaived miss.
+- kind: check
+  path: ../S6_tb/sim/results/assertions.log
+  note: 0 AssertionError and 0 failure-marker matches in smoke/full; simulation uses
+    cocotb assertions, formal covers SVA-style properties.
+- kind: check
+  path: ../S6_tb/formal/formal_summary.log
+  note: S6 24/24 sby pass summary; per-property logs hash-verified by the post-rerun
+    audit.
+- kind: check
+  path: ../S7_debug/triage.md
+  note: S7 0 failures, 0 patches; baseline recipe and carried items RR-01..RR-15.
+- kind: check
+  path: ../S7_debug/failures.yaml
+  note: Empty failure list; no S7 failure record.
+- kind: check
+  path: evidence/icarus.log
+  note: Icarus attempt 1 failed because Verilator-only flags were passed to iverilog;
+    exact error recorded.
+- kind: check
+  path: evidence/icarus_retry.log
+  note: Icarus attempt 2 compiled RTL but vvp failed to initialize cocotb Python;
+    reported as not run, Verilator remains signoff simulator.
 blockers: []
