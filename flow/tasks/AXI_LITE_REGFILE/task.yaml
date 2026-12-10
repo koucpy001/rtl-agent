@@ -1,0 +1,46 @@
+id: AXI_LITE_REGFILE
+title: AXI4-Lite Register File
+type: greenfield
+brief: AXI4-Lite slave register file with RO/RW/W1C registers, byte strobes, DECERR/SLVERR
+  responses, and a sticky 4-bit interrupt block.
+created_at: '2026-12-10T12:49:52+00:00'
+owner: rtl-orchestrator
+doc_language:
+  design: zh-CN
+  workflow: en
+  code: en
+  review: en
+  user_facing: zh-CN
+review_policy:
+  design_grilling: true
+  strict_evidence: true
+inherits: []
+scope:
+  in_scope:
+  - AXI4-Lite slave, 32-bit data, 12-bit byte address (4 KB)
+  - '8 x 32-bit registers: 3 RO, 4 RW, 1 W1C'
+  - Independent AW/W/B and AR/R channels, one outstanding transaction
+  - 4-bit sticky interrupt sources, enable mask, W1C clear, irq_o
+  - Byte strobes; misaligned/unmapped address errors; write-to-RO SLVERR
+  - Reset values, channel stability, no combinational VALID/READY dependency
+  out_of_scope:
+  - AXI4 bursts, IDs, QoS, Region, multiple outstanding transactions
+  - Multi-clock/CDC, low power, DFT, STA
+  - Software driver, bus matrix, DMA
+constraints:
+  process: SystemVerilog-2012
+  clock_mhz: null
+  area: null
+  power: null
+  interfaces:
+  - AXI4-Lite slave
+  - irq_o[3:0]
+  toolchain: oss-cad-suite
+  compute: 4 cores / 3 GB
+dod:
+- Every must-pass S4 requirement has regression, formal, coverage, or analysis evidence.
+- Fixed-seed full regression has 0 failures, 0 timeouts, and no unwaived skips.
+- Functional and cross coverage targets close; gaps have written waivers.
+- Lint has 0 errors; synthesis has no latch, multi-driver, or undriven logic.
+- AXI stability, response correctness, and interrupt properties pass in formal.
+- ACCEPT is human-approved; the delivery view is self-contained and SHA256SUMS checks.

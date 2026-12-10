@@ -1,0 +1,23 @@
+task: AXI_LITE_REGFILE
+stage: S0_intake
+owner: rtl-orchestrator
+status: approved
+gate: null
+version: 2
+created_at: '2026-12-10T12:50:19+00:00'
+updated_at: '2026-12-10T12:50:19+00:00'
+inputs: []
+context:
+- path: ../task.yaml
+- path: ../gates.yaml
+outputs:
+- path: task_brief.md
+  sha256: 334950000f2739819659f016b9a68134175084eb3359a49f5c5e513c44c4dcdf
+assumptions:
+- 'Design language selected by the user in S0: zh-CN.'
+open_questions: []
+evidence:
+- kind: brief
+  path: task_brief.md
+  note: S0 scope, language, constraints, and DoD.
+blockers: []

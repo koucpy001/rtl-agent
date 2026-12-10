@@ -1,0 +1,62 @@
+task: AXI_LITE_REGFILE
+stage: S1_spec
+owner: spec-modeler
+status: ready_for_review
+gate: G1
+version: 5
+created_at: '2026-12-10T12:49:52+00:00'
+updated_at: '2026-12-10T13:13:34+00:00'
+inputs:
+- path: ../S0_intake/task_brief.md
+  sha256: 334950000f2739819659f016b9a68134175084eb3359a49f5c5e513c44c4dcdf
+- path: ../S0_intake/manifest.yaml
+  sha256: 3f2417d5dde02bd0af46108e0cb18480496f753d92888f0021421597df1f9e1b
+context:
+- path: ../task.yaml
+- path: ../gates.yaml
+outputs:
+- path: spec.md
+  sha256: 0f8d7ca4d58fa71e3f77d3ec5179886dd4ac109d93fb0813a91b305a3deb9f82
+- path: regmap.yaml
+  sha256: 388033a0867a7e401f5e7f9589a0119ddac4dc2a2817649d1dd08254399ba195
+- path: model.py
+  sha256: c6509126bf1d2a0f006e88a7b805c81a429c8dafb7ad8232c0e6c2112dccdbee
+- path: open_questions.md
+  sha256: f5b5e6ed083404548c7de5b63c115d722068e5683b4dd1b42bf0881a5399c2f9
+assumptions:
+- 'A1: The AXI4-Lite master is compliant; VALID and payload stay stable until READY,
+  VALID is low during reset, and BREADY/RREADY may be high at any time.'
+- 'A2: irq_src_i is synchronous to aclk by external guarantee; the block does not
+  insert a synchronizer.'
+- 'A3: aresetn assertion is asynchronous and deassertion is synchronous to aclk by
+  external guarantee.'
+- 'A4: The block has exactly one clock (aclk) and no CDC.'
+- 'A5: awprot and arprot are ignored; no privilege or security access checks are implemented.'
+- 'A6: Only AXI4-Lite is implemented; there are no bursts, IDs, QoS, or Region signals.'
+- 'A7: At most one write transaction and one read transaction may be outstanding concurrently;
+  the channels are independent.'
+- 'A8: CTRL.ENABLE is a software-visible status flag only; it does not gate AXI access,
+  register writes, W1C logic, or irq_o.'
+- 'A9: Same-edge read/write is read-before-write; a same-edge irq_src_i rising edge
+  wins over a W1C clear.'
+- 'A10: The response latency is fixed at one aclk cycle with no wait states.'
+- 'A11: During reset, awready/wready/arready are 1 and bvalid/rvalid are 0.'
+- 'A12: After reset release, a high irq_src_i sample is treated as a 0-to-1 rising
+  edge because the previous sample is 0.'
+- 'A13: No clock frequency, area, or power hard target is set; S1 does not claim timing
+  closure.'
+- 'A14: DFT, low-power design, STA, software drivers, bus matrices, and DMA are out
+  of scope.'
+open_questions: []
+evidence:
+- kind: review
+  path: grill.md
+  note: S1 design grilling record with 18 questions covering address decode, error
+    response priority, W1C race, byte strobes, RO writes, AXI stability, reset, irq_o
+    timing, one-outstanding, synchronization, same-edge ordering, reserved-bit behavior,
+    and interrupt isolation. All 18 are resolved.
+- kind: model-selftest
+  path: evidence/model_selftest.log
+  note: Executed python3 flow/tasks/AXI_LITE_REGFILE/S1_spec/model.py; the model self-test
+    printed PASS and exited with status 0. The log is the captured stdout/stderr.
+blockers: []

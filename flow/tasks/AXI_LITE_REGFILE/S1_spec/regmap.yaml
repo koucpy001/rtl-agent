@@ -1,0 +1,242 @@
+# Register map for AXI_LITE_REGFILE.
+# Authoritative companion to spec.md. All offsets are byte offsets.
+# Field bit 0 is the least-significant bit of the 32-bit register.
+block: AXI_LITE_REGFILE
+bus: AXI4-Lite
+address_width: 12
+data_width: 32
+address_alignment: 4
+endianness: little
+byte_strobes: true
+outstanding_transactions:
+  write: 1
+  read: 1
+  note: "One write and one read may be outstanding concurrently; the channels are independent."
+
+response_encoding:
+  OKAY: "2'b00"
+  SLVERR: "2'b10"
+  DECERR: "2'b11"
+  reserved: "2'b01 is never driven"
+
+address_decode:
+  mapped_offsets:
+    - "0x000"
+    - "0x004"
+    - "0x008"
+    - "0x00C"
+    - "0x010"
+    - "0x014"
+    - "0x018"
+    - "0x01C"
+  alignment: "word; addr[1:0] == 2'b00"
+  misaligned_response: DECERR
+  unmapped_response: DECERR
+  read_data_on_error: "0x0000_0000"
+  side_effects_on_error: none
+  aliasing: none
+  priority: "misaligned or unmapped address returns DECERR before any read-only SLVERR check"
+
+access_rules:
+  RW: "Read returns the current value; write updates bytes selected by wstrb."
+  RO: "Read returns the current value; write returns SLVERR and has no side effect."
+  W1C: "Read returns the current sticky bits; writing 1 clears the selected bit, writing 0 keeps it, and a write cannot set a bit."
+  reserved_bits: "Read as 0; writes are ignored; software cannot set a reserved bit."
+  reserved_addresses: "Read returns DECERR with rdata 0; write returns DECERR with no side effect."
+  read_side_effects: none
+  byte_strobes: "wstrb[i]=1 updates byte i; wstrb[i]=0 keeps byte i unchanged."
+  zero_strobe_write: "A mapped RW/W1C write returns OKAY with no state change; a mapped RO write returns SLVERR with no state change."
+  error_effect: "DECERR and SLVERR do not modify IRQ_STATUS, IRQ_ENABLE, or irq_o."
+
+write_timing:
+  side_effect: "At the aclk edge of the later of the AW and W handshakes."
+  response: "bvalid is asserted in the first aclk cycle after that edge."
+  read_data_capture: "At the AR handshake edge; rvalid is asserted in the first aclk cycle after that edge."
+  same_edge_read_write: "read-before-write; the read returns the value before the same-edge write side effect."
+
+registers:
+  - name: ID
+    offset: "0x000"
+    width: 32
+    access: RO
+    reset: "0x4158_4C52"
+    description: "Block identification constant."
+    fields:
+      - name: ID
+        bits: "31:0"
+        access: RO
+        reset: "0x4158_4C52"
+        description: "Constant identification value. Writes return SLVERR and have no effect."
+    side_effects:
+      - "Writes return SLVERR and do not change the value."
+    reserved: none
+
+  - name: SCRATCH
+    offset: "0x004"
+    width: 32
+    access: RW
+    reset: "0x0000_0000"
+    description: "General-purpose scratch register."
+    fields:
+      - name: DATA
+        bits: "31:0"
+        access: RW
+        reset: "0x0000_0000"
+        description: "Read/write data. Each byte updates when the corresponding wstrb bit is 1."
+    side_effects:
+      - "Byte-wise update according to wstrb."
+    reserved: none
+
+  - name: CTRL
+    offset: "0x008"
+    width: 32
+    access: RW
+    reset: "0x0000_0000"
+    description: "Control register. Only ENABLE is implemented; upper bits are reserved."
+    fields:
+      - name: ENABLE
+        bits: "0"
+        access: RW
+        reset: "0"
+        description: "Software-visible enable flag. It is reflected in STATUS[0]. It does not gate AXI access, register writes, W1C logic, or irq_o."
+    side_effects:
+      - "When wstrb[0]=1, ENABLE updates to wdata[0]; when wstrb[0]=0, ENABLE is unchanged."
+      - "Bits 31:1 are ignored on write and read as 0."
+      - "A change to ENABLE updates STATUS[0] but has no other functional effect."
+    reserved: "31:1"
+
+  - name: STATUS
+    offset: "0x00C"
+    width: 32
+    access: RO
+    reset: "0x0000_0000"
+    description: "Live status. Reading has no side effect."
+    fields:
+      - name: ENABLE
+        bits: "0"
+        access: RO
+        reset: "0"
+        description: "Current CTRL.ENABLE value."
+      - name: IRQ
+        bits: "1"
+        access: RO
+        reset: "0"
+        description: "Current irq_o value, the combinational OR of IRQ_STATUS[3:0] and IRQ_ENABLE[3:0]."
+    side_effects:
+      - "Writes return SLVERR and have no effect."
+    reserved: "31:2"
+
+  - name: IRQ_STATUS
+    offset: "0x010"
+    width: 32
+    access: W1C
+    reset: "0x0000_0000"
+    description: "Sticky interrupt status. Bits 3:0 are set on rising edges of irq_src_i and cleared by W1C."
+    fields:
+      - name: IRQ
+        bits: "3:0"
+        access: W1C
+        reset: "0x0"
+        description: "Sticky interrupt status. Bit i sets on a 0-to-1 transition of irq_src_i[i] and clears when software writes 1 to bit i with wstrb[0]=1."
+    side_effects:
+      - "W1C clear uses only byte lane 0: wstrb[0]=1 and wdata[i]=1 clears bit i; wdata[i]=0 keeps bit i; wstrb[0]=0 clears no bit."
+      - "A W1C write cannot set a bit."
+      - "If a rising edge on irq_src_i[i] and a W1C clear of bit i occur in the same aclk edge, the set event wins and the bit remains 1."
+      - "Reading IRQ_STATUS has no effect."
+      - "Bits 31:4 are reserved, read as 0, and ignore writes."
+    reserved: "31:4"
+
+  - name: IRQ_ENABLE
+    offset: "0x014"
+    width: 32
+    access: RW
+    reset: "0x0000_0000"
+    description: "Interrupt enable mask. Bits 3:0 enable the corresponding sticky status bits into irq_o."
+    fields:
+      - name: IRQ_ENABLE
+        bits: "3:0"
+        access: RW
+        reset: "0x0"
+        description: "Bit i enables IRQ_STATUS[i] into irq_o. The status bit still sets when masked; only irq_o is masked."
+    side_effects:
+      - "When wstrb[0]=1, bits 3:0 update to wdata[3:0]; when wstrb[0]=0, they are unchanged."
+      - "Bits 31:4 are reserved, read as 0, and ignore writes."
+      - "irq_o is recomputed combinationally after the write."
+    reserved: "31:4"
+
+  - name: SCRATCH2
+    offset: "0x018"
+    width: 32
+    access: RW
+    reset: "0x0000_0000"
+    description: "Second general-purpose scratch register."
+    fields:
+      - name: DATA
+        bits: "31:0"
+        access: RW
+        reset: "0x0000_0000"
+        description: "Read/write data. Each byte updates when the corresponding wstrb bit is 1."
+    side_effects:
+      - "Byte-wise update according to wstrb."
+    reserved: none
+
+  - name: VERSION
+    offset: "0x01C"
+    width: 32
+    access: RO
+    reset: "0x0001_0000"
+    description: "Version constant."
+    fields:
+      - name: VERSION
+        bits: "31:0"
+        access: RO
+        reset: "0x0001_0000"
+        description: "Constant version value. Writes return SLVERR and have no effect."
+    side_effects:
+      - "Writes return SLVERR and do not change the value."
+    reserved: none
+
+reserved_regions:
+  - range: "0x020-0xFFF"
+    condition: "word-aligned addresses not listed in address_decode.mapped_offsets"
+    read: "DECERR; rdata = 0x0000_0000"
+    write: "DECERR; no side effect"
+    description: "Unmapped address space. No aliasing to implemented registers."
+  - range: "0x000-0xFFF"
+    condition: "addr[1:0] != 2'b00"
+    read: "DECERR; rdata = 0x0000_0000"
+    write: "DECERR; no side effect"
+    description: "Misaligned addresses are never mapped, even when the upper address bits match an implemented register."
+
+interrupt:
+  source:
+    signal: irq_src_i
+    width: 4
+    sampling: "Synchronous to aclk; sampled on every rising aclk edge."
+    reset_previous: "0x0"
+  status:
+    register: IRQ_STATUS
+    bits: "3:0"
+    set: "0-to-1 transition of irq_src_i[i] relative to the previous aclk sample."
+    clear: "W1C: wstrb[0]=1 and WDATA[i]=1."
+    race: "If a set event and a clear occur in the same aclk edge, the set event wins."
+    read_effect: none
+  enable:
+    register: IRQ_ENABLE
+    bits: "3:0"
+    reset: "0x0"
+  output:
+    signal: irq_o
+    type: combinational
+    polarity: active_high
+    equation: "irq_o = |(IRQ_STATUS[3:0] & IRQ_ENABLE[3:0])"
+    reset: 0
+
+notes:
+  - "Every register is 32 bits wide and occupies a 4-byte aligned offset."
+  - "Reserved bits read as 0 and ignore writes."
+  - "Reading any register has no side effect."
+  - "A write response is determined by the address and the register access type; WDATA and WSTRB do not change OKAY, SLVERR, or DECERR."
+  - "AXI error responses do not modify the interrupt block."
+  - "CTRL.ENABLE is a status flag only; it does not gate register access or interrupt logic."
+  - "The register file has one write transaction and one read transaction outstanding at most; the channels are independent."
