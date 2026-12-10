@@ -1,15 +1,60 @@
 task: AXI_LITE_REGFILE
 stage: S3_microarch
 owner: microarchitect
-status: draft
+status: ready_for_review
 gate: G2
-version: 1
+version: 3
 created_at: '2026-12-10T12:49:52+00:00'
-updated_at: '2026-12-10T12:49:52+00:00'
-inputs: []
-context: []
-outputs: []
-assumptions: []
+updated_at: '2026-12-10T17:54:53+00:00'
+inputs:
+- path: ../S1_spec/spec.md
+  sha256: c0ab07d6f477aeba1746cf7fd588a175fa46f16d157fc5711200ccfcf9a15e76
+- path: ../S1_spec/regmap.yaml
+  sha256: 9ec2f9142dcef8048eef18e578661f911204338684fb8b19d592b110f96b137d
+- path: ../S1_spec/model.py
+  sha256: ec4890e0407a05f11194e72c711673b80cf9cf3003c7b3eb48146d47372fafc7
+- path: ../S1_spec/open_questions.md
+  sha256: 0025b973a62c95386cc644c774b4d0652c8dce27c857cb0d25054ccc18d7064e
+- path: ../S2_arch/architecture.md
+  sha256: 5d74c547d45d85f1f9c2290775968a1eec564ef5db5c5b6d91b7f31a4335ca3e
+- path: ../S2_arch/decision.md
+  sha256: 5aa31c244b8b2e88f30cc38ed13b9830636a25159f0e377fe8fd1cf2c1ddca65
+context:
+- path: ../task.yaml
+- path: ../gates.yaml
+outputs:
+- path: microarch.md
+  sha256: 90248d9226c6a919a2c0d303ff985dee16ced5eaebf920674b0524912b30223f
+- path: fsm.md
+  sha256: 084a4f65316b5c2e35726e46d285ecee0074f04a460e9bfebbcfdc29c944ad96
+- path: timing.md
+  sha256: 89b0128c01550fdae8991f21f342b637bfcf31a1aaf7fa6aa8ec3480e1eab8d1
+- path: coding_plan.md
+  sha256: bbd901f4a3a2a8bb049bc299000f34b7057b78334dcdf78c46286fc77c9a2abf
+assumptions:
+- 'S2 option B is frozen: axi_lite_slave + reg_block + sync2_ff #(4) + reset_sync + wiring-only top; module boundaries and interfaces follow architecture.md sections 7-8.'
+- 'The internal wr_valid/rd_valid path is a same-cycle combinational request, not a registered pulse; wr_ready and rd_ready are constant rst_ni, so no skid buffer is needed and the fixed one-cycle response (F-017) is preserved.'
+- 'Each channel uses one-deep AW/W capture and one-deep B/R holding; there is no FIFO or skid buffer because the design has one outstanding transaction per channel.'
+- 'The write and read channels use flags (aw_pending_q, w_pending_q, bvalid_q, rvalid_q) rather than an encoded FSM; the legal flag set, illegal combinations, and recovery are defined in fsm.md.'
+- 'W1C uses set-priority irq_status <= (irq_status & ~clear) | rising; when set=1 and clear=1 the next status is 1, so a same-edge synchronized set wins over a W1C clear. IRQ_ENABLE only masks irq_o and does not block status set.'
+- 'Per-bit arming uses a global 2-bit saturating arm_count; after reset the first two aclk edges only increment it, and from the third edge each bit with current ff2 low is armed. A bit held high through reset only blocks that bit.'
+- 'aresetn asynchronously asserts rst_ni and reset_sync releases it after two aclk edges; the only CDC paths are sync2_ff #(4) for irq_src_i and reset_sync for aresetn.'
+- 'The read mux depends only on rd_addr and current register state, never on wr_valid/wr_data/wr_strb, preserving read-before-write (F-018).'
+- 'irq_o is combinational and gated by rst_ni: irq_o = rst_ni & |(irq_status & irq_enable); STATUS[1] uses the current irq_o and a same-edge STATUS read returns the pre-edge value.'
+- 'awprot and arprot are ignored; they only feed documented lint sinks and never affect responses or state.'
+- 'No hard clock-frequency, area, or power target is set (S1 A13); timing.md numbers are pre-synthesis estimates with a 100 MHz illustrative sanity check, not STA closure.'
 open_questions: []
-evidence: []
+evidence:
+- kind: grill
+  path: grill.md
+  note: 'S3 design grilling record with 18 questions covering flags vs FSM, write-fire precedence, same-cycle AW+W, AW-first/W-first, read capture, read-before-write, W1C set-wins, per-bit arming, reset fanout/READY gating, irq_o gating, unused PROT, lint/synth, formal hooks, illegal-state recovery, CDC structure, constant ready, and one-cycle timing. All 18 are resolved.'
+- kind: traceability
+  path: microarch.md
+  note: 'Section 13 maps every F-001 through F-054 to at least one module and one verification hook; no orphans. Section 10 argues read-before-write structurally.'
+- kind: timing
+  path: timing.md
+  note: 'Critical-path table, one-cycle response argument, no-pipeline decision, CDC/RDC constraints, and estimate boundaries. All numbers are labeled pre-synthesis estimates.'
+- kind: coding-plan
+  path: coding_plan.md
+  note: 'File order, module parameters and port lists, coding rules, Verilator/Yosys checks, hook IDs, assertion/coverage candidates, and ownership boundaries.'
 blockers: []

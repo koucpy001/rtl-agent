@@ -30,6 +30,9 @@ obj_dir/
 # sby work directories (regenerated; not evidence)
 flow/tasks/*/S6_tb/formal/*/
 
+# Playwright MCP temporary downloads
+.playwright-mcp/
+
 # Local work products that must not be committed
 flow/tasks/*/S*/work/
 flow/tasks/*/S*/artifacts/
