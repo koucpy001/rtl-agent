@@ -27,6 +27,7 @@ def cmd_init(args: argparse.Namespace) -> int:
             task_type=args.type,
             title=args.title,
             brief=args.brief,
+            doc_language=args.doc_language,
         )
     except ValueError as exc:
         _print_error(str(exc))
@@ -232,6 +233,12 @@ def build_parser() -> argparse.ArgumentParser:
     init.add_argument("--type", default="greenfield", choices=["greenfield", "legacy", "ip_reuse", "hls"])
     init.add_argument("--title", default=None)
     init.add_argument("--brief", default="")
+    init.add_argument(
+        "--doc-language",
+        default="zh-CN",
+        choices=["zh-CN", "en"],
+        help="Language for the RTL design documents (default: zh-CN). Agent/skill/workflow docs stay English.",
+    )
     init.set_defaults(func=cmd_init)
 
     status = sub.add_parser("status", help="show stage status")

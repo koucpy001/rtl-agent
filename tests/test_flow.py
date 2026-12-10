@@ -69,6 +69,7 @@ class FlowTest(unittest.TestCase):
             data.get("doc_language"),
             {
                 "design": "zh-CN",
+                "workflow": "en",
                 "code": "en",
                 "review": "en",
                 "user_facing": "zh-CN",
@@ -78,6 +79,21 @@ class FlowTest(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("gate 顺序", readme)
+
+    def test_init_can_select_english_design_language(self) -> None:
+        init_task("SPI_TEST", doc_language="en", root=self.root)
+        data = load_yaml(task_dir("SPI_TEST", self.root) / "task.yaml")
+        self.assertEqual(data["doc_language"]["design"], "en")
+        self.assertEqual(data["doc_language"]["workflow"], "en")
+        self.assertEqual(data["doc_language"]["user_facing"], "en")
+        readme = (task_dir("SPI_TEST", self.root) / "README.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("Gate order", readme)
+
+    def test_init_rejects_unknown_doc_language(self) -> None:
+        with self.assertRaisesRegex(ValueError, "doc_language"):
+            init_task("SPI_TEST", doc_language="fr", root=self.root)
 
     def test_gate_requires_ready_status(self) -> None:
         init_task("SPI_TEST", root=self.root)

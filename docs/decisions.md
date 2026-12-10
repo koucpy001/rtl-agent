@@ -157,3 +157,9 @@
 - **决策**：gate 记录中的 `approved_by` 拼写错误按“元数据更正”处理，不重新批准：修正 `gates.yaml` 与对应阶段 manifest，重算该 gate 的 `manifest_sha256`，在 `note` 中保留旧值 -> 新值、更正日期和“metadata only, approval unchanged”，并刷新 `reviews/<GATE>-review.md` 后重算报告 sha256。
 - **理由**：批准事实未变，但拼写错误会让审计无法把批准人与记录对应；重跑 gate 既不可能也不必要。
 - **后果**：更正必须由人授权并留痕；后续 stage 的 input snapshot 仍按创建时点保留，不因这次更正而重写；ACCEPT 时以刷新后的 review report 哈希入账。
+
+## D-027 工作流英语、设计文档语言由用户选择
+
+- **决策**：subagent、skills、模板、CLI 等工作流文档固定 English；RTL 设计产物语言由用户在 S0 明确选择，记录在 `task.yaml` 的 `doc_language.design`（`zh-CN` | `en`）。`workflow`/`code`/`review` 固定 `en`，`user_facing` 跟随 `design`。
+- **理由**：工作流是跨项目复用资产，英语便于工具链和外部协作；设计文档面向具体项目用户，语言应由用户一开始决定，避免中文团队额外翻译 spec/微架构/签核报告。
+- **后果**：`rtlctl init` 增加 `--doc-language`（默认 `zh-CN`）；中文模板在 `flow/templates/`，英文模板在 `flow/templates/en/`；旧任务不改写；语言确认前不开始 S1。

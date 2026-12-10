@@ -25,12 +25,15 @@ def init_task(
     task_type: str = "greenfield",
     title: str | None = None,
     brief: str = "",
+    doc_language: str = "zh-CN",
     root: Path | None = None,
 ) -> Path:
     if not TASK_ID_RE.match(task):
         raise ValueError("task id must match ^[A-Z][A-Z0-9_]{1,63}$")
     if task_type not in TASK_TYPES:
         raise ValueError(f"task type must be one of {sorted(TASK_TYPES)}")
+    if doc_language not in {"zh-CN", "en"}:
+        raise ValueError("doc_language must be 'zh-CN' or 'en'")
 
     tdir = task_dir(task, root)
     if tdir.exists() and any(tdir.iterdir()):
@@ -48,10 +51,11 @@ def init_task(
         "created_at": stamp,
         "owner": "rtl-orchestrator",
         "doc_language": {
-            "design": "zh-CN",
+            "design": doc_language,
+            "workflow": "en",
             "code": "en",
             "review": "en",
-            "user_facing": "zh-CN",
+            "user_facing": doc_language,
         },
         "scope": {},
         "constraints": {},
@@ -70,12 +74,21 @@ def init_task(
     gates["created_at"] = stamp
     write_yaml(tdir / "gates.yaml", gates)
 
-    readme = (
-        f"# {task}\n\n"
-        f"类型：`{task_type}`\n\n"
-        "每个阶段目录只有一个 owner；gate 顺序："
-        f"{' -> '.join(GATE_ORDER)}。\n\n"
-        f"运行 `python -m rtlctl status {task}` 查看当前状态。\n"
-    )
+    if doc_language == "en":
+        readme = (
+            f"# {task}\n\n"
+            f"Type: `{task_type}`\n\n"
+            "Each stage directory has exactly one owner. Gate order: "
+            f"{' -> '.join(GATE_ORDER)}.\n\n"
+            f"Run `python -m rtlctl status {task}` for the current state.\n"
+        )
+    else:
+        readme = (
+            f"# {task}\n\n"
+            f"类型：`{task_type}`\n\n"
+            "每个阶段目录只有一个 owner；gate 顺序："
+            f"{' -> '.join(GATE_ORDER)}。\n\n"
+            f"运行 `python -m rtlctl status {task}` 查看当前状态。\n"
+        )
     (tdir / "README.md").write_text(readme, encoding="utf-8")
     return tdir

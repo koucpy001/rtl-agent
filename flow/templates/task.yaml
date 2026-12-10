@@ -7,13 +7,15 @@ brief: "一段话说明要实现的功能，以及为什么需要它。"
 created_at: "YYYY-MM-DDTHH:MM:SS+00:00"
 owner: rtl-orchestrator
 
-# 文档语言契约。新任务默认：设计产物中文，代码/日志英文。
+# 文档语言契约。design 由用户在 S0 明确选择（默认 zh-CN，可选 en）；
+# workflow 指 subagent、skills、模板等工作流文档，固定 English。
 # 旧任务没有这个字段时，沿用英文产物，不重写既有证据。
 doc_language:
-  design: zh-CN           # S0-S8 设计产物：spec/architecture/microarch/vplan/signoff/evidence
+  design: zh-CN           # S0 用户选择：zh-CN | en
+  workflow: en            # agent/skill/template 文档，固定 English
   code: en                # 标识符、注释、日志、commit message
   review: en              # gate 审核报告
-  user_facing: zh-CN      # README、验收结论、集成说明
+  user_facing: zh-CN      # README、验收结论、集成说明；跟随 design
 
 scope:
   in_scope: []
