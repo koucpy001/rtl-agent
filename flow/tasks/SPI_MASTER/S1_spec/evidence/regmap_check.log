@@ -1,0 +1,3 @@
+PASS: 9 registers, 25 fields, 1 reserved address region(s)
+PASS: offsets aligned and unique; all register bits covered exactly once
+PASS: field resets fit; register resets equal the field reset OR

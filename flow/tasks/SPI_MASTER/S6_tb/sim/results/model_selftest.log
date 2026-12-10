@@ -1,0 +1,5 @@
+SPI_MASTER S1 model self-test
+command: python3 flow/tasks/SPI_MASTER/S1_spec/model.py
+exit: 0
+output:
+SPI_MASTER S1 model self-test: PASS

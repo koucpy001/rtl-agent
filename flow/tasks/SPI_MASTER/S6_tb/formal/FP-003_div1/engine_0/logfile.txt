@@ -75,8 +75,8 @@
 ##   0:00:00  Checking assertions in step 36..
 ##   0:00:00  Checking assumptions in step 37..
 ##   0:00:00  Checking assertions in step 37..
-##   0:00:00  Checking assumptions in step 38..
-##   0:00:00  Checking assertions in step 38..
+##   0:00:01  Checking assumptions in step 38..
+##   0:00:01  Checking assertions in step 38..
 ##   0:00:01  Checking assumptions in step 39..
 ##   0:00:01  Checking assertions in step 39..
 ##   0:00:01  Checking assumptions in step 40..
@@ -103,8 +103,8 @@
 ##   0:00:01  Checking assertions in step 50..
 ##   0:00:01  Checking assumptions in step 51..
 ##   0:00:01  Checking assertions in step 51..
-##   0:00:01  Checking assumptions in step 52..
-##   0:00:01  Checking assertions in step 52..
+##   0:00:02  Checking assumptions in step 52..
+##   0:00:02  Checking assertions in step 52..
 ##   0:00:02  Checking assumptions in step 53..
 ##   0:00:02  Checking assertions in step 53..
 ##   0:00:02  Checking assumptions in step 54..
@@ -121,8 +121,8 @@
 ##   0:00:02  Checking assertions in step 59..
 ##   0:00:02  Checking assumptions in step 60..
 ##   0:00:02  Checking assertions in step 60..
-##   0:00:02  Checking assumptions in step 61..
-##   0:00:02  Checking assertions in step 61..
+##   0:00:03  Checking assumptions in step 61..
+##   0:00:03  Checking assertions in step 61..
 ##   0:00:03  Checking assumptions in step 62..
 ##   0:00:03  Checking assertions in step 62..
 ##   0:00:03  Checking assumptions in step 63..
@@ -138,7 +138,7 @@
 ##   0:00:03  Checking assumptions in step 68..
 ##   0:00:03  Checking assertions in step 68..
 ##   0:00:03  Checking assumptions in step 69..
-##   0:00:03  Checking assertions in step 69..
+##   0:00:04  Checking assertions in step 69..
 ##   0:00:04  Checking assumptions in step 70..
 ##   0:00:04  Checking assertions in step 70..
 ##   0:00:04  Checking assumptions in step 71..

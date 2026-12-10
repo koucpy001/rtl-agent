@@ -1,0 +1,88 @@
+test_evidence_paths (audit_traceability_test.TraceabilityAudit.test_evidence_paths) ... ok
+test_requirement_and_feature_map (audit_traceability_test.TraceabilityAudit.test_requirement_and_feature_map) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.366s
+
+OK
+
+=== vplan evidence path audit ===
+declared_paths=154 templates=6 missing_vs_logs=119 other_missing=16
+GAP-DOC-01: vplan per-scenario evidence names VS-*.log files that were not materialized; S6/S8 concrete evidence is full_directed.log + the named cocotb test functions.
+  superseded vplan paths (first 10):
+    VF-001: flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-001.log
+    VF-001: flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-011.log
+    VF-002: flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-003.log
+    VF-003: flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-004.log
+    VF-004: flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-005.log
+    VF-005: flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-006.log
+    VF-005: flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-007.log
+    VF-006: flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-008.log
+    VF-007: flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-009.log
+    VF-007: flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-010.log
+  MISSING: VF-001: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_apb.log
+  MISSING: VF-005: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_apb.log
+  MISSING: VF-011: flow/tasks/SPI_MASTER/S8_signoff/tool_report.md
+  MISSING: VF-011: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_clock.log
+  MISSING: VF-012: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_frame.log
+  MISSING: VF-013: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_frame.log
+  MISSING: VF-014: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_frame.log
+  MISSING: VF-017: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_frame.log
+  MISSING: VF-018: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_frame.log
+  MISSING: VF-022: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_frame.log
+  MISSING: VF-029: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_fifo.log
+  MISSING: VF-033: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_int.log
+  MISSING: VF-037: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_int.log
+  MISSING: VF-038: flow/tasks/SPI_MASTER/S8_signoff/tool_report.md
+  MISSING: VS-023: flow/tasks/SPI_MASTER/S8_signoff/tool_report.md
+  MISSING: VS-044: flow/tasks/SPI_MASTER/S8_signoff/tool_report.md
+  templated paths (seed-dependent):
+    VS-007: flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-007_seed${SEED}.log
+    VS-009: flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-009_seed${SEED}.log
+    VS-022: flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-022_seed${SEED}.log
+    VS-031: flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-031_seed${SEED}.log
+    VS-062: flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-062_seed${SEED}.log
+    VS-067: flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-067_seed${SEED}.log
+  S8-owned paths to be produced: 4
+GAP-DOC-02: vplan names per-domain assertion logs that were not materialized (12 paths); S6 assertions.log and the test-level cocotb assertions are the concrete evidence.
+    VF-001: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_apb.log
+    VF-005: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_apb.log
+    VF-011: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_clock.log
+    VF-012: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_frame.log
+    VF-013: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_frame.log
+    VF-014: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_frame.log
+    VF-017: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_frame.log
+    VF-018: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_frame.log
+    VF-022: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_frame.log
+    VF-029: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_fifo.log
+    VF-033: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_int.log
+    VF-037: flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_int.log
+
+=== formal must_pass_evidence path audit ===
+FP-001: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-001.log
+FP-002: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-002_div0.log
+FP-002: OK FP-002_div1.log
+FP-003: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-003_div0.log
+FP-003: OK FP-003_div1.log
+FP-004: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-004.log
+FP-005: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-005.log
+FP-006: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-006.log
+FP-007: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-007.log
+FP-008: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-008.log
+FP-009: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-009.log
+FP-010: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-010.log
+FP-011: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-011.log
+FP-012: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-012.log
+FP-013: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-013.log
+FP-014: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-014.log
+FP-015: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-015.log
+FP-016: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-016.log
+FP-017: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-017.log
+FP-018: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-018.log
+FP-019: OK flow/tasks/SPI_MASTER/S6_tb/formal/FP-019.log
+
+=== F -> VF traceability ===
+requirements_total=48 requirements_mapped=48 missing=[]
+
+=== VF must-pass / scenario / evidence inventory ===
+vf_total=39 vf_with_scenarios=39 vf_must_pass=39

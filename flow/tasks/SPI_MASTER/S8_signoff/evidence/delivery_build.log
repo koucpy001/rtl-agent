@@ -1,0 +1,50 @@
+test_build (build_delivery_test.BuildDelivery.test_build) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.094s
+
+OK
+
+=== deliver/SPI_MASTER copy + manifest hash verification ===
+PASS rtl/spi_master_top.sv                      df0a3b5c77b92f1f91314faf6927245b203f5018e476b697f6307f6dc6ba83a1
+PASS S5_rtl/rtl/core/spi_master_top.sv          df0a3b5c77b92f1f91314faf6927245b203f5018e476b697f6307f6dc6ba83a1
+PASS rtl/spi_apb_regs.sv                        92ce0da991ed811b83ad292de73a3848541953ea52fc04c10fd9330a9ac55899
+PASS S5_rtl/rtl/core/spi_apb_regs.sv            92ce0da991ed811b83ad292de73a3848541953ea52fc04c10fd9330a9ac55899
+PASS rtl/spi_fifo.sv                            269c944baccb664cf3c6d252c7a9663a7b7470e4677a40675949911fdc08a93d
+PASS S5_rtl/rtl/core/spi_fifo.sv                269c944baccb664cf3c6d252c7a9663a7b7470e4677a40675949911fdc08a93d
+PASS rtl/spi_engine.sv                          cc94d540d432a57ff3617ac2bbaa2003d1b72cf28799ccf3aaeef3c323802f6e
+PASS S5_rtl/rtl/core/spi_engine.sv              cc94d540d432a57ff3617ac2bbaa2003d1b72cf28799ccf3aaeef3c323802f6e
+PASS rtl/spi_reset_sync.sv                      83ccd6472853551edca2da7f3d1f981b2da2119ffbb492dab0b91e7b9bcbfbe1
+PASS S5_rtl/rtl/core/spi_reset_sync.sv          83ccd6472853551edca2da7f3d1f981b2da2119ffbb492dab0b91e7b9bcbfbe1
+PASS S1_spec/model.py                           7f81575c69a8b4c7c63c1ccb5ac91c134741ec476c247e14717fef494c13decc
+PASS regmap.yaml                                a9165f759d9ebf6488d48ad9d4f9be10b3259583c681332e7b786025da3ef46c
+PASS tb/__init__.py                             ee0e2ba50b84ca0d17385482ab24a812bd14239861fc3908cfd3ec19c600953c
+PASS S6_tb/tb/__init__.py                       ee0e2ba50b84ca0d17385482ab24a812bd14239861fc3908cfd3ec19c600953c
+PASS tb/apb_driver.py                           74dc41a3d719dd7ea6dab023496abf4b7a2e848c8eed59b9866966b06c5e84ac
+PASS S6_tb/tb/apb_driver.py                     74dc41a3d719dd7ea6dab023496abf4b7a2e848c8eed59b9866966b06c5e84ac
+PASS tb/coverage_model.py                       7adc6feea2655016038aad0082aa279e80e5257b58e038332c6801b0bc345a8d
+PASS S6_tb/tb/coverage_model.py                 7adc6feea2655016038aad0082aa279e80e5257b58e038332c6801b0bc345a8d
+PASS tb/scoreboard.py                           3647bd51d331ca0f0335a212f12664fa069be1746cb1e8a50fc645d298401207
+PASS S6_tb/tb/scoreboard.py                     3647bd51d331ca0f0335a212f12664fa069be1746cb1e8a50fc645d298401207
+PASS tb/spi_monitor.py                          d7d709bae237debc11da1e371ccb275f3bfa30b4e37fdcb02cd9a91df81d7bca
+PASS S6_tb/tb/spi_monitor.py                    d7d709bae237debc11da1e371ccb275f3bfa30b4e37fdcb02cd9a91df81d7bca
+PASS tb/spi_slave.py                            d3904fa55d116fb5a080a3bb0a204abfdedec77b6eab892959d16aec57c29782
+PASS S6_tb/tb/spi_slave.py                      d3904fa55d116fb5a080a3bb0a204abfdedec77b6eab892959d16aec57c29782
+PASS tb/tb_env.py                               e2a118331af673c5788c63b4cd6023a967a7f86f4eb22a927ef98ac8d7023d02
+PASS S6_tb/tb/tb_env.py                         e2a118331af673c5788c63b4cd6023a967a7f86f4eb22a927ef98ac8d7023d02
+PASS tb/test_spi_coverage.py                    f59584ded2e60e17c5be1ac952c3eefafad025a740ccf6fabfbeb2c876f2926b
+PASS S6_tb/tb/test_spi_coverage.py              f59584ded2e60e17c5be1ac952c3eefafad025a740ccf6fabfbeb2c876f2926b
+PASS tb/test_spi_full.py                        c2ade4de4284620283b3364a4950bb31cbe1b89bf4fb52760f82dc7a61be7d4f
+PASS S6_tb/tb/test_spi_full.py                  c2ade4de4284620283b3364a4950bb31cbe1b89bf4fb52760f82dc7a61be7d4f
+PASS tb/test_spi_smoke.py                       741d08ae0f3982ab0602865d52134a04e2f37fe9d45ec78936d6b448af4e52a2
+PASS S6_tb/tb/test_spi_smoke.py                 741d08ae0f3982ab0602865d52134a04e2f37fe9d45ec78936d6b448af4e52a2
+PASS tb/Makefile                                4d23078d024cf6bfa7f08b0875ab49885d6325d64e7bb598ed9fb5519646ecf2
+PASS S6_tb/sim/Makefile                         4d23078d024cf6bfa7f08b0875ab49885d6325d64e7bb598ed9fb5519646ecf2
+PASS tb/seeds_smoke.txt                         4c6884608917cd7f4e7197673e7323910423b5423970770d7a21760bcb1f6cf5
+PASS S6_tb/sim/seeds_smoke.txt                  4c6884608917cd7f4e7197673e7323910423b5423970770d7a21760bcb1f6cf5
+PASS tb/seeds_full.txt                          db9d800193dc82a1ab44e4aad9af358e4f27243dcb66e863a6dc483ed68061d5
+PASS S6_tb/sim/seeds_full.txt                   db9d800193dc82a1ab44e4aad9af358e4f27243dcb66e863a6dc483ed68061d5
+PASS tb/summarize.py                            4c0d2e6ecd374016d68465412210b3280f77294387fe9e407f53c60a14fd34c3
+PASS S6_tb/sim/summarize.py                     4c0d2e6ecd374016d68465412210b3280f77294387fe9e407f53c60a14fd34c3
+copied_files=42 sums_entries=41
+delivery_root=/data/opencode/rtl-agent/deliver/SPI_MASTER

@@ -1,0 +1,14 @@
+FULL REGRESSION SUMMARY
+command: scripts/tb_make.sh SPI_MASTER full
+raw log: flow/tasks/SPI_MASTER/S6_tb/sim/results/full.log
+provenance: reused
+seeds: 120 (pass 120, fail 0)
+tests: total 638 pass 638 fail 0 timeout 0 skip 0
+status: PASS
+coverage: functional 217/217, cross 102/104 hit plus 2 approved waivers
+
+per-tier counts:
+  full-directed: command scripts/tb_make.sh SPI_MASTER full-directed
+    seeds 0 total 38 pass 38 fail 0 timeout 0 skip 0
+  full-seeds: command scripts/tb_make.sh SPI_MASTER full-seeds
+    seeds 120 total 600 pass 600 fail 0 timeout 0 skip 0

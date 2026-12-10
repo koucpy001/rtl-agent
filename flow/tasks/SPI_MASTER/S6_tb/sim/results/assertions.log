@@ -1,0 +1,19 @@
+SPI_MASTER simulation assertion/failure inventory
+Simulation assertion mechanism: cocotb assertions, SpiMonitor.assert_clean(),
+and the Scoreboard S1-model checks.  No SVA is compiled into the
+simulation; SVA/formal properties are covered by the formal logs.
+
+Exact grep 1 (AssertionError):
+  grep -nE "AssertionError" results/smoke.log results/full_directed.log results/full_seeds.log results/full.log
+  exit=1 matches=0
+
+Exact grep 2 (test failure markers; excludes FAIL=0 summary fields):
+  grep -nE "FAIL seed|FULL DIRECTED: FAIL|SMOKE: FAIL|FULL SEEDS: FAIL|FULL: FAIL" results/smoke.log results/full_directed.log results/full_seeds.log results/full.log
+  exit=1 matches=0
+
+AssertionError occurrences: 0
+Test failure-marker occurrences: 0
+
+Formal assertion evidence:
+  flow/tasks/SPI_MASTER/S6_tb/formal/formal_summary.log: 24 sby run(s) pass
+  per-property logs: flow/tasks/SPI_MASTER/S6_tb/formal/FP-*.log

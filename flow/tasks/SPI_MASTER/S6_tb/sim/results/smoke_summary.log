@@ -1,0 +1,7 @@
+SMOKE REGRESSION SUMMARY
+command: scripts/tb_make.sh SPI_MASTER smoke
+raw log: flow/tasks/SPI_MASTER/S6_tb/sim/results/smoke.log
+provenance: rerun
+seeds: 10 (pass 10, fail 0)
+tests: total 70 pass 70 fail 0 timeout 0 skip 0
+status: PASS

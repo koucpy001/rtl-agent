@@ -1,0 +1,52 @@
+make: Entering directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/sim'
+rm -f results.xml
+mkdir -p /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S8_signoff/evidence/icarus/sim_build_noextra
+/data/opencode/tools/oss-cad-suite/bin/iverilog -o /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S8_signoff/evidence/icarus/sim_build_noextra/sim.vvp -s spi_master_top -g2012 -f /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S8_signoff/evidence/icarus/sim_build_noextra/cmds.f   /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_master_top.sv /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_apb_regs.sv /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_fifo.sv /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_engine.sv /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_reset_sync.sv
+/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_engine.sv:111: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'apb_ctrl_wdata[3:0]').
+/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_engine.sv:112: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'apb_ctrl_wdata[3:0]').
+/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_engine.sv:113: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mode_eff[1:0]').
+/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_engine.sv:114: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mode_eff[1:0]').
+/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_engine.sv:115: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'apb_ctrl_wdata[3:0]').
+/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_engine.sv:125: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'half_edge[3:0]').
+/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_engine.sv:125: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mode_q[1:0]').
+/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_engine.sv:129: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mode_q[1:0]').
+/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_engine.sv:130: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mode_q[1:0]').
+/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_engine.sv:136: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rx_shift[7:0]').
+rm -f results.xml
+COCOTB_TEST_MODULES=test_spi_smoke COCOTB_TESTCASE= COCOTB_TEST_FILTER=test_reset_values_and_apb_registers COCOTB_TOPLEVEL=spi_master_top TOPLEVEL_LANG=verilog       \
+	 /data/opencode/tools/oss-cad-suite/bin/vvp -m /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S8_signoff/evidence/icarus/sim_build_noextra/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /data/opencode/rtl-agent/.venv/bin/python3
+Python path configuration:
+  PYTHONHOME = '/data/opencode/tools/oss-cad-suite'
+  PYTHONPATH = '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb:/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/tb:/data/opencode/rtl-agent'
+  program name = 'cocotb'
+  isolated = 0
+  environment = 1
+  user site = 1
+  safe_path = 0
+  import site = 1
+  is in build tree = 0
+  stdlib dir = '/data/opencode/tools/oss-cad-suite/lib/python3.12'
+  sys._base_executable = '/data/opencode/rtl-agent/.venv/bin/python3'
+  sys.base_prefix = '/data/opencode/tools/oss-cad-suite'
+  sys.base_exec_prefix = '/data/opencode/tools/oss-cad-suite'
+  sys.platlibdir = 'lib'
+  sys.executable = '/data/opencode/tools/oss-cad-suite/bin/tabbypy3'
+  sys.prefix = '/data/opencode/tools/oss-cad-suite'
+  sys.exec_prefix = '/data/opencode/tools/oss-cad-suite'
+  sys.path = [
+    '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb',
+    '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/tb',
+    '/data/opencode/rtl-agent',
+    '/data/opencode/tools/oss-cad-suite/lib/python312.zip',
+    '/data/opencode/tools/oss-cad-suite/lib/python3.12',
+    '/data/opencode/tools/oss-cad-suite/lib/python3.12/lib-dynload',
+  ]
+     -.--ns ERROR    pygpi                              ..ib/pygpi/embed.cpp:143  in initialize                      Failed to initialize Python
+     -.--ns ERROR    pygpi                              ..ib/pygpi/embed.cpp:145  in initialize                      	error: failed to get the Python codec of the filesystem encoding
+     -.--ns ERROR    pygpi                              ..ib/pygpi/embed.cpp:148  in initialize                      	function: init_fs_encoding
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+make: *** [/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: results.xml] Error 1
+make: Leaving directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/sim'

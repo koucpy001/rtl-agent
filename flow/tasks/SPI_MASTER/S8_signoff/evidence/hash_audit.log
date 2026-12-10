@@ -1,0 +1,25 @@
+test_gate_hashes (audit_hashes_test.HashAudit.test_gate_hashes) ... ok
+test_manifest_output_hashes (audit_hashes_test.HashAudit.test_manifest_output_hashes) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.148s
+
+OK
+
+=== Gate record hash audit ===
+G1: status=approved manifest_sha256=6b5e3c129ad785502189315b0dbcd1e668d2851d758a6e0c81f1dec13d897aec actual=6b5e3c129ad785502189315b0dbcd1e668d2851d758a6e0c81f1dec13d897aec MATCH
+G2: status=approved manifest_sha256=70212012ab2a7984c2db27df3afd0fc699dba784aaef344b78d80209911a4256 actual=70212012ab2a7984c2db27df3afd0fc699dba784aaef344b78d80209911a4256 MATCH
+G3: status=approved manifest_sha256=ffdae8fc31a1fd53fdfb5d5335587ecce688cdfa2a26ba9f67fc0f31365511b6 actual=ffdae8fc31a1fd53fdfb5d5335587ecce688cdfa2a26ba9f67fc0f31365511b6 MATCH
+G3 review: path=flow/tasks/SPI_MASTER/reviews/G3-review.md recorded=1eee1454f96790d4c0691b15cf9aa0974dd9e6e4a737894b25a50def573a660f actual=1eee1454f96790d4c0691b15cf9aa0974dd9e6e4a737894b25a50def573a660f MATCH
+ACCEPT: status=pending approved_by=None approved_at=None
+
+=== S0..S7 manifest output hash audit ===
+S0_intake      checked=1   pass=1   fail=0   missing=0   no_sha_entries=0
+S1_spec        checked=4   pass=4   fail=0   missing=0   no_sha_entries=0
+S2_arch        checked=4   pass=4   fail=0   missing=0   no_sha_entries=0
+S3_microarch   checked=5   pass=5   fail=0   missing=0   no_sha_entries=0
+S4_vplan       checked=5   pass=5   fail=0   missing=0   no_sha_entries=0
+S5_rtl         checked=5   pass=5   fail=0   missing=0   no_sha_entries=1
+S6_tb          checked=116 pass=116 fail=0   missing=0   no_sha_entries=2
+S7_debug       checked=3   pass=3   fail=0   missing=0   no_sha_entries=1
+TOTAL          checked=143 pass=143 fail=0   missing=0   no_sha_entries=4

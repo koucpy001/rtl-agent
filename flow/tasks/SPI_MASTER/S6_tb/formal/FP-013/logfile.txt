@@ -1,44 +1,44 @@
-SBY  7:56:52 [FP-013] Removing directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-013'.
-SBY  7:56:52 [FP-013] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/../../S5_rtl/rtl/core/spi_apb_regs.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-013/src/spi_apb_regs.sv'.
-SBY  7:56:52 [FP-013] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/gen_apb.ys' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-013/src/gen_apb.ys'.
-SBY  7:56:52 [FP-013] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/formal_apb_env.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-013/src/formal_apb_env.sv'.
-SBY  7:56:52 [FP-013] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/fp_013.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-013/src/fp_013.sv'.
-SBY  7:56:52 [FP-013] engine_0: smtbmc
-SBY  7:56:52 [FP-013] base: starting process "cd FP-013/src; yosys -ql ../model/design.log ../model/design.ys"
-SBY  7:56:52 [FP-013] base: finished (returncode=0)
-SBY  7:56:52 [FP-013] prep: starting process "cd FP-013/model; yosys -ql design_prep.log design_prep.ys"
-SBY  7:56:52 [FP-013] prep: finished (returncode=0)
-SBY  7:56:52 [FP-013] smt2: starting process "cd FP-013/model; yosys -ql design_smt2.log design_smt2.ys"
-SBY  7:56:52 [FP-013] smt2: finished (returncode=0)
-SBY  7:56:52 [FP-013] engine_0.basecase: starting process "cd FP-013; yosys-smtbmc --presat --unroll --noprogress -t 6  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
-SBY  7:56:52 [FP-013] engine_0.induction: starting process "cd FP-013; yosys-smtbmc --presat --unroll -i --noprogress -t 6  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
-SBY  7:56:52 [FP-013] engine_0.basecase: ##   0:00:00  Solver: yices
-SBY  7:56:52 [FP-013] engine_0.induction: ##   0:00:00  Solver: yices
-SBY  7:56:52 [FP-013] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
-SBY  7:56:52 [FP-013] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
-SBY  7:56:52 [FP-013] engine_0.induction: ##   0:00:00  Trying induction in step 6..
-SBY  7:56:52 [FP-013] engine_0.induction: ##   0:00:00  Trying induction in step 5..
-SBY  7:56:52 [FP-013] engine_0.induction: ##   0:00:00  Temporal induction successful.
-SBY  7:56:52 [FP-013] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
-SBY  7:56:52 [FP-013] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
-SBY  7:56:52 [FP-013] engine_0.induction: ##   0:00:00  Status: passed
-SBY  7:56:52 [FP-013] engine_0.induction: finished (returncode=0)
-SBY  7:56:52 [FP-013] engine_0.induction: Status returned by engine for induction: pass
-SBY  7:56:52 [FP-013] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
-SBY  7:56:52 [FP-013] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
-SBY  7:56:52 [FP-013] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
-SBY  7:56:52 [FP-013] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
-SBY  7:56:52 [FP-013] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
-SBY  7:56:52 [FP-013] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
-SBY  7:56:52 [FP-013] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
-SBY  7:56:52 [FP-013] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
-SBY  7:56:52 [FP-013] engine_0.basecase: ##   0:00:00  Status: passed
-SBY  7:56:52 [FP-013] engine_0.basecase: finished (returncode=0)
-SBY  7:56:52 [FP-013] engine_0.basecase: Status returned by engine for basecase: pass
-SBY  7:56:52 [FP-013] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
-SBY  7:56:52 [FP-013] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
-SBY  7:56:52 [FP-013] summary: engine_0 (smtbmc) returned pass for basecase
-SBY  7:56:52 [FP-013] summary: engine_0 (smtbmc) returned pass for induction
-SBY  7:56:52 [FP-013] summary: engine_0 did not produce any traces
-SBY  7:56:52 [FP-013] summary: successful proof by k-induction.
-SBY  7:56:52 [FP-013] DONE (PASS, rc=0)
+SBY  9:11:28 [FP-013] Removing directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-013'.
+SBY  9:11:28 [FP-013] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/../../S5_rtl/rtl/core/spi_apb_regs.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-013/src/spi_apb_regs.sv'.
+SBY  9:11:28 [FP-013] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/gen_apb.ys' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-013/src/gen_apb.ys'.
+SBY  9:11:28 [FP-013] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/formal_apb_env.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-013/src/formal_apb_env.sv'.
+SBY  9:11:28 [FP-013] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/fp_013.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/formal/FP-013/src/fp_013.sv'.
+SBY  9:11:28 [FP-013] engine_0: smtbmc
+SBY  9:11:28 [FP-013] base: starting process "cd FP-013/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  9:11:28 [FP-013] base: finished (returncode=0)
+SBY  9:11:28 [FP-013] prep: starting process "cd FP-013/model; yosys -ql design_prep.log design_prep.ys"
+SBY  9:11:28 [FP-013] prep: finished (returncode=0)
+SBY  9:11:28 [FP-013] smt2: starting process "cd FP-013/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  9:11:28 [FP-013] smt2: finished (returncode=0)
+SBY  9:11:28 [FP-013] engine_0.basecase: starting process "cd FP-013; yosys-smtbmc --presat --unroll --noprogress -t 6  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  9:11:28 [FP-013] engine_0.induction: starting process "cd FP-013; yosys-smtbmc --presat --unroll -i --noprogress -t 6  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY  9:11:28 [FP-013] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY  9:11:28 [FP-013] engine_0.induction: ##   0:00:00  Solver: yices
+SBY  9:11:28 [FP-013] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  9:11:28 [FP-013] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  9:11:28 [FP-013] engine_0.induction: ##   0:00:00  Trying induction in step 6..
+SBY  9:11:28 [FP-013] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  9:11:28 [FP-013] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  9:11:28 [FP-013] engine_0.induction: ##   0:00:00  Trying induction in step 5..
+SBY  9:11:28 [FP-013] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY  9:11:28 [FP-013] engine_0.induction: ##   0:00:00  Status: passed
+SBY  9:11:28 [FP-013] engine_0.induction: finished (returncode=0)
+SBY  9:11:28 [FP-013] engine_0.induction: Status returned by engine for induction: pass
+SBY  9:11:28 [FP-013] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY  9:11:28 [FP-013] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY  9:11:28 [FP-013] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY  9:11:28 [FP-013] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY  9:11:28 [FP-013] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY  9:11:28 [FP-013] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY  9:11:28 [FP-013] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY  9:11:28 [FP-013] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY  9:11:28 [FP-013] engine_0.basecase: ##   0:00:00  Status: passed
+SBY  9:11:28 [FP-013] engine_0.basecase: finished (returncode=0)
+SBY  9:11:28 [FP-013] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  9:11:28 [FP-013] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  9:11:28 [FP-013] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  9:11:28 [FP-013] summary: engine_0 (smtbmc) returned pass for basecase
+SBY  9:11:28 [FP-013] summary: engine_0 (smtbmc) returned pass for induction
+SBY  9:11:28 [FP-013] summary: engine_0 did not produce any traces
+SBY  9:11:28 [FP-013] summary: successful proof by k-induction.
+SBY  9:11:28 [FP-013] DONE (PASS, rc=0)

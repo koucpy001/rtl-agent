@@ -1,0 +1,7 @@
+make: Entering directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/sim'
+rm -f results.xml
+mkdir -p /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S8_signoff/evidence/icarus/sim_build
+/data/opencode/tools/oss-cad-suite/bin/iverilog -o /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S8_signoff/evidence/icarus/sim_build/sim.vvp -s spi_master_top -g2012 -f /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S8_signoff/evidence/icarus/sim_build/cmds.f  --timing -Wno-fatal /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_master_top.sv /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_apb_regs.sv /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_fifo.sv /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_engine.sv /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_reset_sync.sv
+/data/opencode/tools/oss-cad-suite/libexec/iverilog: invalid option -- '-'
+make: *** [/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:54: /data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S8_signoff/evidence/icarus/sim_build/sim.vvp] Error 1
+make: Leaving directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER/S6_tb/sim'

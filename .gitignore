@@ -12,7 +12,16 @@ dist/
 *.fst
 *.ghw
 *.log
-sim_build/
+sim_build*/
+# Stage evidence logs are contract artifacts referenced by manifest hashes,
+# not local tool noise; keep the evidence paths versioned.
+!flow/tasks/*/S*/*.log
+!flow/tasks/*/S*/evidence/*.log
+!flow/tasks/*/S*/evidence/*/*.log
+!flow/tasks/*/S*/evidence/*/*/*.log
+!flow/tasks/*/S*/sim/results/*.log
+!flow/tasks/*/S*/sim/results/*/*.log
+!flow/tasks/*/S*/formal/*.log
 obj_dir/
 *.d
 *.o

@@ -1,0 +1,92 @@
+SPI_MASTER S2 architecture performance model
+====================================================================================================
+Task: SPI_MASTER     Stage: S2_arch     Clock: 50 MHz     Frame: 8-bit, MSB first
+Every option is judged on the same DIV=0, 16-byte, full-duplex workload.
+
+Assumptions
+----------------------------------------------------------------------------------------------------
+- PCLK = 50.000 MHz, one clock domain; spi_sclk is a generated output, not a clock.
+- 8-bit frames, MSB first, 16 SCLK edges per frame (two per bit).
+- SCLK half-period = (DIV + 1) PCLK cycles; f_sclk = PCLK / (2 * (DIV + 1)).
+- Back-to-back frame cadence = 16 * (DIV + 1) PCLK cycles.
+- APB3 transfer = 2 PCLK cycles (setup + access); PREADY is always high.
+- Full-duplex service workload = one TX_DATA write and one RX_DATA read per frame.
+- FIFO depth = 16 entries x 8 bits; no DMA; no same-cycle FIFO push/pop bypass.
+- Latency convention: TX push cycle 0, frame start cycle 1, completion = last SCLK edge.
+- Area and LUT-depth numbers in the option table are relative estimates, not synthesis results.
+
+Table 1: SCLK divider sweep (same workload for every row)
+----------------------------------------------------------------------------------------------------------------------------------------
+  DIV  half-period         f_sclk      frame        byte rate     frame time            TX push->done   APB util       FIFO 16B
+        (PCLK cyc)                     (cyc)                                             (cyc / time) (2 acc/frame)         buffer
+----------------------------------------------------------------------------------------------------------------------------------------
+    0            1  25.000000 MHz         16    3.125000 MB/s    0.320000 us           17 / 0.340000 us   25.0000%    5.120000 us
+    1            2  12.500000 MHz         32    1.562500 MB/s    0.640000 us           33 / 0.660000 us   12.5000%   10.240000 us
+    3            4   6.250000 MHz         64     781.250 kB/s    1.280000 us           65 / 1.300000 us    6.2500%   20.480000 us
+   15           16   1.562500 MHz        256     195.312 kB/s    5.120000 us          257 / 5.140000 us    1.5625%   81.920000 us
+  255          256     97.656 kHz      4,096      12.207 kB/s   81.920000 us        4,097 / 81.940000 us    0.0977%    1.310720 ms
+65535       65,536     381.470 Hz  1,048,576       47.684 B/s   20.971520 ms    1,048,577 / 20.971540 ms    0.0004%  335.544320 ms
+
+  Note: 'byte rate' is the sustained rate for back-to-back frames.  A finite burst
+  adds half a SCLK period of CS hold at the end; see Table 2 for the 16-byte burst.
+
+Table 2: APB service interval, FIFO margin, and burst overhead
+----------------------------------------------------------------------------------------------------
+DIV=0     frame=    16 cyc  APB access slot every     8.0 cyc (2 accesses/frame)  APB util= 25.000%  16-byte FIFO buffer=5.120000 us
+DIV=1     frame=    32 cyc  APB access slot every    16.0 cyc (2 accesses/frame)  APB util= 12.500%  16-byte FIFO buffer=10.240000 us
+DIV=3     frame=    64 cyc  APB access slot every    32.0 cyc (2 accesses/frame)  APB util=  6.250%  16-byte FIFO buffer=20.480000 us
+DIV=15    frame=   256 cyc  APB access slot every   128.0 cyc (2 accesses/frame)  APB util=  1.562%  16-byte FIFO buffer=81.920000 us
+
+DIV=0, 16-byte burst, no APB service:
+  CS-low burst duration       : 257 cyc = 5.140000 us
+  Effective burst byte rate    : 3.112840 MB/s (99.61% of sustained)
+  APB transfer time            : 2 cyc
+  APB accesses needed per frame: 2 (1 TX write + 1 RX read)
+  Average APB access interval  : 8 cyc (4x a 2-cycle transfer)
+  CPU service slack before loss: 16 frames = 256 cyc = 5.120000 us
+  Boundary bubble cost         : 1 extra cyc/frame -> 94.12% of the SCLK-limited rate
+
+Table 3: FIFO occupancy over a 16-byte preloaded burst, DIV=0, no APB service
+----------------------------------------------------------------------------------------------------
+frame  start cyc  done cyc  TX level  RX level  note
+----------------------------------------------------------------------------------------------------
+    1          1        17        15         1  
+    2         17        33        14         2  
+    3         33        49        13         3  
+    4         49        65        12         4  
+    5         65        81        11         5  
+    6         81        97        10         6  
+    7         97       113         9         7  
+    8        113       129         8         8  
+    9        129       145         7         9  
+   10        145       161         6        10  
+   11        161       177         5        11  
+   12        177       193         4        12  
+   13        193       209         3        13  
+   14        209       225         2        14  
+   15        225       241         1        15  
+   16        241       257         0        16  RX full; next unread completion would set RX_OVF
+----------------------------------------------------------------------------------------------------
+16 frames: TX 15 -> 0, RX 1 -> 16, TX_OVF=0, RX_OVF=0
+
+17th frame with one late TX_DATA push after the first TX pop (RX not read):
+  frame 17 start=257 cyc, done=273 cyc, TX=0, RX=16, RX_OVF=1
+  This is the buffer-sizing knee: a 16-entry RX FIFO absorbs exactly 16
+  unread bytes; the 17th completed frame is discarded and sets RX_OVF.
+
+Table 4: Architecture option comparison at the same DIV=0 workload
+--------------------------------------------------------------------------------------------------------------------------------
+option                                                      sustained       idle lat   area  bnd path  APB path    verif  verdict
+                                                            byte rate          (cyc)  (rel) (LUT lvl) (LUT lvl)                  
+--------------------------------------------------------------------------------------------------------------------------------
+A: single engine + circular flop FIFOs                  3.125000 MB/s             17   1.00         5         5      low SELECTED
+B: prefetch engine + holding regs + RAM FIFOs           3.125000 MB/s             17   1.25         3         6     high rejected: no throughput gain; APB zero-wait/RAM risk
+C: single engine + prefetch reg + circular flop FIFOs    3.125000 MB/s             17   1.08         3         5   medium rejected: timing margin not needed at 50 MHz
+--------------------------------------------------------------------------------------------------------------------------------
+  All three options are SCLK-limited: a single MOSI line carries one bit per SCLK
+  edge, so no engine structure can exceed 1 byte per 16 * (DIV + 1) PCLK cycles.
+  The only way to lose throughput is a boundary bubble; the selected option keeps
+  the half-period counter running across frame boundaries and has zero bubble.
+  A 1-cycle bubble would reduce the DIV=0 rate to 2.941176 MB/s (94.12% of sustained).
+
+Self-test: PASS

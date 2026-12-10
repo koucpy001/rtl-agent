@@ -1,0 +1,364 @@
+status: pass (exit 0)
+1 debug messages>
+
+6.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Computing hashes of 2 cells of `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding duplicate cells in `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding identical cells in module `\spi_master_top'.
+Computing hashes of 5 cells of `\spi_master_top'.
+Finding duplicate cells in `\spi_master_top'.
+Finding identical cells in module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 507 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 497 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+<suppressed ~30 debug messages>
+Finding identical cells in module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 378 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 376 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 344 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 342 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 340 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+<suppressed ~12 debug messages>
+Removed a total of 16 cells.
+
+6.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module \spi_master_top..
+Finding unused cells or wires in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+Finding unused cells or wires in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+Finding unused cells or wires in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+Removed 0 unused cells and 1612 unused wires.
+<suppressed ~17 debug messages>
+
+6.23.5. Finished fast OPT passes.
+
+6.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `spi_master_top'. Setting top module to spi_master_top.
+
+6.24.1. Analyzing design hierarchy..
+Top module:  \spi_master_top
+Used module:     $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine
+Used module:     $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs
+Used module:     $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo
+Used module:     $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010
+
+6.24.2. Analyzing design hierarchy..
+Top module:  \spi_master_top
+Used module:     $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine
+Used module:     $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs
+Used module:     $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo
+Used module:     $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010
+Removed 0 unused modules.
+
+6.25. Printing statistics.
+
+=== $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+        5 wire bits
+        4 public wires
+        5 public wire bits
+        3 ports
+        3 port bits
+        2 cells
+        2   $_DFF_PN0_
+
+=== spi_master_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       52 wires
+      234 wire bits
+       52 public wires
+      234 public wire bits
+       15 ports
+       88 port bits
+        5 submodules
+        1   $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs
+        1   $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine
+        2   $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo
+        1   $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010
+
+=== $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      366 wires
+      526 wire bits
+       31 public wires
+      175 public wire bits
+       12 ports
+       34 port bits
+      497 cells
+       29   $_ANDNOT_
+      173   $_AND_
+      136   $_DFFE_PN0P_
+        5   $_DFF_PN0_
+        9   $_MUX_
+       17   $_NAND_
+       81   $_NOR_
+       10   $_NOT_
+       11   $_ORNOT_
+       14   $_OR_
+        8   $_XNOR_
+        4   $_XOR_
+
+=== $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      319 wires
+      549 wire bits
+       62 public wires
+      255 public wire bits
+       36 ports
+      173 port bits
+      376 cells
+       26   $_ANDNOT_
+      110   $_AND_
+       25   $_DFFE_PN0P_
+       15   $_DFF_PN0_
+        2   $_DFF_PN1_
+       20   $_MUX_
+       74   $_NAND_
+       24   $_NOR_
+       10   $_NOT_
+       35   $_ORNOT_
+       35   $_OR_
+
+=== $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      254 wires
+      409 wire bits
+       45 public wires
+      165 public wire bits
+       20 ports
+       68 port bits
+      340 cells
+       26   $_ANDNOT_
+       49   $_AND_
+       40   $_DFFE_PN0P_
+       18   $_DFF_PN0_
+        1   $_DFF_PN1_
+       56   $_MUX_
+       72   $_NAND_
+       12   $_NOR_
+       12   $_NOT_
+        5   $_ORNOT_
+       32   $_OR_
+       13   $_XNOR_
+        4   $_XOR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     1712 spi_master_top
+      376 $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs
+      340 $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine
+      497 $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo
+        2 $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010
+
+        +----------Count including submodules.
+        | 
+     1361 wires
+     2249 wire bits
+      225 public wires
+     1009 public wire bits
+       98 ports
+      400 port bits
+        - memories
+        - memory bits
+        - processes
+     1712 cells
+      110   $_ANDNOT_
+      505   $_AND_
+      337   $_DFFE_PN0P_
+       45   $_DFF_PN0_
+        3   $_DFF_PN1_
+       94   $_MUX_
+      180   $_NAND_
+      198   $_NOR_
+       42   $_NOT_
+       62   $_ORNOT_
+       95   $_OR_
+       29   $_XNOR_
+       12   $_XOR_
+        5 submodules
+        1   $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs
+        1   $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine
+        2   $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo
+        1   $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010
+
+6.26. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010...
+Checking module spi_master_top...
+Checking module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo...
+Checking module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs...
+Checking module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine...
+Found and reported 0 problems.
+
+7. Printing statistics.
+
+=== $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+        5 wire bits
+        4 public wires
+        5 public wire bits
+        3 ports
+        3 port bits
+        2 cells
+        2   $_DFF_PN0_
+
+=== spi_master_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       52 wires
+      234 wire bits
+       52 public wires
+      234 public wire bits
+       15 ports
+       88 port bits
+        5 submodules
+        1   $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs
+        1   $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine
+        2   $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo
+        1   $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010
+
+=== $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      366 wires
+      526 wire bits
+       31 public wires
+      175 public wire bits
+       12 ports
+       34 port bits
+      497 cells
+       29   $_ANDNOT_
+      173   $_AND_
+      136   $_DFFE_PN0P_
+        5   $_DFF_PN0_
+        9   $_MUX_
+       17   $_NAND_
+       81   $_NOR_
+       10   $_NOT_
+       11   $_ORNOT_
+       14   $_OR_
+        8   $_XNOR_
+        4   $_XOR_
+
+=== $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      319 wires
+      549 wire bits
+       62 public wires
+      255 public wire bits
+       36 ports
+      173 port bits
+      376 cells
+       26   $_ANDNOT_
+      110   $_AND_
+       25   $_DFFE_PN0P_
+       15   $_DFF_PN0_
+        2   $_DFF_PN1_
+       20   $_MUX_
+       74   $_NAND_
+       24   $_NOR_
+       10   $_NOT_
+       35   $_ORNOT_
+       35   $_OR_
+
+=== $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      254 wires
+      409 wire bits
+       45 public wires
+      165 public wire bits
+       20 ports
+       68 port bits
+      340 cells
+       26   $_ANDNOT_
+       49   $_AND_
+       40   $_DFFE_PN0P_
+       18   $_DFF_PN0_
+        1   $_DFF_PN1_
+       56   $_MUX_
+       72   $_NAND_
+       12   $_NOR_
+       12   $_NOT_
+        5   $_ORNOT_
+       32   $_OR_
+       13   $_XNOR_
+        4   $_XOR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     1712 spi_master_top
+      376 $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs
+      340 $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine
+      497 $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo
+        2 $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010
+
+        +----------Count including submodules.
+        | 
+     1361 wires
+     2249 wire bits
+      225 public wires
+     1009 public wire bits
+       98 ports
+      400 port bits
+        - memories
+        - memory bits
+        - processes
+     1712 cells
+      110   $_ANDNOT_
+      505   $_AND_
+      337   $_DFFE_PN0P_
+       45   $_DFF_PN0_
+        3   $_DFF_PN1_
+       94   $_MUX_
+      180   $_NAND_
+      198   $_NOR_
+       42   $_NOT_
+       62   $_ORNOT_
+       95   $_OR_
+       29   $_XNOR_
+       12   $_XOR_
+        5 submodules
+        1   $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs
+        1   $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine
+        2   $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo
+        1   $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010
+
+Warnings: 1 unique messages, 2 total
+End of script. Logfile hash: 4137a17758, time: 0.48s, user: 0.26s, system: 0.04s, MEM: 27.88 MB peak
+Yosys 0.71+218 (git sha1 6291ebf7e, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 67% 1x abc (0 sec), 6% 21x opt_clean (0 sec), ...
+

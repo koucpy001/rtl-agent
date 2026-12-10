@@ -1,0 +1,57 @@
+SPI_MASTER pin-level waveform checker inventory
+Source: tb/spi_monitor.py (SpiMonitor.assert_clean), tb/scoreboard.py,
+        and the directed tests listed below.
+full-directed: TESTS=38 PASS=38 FAIL=0 SKIP=0
+
+1. CS setup window
+   Check: SpiMonitor.assert_clean() asserts frame.setup_cycles == frame.div + 1
+          for the first frame of every burst.
+   Tests: test_vs017_vs018_divider_and_frame_timing
+          test_vs034_vs035_vs036_vs037_cs_bursts
+          test_cov_cx001_cx003_div_modes
+
+2. CS hold window
+   Check: burst.hold_cycles == last_frame.div + 1 at CS deassert.
+   Tests: test_vs017_vs018_divider_and_frame_timing
+          test_vs038_vs039_cs_hold_busy
+          test_cov_cx001_cx003_div_modes
+          test_cov_cx008_reset_states
+
+3. CS-low burst duration and back-to-back gap
+   Check: burst.cs_low_cycles == sum(16*(div+1)) + (last_div+1);
+          frame.gap_from_prev == div + 1 for frames after the first.
+   Tests: test_vs034_vs035_vs036_vs037_cs_bursts
+          test_vs038_vs039_cs_hold_busy
+          test_random_config_latch
+
+4. SCLK edge count and half-period alignment
+   Check: frame.edge_count == 16; every frame.edge_intervals entry == div + 1.
+   Tests: test_vs017_vs018_divider_and_frame_timing
+          test_vs019_vs020_vs024_vs025_vs027_vs028_vs029_modes
+          test_vs026_vs030_vs031_vs032_external_miso_and_loopback
+          test_cov_cx001_cx003_div_modes
+
+5. SCLK idle/CPOL at CS assert and deassert
+   Check: SCLK at CS assert equals mode[1]; SCLK at CS deassert equals the
+          last frame's mode[1].
+   Tests: test_vs019_vs020_vs024_vs025_vs027_vs028_vs029_modes
+          test_vs038_vs039_cs_hold_busy
+
+6. Shift vs sample edge decode
+   Check: is_sample = (edge_index & 1) == CPHA; exactly 8 sample bits are
+          captured per frame; MOSI/MISO are decoded MSB-first.
+   Tests: test_vs019_vs020_vs024_vs025_vs027_vs028_vs029_modes
+          test_vs026_vs030_vs031_vs032_external_miso_and_loopback
+          test_cov_vc033_sample_edges
+
+7. External MISO sampling
+   Check: sample_miso_bits/rx_byte_miso follow the pin-level MISO waveform;
+          loopback and non-loopback sources are both exercised.
+   Tests: test_vs026_vs030_vs031_vs032_external_miso_and_loopback
+          test_vs033_loopback_selection_latched
+          test_random_miso_bursts
+          test_cov_vc033_sample_edges
+
+All 38/38 full-directed tests passed and therefore
+executed the checks their test bodies invoke; the monitor is called by every
+directed test that drives a burst.
