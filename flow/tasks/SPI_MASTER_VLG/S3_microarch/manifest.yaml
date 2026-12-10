@@ -1,11 +1,11 @@
 task: SPI_MASTER_VLG
 stage: S3_microarch
 owner: microarchitect
-status: ready_for_review
+status: approved
 gate: G2
-version: 4
+version: 5
 created_at: '2026-12-09T12:29:06+00:00'
-updated_at: '2026-12-10T08:12:00+00:00'
+updated_at: '2026-12-10T08:20:39+00:00'
 inputs:
 - path: ../task.yaml
   sha256: 81ea7359b392f490f5bdaf991b7ee5aff28db46d9e78b3c96f5b032bfed196d1
@@ -95,3 +95,5 @@ evidence:
     microarch.md c8612726..., fsm.md f64f54fb..., timing.md e0df66bc..., coding_plan.md
     f8a61723....'
 blockers: []
+approved_by: SPI reviewer
+approved_at: '2026-12-10T08:20:39+00:00'

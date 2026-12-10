@@ -1,23 +1,32 @@
 task: SPI_MASTER_VLG
 gates:
   G1:
-    status: pending
-    approved_by: null
-    approved_at: null
-    note: null
-    manifest_sha256: null
+    status: approved
+    approved_by: SPI reviewer
+    approved_at: '2026-12-10T08:17:55+00:00'
+    note: G1 inherited from SPI_MASTER; Inherited from the frozen SPI_MASTER artifacts;
+      reuse declaration only, no new design content.
+    manifest_sha256: 9f891ac76da3ed04212957f39fcd18e975063b5e617bd9e80547fb8724a67a9c
+    review_report: flow/tasks/SPI_MASTER_VLG/reviews/G1-review.md
+    review_sha256: ed7de8e40e79984114d02da5847ae5a5e83df5ff5c8bb32679aba56081c665dd
   G2:
-    status: pending
-    approved_by: null
-    approved_at: null
-    note: null
-    manifest_sha256: null
+    status: approved
+    approved_by: SPI reviewer
+    approved_at: '2026-12-10T08:20:39+00:00'
+    note: G2 inherited from SPI_MASTER; Inherited from the frozen SPI_MASTER artifacts;
+      reuse declaration only, no new design content.
+    manifest_sha256: a25b268ef26c4420369aa0c703d9145bc83cbcc4dfede9d286b878c342cb3c17
+    review_report: flow/tasks/SPI_MASTER_VLG/reviews/G2-review.md
+    review_sha256: 55440047c5a53361f9450f9c350929a9faee2e24c27f5f34faab5bc259960a98
   G3:
-    status: pending
-    approved_by: null
-    approved_at: null
-    note: null
-    manifest_sha256: null
+    status: approved
+    approved_by: SPI reviewer
+    approved_at: '2026-12-10T08:20:40+00:00'
+    note: G3 inherited from SPI_MASTER; Inherited from the frozen SPI_MASTER artifacts;
+      reuse declaration only, no new design content.
+    manifest_sha256: dfae2895d6429f273530f2acb0b4853dc0f9ac5808e0c729fcd7fe76b9c07da9
+    review_report: flow/tasks/SPI_MASTER_VLG/reviews/G3-review.md
+    review_sha256: ecda154558cde941f76856a4a3fe1c991f5f6b8820c51e3e2058a1dbd9cab8bc
   ACCEPT:
     status: pending
     approved_by: null
