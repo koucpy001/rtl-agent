@@ -4,6 +4,24 @@ v0.1 用 `SPI_MASTER`（greenfield）和 `SPI_MASTER_VLG`（legacy/派生）验�
 
 验收对象：**工作流本身**。SPI_MASTER/VLG 只作为回归 fixture。
 
+## 0. 独立性
+
+v0.2 必须是一个**与 SPI_MASTER 无关**的通用 RTL 设计工作流。核心不能依赖任何具体任务、模块名、寄存器名或目录。
+
+| 层 | 内容 | 是否进入发布包 |
+|---|---|---|
+| Core | `.opencode/agents`、`.opencode/skills`、`docs/`、`rtlctl/`、`flow/templates/`、`scripts/`、`tests/`、`Makefile`、`pyproject.toml`、`AGENTS.md` | 是 |
+| Fixtures | `flow/tasks/SPI_MASTER/`、`flow/tasks/SPI_MASTER_VLG/`、`deliver/`、`examples/` | 否 |
+| 生成物 | `dist/`、`.venv/`、`tools/`、缓存和波形 | 否 |
+
+规则：
+
+- Core 的代码、模板、agent、skill 不得写死 `SPI_MASTER` 或任何具体任务路径。
+- 文档可以把 fixture 当例子，但必须标明“示例不在发布包内”。
+- 任务专用脚本放在该任务目录下，不放在全局 `scripts/`。
+- `scripts/package_flow.sh` 只打包 core，并检查 `flow/tasks/` 没有泄漏。
+- 验收：解包后在空仓库里 `rtlctl init` 一个新任务，能走 S0-S8，不需要 SPI 文件。
+
 ## 1. 目标
 
 1. 派生/复用任务不再重复走 G1/G2/G3。

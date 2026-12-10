@@ -10,7 +10,7 @@
 # Usage: scripts/approve_vlg_reuse.sh "<reviewer>" ["<note>"]
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)"
 cd "$ROOT"
 
 TASK="SPI_MASTER_VLG"

@@ -23,19 +23,17 @@ S0 受理 -> S1 规格 -> G1 -> S2 架构 -> S3 微架构 -> G2
 | 流程/契约/模板 | 已建立 |
 | Agent 定义（12 个） | 已建立 |
 | Skills（27 个） | 已建立 |
-| `rtlctl` + 单元测试 | 已建立，13 个契约测试通过 |
-| SPI_MASTER S0 | 已批准 |
-| SPI_MASTER S1 | G1 已批准（2026-12-09） |
-| SPI_MASTER S2 | 已批准（Option A） |
-| SPI_MASTER S3 | G2 已批准（2026-12-09） |
-| SPI_MASTER S4 | G3 已批准（2026-12-09） |
-| SPI_MASTER S5 | 已批准（lint/synth clean，385 FF） |
-| SPI_MASTER S6 | 已批准（638/638 tests、217/217 + 102/104 cover、24/24 sby） |
-| SPI_MASTER S7 | 已批准（0 failures、0 patches） |
-| SPI_MASTER S8 | 签核审计 PASS，ready_for_review |
-| SPI_MASTER ACCEPT | 待人工批准（`reviews/ACCEPT-review.md` = PASS） |
-| SPI_MASTER_VLG | 预留 task，blocked on SPI_MASTER ACCEPT |
+| `rtlctl` + 单元测试 | 已建立，18 个契约测试通过 |
+| 设计文档语言 | S0 必填，用户选择 `zh-CN` 或 `en`，无默认 |
+| 设计拷问 | S1-S4 默认启用 `grill.md`，gate review 检查 |
 | OSS CAD Suite | 已安装并校验（Verilator 5.055 / Icarus 14.0 / Yosys 0.71 / SBY 0.71） |
+
+## 核心与验证样本
+
+- **核心**：`.opencode/agents`、`.opencode/skills`、`docs/`、`rtlctl/`、`flow/templates/`、`scripts/`、`tests/`、`Makefile`、`pyproject.toml`。
+- **验证样本（fixtures）**：`flow/tasks/SPI_MASTER/`（greenfield，ACCEPT approved）、`flow/tasks/SPI_MASTER_VLG/`（Verilog-2001 派生，S8 签核中）、`deliver/`。
+- 核心不依赖任何 fixture；`scripts/package_flow.sh` 只打包核心，不包含 `flow/tasks/`。
+- 用核心设计新 RTL 项目时，从 `rtlctl init <TASK> --doc-language zh-CN|en` 开始，不需要 SPI 文件。
 
 ## 快速开始
 
