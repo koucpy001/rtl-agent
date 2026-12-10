@@ -23,7 +23,7 @@
 ## 语言
 
 - Subagent、skills、模板、CLI 等工作流文档：English，固定不随项目变化。
-- RTL 设计产物（S0-S8 的 spec/architecture/microarch/vplan/signoff/evidence/README）：语言由用户在 S0 明确选择，写入 `task.yaml` 的 `doc_language.design`（默认 `zh-CN`，可选 `en`）。
+- RTL 设计产物（S0-S8 的 spec/architecture/microarch/vplan/signoff/evidence/README）：语言必须在 S0 先询问用户，写入 `task.yaml` 的 `doc_language.design`（`zh-CN` 或 `en`，**无默认值**）；`rtlctl init` 缺少 `--doc-language` 会直接报错。
 - 代码、标识符、注释、commit message、日志、工具输出：English；YAML 键、稳定 ID、信号/寄存器名保持 English。
 - 业务语义、验收标准、面向用户的结论：跟随 `doc_language.user_facing`（默认与 design 一致）。
 - Gate 审核报告：English（`doc_language.review: en`）；面向人的结论摘要可以用中文。

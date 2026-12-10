@@ -126,13 +126,13 @@ flow/tasks/<TASK>/
 
 | 字段 | 默认 | 范围 |
 |---|---|---|
-| `design` | **用户在 S0 选择**（`zh-CN` 或 `en`） | S0-S8 设计产物：spec、architecture、microarch、vplan、signoff、evidence |
+| `design` | **用户在 S0 回答（必填，无默认）** | S0-S8 设计产物：spec、architecture、microarch、vplan、signoff、evidence |
 | `workflow` | `en`（固定） | subagent、skills、模板、CLI 等工作流文档 |
 | `code` | `en` | 标识符、注释、日志、commit message |
 | `review` | `en` | gate 审核报告 |
 | `user_facing` | 跟随 `design` | README、验收结论、集成说明 |
 
-- S0 必须与用户确认 `design` 语言，并用 `rtlctl init --doc-language zh-CN|en` 或直接写 `task.yaml` 记录；确认前不要开始 S1。
+- S0 必须先询问用户 `design` 语言（`zh-CN` 或 `en`），再用 `rtlctl init --doc-language ...` 记录；没有默认值，缺少该参数会报错。确认前不要开始 S1。
 - 中文设计项目使用根模板；英文项目使用 `flow/templates/en/`。
 - 旧任务没有该字段时沿用英文产物，不重写已签核证据。
 - YAML 键、稳定 ID（`F-`/`VF-`/`VS-`/`VC-`/`FP-`）和信号/寄存器名始终英文。

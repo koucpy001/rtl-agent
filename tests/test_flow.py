@@ -58,12 +58,16 @@ class FlowTest(unittest.TestCase):
     def _approve(self, task: str, gate: str) -> None:
         approve_gate(task, gate, approved_by="reviewer", root=self.root)
 
+    def _init(self, task: str = "SPI_TEST", **kwargs: object) -> Path:
+        kwargs.setdefault("doc_language", "zh-CN")
+        return init_task(task, root=self.root, **kwargs)  # type: ignore[arg-type]
+
     def test_init_and_validate(self) -> None:
-        init_task("SPI_TEST", root=self.root)
+        self._init()
         self.assertEqual(validate_task("SPI_TEST", self.root), [])
 
     def test_init_writes_doc_language_defaults(self) -> None:
-        init_task("SPI_TEST", root=self.root)
+        self._init()
         data = load_yaml(task_dir("SPI_TEST", self.root) / "task.yaml")
         self.assertEqual(
             data.get("doc_language"),
@@ -82,7 +86,7 @@ class FlowTest(unittest.TestCase):
         self.assertTrue(data["review_policy"]["design_grilling"])
 
     def test_review_requires_grill_record(self) -> None:
-        init_task("SPI_TEST", root=self.root)
+        self._init()
         self._ready("SPI_TEST", "S1_spec", S1_FILES)
 
         _, result = write_review("SPI_TEST", "G1", root=self.root)
@@ -116,13 +120,17 @@ class FlowTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "doc_language"):
             init_task("SPI_TEST", doc_language="fr", root=self.root)
 
+    def test_init_requires_explicit_doc_language(self) -> None:
+        with self.assertRaisesRegex(ValueError, "doc_language is required"):
+            init_task("SPI_TEST", root=self.root)
+
     def test_gate_requires_ready_status(self) -> None:
-        init_task("SPI_TEST", root=self.root)
+        self._init()
         with self.assertRaisesRegex(ValueError, "ready_for_review"):
             self._approve("SPI_TEST", "G1")
 
     def test_gate_requires_declared_outputs(self) -> None:
-        init_task("SPI_TEST", root=self.root)
+        self._init()
         path = manifest_path("SPI_TEST", "S1_spec", self.root)
         data = load_yaml(path)
         data["status"] = "ready_for_review"
@@ -131,7 +139,7 @@ class FlowTest(unittest.TestCase):
             self._approve("SPI_TEST", "G1")
 
     def test_gate_order_and_full_chain(self) -> None:
-        init_task("SPI_TEST", root=self.root)
+        self._init()
         with self.assertRaisesRegex(ValueError, "requires G1"):
             self._approve("SPI_TEST", "G2")
 
@@ -160,7 +168,7 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(validate_task("SPI_TEST", self.root), [])
 
     def test_open_question_blocks_gate(self) -> None:
-        init_task("SPI_TEST", root=self.root)
+        self._init()
         self._ready("SPI_TEST", "S1_spec", S1_FILES)
         path = manifest_path("SPI_TEST", "S1_spec", self.root)
         data = load_yaml(path)
@@ -172,7 +180,7 @@ class FlowTest(unittest.TestCase):
             self._approve("SPI_TEST", "G1")
 
     def test_validate_detects_missing_approved_output(self) -> None:
-        init_task("SPI_TEST", root=self.root)
+        self._init()
         self._ready("SPI_TEST", "S1_spec", S1_FILES)
         self._approve("SPI_TEST", "G1")
         (stage_dir("SPI_TEST", "S1_spec", self.root) / "spec.md").unlink()
@@ -180,7 +188,7 @@ class FlowTest(unittest.TestCase):
         self.assertTrue(any("approved output does not exist" in error for error in errors))
 
     def test_validate_detects_owner_mismatch(self) -> None:
-        init_task("SPI_TEST", root=self.root)
+        self._init()
         path = manifest_path("SPI_TEST", "S1_spec", self.root)
         data = load_yaml(path)
         data["owner"] = "rtl-designer"
@@ -189,7 +197,7 @@ class FlowTest(unittest.TestCase):
         self.assertTrue(any("owner" in error for error in errors))
 
     def test_ready_stage_requires_output_hash(self) -> None:
-        init_task("SPI_TEST", root=self.root)
+        self._init()
         directory = stage_dir("SPI_TEST", "S1_spec", self.root)
         for name in S1_FILES:
             (directory / name).write_text(f"content of {name}\n", encoding="utf-8")
@@ -202,7 +210,7 @@ class FlowTest(unittest.TestCase):
         self.assertTrue(any("output hash missing" in error for error in errors))
 
     def test_ready_stage_detects_hash_mismatch(self) -> None:
-        init_task("SPI_TEST", root=self.root)
+        self._init()
         self._ready("SPI_TEST", "S1_spec", S1_FILES)
         (stage_dir("SPI_TEST", "S1_spec", self.root) / "spec.md").write_text(
             "changed after the hash was recorded\n", encoding="utf-8"
@@ -211,7 +219,7 @@ class FlowTest(unittest.TestCase):
         self.assertTrue(any("output hash mismatch" in error for error in errors))
 
     def test_waived_question_requires_human_approval(self) -> None:
-        init_task("SPI_TEST", root=self.root)
+        self._init()
         self._ready("SPI_TEST", "S1_spec", S1_FILES)
         path = manifest_path("SPI_TEST", "S1_spec", self.root)
         data = load_yaml(path)
@@ -223,7 +231,7 @@ class FlowTest(unittest.TestCase):
         self.assertTrue(any("waived_by" in error for error in errors))
 
     def test_review_pass_and_gate_records_report(self) -> None:
-        init_task("SPI_TEST", root=self.root)
+        self._init()
         self._ready("SPI_TEST", "S1_spec", S1_FILES)
         (stage_dir("SPI_TEST", "S1_spec", self.root) / "grill.md").write_text(
             "# grill\n", encoding="utf-8"
@@ -244,7 +252,7 @@ class FlowTest(unittest.TestCase):
         self.assertEqual(len(gates["gates"]["G1"]["review_sha256"]), 64)
 
     def test_gate_refuses_fail_review(self) -> None:
-        init_task("SPI_TEST", root=self.root)
+        self._init()
         self._ready("SPI_TEST", "S1_spec", S1_FILES)
         (stage_dir("SPI_TEST", "S1_spec", self.root) / "grill.md").write_text(
             "# grill\n", encoding="utf-8"
@@ -266,7 +274,7 @@ class FlowTest(unittest.TestCase):
     def test_stage_command_cannot_bypass_gate(self) -> None:
         from rtlctl.cli import main
 
-        init_task("SPI_TEST", root=self.root)
+        self._init()
         with redirect_stderr(io.StringIO()):
             code = main(["stage", "SPI_TEST", "S1_spec", "--set", "approved"])
         self.assertEqual(code, 1)

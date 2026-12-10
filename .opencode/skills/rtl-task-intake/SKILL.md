@@ -23,23 +23,27 @@ IP reuse, HLS) or scope.
    - `legacy`: existing RTL needs a fix, refactor, or PPA improvement.
    - `ip_reuse`: integrate an existing IP block.
    - `hls`: generate RTL from a high-level model.
-2. Write the one-paragraph brief: what function is needed, who uses it, and
+2. Ask the user which language the RTL design documents should use
+   (`zh-CN` or `en`). There is no default. Record it in `task.yaml`
+   `doc_language.design`; workflow documents stay English.
+3. Write the one-paragraph brief: what function is needed, who uses it, and
    what "done" means.
-3. Fill `scope.in_scope` and `scope.out_of_scope`. Put ambiguous items in
+4. Fill `scope.in_scope` and `scope.out_of_scope`. Put ambiguous items in
    out-of-scope until confirmed; do not silently include them.
-4. Capture constraints: clock domains, target frequency, interfaces, reset
+5. Capture constraints: clock domains, target frequency, interfaces, reset
    style, area/power, language, toolchain, compute, and schedule.
-5. List the inputs the team must provide: spec, register map, IP source,
+6. List the inputs the team must provide: spec, register map, IP source,
    baseline tests, constraints, or a reference model.
-6. Identify the first blocking unknown. If it changes the interface or the
+7. Identify the first blocking unknown. If it changes the interface or the
    deliverable, it is an S1 open question, not an S0 guess.
-7. Write the DoD in testable terms: evidence, regression tier, static checks,
+8. Write the DoD in testable terms: evidence, regression tier, static checks,
    and acceptance owner.
-8. Update `S0_intake/manifest.yaml` and run `python -m rtlctl validate <task>`.
+9. Update `S0_intake/manifest.yaml` and run `python -m rtlctl validate <task>`.
 
 ## Checklist
 
 - [ ] Task type and route are explicit.
+- [ ] Design-document language is explicitly chosen by the user (`zh-CN` or `en`).
 - [ ] In-scope and out-of-scope are both written.
 - [ ] Clock/reset/interface constraints are known or flagged.
 - [ ] Inputs and owners are listed.

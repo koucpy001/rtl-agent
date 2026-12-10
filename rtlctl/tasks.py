@@ -25,13 +25,18 @@ def init_task(
     task_type: str = "greenfield",
     title: str | None = None,
     brief: str = "",
-    doc_language: str = "zh-CN",
+    doc_language: str | None = None,
     root: Path | None = None,
 ) -> Path:
     if not TASK_ID_RE.match(task):
         raise ValueError("task id must match ^[A-Z][A-Z0-9_]{1,63}$")
     if task_type not in TASK_TYPES:
         raise ValueError(f"task type must be one of {sorted(TASK_TYPES)}")
+    if doc_language is None:
+        raise ValueError(
+            "doc_language is required: ask the user whether the RTL design "
+            "documents should be zh-CN or en, then pass --doc-language"
+        )
     if doc_language not in {"zh-CN", "en"}:
         raise ValueError("doc_language must be 'zh-CN' or 'en'")
 

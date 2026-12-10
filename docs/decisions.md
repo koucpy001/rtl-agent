@@ -162,10 +162,16 @@
 
 - **决策**：subagent、skills、模板、CLI 等工作流文档固定 English；RTL 设计产物语言由用户在 S0 明确选择，记录在 `task.yaml` 的 `doc_language.design`（`zh-CN` | `en`）。`workflow`/`code`/`review` 固定 `en`，`user_facing` 跟随 `design`。
 - **理由**：工作流是跨项目复用资产，英语便于工具链和外部协作；设计文档面向具体项目用户，语言应由用户一开始决定，避免中文团队额外翻译 spec/微架构/签核报告。
-- **后果**：`rtlctl init` 增加 `--doc-language`（默认 `zh-CN`）；中文模板在 `flow/templates/`，英文模板在 `flow/templates/en/`；旧任务不改写；语言确认前不开始 S1。
+- **后果**：`rtlctl init` 增加 `--doc-language`（默认 `zh-CN`，已由 D-029 修订为必填）；中文模板在 `flow/templates/`，英文模板在 `flow/templates/en/`；旧任务不改写；语言确认前不开始 S1。
 
 ## D-028 S1-S4 设计拷问
 
 - **决策**：新增 `rtl-design-grilling` skill；S1-S4 在 `ready_for_review` 前按阶段问题清单拷问设计，并写 `grill.md`。`task.yaml` 的 `review_policy.design_grilling: true` 时，`rtlctl review` 会检查该记录；未决项必须进入 `open_questions`。
 - **理由**：S1-S4 是需求、架构、微架构和验证计划的确认点，也是返工成本最低的阶段；把“讨论”固化成可审计的问答记录，gate reviewer 才能看到哪些假设被挑战过、哪些风险被接受。
 - **后果**：新任务默认开启；旧任务无该字段时不检查、不重写证据；交互式 `grilling` 仍可由人工随时触发，但聊天记录不算证据，必须落盘 `grill.md`。
+
+## D-029 设计语言必须显式询问
+
+- **决策**：D-027 的“默认 `zh-CN`”改为“无默认”。S0 必须先询问用户 RTL 设计产物使用 `zh-CN` 还是 `en`，再执行 `rtlctl init --doc-language ...`；缺少该参数直接报错。
+- **理由**：静默默认会让用户在没有选择的情况下得到不合适的语言；工作流文档固定 English，设计产物语言是项目决策，必须由用户明确回答。
+- **后果**：`init_task` 在 `doc_language=None` 时抛错；测试覆盖“必须显式选择”；旧任务不改写；`grill.md` 等设计产物跟随 `doc_language.design`。

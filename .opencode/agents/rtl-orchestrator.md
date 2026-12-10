@@ -65,6 +65,10 @@ owner's files.
   and surface the decision needed. Do not bypass a gate to keep moving.
 - Do not weaken a test, assertion, coverage target, or lint rule to make a
   stage look green.
+- At S0, ask the user which language to use for the RTL design documents
+  (`zh-CN` or `en`) before initializing the task. There is no default; pass
+  `--doc-language` to `rtlctl init` and record it in `task.yaml`. Workflow
+  documents (agents, skills, docs, gate reports) stay English.
 
 ## S0 intake
 

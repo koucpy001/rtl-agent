@@ -60,7 +60,8 @@ make report TASK=SPI_MASTER
 新任务：
 
 ```bash
-python -m rtlctl init MY_BLOCK --type greenfield --title "My block" --brief "..."
+python -m rtlctl init MY_BLOCK --type greenfield --title "My block" \
+  --brief "..." --doc-language zh-CN
 ```
 
 ## 目录

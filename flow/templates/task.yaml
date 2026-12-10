@@ -7,7 +7,7 @@ brief: "一段话说明要实现的功能，以及为什么需要它。"
 created_at: "YYYY-MM-DDTHH:MM:SS+00:00"
 owner: rtl-orchestrator
 
-# 文档语言契约。design 由用户在 S0 明确选择（默认 zh-CN，可选 en）；
+# 文档语言契约。design 必须由用户在 S0 明确回答（zh-CN 或 en，无默认）；
 # workflow 指 subagent、skills、模板等工作流文档，固定 English。
 # 旧任务没有这个字段时，沿用英文产物，不重写既有证据。
 doc_language:

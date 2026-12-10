@@ -235,9 +235,9 @@ def build_parser() -> argparse.ArgumentParser:
     init.add_argument("--brief", default="")
     init.add_argument(
         "--doc-language",
-        default="zh-CN",
+        default=None,
         choices=["zh-CN", "en"],
-        help="Language for the RTL design documents (default: zh-CN). Agent/skill/workflow docs stay English.",
+        help="Required: ask the user which language to use for the RTL design documents (zh-CN or en).",
     )
     init.set_defaults(func=cmd_init)
 
