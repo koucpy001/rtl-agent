@@ -1,52 +1,52 @@
-# Signoff report: TASK_ID
+# 签核报告：TASK_ID
 
-## 1. Scope delivered
+## 1. 交付范围
 
-- RTL:
-- TB:
-- Documents:
-- Known exclusions:
+- RTL：
+- TB：
+- 文档：
+- 已知排除项：
 
-## 2. Gate history
+## 2. Gate 历史
 
-| Gate | Approved by | Date | Note |
+| Gate | 批准人 | 日期 | 备注 |
 |---|---|---|---|
 | G1 | | | |
 | G2 | | | |
 | G3 | | | |
 | ACCEPT | | | |
 
-## 3. Verification evidence
+## 3. 验证证据
 
-| Item | Method | Evidence | Result | Waiver |
+| 项 | 方法 | 证据 | 结果 | Waiver |
 |---|---|---|---|---|
 | | | | | |
 
-## 4. Regression
+## 4. 回归
 
-- Smoke: seeds, pass/fail, wall time
-- Full: seeds, pass/fail, wall time
-- Failures and root causes:
+- Smoke：seeds、pass/fail、wall time
+- Full：seeds、pass/fail、wall time
+- 失败与根因：
 
-## 5. Static checks
+## 5. 静态检查
 
-- Lint:
-- Synthesis:
-- CDC/RDC (if applicable):
-- Formal:
+- Lint：
+- 综合：
+- CDC/RDC（如适用）：
+- Formal：
 
-## 6. Coverage
+## 6. 覆盖率
 
-- Functional coverage:
-- Line/toggle coverage:
-- Gaps and waivers:
+- 功能覆盖率：
+- 行/翻转覆盖率：
+- 缺口与 waiver：
 
-## 7. Integration notes
+## 7. 集成说明
 
-Clocks, resets, parameters, register map, interrupt behavior, and anything the integrator must not change without re-running G1.
+时钟、复位、参数、寄存器映射、中断行为，以及集成方在未重新走 G1 前不能修改的内容。
 
-## 8. Residual risks
+## 8. 残余风险
 
-| Risk | Impact | Mitigation | Accepted by |
+| 风险 | 影响 | 缓解 | 接受人 |
 |---|---|---|---|
 | | | | |

@@ -1,48 +1,48 @@
-# Microarchitecture: TASK_ID
+# 微架构：TASK_ID
 
-## 1. Block diagram
+## 1. 框图
 
-Describe the datapath and control partition. Include clock and reset boundaries.
+描述数据通路与控制划分，标出时钟和复位边界。
 
-## 2. Interfaces
+## 2. 接口
 
-| Interface | Direction | Protocol | Clock | Reset | Notes |
+| 接口 | 方向 | 协议 | 时钟 | 复位 | 备注 |
 |---|---|---|---|---|---|
 | | | | | | |
 
-## 3. State machines
+## 3. 状态机
 
-List every FSM, its states, transitions, illegal states, and recovery behavior.
+列出每个 FSM 的状态、转移、非法状态和恢复行为。
 
-## 4. Datapath
+## 4. 数据通路
 
-- Widths and alignment:
-- Pipelining:
-- Buffers/FIFOs:
-- Arithmetic corner cases:
-- Byte enables / masking:
+- 位宽与对齐：
+- 流水线：
+- Buffer/FIFO：
+- 算术边界情况：
+- Byte enable / masking：
 
-## 5. Timing budget
+## 5. 时序预算
 
-| Path | Start | End | Budget | Assumption |
+| 路径 | 起点 | 终点 | 预算 | 假设 |
 |---|---|---|---:|---|
 | | | | | |
 
-## 6. Clocking and reset
+## 6. 时钟与复位
 
-- Clock domains:
-- CDC strategy (if any):
-- Reset style and synchronization:
-- Reset values that matter:
+- 时钟域：
+- CDC 策略（如有）：
+- 复位方式与同步：
+- 必须保证的复位值：
 
-## 7. Coding plan
+## 7. 编码计划
 
-Map each module to a file and an owner. Keep modules small enough to lint and verify independently.
+每个模块对应一个文件和唯一 owner。模块应小到可以独立 lint 和验证。
 
-| Module | File | Responsibility | Depends on |
+| 模块 | 文件 | 职责 | 依赖 |
 |---|---|---|---|
 | | | | |
 
-## 8. Verification hooks
+## 8. 验证钩子
 
-List the internal signals, assertions, and coverage points the TB engineer will need. If a signal must be exposed for verification, say so here before RTL is written.
+列出 TB 工程师需要的内部信号、断言和覆盖点。任何需要为验证暴露的信号，必须在写 RTL 之前在这里写明。

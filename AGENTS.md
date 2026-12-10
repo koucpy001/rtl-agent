@@ -22,8 +22,11 @@
 
 ## 语言
 
-- 代码、标识符、注释、commit message、日志：English。
-- 业务语义、验收标准、用户文档：简体中文。
+- 新任务的 S0-S8 设计产物（spec/architecture/microarch/vplan/signoff/evidence/README）：默认简体中文，按 `task.yaml` 的 `doc_language.design` 执行。
+- 代码、标识符、注释、commit message、日志、工具输出：English；YAML 键、稳定 ID、信号/寄存器名保持 English。
+- 业务语义、验收标准、面向用户的结论：简体中文。
+- Gate 审核报告：English（`doc_language.review: en`）；面向人的结论摘要可以用中文。
+- 旧任务（`task.yaml` 没有 `doc_language`）：沿用既有英文产物，不重写已签核证据。
 - 技术术语保持英文，不翻译。
 
 ## 常用命令

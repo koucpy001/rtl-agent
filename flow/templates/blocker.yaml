@@ -1,3 +1,4 @@
+# Blocker 模板。状态值保持英文；原因、尝试、候选原因可以用中文。
 task: TASK_ID
 stage: S7_debug
 owner: debug-engineer
@@ -13,15 +14,15 @@ open_questions: []
 evidence: []
 blockers:
   - id: B1
-    reason: "Observed failure and the smallest reproduction."
+    reason: "观察到的失败，以及最小复现。"
     owner: debug-engineer
     needed_from: human          # human | rtl-designer | tb-engineer | spec-modeler
     status: open
     created_at: "YYYY-MM-DDTHH:MM:SS+00:00"
     attempted:
-      - "What has already been tried."
+      - "已经尝试过什么。"
     candidates:
-      - "Spec bug"
-      - "RTL bug"
-      - "TB bug"
+      - "Spec 问题"
+      - "RTL 问题"
+      - "TB 问题"
     resolution: null

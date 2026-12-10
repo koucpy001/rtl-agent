@@ -1,4 +1,5 @@
-# Verification plan template. Copy to S4_vplan/vplan.yaml.
+# 验证计划模板。复制到 S4_vplan/vplan.yaml。
+# 键名和 ID 保持英文；描述、备注、假设可以用中文。
 block: TASK_ID
 version: 1
 source_spec: ../S1_spec/spec.md
@@ -7,7 +8,7 @@ source_microarch: ../S3_microarch/microarch.md
 features:
   - id: VF-001
     requirement: F-001
-    description: "What must be verified."
+    description: "需要验证什么。"
     method: directed          # directed | random | assertion | formal | analysis
     must_pass: true
     evidence: []
@@ -16,7 +17,7 @@ features:
 scenarios:
   - id: VS-001
     feature: VF-001
-    description: "Stimulus and expected result."
+    description: "激励与预期结果。"
     kind: directed            # directed | random | stress | error | reset
     seed: null
     must_pass: true
@@ -26,15 +27,15 @@ coverage:
     - id: VC-001
       feature: VF-001
       bins: []
-      target: "100% of defined bins"
+      target: "定义的 bin 100% 命中"
   code:
     line: ">= 90%"
     toggle: ">= 80%"
-    waiver_policy: "Every waiver needs a written rationale and human approval."
+    waiver_policy: "每个 waiver 都要有书面理由，并由人批准。"
 
 formal:
   - id: FP-001
-    property: "No overflow while push is enabled."
+    property: "push 使能时不会溢出。"
     kind: safety
     depth: 20
     assumptions: []
@@ -42,8 +43,8 @@ formal:
 
 signoff:
   hard_gates:
-    - "regression failures = 0"
-    - "assertion failures = 0"
-    - "lint errors = 0"
-    - "synthesis has no latch, multi-driver, or undriven nets"
-  evidence_policy: "Every must_pass item needs an evidence path or a documented waiver."
+    - "回归失败数 = 0"
+    - "断言失败数 = 0"
+    - "lint error = 0"
+    - "综合无 latch、多驱、悬空"
+  evidence_policy: "每个 must_pass 项都要有证据路径，或有记录的 waiver。"

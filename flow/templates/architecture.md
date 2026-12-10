@@ -1,39 +1,39 @@
-# Architecture exploration: TASK_ID
+# 架构探索：TASK_ID
 
-## 1. Requirements that drive architecture
+## 1. 驱动架构的需求
 
-List the few requirements that actually change the structure (throughput, latency, area, clocking, interface).
+只列出真正会改变结构的需求（吞吐、延迟、面积、时钟、接口）。
 
-## 2. Design space
+## 2. 设计空间
 
-| Option | Structure | Throughput | Latency | Area estimate | Risk | Notes |
+| 方案 | 结构 | 吞吐 | 延迟 | 面积估算 | 风险 | 备注 |
 |---|---|---|---|---:|---|---|
 | A | | | | | | |
 | B | | | | | | |
 
-Use `perf_model.py` or a spreadsheet for any number that is not obvious. State the assumptions behind every estimate.
+任何不显然的数字都要用 `perf_model.py` 或表格算出来，并写明估算假设。
 
-## 3. Selection
+## 3. 方案选择
 
-- Chosen option:
-- Why:
-- Rejected options and why:
-- What would make us revisit this decision:
+- 选中方案：
+- 理由：
+- 被否方案及原因：
+- 什么情况下需要重新评估：
 
-## 4. Performance and resource budget
+## 4. 性能与资源预算
 
-- Target clock:
-- Target throughput:
-- Buffer/FIFO sizing:
-- Critical path guess:
-- Power/area risks:
+- 目标时钟：
+- 目标吞吐：
+- Buffer/FIFO 尺寸：
+- 关键路径预估：
+- 功耗/面积风险：
 
-## 5. Risks and mitigations
+## 5. 风险与缓解
 
-| Risk | Impact | Mitigation | Owner |
+| 风险 | 影响 | 缓解措施 | Owner |
 |---|---|---|---|
 | | | | |
 
-## 6. Handoff to microarchitecture
+## 6. 交接给微架构
 
-The microarchitect should be able to start from this document without re-reading the whole spec, but must still read `spec.md` for functional details.
+微架构师应能直接从本文档开始，但仍需阅读 `spec.md` 获取完整功能细节。

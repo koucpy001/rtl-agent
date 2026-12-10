@@ -1,3 +1,5 @@
+# Gate 记录模板。实际文件由 rtlctl 维护；人批准时写入 approved_by/at、
+# manifest_sha256 和 review_report/review_sha256。状态值保持英文。
 task: TASK_ID
 gates:
   G1:

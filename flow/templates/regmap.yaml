@@ -1,4 +1,5 @@
-# Register map template. Copy to S1_spec/regmap.yaml.
+# 寄存器映射模板。复制到 S1_spec/regmap.yaml。
+# 键名、字段名、access 值保持英文；description 可以用中文。
 block: TASK_ID
 bus: APB3
 address_width: 12
@@ -15,12 +16,12 @@ registers:
         bits: "0"
         access: RW
         reset: "0"
-        description: "Enable the block."
+        description: "使能模块。"
       - name: MODE
         bits: "2:1"
         access: RW
         reset: "0"
-        description: "Operating mode."
+        description: "工作模式。"
     side_effects: []
     reserved: "31:3"
 
@@ -33,6 +34,6 @@ registers:
         bits: "0"
         access: RO
         reset: "0"
-        description: "Block is busy."
+        description: "模块忙。"
     side_effects: []
     reserved: "31:1"

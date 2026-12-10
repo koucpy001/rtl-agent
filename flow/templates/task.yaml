@@ -1,10 +1,19 @@
-# Copy to flow/tasks/<TASK>/task.yaml.
+# 复制到 flow/tasks/<TASK>/task.yaml。
+# 键名保持英文；标题、描述、DoD 可以用中文。
 id: TASK_ID
-title: "Short task title"
+title: "任务简称"
 type: greenfield          # greenfield | legacy | ip_reuse | hls
-brief: "One paragraph describing the requested function and why it matters."
+brief: "一段话说明要实现的功能，以及为什么需要它。"
 created_at: "YYYY-MM-DDTHH:MM:SS+00:00"
 owner: rtl-orchestrator
+
+# 文档语言契约。新任务默认：设计产物中文，代码/日志英文。
+# 旧任务没有这个字段时，沿用英文产物，不重写既有证据。
+doc_language:
+  design: zh-CN           # S0-S8 设计产物：spec/architecture/microarch/vplan/signoff/evidence
+  code: en                # 标识符、注释、日志、commit message
+  review: en              # gate 审核报告
+  user_facing: zh-CN      # README、验收结论、集成说明
 
 scope:
   in_scope: []
@@ -20,7 +29,7 @@ constraints:
   compute: "4 cores / 3 GB"
 
 dod:
-  - "Every must-pass item in S4_vplan has evidence."
-  - "Regression is green at the agreed seed count."
-  - "Lint and synthesis checks have no hard errors."
-  - "G1, G2, G3 and ACCEPT are recorded in gates.yaml."
+  - "S4_vplan 中每个 must-pass 项都有证据。"
+  - "约定 seed 数量下回归全绿。"
+  - "Lint 和综合检查无硬错误。"
+  - "G1、G2、G3、ACCEPT 均已记录在 gates.yaml。"

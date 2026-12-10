@@ -1,0 +1,26 @@
+# Copy to flow/tasks/<TASK>/task.yaml.
+id: TASK_ID
+title: "Short task title"
+type: greenfield          # greenfield | legacy | ip_reuse | hls
+brief: "One paragraph describing the requested function and why it matters."
+created_at: "YYYY-MM-DDTHH:MM:SS+00:00"
+owner: rtl-orchestrator
+
+scope:
+  in_scope: []
+  out_of_scope: []
+
+constraints:
+  process: null
+  clock_mhz: null
+  area: null
+  power: null
+  interfaces: []
+  toolchain: oss-cad-suite
+  compute: "4 cores / 3 GB"
+
+dod:
+  - "Every must-pass item in S4_vplan has evidence."
+  - "Regression is green at the agreed seed count."
+  - "Lint and synthesis checks have no hard errors."
+  - "G1, G2, G3 and ACCEPT are recorded in gates.yaml."

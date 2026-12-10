@@ -12,6 +12,7 @@ from rtlctl.contract import (
     load_yaml,
     manifest_path,
     stage_dir,
+    task_dir,
     write_yaml,
 )
 from rtlctl.gates import approve_gate, load_gates
@@ -60,6 +61,23 @@ class FlowTest(unittest.TestCase):
     def test_init_and_validate(self) -> None:
         init_task("SPI_TEST", root=self.root)
         self.assertEqual(validate_task("SPI_TEST", self.root), [])
+
+    def test_init_writes_doc_language_defaults(self) -> None:
+        init_task("SPI_TEST", root=self.root)
+        data = load_yaml(task_dir("SPI_TEST", self.root) / "task.yaml")
+        self.assertEqual(
+            data.get("doc_language"),
+            {
+                "design": "zh-CN",
+                "code": "en",
+                "review": "en",
+                "user_facing": "zh-CN",
+            },
+        )
+        readme = (task_dir("SPI_TEST", self.root) / "README.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("gate 顺序", readme)
 
     def test_gate_requires_ready_status(self) -> None:
         init_task("SPI_TEST", root=self.root)

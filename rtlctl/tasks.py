@@ -47,6 +47,12 @@ def init_task(
         "brief": brief,
         "created_at": stamp,
         "owner": "rtl-orchestrator",
+        "doc_language": {
+            "design": "zh-CN",
+            "code": "en",
+            "review": "en",
+            "user_facing": "zh-CN",
+        },
         "scope": {},
         "constraints": {},
         "dod": [],
@@ -66,10 +72,10 @@ def init_task(
 
     readme = (
         f"# {task}\n\n"
-        f"Type: `{task_type}`\n\n"
-        f"Stage directories are owned by one agent each. "
-        f"Gate order: {' -> '.join(GATE_ORDER)}.\n\n"
-        "Run `python -m rtlctl status %s` for the current state.\n" % task
+        f"类型：`{task_type}`\n\n"
+        "每个阶段目录只有一个 owner；gate 顺序："
+        f"{' -> '.join(GATE_ORDER)}。\n\n"
+        f"运行 `python -m rtlctl status {task}` 查看当前状态。\n"
     )
     (tdir / "README.md").write_text(readme, encoding="utf-8")
     return tdir

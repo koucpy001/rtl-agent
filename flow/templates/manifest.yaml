@@ -1,4 +1,5 @@
-# Copy to flow/tasks/<TASK>/<STAGE>/manifest.yaml and replace every field.
+# 复制到 flow/tasks/<TASK>/<STAGE>/manifest.yaml，并替换所有字段。
+# 键名和状态值保持英文；说明和 note 可以用中文。
 task: TASK_ID
 stage: S1_spec
 owner: spec-modeler
@@ -23,11 +24,11 @@ outputs:
     sha256: null
 
 assumptions:
-  - "Assumption that must be reviewed at the gate."
+  - "必须在 gate 上复核的假设。"
 
 open_questions:
   - id: Q1
-    question: "Question that cannot be answered from the inputs."
+    question: "无法从输入直接回答的问题。"
     status: open          # open | resolved | waived
     needed_from: human
     resolution: null
@@ -35,11 +36,11 @@ open_questions:
 evidence:
   - kind: review
     path: spec.md
-    note: "What this evidence proves."
+    note: "这份证据能证明什么。"
 
 blockers:
   - id: B1
-    reason: "Why the stage cannot proceed."
+    reason: "为什么这个阶段无法继续。"
     owner: spec-modeler
     needed_from: human
     status: open          # open | resolved

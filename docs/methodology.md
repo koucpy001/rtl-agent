@@ -120,6 +120,21 @@ flow/tasks/<TASK>/
 
 `task`、`stage`、`owner`、`status`、`gate`、`version`、`created_at`、`updated_at`、`inputs`、`outputs`、`assumptions`、`open_questions`、`evidence`、`blockers`。
 
+### 语言策略
+
+`task.yaml` 的 `doc_language` 决定产物语言：
+
+| 字段 | 默认 | 范围 |
+|---|---|---|
+| `design` | `zh-CN` | S0-S8 设计产物：spec、architecture、microarch、vplan、signoff、evidence |
+| `code` | `en` | 标识符、注释、日志、commit message |
+| `review` | `en` | gate 审核报告 |
+| `user_facing` | `zh-CN` | README、验收结论、集成说明 |
+
+- 新任务由 `rtlctl init` 写入默认值；根模板为中文，英文模板在 `flow/templates/en/`。
+- 旧任务没有该字段时沿用英文产物，不重写已签核证据。
+- YAML 键、稳定 ID（`F-`/`VF-`/`VS-`/`VC-`/`FP-`）和信号/寄存器名始终英文。
+
 ### 状态机
 
 ```text

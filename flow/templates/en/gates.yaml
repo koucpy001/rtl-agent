@@ -1,0 +1,26 @@
+task: TASK_ID
+gates:
+  G1:
+    status: pending
+    approved_by: null
+    approved_at: null
+    note: null
+    manifest_sha256: null
+  G2:
+    status: pending
+    approved_by: null
+    approved_at: null
+    note: null
+    manifest_sha256: null
+  G3:
+    status: pending
+    approved_by: null
+    approved_at: null
+    note: null
+    manifest_sha256: null
+  ACCEPT:
+    status: pending
+    approved_by: null
+    approved_at: null
+    note: null
+    manifest_sha256: null

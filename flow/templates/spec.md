@@ -1,52 +1,52 @@
-# Specification: TASK_ID
+# 规格说明：TASK_ID
 
-## 1. Purpose
+## 1. 目的
 
-What problem does this block solve? Who uses it?
+这个模块解决什么问题？谁使用？为什么需要它？
 
-## 2. Interface contract
+## 2. 接口契约
 
-| Signal | Direction | Width | Clock/reset | Description |
+| 信号 | 方向 | 位宽 | 时钟/复位 | 说明 |
 |---|---:|---:|---|---|
 | | | | | |
 
-Protocol rules, handshake invariants, and what the block must never do.
+写明协议规则、握手不变量，以及模块绝对不能发生的行为。
 
-## 3. Register map
+## 3. 寄存器映射
 
-See `regmap.yaml`. Document access rules, read/write side effects, and reserved bits.
+见 `regmap.yaml`。说明访问规则、读写副作用和 reserved 位。
 
-## 4. Functional requirements
+## 4. 功能需求
 
-Use stable IDs so the verification plan can reference them.
+使用稳定 ID，便于验证计划引用。每条需求都必须可测试。
 
-- **F-001**: The block shall ...
-- **F-002**: When ..., the block shall ...
+- **F-001**：模块应……
+- **F-002**：当……时，模块应……
 
-## 5. Timing and performance
+## 5. 时序与性能
 
-- Latency:
-- Throughput:
-- Clock domains:
-- Reset behavior:
+- 延迟：
+- 吞吐：
+- 时钟域：
+- 复位行为：
 
-## 6. Errors, interrupts, and corner cases
+## 6. 错误、中断与边界情况
 
-- Overflow/underflow:
-- Invalid configuration:
-- Interrupt clear semantics:
-- Recovery from abort/reset:
+- 溢出/下溢：
+- 非法配置：
+- 中断清除语义：
+- 从 abort/reset 恢复：
 
-## 7. Assumptions
+## 7. 假设
 
-Assumptions that the design depends on. Each one must either be confirmed at G1 or converted into an open question.
+设计依赖的假设。每条假设必须在 G1 确认，或转成 open question。
 
-## 8. Open questions
+## 8. 待决问题
 
-Link to `open_questions.md`. Do not silently choose an answer that changes the interface.
+链接到 `open_questions.md`。不要静默选择一个会改变接口的答案。
 
-## 9. Traceability
+## 9. 追踪
 
-| Requirement | Source | Verification intent |
+| 需求 | 来源 | 验证意图 |
 |---|---|---|
 | F-001 | | |
