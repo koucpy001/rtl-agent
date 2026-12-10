@@ -11,7 +11,7 @@ S0 受理 -> S1 规格 -> G1 -> S2 架构 -> S3 微架构 -> G2
         -> S4 验证计划 -> G3 -> S5 RTL -> S6 TB -> S7 调试 -> S8 签核 -> ACCEPT
 ```
 
-- 10 个专业 subagent + 1 个 orchestrator；
+- 10 个专业 subagent + 1 个 gate-reviewer + 1 个 orchestrator；
 - 26 个 task-level skills；
 - `rtlctl` 管理 manifest、gate、报告和 EDA 工具入口；
 - v1 样板：SPI Master（APB3、单 CS、8-bit、4 模式、16 深 FIFO、中断、loopback）。
@@ -23,12 +23,17 @@ S0 受理 -> S1 规格 -> G1 -> S2 架构 -> S3 微架构 -> G2
 | 流程/契约/模板 | 已建立 |
 | Agent 定义（12 个） | 已建立 |
 | Skills（26 个） | 已建立 |
-| `rtlctl` + 单元测试 | 已建立，7 个契约测试通过 |
+| `rtlctl` + 单元测试 | 已建立，13 个契约测试通过 |
 | SPI_MASTER S0 | 已批准 |
 | SPI_MASTER S1 | G1 已批准（2026-12-09） |
 | SPI_MASTER S2 | 已批准（Option A） |
 | SPI_MASTER S3 | G2 已批准（2026-12-09） |
-| SPI_MASTER S4 | G3 待批准（计划已 ready_for_review） |
+| SPI_MASTER S4 | G3 已批准（2026-12-09） |
+| SPI_MASTER S5 | 已批准（lint/synth clean，385 FF） |
+| SPI_MASTER S6 | 已批准（638/638 tests、217/217 + 102/104 cover、24/24 sby） |
+| SPI_MASTER S7 | 已批准（0 failures、0 patches） |
+| SPI_MASTER S8 | 签核审计 PASS，ready_for_review |
+| SPI_MASTER ACCEPT | 待人工批准（`reviews/ACCEPT-review.md` = PASS） |
 | SPI_MASTER_VLG | 预留 task，blocked on SPI_MASTER ACCEPT |
 | OSS CAD Suite | 已安装并校验（Verilator 5.055 / Icarus 14.0 / Yosys 0.71 / SBY 0.71） |
 
@@ -39,7 +44,7 @@ source scripts/env.sh
 python -m rtlctl toolcheck
 python -m rtlctl status SPI_MASTER
 python -m rtlctl validate SPI_MASTER
-python -m rtlctl review SPI_MASTER G3
+python -m rtlctl review SPI_MASTER ACCEPT
 python -m rtlctl report SPI_MASTER
 ```
 
