@@ -1,0 +1,926 @@
+# Formal plan for SPI_MASTER.
+# Properties are control invariants that simulation covers poorly. Each property
+# is falsifiable, has a reset story, and records the sby configuration.
+block: SPI_MASTER
+version: 1
+status: ready_for_review
+source_vplan: vplan.yaml
+source_microarch: ../S3_microarch/microarch.md
+source_fsm: ../S3_microarch/fsm.md
+
+toolchain:
+  tools: "OSS CAD Suite: Yosys + SymbiYosys (sby); engines smtbmc (bounded) and abc pdr (unbounded invariants)"
+  version_policy: "Record yosys/sby versions from scripts/env.sh in every proof log. No package install and no network."
+  budget: "One proof at a time on the 4-core/3 GB machine; timeout 10 minutes per property; no parallel formal with simulation."
+
+harness:
+  top: formal_spi_master_top
+  files:
+    - "flow/tasks/SPI_MASTER/S6_tb/formal/formal_spi_master_top.sv"
+    - "flow/tasks/SPI_MASTER/S6_tb/formal/spi_master_assertions.sv"
+    - "flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_master_top.sv"
+    - "flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_apb_regs.sv"
+    - "flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_fifo.sv"
+    - "flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_engine.sv"
+    - "flow/tasks/SPI_MASTER/S5_rtl/rtl/core/spi_reset_sync.sv"
+  clock: "PCLK; posedge PCLK; formal time is cycle-based, no period constraint"
+  reset: "PRESETn is driven low at cycle 0 and released after a few cycles; every proof begins after rst_sync_n is high. Assertions are disabled while rst_sync_n is low."
+  parameterization: >
+    DIV_W is 16. Properties FP-002, FP-003, FP-012 and FP-019 fix DIV to 0 or 1
+    through a harness localparam because the proof depth for a symbolic 16-bit
+    DIV would be 16*(DIV+1) cycles and is not tractable. The full DIV sweep
+    (0, 1, 3, 15, 255, 65535) is covered by simulation VS-017/VS-018. Fixing DIV
+    is a proof-depth abstraction, not an assumption that the divider is correct;
+    FP-002/FP-003 still prove the counter-to-edge relation for the chosen DIV.
+  environment_assumptions:
+    - "APB master is compliant: PSEL=1,PENABLE=0 for setup, then PSEL=1,PENABLE=1 for exactly one access phase; PENABLE is not held across multiple access phases (S1 A1, S3-A2)."
+    - "spi_miso is a free input. No assumption is made about its value or its edge alignment beyond the synchronous sampler."
+    - "PWDATA, PADDR, and PWRITE are binary values known before the active PCLK edge; no X or metastability is modeled."
+    - "Both FIFOs are empty after reset; no property assumes that a FIFO is non-empty unless that property is specifically about a frame or an overflow."
+    - "No property assumes its own conclusion. In particular: no assumption that CS stays low when proving no mid-frame CS deassert; no assumption that the FIFO is not full when proving no push-when-full; no assumption that the flag is clear when proving set priority."
+    - "Reset may assert at any cycle; the reset-abort proof does not assume an idle engine."
+  justification: >
+    The assumptions are the minimum needed to model a legal APB3 environment and
+    a free MISO input. They do not constrain the engine state, FIFO occupancy,
+    CS, SCLK, MOSI, the flags, or the IRQ. Any additional constraint in a
+    property is local and is stated with that property.
+  sv_subset: >
+    Concurrent assertions use |->, |=>, $past, and disable iff. Avoid inside {},
+    $stable, and $fell (the latter are not reliably supported by the installed
+    Yosys). If disable iff is rejected by the tool version, wrap the property in
+    if (!rst_sync_n) or move the reset predicate into the antecedent; do not
+    delete the reset check.
+
+properties:
+  - id: FP-001
+    requirements: [F-016, F-042]
+    title: "FSM state legality and illegal-state recovery"
+    kind: safety
+    property: |
+      // Main proof: the state register never takes the unused encoding.
+      // Use explicit comparisons; Yosys supports this subset more reliably than
+      // the inside {} set-membership operator.
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (state == ST_IDLE) || (state == ST_ACTIVE) || (state == ST_CS_HOLD));
+
+      // Fault-injection companion harness: force state == 2'b11 for one cycle,
+      // then check recovery. This is a separate sby run with a cutpoint.
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (state == 2'b11) |=> (state == ST_IDLE) && !frame_complete && !rx_push_ok);
+    counterexample_meaning: >
+      The design entered an encoding that has no defined outputs; downstream
+      logic could assert CS, pop TX, or push RX from an undefined state.
+    assumptions:
+      - "Main proof: none beyond the harness reset and the global APB/MISO assumptions."
+      - "Recovery companion: state is forced to 2'b11 for exactly one cycle via a formal cutpoint, not via an environment assumption in the main proof."
+    depth: 12
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 12
+      unbounded_attempt: "abc pdr with mode prove"
+    cover:
+      - "cover(state == ST_ACTIVE)"
+      - "cover(state == ST_CS_HOLD)"
+      - "cover(state == ST_IDLE)"
+    sby_notes: >
+      Use a separate sby file for the recovery companion with mode prove,
+      depth 6, and a one-cycle cutpoint on state. Do not add the cutpoint to the
+      main proof. A cover of state==2'b11 is expected to be unreachable and is
+      not a pass criterion for the main proof.
+    fallback: >
+      If abc pdr does not converge, keep the bounded proof at depth 12 and add
+      the same assertion to simulation. Record the residual risk that the
+      unbounded invariant was not closed.
+    must_pass: true
+
+  - id: FP-002
+    requirements: [F-016, F-043]
+    title: "Exactly 16 SCLK edges per frame"
+    kind: safety
+    property: |
+      // Auxiliary 5-bit counter in the formal harness, cleared at frame start.
+      // edge_count counts half_tick pulses already completed in this frame, so
+      // it is 15 at the final edge and becomes 16 after the edge.
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (state == ST_ACTIVE && half_tick && half_edge == 4'hF)
+          |-> (edge_count == 5'd15) && frame_complete);
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        frame_complete |-> (half_edge == 4'hF) && (state == ST_ACTIVE));
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (state == ST_ACTIVE && half_tick && !(half_edge == 4'hF))
+          |=> (half_edge == $past(half_edge) + 4'd1));
+    counterexample_meaning: >
+      A frame has 15 or 17 edges, or frame_complete is asserted at the wrong
+      edge; the slave would see a truncated or extended transfer.
+    assumptions:
+      - "DIV is fixed to 0 for the primary run and to 1 for a second run."
+      - "ENABLE=1 and the TX FIFO is non-empty at the start of the measured frame; this is a cover premise, not an assumption that removes the edge-count check."
+      - "No reset is asserted during the measured frame; reset behavior is FP-010."
+    depth: 40
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 40
+      second_run: "same property with DIV=1, depth 72"
+    cover:
+      - "cover(frame_start)"
+      - "cover(frame_complete)"
+      - "cover(half_edge == 4'h0)"
+      - "cover(half_edge == 4'hF)"
+    sby_notes: >
+      Two sby runs, DIV=0 and DIV=1. The auxiliary edge_count is a harness
+      register, not RTL. Do not constrain half_edge or state. The cover of
+      frame_complete is required to show the proof is not vacuous.
+    fallback: >
+      If the DIV=1 run exceeds the 10-minute budget, keep DIV=0 at depth 40 and
+      run the 16-edge assertion in simulation for DIV=1/3/15. Record the depth
+      and the residual risk.
+    must_pass: true
+
+  - id: FP-003
+    requirements: [F-013, F-022]
+    title: "CS setup and hold are at least one SCLK half-period"
+    kind: safety
+    property: |
+      // cs_setup_cnt counts PCLK cycles from CS assert to the first SCLK edge.
+      // cs_hold_cnt counts PCLK cycles from the last SCLK edge to CS deassert.
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        first_sclk_edge |-> (cs_setup_cnt >= (div_q + 16'd1)));
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        cs_deassert |-> (cs_hold_cnt >= (div_q + 16'd1)));
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (state == ST_ACTIVE && !half_tick) |=> (div_cnt == $past(div_cnt) - 16'd1));
+    counterexample_meaning: >
+      CS asserts too late before the first edge or deasserts too early after the
+      last edge; a real slave can miss the first bit or see a truncated hold.
+    assumptions:
+      - "DIV is fixed to 0 for the primary run and to 1 for a second run."
+      - "The measured frame starts from IDLE with a non-empty TX FIFO."
+      - "No reset during the measured setup/hold window."
+    depth: 40
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 40
+      second_run: "same property with DIV=1, depth 72"
+    cover:
+      - "cover(first_sclk_edge)"
+      - "cover(cs_deassert)"
+      - "cover(cs_setup_cnt >= 1)"
+      - "cover(cs_hold_cnt >= 1)"
+    sby_notes: >
+      The auxiliary counters are harness-only. For DIV=0 the bound is 1 cycle,
+      which catches an off-by-one that would deassert CS in the last-edge cycle.
+      Do not assume CS is low when proving setup; the counter starts on the
+      actual CS assertion.
+    fallback: >
+      The full DIV sweep is a simulation check (VS-017/VS-018). If the second
+      formal run is too deep, keep DIV=0 and record the residual risk for
+      DIV>0 in the formal log and S8 signoff.
+    must_pass: true
+
+  - id: FP-004
+    requirements: [F-022, F-023]
+    title: "No CS deassert in the middle of a frame"
+    kind: safety
+    property: |
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (state == ST_ACTIVE) |-> !spi_cs_n);
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (state == ST_CS_HOLD) |-> !spi_cs_n);
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        spi_cs_n == (state == ST_IDLE));
+    counterexample_meaning: >
+      CS pulses high between frames or in the middle of a frame, breaking the
+      burst contract and possibly ending the slave transfer early.
+    assumptions:
+      - "None beyond the global harness assumptions."
+    depth: 10
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 10
+      unbounded_attempt: "abc pdr"
+    cover:
+      - "cover(state == ST_ACTIVE && !spi_cs_n)"
+      - "cover(state == ST_CS_HOLD && !spi_cs_n)"
+      - "cover(state == ST_IDLE && spi_cs_n)"
+    sby_notes: >
+      This is a state-output invariant; 10 cycles is enough for the one-cycle
+      registered CS path. The abc pdr attempt is expected to close quickly.
+    fallback: "If pdr is slow, keep the bounded proof and the simulation waveform checker."
+    must_pass: true
+
+  - id: FP-005
+    requirements: [F-028, F-029, F-044]
+    title: "No push into a full FIFO and no pop from an empty FIFO"
+    kind: safety
+    property: |
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (push && full) |-> !push_ok);
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (pop && empty) |-> (!pop_ok && (rdata == $past(rdata))));
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        push_ok |-> !full);
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        pop_ok |-> !empty);
+    counterexample_meaning: >
+      A push overwrites unread data or a pop returns stale data; this is the
+      FIFO corruption mode the spec forbids.
+    assumptions:
+      - "None on FIFO occupancy; full and empty are reachable states and are exercised by the formal environment."
+    depth: 16
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 16
+      unbounded_attempt: "abc pdr"
+    cover:
+      - "cover(full && push)"
+      - "cover(empty && pop)"
+      - "cover(push_ok && full == 0)"
+      - "cover(pop_ok && empty == 0)"
+    sby_notes: >
+      Run once for the TX FIFO and once for the RX FIFO, or prove the
+      spi_fifo module directly with a free push/pop environment. The module-level
+      run is smaller and is the preferred first target; the top-level run checks
+      the wiring.
+    fallback: >
+      If the top-level state space is too large, prove spi_fifo alone and keep
+      the wiring assertion in simulation. Record the abstraction.
+    must_pass: true
+
+  - id: FP-006
+    requirements: [F-031, F-044]
+    title: "FIFO level invariant 0..16 and exact level_next"
+    kind: safety
+    property: |
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        level_q <= 5'd16);
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        level_next == (level_q + (push_ok ? 5'd1 : 5'd0)
+                                - (pop_ok  ? 5'd1 : 5'd0)));
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        full == (level_q == 5'd16) && empty == (level_q == 5'd0));
+    counterexample_meaning: >
+      The level counter wraps or disagrees with full/empty, so STATUS reports a
+      false occupancy and the threshold logic sees the wrong level.
+    assumptions:
+      - "None on occupancy or push/pop; the proof covers all 0..16 states."
+    depth: 14
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 14
+      unbounded_attempt: "abc pdr"
+    cover:
+      - "cover(level_q == 0)"
+      - "cover(level_q == 16)"
+      - "cover(push_ok && pop_ok)"
+    sby_notes: >
+      Prove directly on spi_fifo first; repeat at the top level to confirm the
+      STATUS wiring. The 5-bit arithmetic must be explicit in the property to
+      avoid 32-bit promotion hiding a wrap.
+    fallback: "Bounded proof at depth 14 plus the STATUS sweep VS-049."
+    must_pass: true
+
+  - id: FP-007
+    requirements: [F-030, F-036, F-037]
+    title: "TX_DONE and RX_OVF set exactly at their events"
+    kind: safety
+    property: |
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        tx_done_set == frame_complete);
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        rx_ovf_set == (frame_complete && !rx_push_ok));
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        tx_ovf_set == (tx_push && !tx_push_ok));
+    counterexample_meaning: >
+      A completion sets TX_DONE without a frame, or an overflow is missed/duplicated;
+      software sees a wrong event count or loses an error.
+    assumptions:
+      - "None on FIFO fullness or frame timing; the proof lets both occur."
+    depth: 20
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 20
+      unbounded_attempt: "abc pdr"
+    cover:
+      - "cover(frame_complete && rx_push_ok)"
+      - "cover(frame_complete && !rx_push_ok)"
+      - "cover(tx_push && !tx_push_ok)"
+      - "cover(tx_done_set)"
+    sby_notes: >
+      These are exact-equality properties on the set strobes, not
+      implications; a missing or extra set pulse fails. Run at the top level so
+      frame_complete and the FIFO qualification are both visible.
+    fallback: "Bounded proof plus VS-048/VS-058/VS-059."
+    must_pass: true
+
+  - id: FP-008
+    requirements: [F-038]
+    title: "W1C set priority: (current & ~w1c) | set"
+    kind: safety
+    property: |
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        int_status_next == ((int_status_q & ~w1c_mask) | set_mask));
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (w1c_mask != 5'h0 && set_mask != 5'h0)
+          |-> ((int_status_next & set_mask) == set_mask));
+    counterexample_meaning: >
+      A clear wins over a simultaneous set, losing an interrupt event; software
+      can miss a TX_DONE or an overflow.
+    assumptions:
+      - "None on the flag state or the event; both w1c_mask and set_mask are free."
+    depth: 10
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 10
+      unbounded_attempt: "abc pdr"
+    cover:
+      - "cover(w1c_mask != 0 && set_mask != 0)"
+      - "cover(set_mask == 5'b00001)"
+      - "cover(set_mask == 5'b10000)"
+    sby_notes: >
+      The first property is the next-state equation; the second is the
+      human-meaningful set-priority check. Prove at spi_apb_regs level to keep
+      the state space small, then repeat at the top with the event strobes tied
+      to a small driver.
+    fallback: "Bounded proof plus the directed VS-054 event injections."
+    must_pass: true
+
+  - id: FP-009
+    requirements: [F-035, F-041]
+    title: "Threshold flags set only on a qualifying false-to-true transition"
+    kind: safety
+    property: |
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        tx_thresh_set |-> (tx_pop_ok && tx_cond_next && !tx_cond_pre));
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        !tx_pop_ok |-> !tx_thresh_set);
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (wr_tx_thresh && !tx_pop_ok) |-> !tx_thresh_set);
+
+      // RX mirror.
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        rx_thresh_set |-> (rx_push_ok && rx_cond_next && !rx_cond_pre));
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        !rx_push_ok |-> !rx_thresh_set);
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (wr_rx_thresh && !rx_push_ok) |-> !rx_thresh_set);
+    counterexample_meaning: >
+      A threshold flag sets without a FIFO event, reasserts while the condition
+      stays true, or misses a real false-to-true transition.
+    assumptions:
+      - "None on the threshold value, the history bit, or the FIFO event."
+    depth: 20
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 20
+      unbounded_attempt: "abc pdr"
+    cover:
+      - "cover(tx_thresh_set)"
+      - "cover(rx_thresh_set)"
+      - "cover(wr_tx_thresh && !tx_pop_ok)"
+      - "cover(tx_cond_pre && !tx_cond_next)"
+    sby_notes: >
+      The history bits are part of the proven state. Do not assume they are
+      correct; that is what the property checks. Run at spi_apb_regs level with
+      free tx_level/rx_level and event inputs.
+    fallback: "Bounded proof plus VS-055/VS-056/VS-057."
+    must_pass: true
+
+  - id: FP-010
+    requirements: [F-010]
+    title: "Reset abort: no RX push and no TX_DONE after assertion"
+    kind: safety
+    property: |
+      // While reset is active, no frame may complete and no RX byte may be
+      // pushed; TX_DONE is frame_complete, so it must also stay clear.
+      assert property (@(posedge PCLK)
+        (!rst_sync_n) |-> (!frame_complete && !rx_push_ok && !tx_done_set));
+
+      assert property (@(posedge PCLK)
+        (!rst_sync_n) |=> (state == ST_IDLE) && spi_cs_n && !spi_irq);
+    counterexample_meaning: >
+      A reset during a frame lets a received byte into the RX FIFO or sets
+      TX_DONE, so software sees a phantom completion after reset.
+    assumptions:
+      - "PRESETn may assert in any cycle, including ACTIVE and CS_HOLD."
+      - "The second property is asynchronous-reset aware; disable iff is not used there because the reset assertion itself is the event."
+    depth: 10
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 10
+    cover:
+      - "cover($past(rst_sync_n) && !rst_sync_n)"
+      - "cover($past(rst_sync_n) && !rst_sync_n && state == ST_ACTIVE)"
+      - "cover($past(rst_sync_n) && !rst_sync_n && state == ST_CS_HOLD)"
+    sby_notes: >
+      The reset synchronizer adds two PCLK edges to the pin deassert, but the
+      abort is asynchronous on assertion; the proof uses rst_sync_n as the
+      internal reset. Drive PRESETn randomly in the harness so the cover of
+      reset during ACTIVE is reachable.
+    fallback: "Bounded proof at depth 10 plus reset injection VS-014/VS-015."
+    must_pass: true
+
+  - id: FP-011
+    requirements: [F-002, F-003, F-006]
+    title: "APB zero-wait behavior and side effects only on a valid access phase"
+    kind: safety
+    property: |
+      assert property (@(posedge PCLK) PREADY == 1'b1);
+      assert property (@(posedge PCLK) PSLVERR == 1'b0);
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        apb_access == (PSEL && PENABLE && PREADY));
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (!apb_access || !addr_aligned || !addr_hit)
+          |-> (!wr_ctrl && !wr_clk_div && !wr_int_en && !wr_int_status
+               && !wr_tx_data && !wr_tx_thresh && !wr_rx_thresh && !rd_rx_data));
+    counterexample_meaning: >
+      A wait state, an error response, or a side effect from the setup phase or
+      an invalid address; this breaks the frozen APB3 contract.
+    assumptions:
+      - "APB master is compliant (global assumption)."
+    depth: 6
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 6
+      unbounded_attempt: "abc pdr"
+    cover:
+      - "cover(PSEL && PENABLE && PWRITE && addr_hit)"
+      - "cover(PSEL && PENABLE && !PWRITE && addr_hit)"
+      - "cover(PSEL && !PENABLE)"
+      - "cover(!addr_aligned)"
+    sby_notes: >
+      PREADY and PSLVERR are constants; the proof is shallow. The side-effect
+      property is the important one. Include APB setup-phase covers so the
+      proof is not vacuous.
+    fallback: "Bounded proof plus VS-001/VS-002/VS-011."
+    must_pass: true
+
+  - id: FP-012
+    requirements: [F-015, F-026]
+    title: "Latched configuration is stable during ACTIVE"
+    kind: safety
+    property: |
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (state == ST_ACTIVE && !(half_tick && half_edge == 4'hF))
+          |=> ((mode_q == $past(mode_q))
+               && (div_q == $past(div_q))
+               && (loopback_q == $past(loopback_q))));
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (state == ST_ACTIVE && half_tick && half_edge == 4'hF
+         && enable_eff && !tx_empty)
+          |=> (mode_q == $past(mode_eff))
+              && (div_q == $past(div_eff))
+              && (loopback_q == $past(loopback_eff)));
+    counterexample_meaning: >
+      A mid-frame write changes the mode, divider, or loopback selection of the
+      frame in progress, corrupting the waveform or the RX data.
+    assumptions:
+      - "DIV is fixed to 0 or 1 to keep the boundary reachable within the depth."
+      - "APB writes are free at any cycle; no assumption that they happen only at idle."
+    depth: 24
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 24
+    cover:
+      - "cover(state == ST_ACTIVE && wr_ctrl)"
+      - "cover(state == ST_ACTIVE && wr_clk_div)"
+      - "cover(state == ST_ACTIVE && half_edge == 4'hF)"
+    sby_notes: >
+      The second property checks that the new values are latched at the frame
+      boundary; it is the complement of stability, not an assumption. Use DIV=0
+      for the shortest frame; a DIV=1 run increases the depth to 40.
+    fallback: "Bounded proof plus VS-021/VS-022."
+    must_pass: true
+
+  - id: FP-013
+    requirements: [F-040]
+    title: "IRQ equation: spi_irq == |(INT_STATUS & INT_EN)"
+    kind: safety
+    property: |
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        spi_irq == |(int_status_q & int_en_q));
+    counterexample_meaning: >
+      IRQ asserts for a masked source, or an enabled flag does not assert it;
+      the interrupt contract is wrong even if the flags are correct.
+    assumptions:
+      - "None on the flag or enable state."
+    depth: 6
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 6
+      unbounded_attempt: "abc pdr"
+    cover:
+      - "cover(spi_irq == 1)"
+      - "cover(spi_irq == 0 && int_status_q != 0)"
+      - "cover(int_status_q != 0 && int_en_q == 0)"
+    sby_notes: >
+      This is a combinational invariant over registered state. It proves the
+      level equation, not the flag set timing; FP-007/FP-008 cover the set path.
+      Sampling after the edge is a TB rule (G2-R6), not part of this property.
+    fallback: "Bounded proof plus VS-061/VS-062."
+    must_pass: true
+
+  - id: FP-014
+    requirements: [F-011, F-042]
+    title: "No frame start when disabled, reset, or TX-empty"
+    kind: safety
+    property: |
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (state == ST_IDLE && (!cfg_enable || tx_empty))
+          |=> (state == ST_IDLE) && spi_cs_n);
+
+      assert property (@(posedge PCLK) disable iff (1'b0)
+        !rst_sync_n |-> spi_cs_n);
+    counterexample_meaning: >
+      A frame starts without ENABLE, during reset, or with an empty TX FIFO,
+      producing a spurious CS assertion or a garbage byte.
+    assumptions:
+      - "None on ENABLE or TX occupancy; both conditions are free."
+    depth: 12
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 12
+    cover:
+      - "cover(state == ST_IDLE && !cfg_enable && !tx_empty)"
+      - "cover(state == ST_IDLE && cfg_enable && tx_empty)"
+      - "cover(state == ST_IDLE && cfg_enable && !tx_empty)"
+    sby_notes: >
+      The second property is checked while reset is asserted; it does not use
+      disable iff. The cover of the disabled-nonempty case proves the negative
+      test is reachable.
+    fallback: "Bounded proof plus VS-043."
+    must_pass: true
+
+  - id: FP-015
+    requirements: [F-014, F-023]
+    title: "BUSY, CS, and SCLK idle-level relation"
+    kind: safety
+    property: |
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        busy == (state != ST_IDLE));
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        state == ST_IDLE |-> spi_sclk == cfg_mode[1]);
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        state == ST_CS_HOLD |-> spi_sclk == mode_q[1]);
+    counterexample_meaning: >
+      BUSY is wrong in CS_HOLD, or SCLK idles at the wrong CPOL; software sees
+      a false idle and the slave sees a spurious edge.
+    assumptions:
+      - "None on state, mode, or CS."
+    depth: 8
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 8
+      unbounded_attempt: "abc pdr"
+    cover:
+      - "cover(state == ST_IDLE)"
+      - "cover(state == ST_ACTIVE)"
+      - "cover(state == ST_CS_HOLD)"
+      - "cover(state == ST_IDLE && cfg_mode[1] == 1)"
+    sby_notes: >
+      This formalizes F-023 and the G2-R8 interpretation; it is the property
+      that lets the TB ignore the S1 model's coarse fields during CS_HOLD.
+    fallback: "Bounded proof plus VS-019/VS-038/VS-039."
+    must_pass: true
+
+  - id: FP-016
+    requirements: [F-004, F-046]
+    title: "Invalid APB accesses cannot assert a side-effect strobe"
+    kind: safety
+    property: |
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (!addr_aligned) |-> (!wr_ctrl && !wr_clk_div && !wr_int_en
+                             && !wr_int_status && !wr_tx_data
+                             && !wr_tx_thresh && !wr_rx_thresh && !rd_rx_data));
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (addr_aligned && !addr_hit) |-> (!wr_ctrl && !wr_clk_div && !wr_int_en
+                                        && !wr_int_status && !wr_tx_data
+                                        && !wr_tx_thresh && !wr_rx_thresh && !rd_rx_data));
+    counterexample_meaning: >
+      An unaligned or reserved access changes a register, pushes TX, or pops RX;
+      the invalid-access policy is broken.
+    assumptions:
+      - "None on PADDR; all 12-bit addresses are allowed to appear."
+    depth: 6
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 6
+    cover:
+      - "cover(!addr_aligned && PSEL && PENABLE)"
+      - "cover(addr_aligned && !addr_hit && PSEL && PENABLE)"
+    sby_notes: >
+      Prove at spi_apb_regs level with free PADDR/PSEL/PENABLE/PWRITE. The
+      property is the decode guard, not the full register behavior.
+    fallback: "Bounded proof plus VS-003/VS-005/VS-008."
+    must_pass: true
+
+  - id: FP-017
+    requirements: [F-009]
+    title: "Reset values after rst_sync_n releases"
+    kind: safety
+    property: |
+      assert property (@(posedge PCLK)
+        (!$past(rst_sync_n) && rst_sync_n) |->
+          (int_en_q == 5'h00) && (int_status_q == 5'h00)
+          && (tx_thresh_q == 5'h00) && (rx_thresh_q == 5'h01)
+          && (tx_level == 5'h00) && (rx_level == 5'h00)
+          && (spi_cs_n == 1'b1) && (spi_sclk == 1'b0) && (spi_mosi == 1'b0)
+          && (spi_irq == 1'b0) && (PREADY == 1'b1) && (PSLVERR == 1'b0)
+          && (PRDATA == 32'h0));
+    counterexample_meaning: >
+      A register or FIFO level emerges from reset with a non-default value, so
+      software starts from an undefined state.
+    assumptions:
+      - "PRESETn was asserted for at least one cycle before release."
+      - "No APB access occurs in the release cycle; the property is checked at the first cycle after rst_sync_n."
+    depth: 4
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 4
+      unbounded_attempt: "abc pdr"
+    cover:
+      - "cover($past(!rst_sync_n) && rst_sync_n)"
+    sby_notes: >
+      The harness must not drive APB inputs during reset release for this
+      property. A separate cover shows the release event is reachable.
+    fallback: "Bounded proof plus VS-012/VS-013."
+    must_pass: true
+
+  - id: FP-018
+    requirements: [F-027, F-044]
+    title: "Simultaneous push/pop never addresses the same FIFO entry"
+    kind: safety
+    property: |
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (push_ok && pop_ok) |-> (wr_ptr != rd_ptr));
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (level_q == 5'd0) |-> !pop_ok);
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (level_q == 5'd16) |-> !push_ok);
+    counterexample_meaning: >
+      A simultaneous push and pop reads and writes the same entry, so the pop
+      can return the new byte or the push can overwrite unread data.
+    assumptions:
+      - "None on pointers or level."
+    depth: 8
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 8
+      unbounded_attempt: "abc pdr"
+    cover:
+      - "cover(push_ok && pop_ok)"
+      - "cover(level_q == 0)"
+      - "cover(level_q == 16)"
+    sby_notes: >
+      Prove on spi_fifo directly. The wr_ptr != rd_ptr invariant is the
+      read-during-write safety condition from microarch.md section 6.5.
+    fallback: "Bounded proof plus VS-052."
+    must_pass: true
+
+  - id: FP-019
+    requirements: [F-019]
+    title: "MOSI changes only on shift/drive edges and is stable on sample edges"
+    kind: safety
+    property: |
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (state == ST_ACTIVE && is_sample)
+          |=> (mosi_q == $past(mosi_q)));
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (state == ST_ACTIVE && is_shift && tx_shift_en)
+          |=> (mosi_q == $past(tx_shift[6])));
+
+      assert property (@(posedge PCLK) disable iff (!rst_sync_n)
+        (state == ST_ACTIVE && mode_q[0] && half_edge == 4'h0)
+          |=> (mosi_q == $past(tx_shift[7])));
+    counterexample_meaning: >
+      MOSI changes on a sample edge or fails to change on a shift edge, so the
+      slave samples the wrong bit or sees a corrupted data eye.
+    assumptions:
+      - "DIV is fixed to 0 or 1 for the proof; the stability relation is independent of DIV."
+      - "No MOSI value is assumed; the property checks the registered output against $past."
+    depth: 20
+    proof:
+      mode: prove
+      engine: smtbmc
+      depth: 20
+    cover:
+      - "cover(state == ST_ACTIVE && is_sample)"
+      - "cover(state == ST_ACTIVE && is_shift && tx_shift_en)"
+      - "cover(state == ST_ACTIVE && mode_q[0] && half_edge == 4'h0)"
+    sby_notes: >
+      The first property compares the registered MOSI output with its previous
+      value on sample edges. The second and third check the two drive rules.
+      This is a local datapath property; the full MSB-first sequence is covered
+      by VS-026. For CPHA=1, edge 0 is a drive edge and is_sample is false there,
+      so the first property does not require MOSI to be stable at edge 0.
+    fallback: "Bounded proof plus VS-026/VS-029."
+    must_pass: true
+
+proof_matrix:
+  - id: FP-001
+    div: "0"
+    depth: 12
+    engine: "smtbmc; abc pdr attempt"
+    cover: "state IDLE/ACTIVE/CS_HOLD; recovery companion"
+  - id: FP-002
+    div: "0 and 1"
+    depth: "40 / 72"
+    engine: smtbmc
+    cover: "frame_start, frame_complete, half_edge 0/15"
+  - id: FP-003
+    div: "0 and 1"
+    depth: "40 / 72"
+    engine: smtbmc
+    cover: "first edge, CS deassert, setup/hold counters"
+  - id: FP-004
+    div: "0"
+    depth: 10
+    engine: "smtbmc; abc pdr attempt"
+    cover: "ACTIVE low CS, CS_HOLD low CS, IDLE high CS"
+  - id: FP-005
+    div: "n/a (FIFO)"
+    depth: 16
+    engine: "smtbmc; abc pdr attempt"
+    cover: "full+push, empty+pop"
+  - id: FP-006
+    div: "n/a (FIFO)"
+    depth: 14
+    engine: "smtbmc; abc pdr attempt"
+    cover: "level 0, level 16, simultaneous push/pop"
+  - id: FP-007
+    div: "0"
+    depth: 20
+    engine: "smtbmc; abc pdr attempt"
+    cover: "each set event and the no-event case"
+  - id: FP-008
+    div: "n/a (regs)"
+    depth: 10
+    engine: "smtbmc; abc pdr attempt"
+    cover: "same-cycle W1C and set for low/high bits"
+  - id: FP-009
+    div: "n/a (regs)"
+    depth: 20
+    engine: "smtbmc; abc pdr attempt"
+    cover: "TX/RX threshold set and threshold write"
+  - id: FP-010
+    div: "0"
+    depth: 10
+    engine: smtbmc
+    cover: "reset during ACTIVE and CS_HOLD"
+  - id: FP-011
+    div: "n/a (regs)"
+    depth: 6
+    engine: "smtbmc; abc pdr attempt"
+    cover: "read/write access, setup phase, unaligned"
+  - id: FP-012
+    div: "0 and 1"
+    depth: "24 / 40"
+    engine: smtbmc
+    cover: "mid-frame CTRL/CLK_DIV write, boundary"
+  - id: FP-013
+    div: "n/a (regs)"
+    depth: 6
+    engine: "smtbmc; abc pdr attempt"
+    cover: "irq 0/1 and masked flag"
+  - id: FP-014
+    div: "0"
+    depth: 12
+    engine: "smtbmc; abc pdr attempt"
+    cover: "disabled non-empty, enabled empty, enabled non-empty"
+  - id: FP-015
+    div: "0"
+    depth: 8
+    engine: "smtbmc; abc pdr attempt"
+    cover: "all three engine states and CPOL=1"
+  - id: FP-016
+    div: "n/a (regs)"
+    depth: 6
+    engine: smtbmc
+    cover: "unaligned and reserved access"
+  - id: FP-017
+    div: "n/a (regs)"
+    depth: 4
+    engine: "smtbmc; abc pdr attempt"
+    cover: "reset release"
+  - id: FP-018
+    div: "n/a (FIFO)"
+    depth: 8
+    engine: "smtbmc; abc pdr attempt"
+    cover: "simultaneous push/pop, level 0/16"
+  - id: FP-019
+    div: "0 and 1"
+    depth: 20
+    engine: smtbmc
+    cover: "sample edge, shift edge, CPHA=1 edge 0"
+
+fallback_policy:
+  trigger:
+    - "Depth would exceed 200 cycles for a property that is not FP-002/FP-003/FP-012."
+    - "The sby run exceeds 10 minutes or needs more memory than the 3 GB budget."
+    - "A counterexample indicates the proof harness or the property is wrong, not the RTL."
+  downgrade:
+    - "Keep the bounded proof at the largest depth that completes within budget."
+    - "Keep the same property as an SVA assertion in S6 simulation."
+    - "Add a directed or constrained-random scenario that exercises the corner."
+    - "Record the residual risk, the depth, and the reason in the formal log and S8 signoff."
+  forbidden:
+    - "Adding an assume that removes the failing state or the property's premise."
+    - "Reporting a cover trace as a proof."
+    - "Deleting a property without a new G3 review."
+  counterexample_handling: >
+    A counterexample is archived with the sby trace and triaged as spec, RTL,
+    TB, or harness. The property is not changed until the cause is classified.
+
+traceability:
+  FP-001: [F-016, F-042]
+  FP-002: [F-016, F-043]
+  FP-003: [F-013, F-022]
+  FP-004: [F-022, F-023]
+  FP-005: [F-028, F-029, F-044]
+  FP-006: [F-031, F-044]
+  FP-007: [F-030, F-036, F-037]
+  FP-008: [F-038]
+  FP-009: [F-035, F-041]
+  FP-010: [F-010]
+  FP-011: [F-002, F-003, F-006]
+  FP-012: [F-015, F-026]
+  FP-013: [F-040]
+  FP-014: [F-011, F-042]
+  FP-015: [F-014, F-023]
+  FP-016: [F-004, F-046]
+  FP-017: [F-009]
+  FP-018: [F-027, F-044]
+  FP-019: [F-019]
+
+must_pass_evidence:
+  FP-001: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-001.log"
+  FP-002: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-002_div0.log and FP-002_div1.log"
+  FP-003: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-003_div0.log and FP-003_div1.log"
+  FP-004: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-004.log"
+  FP-005: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-005.log"
+  FP-006: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-006.log"
+  FP-007: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-007.log"
+  FP-008: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-008.log"
+  FP-009: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-009.log"
+  FP-010: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-010.log"
+  FP-011: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-011.log"
+  FP-012: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-012.log"
+  FP-013: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-013.log"
+  FP-014: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-014.log"
+  FP-015: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-015.log"
+  FP-016: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-016.log"
+  FP-017: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-017.log"
+  FP-018: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-018.log"
+  FP-019: "flow/tasks/SPI_MASTER/S6_tb/formal/FP-019.log"
+
+formal_summary:
+  property_count: 19
+  must_pass_count: 19
+  unbounded_attempts: [FP-001, FP-004, FP-005, FP-006, FP-007, FP-008, FP-009, FP-011, FP-013, FP-014, FP-015, FP-017, FP-018]
+  bounded_only: [FP-002, FP-003, FP-010, FP-012, FP-016, FP-019]
+  properties_with_div_abstraction: [FP-002, FP-003, FP-012, FP-019]
+  residual_risk_note: "The DIV=2..65535 range is covered by simulation, not by the deep formal runs. This is recorded as a formal abstraction, not a waiver of F-013."

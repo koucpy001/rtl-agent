@@ -1,14 +1,74 @@
 task: SPI_MASTER_VLG
 stage: S1_spec
 owner: spec-modeler
-status: draft
+status: ready_for_review
 gate: G1
-version: 1
+version: 2
 created_at: '2026-12-09T12:29:06+00:00'
-updated_at: '2026-12-09T12:29:06+00:00'
-inputs: []
-outputs: []
-assumptions: []
+updated_at: '2026-12-10T07:59:30+00:00'
+inputs:
+- path: ../task.yaml
+  sha256: 81ea7359b392f490f5bdaf991b7ee5aff28db46d9e78b3c96f5b032bfed196d1
+- path: ../../SPI_MASTER/S1_spec/spec.md
+  sha256: 6ca16ee650fa1d69318a9b2bbf2eb2589876ed7b2a34bb233648c36ca6eec5ea
+- path: ../../SPI_MASTER/S1_spec/regmap.yaml
+  sha256: a9165f759d9ebf6488d48ad9d4f9be10b3259583c681332e7b786025da3ef46c
+- path: ../../SPI_MASTER/S1_spec/model.py
+  sha256: 7f81575c69a8b4c7c63c1ccb5ac91c134741ec476c247e14717fef494c13decc
+- path: ../../SPI_MASTER/S1_spec/open_questions.md
+  sha256: 8fece997d0ddb16434b5180d074a1c4660d8af630071ea17798a76533149f784
+- path: ../../SPI_MASTER/gates.yaml
+  sha256: 97c06a73ec3349ecfecaafd1959ad7b336d88704f167e8c7a57c251ecf3effc4
+outputs:
+- path: REUSE.md
+  sha256: fe0cda3e39626c7119cbdd3d0327f04ad91632707aded9e82f8e6ee62472f692
+- path: spec.md
+  sha256: 6ca16ee650fa1d69318a9b2bbf2eb2589876ed7b2a34bb233648c36ca6eec5ea
+- path: regmap.yaml
+  sha256: a9165f759d9ebf6488d48ad9d4f9be10b3259583c681332e7b786025da3ef46c
+- path: model.py
+  sha256: 7f81575c69a8b4c7c63c1ccb5ac91c134741ec476c247e14717fef494c13decc
+- path: open_questions.md
+  sha256: 8fece997d0ddb16434b5180d074a1c4660d8af630071ea17798a76533149f784
+assumptions:
+- 'A1: Reuse is frozen at SPI_MASTER ACCEPT (approved 2026-12-10T03:34:00+00:00 by
+  SPI reviewer); the S1 artifacts are copied from the G1-approved SPI_MASTER baseline
+  with no edits.'
+- 'A2: No new specification work is performed for SPI_MASTER_VLG; this stage is a
+  provenance record, not a second specification.'
+- 'A3: The Verilog-2001 port is a port-only change that preserves the frozen interface,
+  register map, reset behavior, and behavior of SPI_MASTER.'
+- 'A4: Downstream S2/S3/S4 for SPI_MASTER_VLG reuse the corresponding SPI_MASTER artifacts;
+  the port language does not change the G1 contract or the G3 must-pass scope.'
 open_questions: []
-evidence: []
+evidence:
+- kind: reuse-record
+  path: REUSE.md
+  note: Records the SPI_MASTER source task/stage, the G1 and ACCEPT approval references,
+    the byte-identical copied-file hashes, the reuse statement, and the conditions
+    that force a return to G1.
+- kind: source-artifact
+  path: ../../SPI_MASTER/S1_spec/spec.md
+  note: G1-approved SPI_MASTER specification; SHA-256 matches the copied spec.md.
+- kind: source-artifact
+  path: ../../SPI_MASTER/S1_spec/regmap.yaml
+  note: G1-approved SPI_MASTER register map; SHA-256 matches the copied regmap.yaml.
+- kind: source-artifact
+  path: ../../SPI_MASTER/S1_spec/model.py
+  note: G1-approved SPI_MASTER reference model; SHA-256 matches the copied model.py.
+- kind: source-artifact
+  path: ../../SPI_MASTER/S1_spec/open_questions.md
+  note: G1-approved SPI_MASTER open questions with Q1-Q11 resolved; SHA-256 matches
+    the copied open_questions.md.
+- kind: gate-record
+  path: ../../SPI_MASTER/gates.yaml
+  note: SPI_MASTER G1 approved 2026-12-09T07:25:42+00:00 by G1-reviewer (SPI_MASTER-G1-20261209-01;
+    manifest_sha256 af9ab466f5d30b3c5d6af7234f4094bc2bd65c898879f99c231be97ad18068a1).
+    SPI_MASTER ACCEPT approved 2026-12-10T03:34:00+00:00 by SPI reviewer, satisfying
+    the SPI_MASTER_VLG dependency.
+- kind: model-selftest
+  path: model.py
+  note: 'Executed python3 flow/tasks/SPI_MASTER_VLG/S1_spec/model.py; output "SPI_MASTER
+    S1 model self-test: PASS". The copied model is byte-identical to the SPI_MASTER
+    source.'
 blockers: []

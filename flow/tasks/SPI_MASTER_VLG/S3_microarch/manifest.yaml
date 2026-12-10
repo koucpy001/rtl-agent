@@ -1,14 +1,97 @@
 task: SPI_MASTER_VLG
 stage: S3_microarch
 owner: microarchitect
-status: draft
+status: ready_for_review
 gate: G2
-version: 1
+version: 4
 created_at: '2026-12-09T12:29:06+00:00'
-updated_at: '2026-12-09T12:29:06+00:00'
-inputs: []
-outputs: []
-assumptions: []
+updated_at: '2026-12-10T08:12:00+00:00'
+inputs:
+- path: ../task.yaml
+  sha256: 81ea7359b392f490f5bdaf991b7ee5aff28db46d9e78b3c96f5b032bfed196d1
+- path: ../../SPI_MASTER/S3_microarch/microarch.md
+  sha256: c8612726b9cf44679e24eba427e2d29f0f9a34c9262fa0dac8edbf65e30293c8
+- path: ../../SPI_MASTER/S3_microarch/fsm.md
+  sha256: f64f54fb62581346b9831a77537d3722695746a26dd7cd64d79765647b9ded25
+- path: ../../SPI_MASTER/S3_microarch/timing.md
+  sha256: e0df66bc674b2235c0cfbbb69da95a8eef0b77ed95fb8f218d045a832578d67f
+- path: ../../SPI_MASTER/S3_microarch/coding_plan.md
+  sha256: f8a61723caaa704af35f82870b7d4eac2f5562d721ca13fb339a1f40c4efb706
+- path: ../../SPI_MASTER/g2_disposition.md
+  sha256: 9fb5bb21e3d609d4e85a02595c70fe2c07b904fae75c1b9b3a94732e135ba147
+- path: ../../SPI_MASTER/gates.yaml
+  sha256: 97c06a73ec3349ecfecaafd1959ad7b336d88704f167e8c7a57c251ecf3effc4
+outputs:
+- path: REUSE.md
+  sha256: 495b36c2910f2e953e9fece807fa838c1627556696f3136d39496fabe3b48c5a
+  description: S3 reuse record; source task/stage, G2-R1..R8/P6b reference, byte-identical
+    copied hashes, reuse statement, and G2 return conditions.
+- path: microarch.md
+  sha256: c8612726b9cf44679e24eba427e2d29f0f9a34c9262fa0dac8edbf65e30293c8
+  description: Byte-identical copy of the G2-approved SPI_MASTER microarchitecture.
+- path: fsm.md
+  sha256: f64f54fb62581346b9831a77537d3722695746a26dd7cd64d79765647b9ded25
+  description: Byte-identical copy of the G2-approved SPI_MASTER FSM/control document.
+- path: timing.md
+  sha256: e0df66bc674b2235c0cfbbb69da95a8eef0b77ed95fb8f218d045a832578d67f
+  description: Byte-identical copy of the G2-approved SPI_MASTER timing budget.
+- path: coding_plan.md
+  sha256: f8a61723caaa704af35f82870b7d4eac2f5562d721ca13fb339a1f40c4efb706
+  description: Byte-identical copy of the G2-approved SPI_MASTER coding plan.
+assumptions:
+- 'Frozen microarchitecture: the four SPI_MASTER S3 artifacts are copied byte-identically
+  and are the authoritative G2 contract for SPI_MASTER_VLG; this stage performs no
+  new microarchitecture work.'
+- 'Port-only change: the Verilog-2001 translation may change syntax only, not module
+  boundaries, FSM behavior, reset behavior, FIFO policy, or timing intent.'
+- The 385 FF target is unchanged; S5/S8 must report actual Verilog synthesis area
+  and timing against the same ceilings (<=500 FF, <=800 LUT4-eq) and the 50 MHz P1-P6
+  intent.
+- The copied timing numbers remain estimates, not STA; S5/S8 replace them with actual
+  Verilog synthesis and available timing evidence.
+- G2-R1..G2-R8 and P6b apply unchanged to the Verilog port.
+- The S4 must-pass scope and seed lists are reused; the port does not get a second
+  verification plan.
 open_questions: []
-evidence: []
+evidence:
+- kind: reuse-record
+  path: REUSE.md
+  sha256: 495b36c2910f2e953e9fece807fa838c1627556696f3136d39496fabe3b48c5a
+  note: Records the source task/stage, the SPI_MASTER G2 and ACCEPT approvals, the
+    G2-R1..R8/P6b dispositions, the byte-identical copied-file hashes, the reuse statement,
+    and the conditions that force a return to G2.
+- kind: source-artifact
+  path: ../../SPI_MASTER/S3_microarch/microarch.md
+  sha256: c8612726b9cf44679e24eba427e2d29f0f9a34c9262fa0dac8edbf65e30293c8
+  note: G2-approved SPI_MASTER microarchitecture; SHA-256 matches the copied microarch.md.
+- kind: source-artifact
+  path: ../../SPI_MASTER/S3_microarch/fsm.md
+  sha256: f64f54fb62581346b9831a77537d3722695746a26dd7cd64d79765647b9ded25
+  note: G2-approved SPI_MASTER FSM/control document; SHA-256 matches the copied fsm.md.
+- kind: source-artifact
+  path: ../../SPI_MASTER/S3_microarch/timing.md
+  sha256: e0df66bc674b2235c0cfbbb69da95a8eef0b77ed95fb8f218d045a832578d67f
+  note: G2-approved SPI_MASTER timing budget; SHA-256 matches the copied timing.md.
+- kind: source-artifact
+  path: ../../SPI_MASTER/S3_microarch/coding_plan.md
+  sha256: f8a61723caaa704af35f82870b7d4eac2f5562d721ca13fb339a1f40c4efb706
+  note: G2-approved SPI_MASTER coding plan; SHA-256 matches the copied coding_plan.md.
+- kind: disposition
+  path: ../../SPI_MASTER/g2_disposition.md
+  sha256: 9fb5bb21e3d609d4e85a02595c70fe2c07b904fae75c1b9b3a94732e135ba147
+  note: G2 reviewer accepted G2-R1..G2-R8 and the P6b timing-budget clarification;
+    no RTL, timing, register-map, or G1 interface change.
+- kind: gate-record
+  path: ../../SPI_MASTER/gates.yaml
+  sha256: 97c06a73ec3349ecfecaafd1959ad7b336d88704f167e8c7a57c251ecf3effc4
+  note: SPI_MASTER G2 approved 2026-12-09T09:21:02+00:00 by G2-reviewer (SPI_MASTER-G2-20261209-01;
+    manifest_sha256 70212012ab2a7984c2db27df3afd0fc699dba784aaef344b78d80209911a4256).
+    SPI_MASTER ACCEPT approved 2026-12-10T03:34:00+00:00 by SPI reviewer (manifest_sha256
+    69dd6ac2c59344dad86090d6e41b4274cb3462d157043bc7303c942db80cab80), satisfying
+    the SPI_MASTER_VLG dependency.
+- kind: check
+  path: ../../SPI_MASTER/S3_microarch/microarch.md
+  note: 'All four copied files compare equal to the SPI_MASTER source by SHA-256:
+    microarch.md c8612726..., fsm.md f64f54fb..., timing.md e0df66bc..., coding_plan.md
+    f8a61723....'
 blockers: []

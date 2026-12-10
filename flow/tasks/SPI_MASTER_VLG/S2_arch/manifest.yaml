@@ -1,14 +1,65 @@
 task: SPI_MASTER_VLG
 stage: S2_arch
 owner: arch-explorer
-status: draft
+status: ready_for_review
 gate: null
-version: 1
+version: 2
 created_at: '2026-12-09T12:29:06+00:00'
-updated_at: '2026-12-09T12:29:06+00:00'
-inputs: []
-outputs: []
-assumptions: []
+updated_at: '2026-12-10T07:59:34+00:00'
+inputs:
+- path: ../task.yaml
+  sha256: 81ea7359b392f490f5bdaf991b7ee5aff28db46d9e78b3c96f5b032bfed196d1
+- path: ../../SPI_MASTER/S2_arch/architecture.md
+  sha256: 71eb0049a563eedfd7414c3eb157dbd779cc9bd5276c26180555d02d1f12e0ee
+- path: ../../SPI_MASTER/S2_arch/decision.md
+  sha256: 6c4623ee599cce5f1e68aac6b12b428f13c889046d0e36f58350176dc4532968
+- path: ../../SPI_MASTER/S1_spec/spec.md
+  sha256: 6ca16ee650fa1d69318a9b2bbf2eb2589876ed7b2a34bb233648c36ca6eec5ea
+- path: ../../SPI_MASTER/gates.yaml
+  sha256: 97c06a73ec3349ecfecaafd1959ad7b336d88704f167e8c7a57c251ecf3effc4
+outputs:
+- path: REUSE.md
+  sha256: b1e3539a8aa4c9e20567d2f0e612a290b073f1f16dfad141a5f7d28bb4222d0e
+- path: architecture.md
+  sha256: 71eb0049a563eedfd7414c3eb157dbd779cc9bd5276c26180555d02d1f12e0ee
+- path: decision.md
+  sha256: 6c4623ee599cce5f1e68aac6b12b428f13c889046d0e36f58350176dc4532968
+assumptions:
+- 'S2R-A1: The SPI_MASTER S2 architecture and decision are frozen; this stage runs
+  no new architecture exploration and selects no new option.'
+- 'S2R-A2: The Verilog-2001 port is a language-level translation only: module boundaries,
+  ports, reset behavior, register map, and cycle behavior are unchanged from the SPI_MASTER
+  microarchitecture.'
+- 'S2R-A3: No new performance or resource work is performed; the Option A throughput/latency
+  numbers and the S3 budget in decision.md section 6 are inherited unchanged.'
+- 'S2R-A4: perf_model.py and evidence/perf_model.log remain authoritative in SPI_MASTER/S2_arch;
+  they are not copied or re-run for the port, and their absence from this stage is
+  intentional.'
 open_questions: []
-evidence: []
+evidence:
+- kind: reuse
+  path: ../../SPI_MASTER/S2_arch/architecture.md
+  note: Frozen source architecture; copied byte-identically to architecture.md. SHA-256
+    matches the approved SPI_MASTER S2 manifest output.
+- kind: reuse
+  path: ../../SPI_MASTER/S2_arch/decision.md
+  note: Frozen Option A decision and S3 budget; copied byte-identically to decision.md.
+    SHA-256 matches the approved SPI_MASTER S2 manifest output.
+- kind: gate
+  path: ../../SPI_MASTER/gates.yaml
+  note: SPI_MASTER-G2-20261209-01 approved by G2-reviewer at 2026-12-09T09:21:02+00:00;
+    manifest_sha256 70212012ab2a7984c2db27df3afd0fc699dba784aaef344b78d80209911a4256.
+    This is the architecture approval the port reuses.
+- kind: acceptance
+  path: ../../SPI_MASTER/gates.yaml
+  note: SPI_MASTER ACCEPT approved by SPI reviewer at 2026-12-10T03:34:00+00:00, satisfying
+    the task depends_on ACCEPT precondition.
+- kind: hash
+  path: REUSE.md
+  note: Records source task/stage, Option A reference, copied-file SHA-256 values,
+    the no-architecture-change statement, and the G2 return triggers.
+- kind: review
+  path: ../../SPI_MASTER/S1_spec/spec.md
+  note: G1-frozen SPI_MASTER specification (F-001..F-048) underlying the reused architecture;
+    no interface or register-map change is proposed.
 blockers: []

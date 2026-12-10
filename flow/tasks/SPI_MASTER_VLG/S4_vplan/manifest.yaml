@@ -1,14 +1,100 @@
 task: SPI_MASTER_VLG
 stage: S4_vplan
 owner: verif-planner
-status: draft
+status: ready_for_review
 gate: G3
-version: 1
+version: 2
 created_at: '2026-12-09T12:29:06+00:00'
-updated_at: '2026-12-09T12:29:06+00:00'
-inputs: []
-outputs: []
-assumptions: []
+updated_at: '2026-12-10T08:01:03+00:00'
+inputs:
+- path: ../task.yaml
+  sha256: 81ea7359b392f490f5bdaf991b7ee5aff28db46d9e78b3c96f5b032bfed196d1
+- path: ../../SPI_MASTER/S4_vplan/vplan.yaml
+  sha256: 3dbf2d3ee8f595f2b68bd05269570a2458d2c59858000f00ac7231017445224d
+- path: ../../SPI_MASTER/S4_vplan/coverage.yaml
+  sha256: 9dcafb3ec25db9cc8ca887575eefa32d1adb1da73bee6d7319e3a0f43565b596
+- path: ../../SPI_MASTER/S4_vplan/formal.yaml
+  sha256: 42acba309dde157bd0365ad405f8b6908c950a5bad01ea21dfa41e493b8c467b
+- path: ../../SPI_MASTER/S4_vplan/signoff.yaml
+  sha256: 80f8874c5caa0e3867c862a3f62c5e5a712bbbdceb22e2b749c9a4a7556ae22c
+- path: ../../SPI_MASTER/S4_vplan/g3_disposition.md
+  sha256: d41fa61345538517cfb38572e92f1519f01312d0391a259e85e8c49502808cee
+- path: ../../SPI_MASTER/gates.yaml
+  sha256: 97c06a73ec3349ecfecaafd1959ad7b336d88704f167e8c7a57c251ecf3effc4
+outputs:
+- path: REUSE.md
+  sha256: bf4994cde385e3bf2f8afc8683b0b61bed5769e8419239dfbe7f7e6a005666f6
+  description: Reuse record for the frozen SPI_MASTER S4 plan, G3 reference, copied-file
+    hashes, the DUT=sv|vlg build-profile contract, and the return-to-G3 triggers.
+- path: vplan.yaml
+  sha256: 3dbf2d3ee8f595f2b68bd05269570a2458d2c59858000f00ac7231017445224d
+  description: Byte-identical copy of the SPI_MASTER S4 vplan; 39 VF-xxx features
+    and 67 VS-xxx scenarios, all F-001..F-048 mapped.
+- path: coverage.yaml
+  sha256: 9dcafb3ec25db9cc8ca887575eefa32d1adb1da73bee6d7319e3a0f43565b596
+  description: Byte-identical copy; 33 functional coverpoints (217 bins), 11 cross
+    coverpoints (104 bins), 4 analysis checks, and inherited waivers.
+- path: formal.yaml
+  sha256: 42acba309dde157bd0365ad405f8b6908c950a5bad01ea21dfa41e493b8c467b
+  description: Byte-identical copy; 19 formal properties, assumptions, depths, cover
+    traces, and the DIV=0/1 abstraction.
+- path: signoff.yaml
+  sha256: 80f8874c5caa0e3867c862a3f62c5e5a712bbbdceb22e2b749c9a4a7556ae22c
+  description: Byte-identical copy; 12 hard gates, fixed seed policy, smoke/full tiers,
+    evidence rules, and residual risks.
+assumptions:
+- Must-pass scope is frozen at the SPI_MASTER G3 baseline (39 VF / 67 VS / 33 VC /
+  11 CX / 19 FP); the port adds no feature, scenario, or formal target and waives
+  none.
+- The DUT=sv|vlg TB build profile switches only the RTL source list; scenarios, seeds,
+  scoreboard, assertions, coverage bins, and formal targets stay identical.
+- No new scenarios or waivers are introduced for the port; inherited waivers W-001,
+  W-COV-001, and W-COV-002 remain as approved at SPI_MASTER G3.
+- The copied YAML bodies retain SPI_MASTER block names and repository-qualified evidence
+  paths as frozen provenance; VLG execution uses the same IDs and records artifacts
+  under SPI_MASTER_VLG.
 open_questions: []
-evidence: []
+evidence:
+- kind: document
+  path: REUSE.md
+  sha256: bf4994cde385e3bf2f8afc8683b0b61bed5769e8419239dfbe7f7e6a005666f6
+  note: Records the source stage, G3 approval, byte-identical copy hashes, DUT=sv|vlg
+    profile, no-change statement, and the conditions that force a return to G3.
+- kind: document
+  path: vplan.yaml
+  sha256: 3dbf2d3ee8f595f2b68bd05269570a2458d2c59858000f00ac7231017445224d
+  note: Source and destination SHA-256 are identical; 39 VF / 67 VS confirmed.
+- kind: document
+  path: coverage.yaml
+  sha256: 9dcafb3ec25db9cc8ca887575eefa32d1adb1da73bee6d7319e3a0f43565b596
+  note: Source and destination SHA-256 are identical; 33 VC / 11 CX / 4 analysis checks
+    confirmed.
+- kind: document
+  path: formal.yaml
+  sha256: 42acba309dde157bd0365ad405f8b6908c950a5bad01ea21dfa41e493b8c467b
+  note: Source and destination SHA-256 are identical; 19 FP confirmed.
+- kind: document
+  path: signoff.yaml
+  sha256: 80f8874c5caa0e3867c862a3f62c5e5a712bbbdceb22e2b749c9a4a7556ae22c
+  note: Source and destination SHA-256 are identical; 12 hard gates and the fixed
+    seed policy confirmed.
+- kind: gate-record
+  path: ../../SPI_MASTER/gates.yaml
+  sha256: 97c06a73ec3349ecfecaafd1959ad7b336d88704f167e8c7a57c251ecf3effc4
+  note: G3 approved by G3 reviewer at 2026-12-09T12:47:29+00:00 (note SPI_MASTER-G3-20261209-01,
+    manifest_sha256 ffdae8fc31a1fd53fdfb5d5335587ecce688cdfa2a26ba9f67fc0f31365511b6);
+    ACCEPT approved by SPI reviewer at 2026-12-10T03:34:00+00:00.
+- kind: gate-record
+  path: ../../SPI_MASTER/reviews/G3-review.md
+  sha256: 1eee1454f96790d4c0691b15cf9aa0974dd9e6e4a737894b25a50def573a660f
+  note: G3 review recommendation PASS; matched by gates.yaml review_sha256.
+- kind: gate-record
+  path: ../../SPI_MASTER/S4_vplan/manifest.yaml
+  sha256: ffdae8fc31a1fd53fdfb5d5335587ecce688cdfa2a26ba9f67fc0f31365511b6
+  note: Approved G3 source manifest; its sha256 matches the gates.yaml G3 manifest_sha256.
+- kind: check
+  path: REUSE.md
+  note: 'Copy check: all four destination SHA-256 values equal their SPI_MASTER sources
+    byte-for-byte; requirement/feature/scenario/coverage/formal counts are 48 F mapped,
+    39 VF, 67 VS, 33 VC, 11 CX, and 19 FP.'
 blockers: []
