@@ -28,9 +28,15 @@ gates:
     review_report: flow/tasks/SPI_MASTER_VLG/reviews/G3-review.md
     review_sha256: ecda154558cde941f76856a4a3fe1c991f5f6b8820c51e3e2058a1dbd9cab8bc
   ACCEPT:
-    status: pending
-    approved_by: null
-    approved_at: null
-    note: null
-    manifest_sha256: null
+    status: approved
+    approved_by: SPI-VLG reviewer
+    approved_at: '2026-12-10T12:38:00+00:00'
+    note: 'Inherited G1-G3 accepted; FP-003/015/019 bounded re-accepted; GAP-EQ-01
+      matched-basis equivalence accepted;
+
+      copied-TB risk accepted; waiver expiry revalidated at ACCEPT; Icarus -g2012
+      caveat accepted; coverage title cosmetic'
+    manifest_sha256: 4dac7d2af69642141a74d9df399ef1ae4c2c8ce8856b4851f43752e36db3fe8f
+    review_report: flow/tasks/SPI_MASTER_VLG/reviews/ACCEPT-review.md
+    review_sha256: c4d3fd04a49f94c0c258a9c5adcd529b7c7347e9a687fd2a195ce147bbe9e0ec
 created_at: '2026-12-09T12:29:06+00:00'

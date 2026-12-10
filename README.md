@@ -31,7 +31,7 @@ S0 受理 -> S1 规格 -> G1 -> S2 架构 -> S3 微架构 -> G2
 ## 核心与验证样本
 
 - **核心**：`.opencode/agents`、`.opencode/skills`、`docs/`、`rtlctl/`、`flow/templates/`、`scripts/`、`tests/`、`Makefile`、`pyproject.toml`。
-- **验证样本（fixtures）**：`flow/tasks/SPI_MASTER/`（greenfield，ACCEPT approved）、`flow/tasks/SPI_MASTER_VLG/`（Verilog-2001 派生，S8 签核中）、`deliver/`。
+- **验证样本（fixtures）**：`flow/tasks/SPI_MASTER/`（greenfield，ACCEPT approved）、`flow/tasks/SPI_MASTER_VLG/`（Verilog-2001 派生，ACCEPT approved）、`deliver/`。
 - 核心不依赖任何 fixture；`scripts/package_flow.sh` 只打包核心，不包含 `flow/tasks/`。
 - 用核心设计新 RTL 项目时，从 `rtlctl init <TASK> --doc-language zh-CN|en` 开始，不需要 SPI 文件。
 

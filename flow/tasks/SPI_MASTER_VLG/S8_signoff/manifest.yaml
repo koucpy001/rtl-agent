@@ -1,11 +1,11 @@
 task: SPI_MASTER_VLG
 stage: S8_signoff
 owner: signoff-auditor
-status: ready_for_review
+status: approved
 gate: ACCEPT
-version: 2
+version: 3
 created_at: '2026-12-09T12:29:06+00:00'
-updated_at: '2026-12-10T12:19:57+00:00'
+updated_at: '2026-12-10T12:38:00+00:00'
 inputs:
 - path: ../task.yaml
   sha256: 81ea7359b392f490f5bdaf991b7ee5aff28db46d9e78b3c96f5b032bfed196d1
@@ -94,7 +94,8 @@ evidence:
 - kind: command
   path: evidence/synth.log
   sha256: 52875f78080e7bda95bc1e81bdb64f5ef829cee3ce92f53242a99521ba94fb55
-  note: rtlctl synth SPI_MASTER_VLG --top spi_master_top; 0 check problems, 385 FF / 1712 cells.
+  note: rtlctl synth SPI_MASTER_VLG --top spi_master_top; 0 check problems, 385 FF
+    / 1712 cells.
 - kind: command
   path: evidence/synth_strict_v2001.log
   sha256: a38765af0facb4bfc1b2dee16121f9415a8b50015a5beafd43bb0690f7ddd96c
@@ -123,11 +124,13 @@ evidence:
 - kind: command
   path: evidence/coverage/coverage/coverage.log
   sha256: 74efc046a8cd256d4b831063e120af3971dec8bf357df794c64769b5e36bb408
-  note: Coverage-instrumented directed suite 38/38; 217/217 functional, 102/104 cross, unknown 0.
+  note: Coverage-instrumented directed suite 38/38; 217/217 functional, 102/104 cross,
+    unknown 0.
 - kind: command
   path: evidence/equivalence_compare.log
   sha256: 45287796d70739c4e43d369f3e496a16a09e8925650d0b5b29ac914324a0fed8
-  note: SV-vs-VLG comparator PASS; 38/38 directed, 600/600 random, 70/70 smoke, identical coverage.
+  note: SV-vs-VLG comparator PASS; 38/38 directed, 600/600 random, 70/70 smoke, identical
+    coverage.
 - kind: command
   path: evidence/harness_verify_copies.log
   sha256: e2706cbdc86daa10e3a478fa2a67aeb22ed62fb6e4b44fc6b3044d855ed1c19f
@@ -135,7 +138,8 @@ evidence:
 - kind: command
   path: evidence/icarus_smoke.log
   sha256: b5f0e58e6b8941e2542ca6e0682041c68fb2a13143ded0c6575c6937b14f0602
-  note: Icarus 12.0 directed smoke PASS (1/1); cocotb Icarus makefile compiled with -g2012.
+  note: Icarus 12.0 directed smoke PASS (1/1); cocotb Icarus makefile compiled with
+    -g2012.
 - kind: command
   path: evidence/icarus_g2001_compile.log
   sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
@@ -143,7 +147,8 @@ evidence:
 - kind: check
   path: evidence/hash_audit_post.log
   sha256: 31fa5ae4f42435221c68d4c67ca69a7061666e96f08d7f1fc43ae06c24389bb6
-  note: 156/156 hashed S0-S7 outputs match; VLG gate and SPI_MASTER ACCEPT hashes MATCH.
+  note: 156/156 hashed S0-S7 outputs match; VLG gate and SPI_MASTER ACCEPT hashes
+    MATCH.
 - kind: check
   path: evidence/traceability_audit.log
   sha256: 297320e239024e53b16619806bd56209cb31ee6aeaee536e6740fed3487d537a
@@ -158,5 +163,8 @@ evidence:
   note: Delivery-tree smoke 70/70 PASS with results/build redirected to /tmp.
 - kind: delivery
   path: ../../../../deliver/SPI_MASTER_VLG
-  note: Self-contained delivery view with rtl/, tb/, runnable S6_tb tree, regmap, README, and SHA256SUMS.
+  note: Self-contained delivery view with rtl/, tb/, runnable S6_tb tree, regmap,
+    README, and SHA256SUMS.
 blockers: []
+approved_by: SPI-VLG reviewer
+approved_at: '2026-12-10T12:38:00+00:00'

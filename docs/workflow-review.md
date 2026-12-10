@@ -45,7 +45,7 @@ S0 受理 -> S1 规格 -> G1 -> S2 架构 -> S3 微架构 -> G2
 | TB/harness 问题 | 6 类，均在 S6 内定位并修复 |
 | Gate | G1/G2/G3/ACCEPT 全部批准 |
 
-VLG 辅助样本：5 个 `.v`、385 FF/1712 cells 与 SV 完全一致；638/638、24/24、覆盖相同；Icarus smoke 与 strict `-g2001` 编译通过。
+VLG 辅助样本：5 个 `.v`、385 FF/1712 cells 与 SV 完全一致；638/638、24/24、覆盖相同；Icarus smoke 与 strict `-g2001` 编译通过；ACCEPT 已批准（2026-12-10）。
 
 ## 4. 分维度评价
 
