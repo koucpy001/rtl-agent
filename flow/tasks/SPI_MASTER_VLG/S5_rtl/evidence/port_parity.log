@@ -1,0 +1,113 @@
+# Mechanical parameter/port parity: SPI_MASTER .sv -> SPI_MASTER_VLG .v
+command: python3 s5_port_parity.py
+module parameter/port parity: SPI_MASTER .sv -> SPI_MASTER_VLG .v
+
+spi_reset_sync:
+  parameters: PASS  SV=[('STAGES', '2')]  VLG=[('STAGES', '2')]
+  ports:      PASS  count=3
+    input  [0:0]      PCLK
+    input  [0:0]      PRESETn
+    output [0:0]      rst_sync_n
+
+spi_fifo:
+  parameters: PASS  SV=[('DW', '8'), ('DEPTH', '16'), ('PTR_W', '4'), ('LEVEL_W', '5')]  VLG=[('DW', '8'), ('DEPTH', '16'), ('PTR_W', '4'), ('LEVEL_W', '5')]
+  ports:      PASS  count=12
+    input  [0:0]      PCLK
+    input  [0:0]      rst_sync_n
+    input  [0:0]      push
+    input  [DW-1:0]   push_data
+    input  [0:0]      pop
+    output [DW-1:0]   rdata
+    output [0:0]      full
+    output [0:0]      empty
+    output [LEVEL_W-1:0] level
+    output [LEVEL_W-1:0] level_next
+    output [0:0]      push_ok
+    output [0:0]      pop_ok
+
+spi_apb_regs:
+  parameters: PASS  SV=[('ADDR_W', '12'), ('DATA_W', '32'), ('LEVEL_W', '5')]  VLG=[('ADDR_W', '12'), ('DATA_W', '32'), ('LEVEL_W', '5')]
+  ports:      PASS  count=36
+    input  [0:0]      PCLK
+    input  [0:0]      rst_sync_n
+    input  [ADDR_W-1:0] PADDR
+    input  [0:0]      PSEL
+    input  [0:0]      PENABLE
+    input  [0:0]      PWRITE
+    input  [DATA_W-1:0] PWDATA
+    output [DATA_W-1:0] PRDATA
+    output [0:0]      PREADY
+    output [0:0]      PSLVERR
+    input  [LEVEL_W-1:0] tx_level
+    input  [0:0]      tx_full
+    input  [0:0]      tx_empty
+    input  [0:0]      tx_push_ok
+    input  [0:0]      tx_pop_ok
+    input  [LEVEL_W-1:0] tx_level_next
+    input  [LEVEL_W-1:0] rx_level
+    input  [0:0]      rx_full
+    input  [0:0]      rx_empty
+    input  [0:0]      rx_push_ok
+    input  [LEVEL_W-1:0] rx_level_next
+    input  [7:0]      rx_rdata
+    input  [0:0]      frame_complete
+    input  [0:0]      busy
+    output [0:0]      cfg_enable
+    output [1:0]      cfg_mode
+    output [0:0]      cfg_loopback
+    output [15:0]     cfg_div
+    output [0:0]      apb_ctrl_wr
+    output [3:0]      apb_ctrl_wdata
+    output [0:0]      apb_div_wr
+    output [15:0]     apb_div_wdata
+    output [0:0]      tx_push
+    output [7:0]      tx_push_data
+    output [0:0]      rx_pop
+    output [0:0]      spi_irq
+
+spi_engine:
+  parameters: PASS  SV=[('DIV_W', '16'), ('DATA_W', '8')]  VLG=[('DIV_W', '16'), ('DATA_W', '8')]
+  ports:      PASS  count=20
+    input  [0:0]      PCLK
+    input  [0:0]      rst_sync_n
+    input  [0:0]      cfg_enable
+    input  [1:0]      cfg_mode
+    input  [0:0]      cfg_loopback
+    input  [DIV_W-1:0] cfg_div
+    input  [0:0]      apb_ctrl_wr
+    input  [3:0]      apb_ctrl_wdata
+    input  [0:0]      apb_div_wr
+    input  [DIV_W-1:0] apb_div_wdata
+    input  [DATA_W-1:0] tx_rdata
+    input  [0:0]      tx_empty
+    input  [0:0]      spi_miso
+    output [0:0]      spi_sclk
+    output [0:0]      spi_cs_n
+    output [0:0]      spi_mosi
+    output [0:0]      busy
+    output [0:0]      tx_pop
+    output [0:0]      frame_complete
+    output [DATA_W-1:0] rx_push_data
+
+spi_master_top:
+  parameters: PASS  SV=[]  VLG=[]
+  ports:      PASS  count=15
+    input  [0:0]      PCLK
+    input  [0:0]      PRESETn
+    input  [11:0]     PADDR
+    input  [0:0]      PSEL
+    input  [0:0]      PENABLE
+    input  [0:0]      PWRITE
+    input  [31:0]     PWDATA
+    output [31:0]     PRDATA
+    output [0:0]      PREADY
+    output [0:0]      PSLVERR
+    output [0:0]      spi_sclk
+    output [0:0]      spi_cs_n
+    output [0:0]      spi_mosi
+    input  [0:0]      spi_miso
+    output [0:0]      spi_irq
+
+total ports compared: 86
+result: PASS
+parity_exit: 0

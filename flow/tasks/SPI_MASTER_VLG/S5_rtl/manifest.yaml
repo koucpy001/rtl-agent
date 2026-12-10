@@ -1,14 +1,256 @@
 task: SPI_MASTER_VLG
 stage: S5_rtl
 owner: rtl-designer
-status: draft
+status: approved
 gate: null
-version: 1
+version: 3
 created_at: '2026-12-09T12:29:06+00:00'
-updated_at: '2026-12-09T12:29:06+00:00'
-inputs: []
-outputs: []
-assumptions: []
+updated_at: '2026-12-10T08:39:06+00:00'
+inputs:
+- path: ../task.yaml
+  sha256: 81ea7359b392f490f5bdaf991b7ee5aff28db46d9e78b3c96f5b032bfed196d1
+  description: SPI_MASTER_VLG task brief; defines the Verilog-2001 port scope.
+- path: ../gates.yaml
+  sha256: 5a0b5320b4bc8bc682ad499b579cd8a9ada1238168d3c1ad6a146ed0ca1f8313
+  description: SPI_MASTER_VLG gate records (G1/G2/G3 approvals) for the frozen reuse
+    baseline.
+- path: ../S1_spec/spec.md
+  sha256: 6ca16ee650fa1d69318a9b2bbf2eb2589876ed7b2a34bb233648c36ca6eec5ea
+  description: G1-frozen SPI_MASTER specification reused byte-identically (F-001..F-048).
+- path: ../S1_spec/regmap.yaml
+  sha256: a9165f759d9ebf6488d48ad9d4f9be10b3259583c681332e7b786025da3ef46c
+  description: G1-frozen register map reused byte-identically.
+- path: ../S1_spec/model.py
+  sha256: 7f81575c69a8b4c7c63c1ccb5ac91c134741ec476c247e14717fef494c13decc
+  description: G1-frozen transaction-level reference model reused by S6.
+- path: ../S1_spec/open_questions.md
+  sha256: 8fece997d0ddb16434b5180d074a1c4660d8af630071ea17798a76533149f784
+  description: G1 open-question resolutions reused unchanged.
+- path: ../S1_spec/REUSE.md
+  sha256: fe0cda3e39626c7119cbdd3d0327f04ad91632707aded9e82f8e6ee62472f692
+  description: S1 reuse record for the byte-identical frozen spec/regmap/model.
+- path: ../S2_arch/architecture.md
+  sha256: 71eb0049a563eedfd7414c3eb157dbd779cc9bd5276c26180555d02d1f12e0ee
+  description: S2 Option A architecture, reused unchanged.
+- path: ../S2_arch/decision.md
+  sha256: 6c4623ee599cce5f1e68aac6b12b428f13c889046d0e36f58350176dc4532968
+  description: S2 architecture decision, reused unchanged.
+- path: ../S2_arch/REUSE.md
+  sha256: b1e3539a8aa4c9e20567d2f0e612a290b073f1f16dfad141a5f7d28bb4222d0e
+  description: S2 reuse record; no new architecture work for the port.
+- path: ../S3_microarch/microarch.md
+  sha256: c8612726b9cf44679e24eba427e2d29f0f9a34c9262fa0dac8edbf65e30293c8
+  description: G2-frozen module partition, interfaces, and behavior contract.
+- path: ../S3_microarch/fsm.md
+  sha256: f64f54fb62581346b9831a77537d3722695746a26dd7cd64d79765647b9ded25
+  description: G2-frozen frame FSM and SCLK edge table.
+- path: ../S3_microarch/timing.md
+  sha256: e0df66bc674b2235c0cfbbb69da95a8eef0b77ed95fb8f218d045a832578d67f
+  description: G2-frozen timing budget.
+- path: ../S3_microarch/coding_plan.md
+  sha256: f8a61723caaa704af35f82870b7d4eac2f5562d721ca13fb339a1f40c4efb706
+  description: G2-frozen module/file coding plan; source of the five-module order
+    and signal names.
+- path: ../S3_microarch/REUSE.md
+  sha256: 495b36c2910f2e953e9fece807fa838c1627556696f3136d39496fabe3b48c5a
+  description: S3 reuse record; G2-R1..R8 dispositions apply unchanged.
+- path: ../../SPI_MASTER/S3_microarch/g2_disposition.md
+  sha256: 9fb5bb21e3d609d4e85a02595c70fe2c07b904fae75c1b9b3a94732e135ba147
+  description: Accepted G2 dispositions G2-R1..R8 and P6b; not copied into the VLG
+    S3 directory.
+- path: ../S4_vplan/vplan.yaml
+  sha256: 3dbf2d3ee8f595f2b68bd05269570a2458d2c59858000f00ac7231017445224d
+  description: G3-frozen verification plan (39 VF / 67 VS), reused unchanged.
+- path: ../S4_vplan/coverage.yaml
+  sha256: 9dcafb3ec25db9cc8ca887575eefa32d1adb1da73bee6d7319e3a0f43565b596
+  description: G3-frozen coverage model, reused unchanged.
+- path: ../S4_vplan/formal.yaml
+  sha256: 42acba309dde157bd0365ad405f8b6908c950a5bad01ea21dfa41e493b8c467b
+  description: G3-frozen formal plan (19 FP), reused unchanged.
+- path: ../S4_vplan/signoff.yaml
+  sha256: 80f8874c5caa0e3867c862a3f62c5e5a712bbbdceb22e2b749c9a4a7556ae22c
+  description: G3-frozen signoff gates, seed policy, and residual-risk rules.
+- path: ../S4_vplan/REUSE.md
+  sha256: bf4994cde385e3bf2f8afc8683b0b61bed5769e8419239dfbe7f7e6a005666f6
+  description: S4 reuse record; DUT=sv|vlg build profile, no VLG-specific plan change.
+- path: ../../SPI_MASTER/S5_rtl/rtl/core/spi_reset_sync.sv
+  sha256: 83ccd6472853551edca2da7f3d1f981b2da2119ffbb492dab0b91e7b9bcbfbe1
+  description: Signed-off source module for the mechanical port.
+- path: ../../SPI_MASTER/S5_rtl/rtl/core/spi_fifo.sv
+  sha256: 269c944baccb664cf3c6d252c7a9663a7b7470e4677a40675949911fdc08a93d
+  description: Signed-off source module for the mechanical port.
+- path: ../../SPI_MASTER/S5_rtl/rtl/core/spi_apb_regs.sv
+  sha256: 92ce0da991ed811b83ad292de73a3848541953ea52fc04c10fd9330a9ac55899
+  description: Signed-off source module for the mechanical port.
+- path: ../../SPI_MASTER/S5_rtl/rtl/core/spi_engine.sv
+  sha256: cc94d540d432a57ff3617ac2bbaa2003d1b72cf28799ccf3aaeef3c323802f6e
+  description: Signed-off source module for the mechanical port.
+- path: ../../SPI_MASTER/S5_rtl/rtl/core/spi_master_top.sv
+  sha256: df0a3b5c77b92f1f91314faf6927245b203f5018e476b697f6307f6dc6ba83a1
+  description: Signed-off source top module for the mechanical port.
+outputs:
+- path: rtl/core
+  description: RTL core directory containing the five Verilog-2001 deliverables.
+- path: rtl/core/spi_reset_sync.v
+  sha256: e65111ff949979df77cbf05ad5efbb6b7d4c1f38cc439246fd8e1e107acd630c
+  description: Verilog-2001 two-flop async-assert / sync-deassert reset synchronizer
+    (STAGES=2).
+- path: rtl/core/spi_fifo.v
+  sha256: 2b94e6044101b6545c6f0f5d72241fa537de3fc28145770e2df962c4696ac155
+  description: Verilog-2001 16x8 circular flop FIFO; 4-bit pointers, 5-bit level,
+    array reset.
+- path: rtl/core/spi_apb_regs.v
+  sha256: b9cc40b59b618124fd1f31ee9ba07b56376c4668c0f32078e129b78f30e15514
+  description: Verilog-2001 APB3 decode, register file, split PRDATA mux, and interrupt/threshold
+    block.
+- path: rtl/core/spi_engine.v
+  sha256: a6d74411f9e95837ba730a2efba471de7a9ca1f5105c991ebaa66e84235c8f69
+  description: Verilog-2001 IDLE/ACTIVE/CS_HOLD frame engine with 16-bit divider and
+    4-bit half-edge counter.
+- path: rtl/core/spi_master_top.v
+  sha256: ffce312ba6cdab8f4be4dad199ac4b5c03d70b17553d7597349a3304e8bc4a1b
+  description: Verilog-2001 top-level integration with the frozen G1 port list.
+- path: evidence/port_diff.md
+  sha256: 86e8b7c7b446e531b16a81101f8648afc147a15f8cfc9e7eb7718602b1f22dea
+  description: Port/parameter parity, SV-to-Verilog construct mapping, FF/cell comparison,
+    and S6 checks.
+- path: evidence/lint.log
+  sha256: e88a5883b22a267ae57e24b290a9b84eb19f5ac053132eff7c01b9c044340adc
+  description: Verilator --lint-only -Wall -Wno-fatal log; exit 0, 0 errors, 0 unsuppressed
+    warnings.
+- path: evidence/synth.log
+  sha256: cde1375e7d59974e07730f2aad2e37cf93444d12c8125a479386af1bf0ccd947
+  description: Yosys read_verilog (no -sv) + synth + check + stat log; 0 problems,
+    385 FF.
+- path: evidence/icarus.log
+  sha256: 96ba099122e9a4afbf9c346f9911ca3bb4537a00d9afc6b921ad44dcb248453e
+  description: Icarus Verilog 14.0 -g2001 compile log; exit 0.
+- path: evidence/port_parity.log
+  sha256: 5dc633737eb93982e7650a20a68dcb13fd551d4040cfd514aace49c9e0c6e61f
+  description: Mechanical parameter/port comparison of all five SV/V pairs; 86 ports
+    PASS.
+assumptions:
+- id: S5V-A1
+  text: This is a mechanical Verilog-2001 port of the signed-off SPI_MASTER RTL; no
+    behavior, interface, register-map, FSM, reset, or timing change is intended. Functional
+    equivalence is deferred to S6 using the DUT=sv|vlg build profile, the same S4
+    scenarios/seeds, and transaction plus waveform comparison.
+  status: accepted
+- id: S5V-A2
+  text: Verilog-2001 untyped parameters are 32-bit signed integer constants. All five
+    modules use parameters only as positive width/part-select/replication/compare
+    constants; no signed arithmetic or negative value depends on them, so the SV int-unsigned
+    to Verilog parameter change has no behavioral effect. STAGES stays fixed at 2.
+  status: accepted
+- id: S5V-A3
+  text: always_comb was translated to always @*. always_comb has a time-0 single evaluation
+    that always @* does not. The RTL has no initial values, the TB asserts PRESETn
+    at time 0 (S3-A1), and all state is asynchronously reset; S6 must confirm no output/status
+    X escapes after rst_sync_n releases. No post-reset functional difference is expected.
+  status: accepted
+- id: S5V-A4
+  text: The four local Verilator lint_off regions (SYNCASYNCNET, UNUSEDSIGNAL on PWDATA[31:16],
+    UNUSEDSIGNAL on mode_q, PINCONNECTEMPTY on u_rx_fifo.pop_ok) are inherited from
+    the SV source with their original reasons. There is no global -Wno and no blanket
+    waiver; Verilator reported 0 unsuppressed warnings.
+  status: accepted
+- id: S5V-A5
+  text: The pinned OSS CAD Suite bin/iverilog launcher is self-referential in this
+    install. The actual suite binary libexec/iverilog (Icarus 14.0, same pinned release)
+    was used for the -g2001 compile; the exact command is recorded in evidence/icarus.log.
+    This is a tool-wrapper workaround, not an RTL difference.
+  status: accepted
+- id: S5V-A6
+  text: Yosys reports "Replacing memory \mem with list of registers" for both 16x8
+    FIFO arrays. This is the planned flop FIFO (no RAM, no registered read) and matches
+    the signed-off SV baseline; the 385 FF count includes the arrays.
+  status: accepted
+- id: S5V-A7
+  text: g2_disposition.md was not copied into SPI_MASTER_VLG/S3_microarch. The referenced
+    accepted disposition at SPI_MASTER/S3_microarch/g2_disposition.md (sha256 9fb5bb21...)
+    is used as the authoritative G2-R1..R8/P6b record, per the S3 REUSE.md.
+  status: accepted
+- id: S5V-A8
+  text: Module names, port names/order/widths/directions, parameter names/defaults,
+    internal signal names, FSM encodings, reset style, FIFO policy, register-map side
+    effects, and CS_HOLD/SCLK timing are preserved exactly; evidence/port_diff.md
+    records the parity table and S6 checks.
+  status: accepted
 open_questions: []
-evidence: []
+evidence:
+- kind: command
+  path: evidence/lint.log
+  command: verilator --lint-only -Wall -Wno-fatal --top-module spi_master_top <five
+    .v files>
+  note: 'Result: pass (exit 0). 0 errors, 0 unsuppressed warnings. Four inherited
+    local lint_off regions have documented reasons; no global -Wno or blanket waiver.
+    Tool: Verilator 5.055 devel. See evidence/lint.log.'
+- kind: command
+  path: evidence/synth.log
+  command: yosys -p "read_verilog <five .v files>; synth -top spi_master_top; check;
+    stat"
+  note: 'Result: pass (exit 0). read_verilog without -sv. check reports 0 problems
+    at all three check points (no latch, multi-driver, undriven net, or combinational
+    loop). Flip-flops: 385 total = 337 $_DFFE_PN0P_ + 45 $_DFF_PN0_ + 3 $_DFF_PN1_,
+    exactly equal to the SV baseline. Total generic cells: 1712, identical to the
+    SV baseline. The expected mem-to-registers warning appears for both FIFO arrays.
+    Tool: Yosys 0.71+218.'
+- kind: command
+  path: evidence/icarus.log
+  command: iverilog -g2001 -o /tmp/opencode/spi_master_top_vlg.out -s spi_master_top
+    <five .v files>
+  note: 'Result: pass (exit 0). Icarus Verilog 14.0 (devel), strict -g2001 source
+    list, no SystemVerilog option. The suite bin/iverilog launcher is self-referential
+    in this install; the same pinned suite actual binary libexec/iverilog was used,
+    and the exact command is in the log.'
+- kind: command
+  path: evidence/port_parity.log
+  command: python3 s5_port_parity.py
+  note: Mechanical comparison of every ANSI parameter and port between the five .sv
+    and .v files. Parameters PASS for all five modules; 86 ports PASS in direction,
+    width, name, and order; result PASS. The temporary checker was removed after the
+    run.
+- kind: document
+  path: evidence/port_diff.md
+  note: Port/parameter parity table, SV-to-Verilog construct mapping, reset/FSM/FIFO/APB
+    behavior-preservation list, exact FF/cell comparison (385 vs 385 FF, 1712 vs 1712
+    cells), no-intended-behavior-change statement, and the S6 must-check list.
+- kind: check
+  path: rtl/core/spi_master_top.v
+  note: Top-level port list matches spec.md Table 2.1 exactly (15 ports, order and
+    widths PCLK, PRESETn, PADDR[11:0], PSEL, PENABLE, PWRITE, PWDATA[31:0], PRDATA[31:0],
+    PREADY, PSLVERR, spi_sclk, spi_cs_n, spi_mosi, spi_miso, spi_irq); no test, debug,
+    scan, or additional SPI ports.
+- kind: check
+  path: rtl/core
+  note: 'No SystemVerilog-only constructs in the five .v files: no logic/always_ff/always_comb/
+    always_latch/typedef/enum/struct/package/interface/class/unique/priority/$clog2/$bits/$size;
+    no initial, delay, force/release, wait, or SVA. All sequential logic is PCLK with
+    rst_sync_n except the two PRESETn flops in spi_reset_sync. Verilator, Yosys read_verilog
+    (no -sv), and Icarus -g2001 all parse the files as Verilog-2001.'
+- kind: check
+  path: rtl/core/spi_engine.v
+  note: Frame FSM uses localparam ST_IDLE/ST_ACTIVE/ST_CS_HOLD with default IDLE recovery;
+    illegal 2'b11 cannot pop, push, set TX_DONE, or assert CS; half-period reload,
+    half-edge wrap, latched MODE/DIV/LOOPBACK, CPHA=0/1 drive rules, CS_HOLD, and
+    loopback mux follow fsm.md. G2-R1/R5/R7/R8 are implemented unchanged.
+- kind: check
+  path: rtl/core/spi_fifo.v
+  note: '16x8 circular flop FIFO: 4-bit pointers, 5-bit exact level, full/empty, combinational
+    read, pre-cycle push/pop qualification, data-array reset, and no flush. Yosys
+    maps it to registers, not a RAM.'
+- kind: check
+  path: rtl/core/spi_apb_regs.v
+  note: PREADY tied 1, PSLVERR tied 0, aligned/word decode, split PRDATA mux, TX_DATA
+    push, RX_DATA pop, STATUS levels, W1C set priority, threshold history rebase,
+    and spi_irq = |(INT_STATUS & INT_EN). No APB FSM or wait state.
+- kind: check
+  path: rtl/core/spi_reset_sync.v
+  note: Two-flop async-assert / sync-deassert reset synchronizer with STAGES=2, async
+    clear from PRESETn, and no logic between stages; rst_sync_n is the last stage
+    (G2-R3).
+- kind: command
+  path: null
+  command: python3 -m rtlctl validate SPI_MASTER_VLG
+  note: 'Result: SPI_MASTER_VLG: contract valid.'
 blockers: []

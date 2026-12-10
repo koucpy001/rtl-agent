@@ -1,0 +1,9 @@
+# Verilator lint for SPI_MASTER_VLG
+command: /data/opencode/tools/oss-cad-suite/bin/verilator --version
+Verilator 5.055 devel rev v5.054-573-g822dc1e5a (mod)
+
+command: /data/opencode/tools/oss-cad-suite/bin/verilator --lint-only -Wall -Wno-fatal --top-module spi_master_top spi_reset_sync.v spi_fifo.v spi_apb_regs.v spi_engine.v spi_master_top.v
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-573-g822dc1e5a (mod)
+- Verilator: Built from 0.151 MB sources in 7 modules, into 0.105 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.024 s (elab=0.004, cvt=0.012, bld=0.000); cpu 0.024 s on 1 threads; allocated 22.066 MB
+lint_exit: 0
