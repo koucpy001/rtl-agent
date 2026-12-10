@@ -1,14 +1,217 @@
 task: SPI_MASTER_VLG
 stage: S7_debug
 owner: debug-engineer
-status: draft
+status: approved
 gate: null
-version: 1
+version: 4
 created_at: '2026-12-09T12:29:06+00:00'
-updated_at: '2026-12-09T12:29:06+00:00'
-inputs: []
-outputs: []
-assumptions: []
+updated_at: '2026-12-10T11:44:37+00:00'
+inputs:
+- path: ../task.yaml
+  sha256: 81ea7359b392f490f5bdaf991b7ee5aff28db46d9e78b3c96f5b032bfed196d1
+  description: SPI_MASTER_VLG task brief; legacy Verilog-2001 port scope and DUT=sv|vlg
+    build-profile constraint.
+- path: ../gates.yaml
+  sha256: 5a0b5320b4bc8bc682ad499b579cd8a9ada1238168d3c1ad6a146ed0ca1f8313
+  description: VLG gate records; G1/G2/G3 approved, ACCEPT pending.
+- path: ../S4_vplan/manifest.yaml
+  sha256: dfae2895d6429f273530f2acb0b4853dc0f9ac5808e0c729fcd7fe76b9c07da9
+  description: G3-approved verification-plan manifest; frozen must-pass scope reused
+    unchanged.
+- path: ../S4_vplan/vplan.yaml
+  sha256: 3dbf2d3ee8f595f2b68bd05269570a2458d2c59858000f00ac7231017445224d
+  description: Frozen 39 VF / 67 VS verification plan; same scenarios and seeds for
+    both DUT profiles.
+- path: ../S4_vplan/coverage.yaml
+  sha256: 9dcafb3ec25db9cc8ca887575eefa32d1adb1da73bee6d7319e3a0f43565b596
+  description: Frozen coverage model; 217 functional bins, 104 cross bins, inherited
+    waivers.
+- path: ../S4_vplan/formal.yaml
+  sha256: 42acba309dde157bd0365ad405f8b6908c950a5bad01ea21dfa41e493b8c467b
+  description: Frozen formal plan; 19 properties, assumptions, depths, and DIV=0/1
+    abstraction.
+- path: ../S4_vplan/signoff.yaml
+  sha256: 80f8874c5caa0e3867c862a3f62c5e5a712bbbdceb22e2b749c9a4a7556ae22c
+  description: Frozen hard gates, fixed seed lists, evidence rules, and residual-risk
+    register.
+- path: ../S5_rtl/manifest.yaml
+  sha256: 6a314f234aa1c3e97c03feae9d3efa06d0130189086bb375d0cea527c1284866
+  description: Approved S5 Verilog-2001 port manifest; five .v output hashes, 0 lint
+    errors, Yosys 0 problems, Icarus -g2001 pass.
+- path: ../S5_rtl/evidence/port_diff.md
+  sha256: 86e8b7c7b446e531b16a81101f8648afc147a15f8cfc9e7eb7718602b1f22dea
+  description: S5 port diff; 86-port parity and the identical 385 FF / 1712 cell structural
+    profile.
+- path: ../S6_tb/manifest.yaml
+  sha256: 88015974dffdda2d8a372c6340955b354d230d0a5f8813e97448450e4b15e742
+  description: Approved S6 VLG manifest; frozen TB/formal harness hashes, matched
+    SV full run, and 24/24 formal baseline.
+- path: ../S6_tb/equivalence.md
+  sha256: 480057b69a42bdfca7714350db86a773cb2724723601d0409d2b011a0fa3a2ae
+  description: SV-vs-VLG equivalence report; simulation, coverage, formal, structural,
+    comparison limits, and residual gaps.
+- path: ../S6_tb/formal/formal_summary.log
+  sha256: b3c9cb4484e14f1be3e4ac2f2cdf7a5679fc02ee23c556bb3b0883b16402c869
+  description: S6 formal summary; 24/24 sby runs pass on DUT=vlg, not re-run in S7.
+- path: ../S6_tb/sim/Makefile
+  sha256: a8cf48b204afd8b22102cf9d6c713b310d9c2a7c39be0e62e569b927918d7e8a
+  description: DUT profile Makefile; DUT=vlg selects the five .v sources, DUT=sv the
+    five .sv sources, with per-DUT SIM_BUILD.
+- path: ../S6_tb/sim/seeds_smoke.txt
+  sha256: 4c6884608917cd7f4e7197673e7323910423b5423970770d7a21760bcb1f6cf5
+  description: Fixed smoke seeds 1-10; byte-identical to SPI_MASTER.
+- path: ../S6_tb/sim/seeds_full.txt
+  sha256: db9d800193dc82a1ab44e4aad9af358e4f27243dcb66e863a6dc483ed68061d5
+  description: Fixed full seeds 1001-1120; byte-identical to SPI_MASTER.
+- path: ../S6_tb/sim/results/smoke.log
+  sha256: e1112359cab00142bde7d993cb2f5a2766cda5fedff961e7bc891bc59a2b0055
+  description: S6 VLG smoke baseline; 70/70 pass, 0 fail/skip. S7 did not overwrite
+    it.
+- path: ../S6_tb/sim/results/full_directed.log
+  sha256: 5632d452fcaa632bcf5e26621882b0e82dd863b05af70883311dcb25792d7acf
+  description: S6 VLG directed baseline; 38/38 pass and the coverage summary. S7 did
+    not overwrite it.
+- path: ../S6_tb/sim/results/full_seeds.log
+  sha256: c6bdffb30b88e413d7b489807038e4e911528f6e83c7d86ddedba8375a934777
+  description: S6 VLG random baseline; 120/120 seeds, 600/600 tests. S7 did not overwrite
+    it.
+- path: ../S6_tb/sim/results/full.log
+  sha256: ca86817d9f2b96db568e3922063b5851d7ef182af3dd18abb877a3887829c5ba
+  description: S6 VLG combined full baseline; 638/638 pass. S7 did not overwrite it.
+- path: ../S6_tb/sim/results/structural_vlg.log
+  sha256: 37a612da697831a3c082e20488aaa88b6ddd0d4facc2071ea3353f2d7006b145
+  description: VS-023/VS-044 structural analysis on DUT=vlg via RTL_DIR/RTL_EXT; passes
+    on the five .v files.
+- path: ../S6_tb/sim/results/profile_env_vlg.txt
+  sha256: decf575d77ec82f089138f80d1713267d7b65bc54d8a888d5d1ca66a310684d2
+  description: DUT=vlg make-profile environment; RTL_DIR points at the VLG .v directory
+    and RTL_EXT=v.
+- path: ../../SPI_MASTER/S6_tb/coverage_waivers_proposed.md
+  sha256: c8e6aed39a6c53a22e3f5271199f4235f7faab8d350ad7aea07dff0c7402d54b
+  description: Approved CX-004 waiver record inherited unchanged from SPI_MASTER S6.
+outputs:
+- path: triage.md
+  sha256: ff25cc4f9fbf9957f22606c64f3f460719fe274fe689344af47cab796e07aa09
+  description: S7 no-failure triage with the DUT=vlg baseline commands, counts, wall
+    time, coverage, failure inventory, near-miss table, residual risks, and the S8
+    rerun recipe.
+- path: failures.yaml
+  sha256: 493828280e55ea7b016d40fbdfe5e9d0117ae2756f3f6fb5df76a2d4c0cd7b59
+  description: Machine-readable empty failure list with the schema comment; 0 failures
+    were triaged.
+- path: patches
+  description: Patch-only directory; no patch is required for the green DUT=vlg baseline.
+- path: patches/README.md
+  sha256: 01f667f0ec8b1e3f517e7f10328b471b9a9567363310b535e4ca1bb96614a46e
+  description: Patch-only rule and the required content of a future failure record.
+assumptions:
+- id: S7V-A1
+  text: No RTL, TB, spec, microarchitecture, or verification-plan file changed after
+    S6 approval. The five .v SHA-256 values in S5_rtl/manifest.yaml equal the S6 manifest
+    input hashes and the current files. The TB test/checker hashes in the current
+    S6 manifest match the files used by the S7 baseline. The S7 baseline therefore
+    exercises the same RTL/TB revision as the approved S6 evidence.
+  status: accepted
+- id: S7V-A2
+  text: The S7 regression redirected RESULTS_DIR to S7_debug/evidence/baseline so
+    no S6 result log was overwritten. The S6 smoke.log, full_directed.log, full_seeds.log,
+    full.log, structural_vlg.log, and profile_env_vlg.txt hashes were recomputed after
+    the S7 runs and still match the S6 manifest. The S6 sim_build_vlg directory was
+    reused only as a build cache.
+  status: accepted
+- id: S7V-A3
+  text: Wall time was measured with a make --eval wrapper that records whole seconds
+    and delegates to the unchanged smoke/full targets. The wrapper changes no test,
+    seed, RTL, TB, or Makefile content. Measured wall time is 9 s smoke and 266 s
+    full on a warm sim_build_vlg tree; the canonical commands were also run and passed.
+  status: accepted
+- id: S7V-A4
+  text: Formal, lint, synthesis, Icarus, and VLG line/toggle code coverage were not
+    re-run in S7. The S6 formal 24/24 result and the equivalence report are cited
+    as S6 evidence, not as an S7 run. S8 must re-run these checks for the ACCEPT package
+    and run the VLG coverage target. No pass is claimed for an S7-unrun check.
+  status: accepted
+- id: S7V-A5
+  text: The two CX-004 bins rx_full0_discard and rx_full1_push are human-approved
+    coverage waivers, not test skips. Functional coverage is 217/217; cross coverage
+    is 102/104 hits plus 2 approved waivers for 104/104 accounting; unknown is 0.
+    W-COV-001 and W-COV-002 remain approved S4 metadata.
+  status: accepted
+- id: S7V-A6
+  text: The coverage summary is emitted in-process by the 38-test directed suite.
+    The 120 random seed runs are separate simulator processes and their hits are not
+    aggregated into that report; the directed report already reaches 217/217 and 102/104
+    plus the two approved CX-004 waivers.
+  status: accepted
+- id: S7V-A7
+  text: The VLG TB is a one-time byte-identical copy of the frozen SPI_MASTER TB except
+    for the VS-023/VS-044 structural source selection. It is not a shared library.
+    TB drift is a maintenance risk owned by tb-engineer, not an S7 RTL failure; S8
+    must re-hash the TB against the S6 manifest.
+  status: accepted
 open_questions: []
-evidence: []
+evidence:
+- kind: command
+  path: evidence/baseline/smoke.log
+  command: scripts/tb_make.sh SPI_MASTER_VLG smoke DUT=vlg RESULTS_DIR=/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S7_debug/evidence/baseline
+  note: 'Result: PASS. Seeds 1-10; every seed reports TESTS=7 PASS=7 FAIL=0 SKIP=0;
+    final line SMOKE: PASS (all seeds in seeds_smoke.txt). 70/70 tests. Timed evidence
+    run wall time: 9 s.'
+- kind: command
+  path: evidence/baseline/full_directed.log
+  command: scripts/tb_make.sh SPI_MASTER_VLG full DUT=vlg RESULTS_DIR=/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S7_debug/evidence/baseline
+  note: 'Result: PASS. TESTS=38 PASS=38 FAIL=0 SKIP=0; FULL DIRECTED: PASS. Coverage:
+    217/217 functional bins, 102/104 cross bins hit plus 2 approved CX-004 waivers,
+    unknown 0.'
+- kind: command
+  path: evidence/baseline/full_seeds.log
+  command: scripts/tb_make.sh SPI_MASTER_VLG full DUT=vlg RESULTS_DIR=/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S7_debug/evidence/baseline
+  note: 'Result: PASS. 120/120 fixed full seeds (1001-1120); each seed reports TESTS=5
+    PASS=5 FAIL=0 SKIP=0; final line FULL SEEDS: PASS (120 seed(s)). 600/600 tests.'
+- kind: command
+  path: evidence/baseline/full.log
+  command: scripts/tb_make.sh SPI_MASTER_VLG full DUT=vlg RESULTS_DIR=/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S7_debug/evidence/baseline
+  note: 'Result: PASS. Combined full log; 38 directed + 600 random = 638/638, 0 fail/timeout/skip;
+    final line FULL: PASS (directed suite + seeds). Timed evidence run wall time:
+    266 s.'
+- kind: check
+  path: evidence/baseline/wall.txt
+  note: 'Wall-time record: 9 s smoke and 266 s full, measured with the make --eval
+    wrapper around the unchanged targets; warm sim_build_vlg. S6 recorded 22 s / 230
+    s for the same tiers.'
+- kind: check
+  path: ../S6_tb/sim/results/full.log
+  note: 'S6 evidence integrity after S7: SHA-256 ca86817d9f2b96db568e3922063b5851d7ef182af3dd18abb877a3887829c5ba,
+    matching the S6 manifest. S7 redirected RESULTS_DIR and did not overwrite this
+    or the other S6 result logs.'
+- kind: check
+  path: ../S6_tb/formal/formal_summary.log
+  note: 'Not re-run in S7. S6 evidence: 24/24 sby runs pass, covering 19/19 formal.yaml
+    properties plus the FP-001 recovery companion. FP-003/FP-015/FP-019 are bmc at
+    depths 40/72, 24, and 20/40.'
+- kind: check
+  path: ../../SPI_MASTER/S6_tb/coverage_waivers_proposed.md
+  note: Two CX-004 bins approved by the G3/ACCEPT reviewer on 2026-12-10 as logically
+    impossible under F-030 and the pre-cycle FIFO policy. They remain registered;
+    S8 must record them as approved waivers, not unwaived holes.
+- kind: check
+  path: ../S6_tb/sim/results/structural_vlg.log
+  note: VS-023/VS-044 structural analysis passes on DUT=vlg. The test read the selected
+    RTL_DIR (SPI_MASTER_VLG/S5_rtl/rtl/core) with RTL_EXT=v and found the five .v
+    sources, one spi_cs_n output, PCLK-only sequential blocks, and no spi_sclk clocking.
+- kind: check
+  path: ../S6_tb/sim/results/profile_env_vlg.txt
+  note: DUT=vlg profile evidence; RTL_DIR points at SPI_MASTER_VLG/S5_rtl/rtl/core
+    and RTL_EXT=v. S7 passed DUT=vlg explicitly.
+- kind: command
+  path: null
+  command: python3 -m rtlctl toolcheck
+  note: 'Baseline toolchain: Verilator 5.055 devel, Yosys 0.71+218, SBY v0.71-7-gb21f778,
+    Python 3.12.3, GNU Make 4.3. iverilog on PATH resolved to /usr/bin/iverilog 12.0
+    (not used); the OSS CAD Suite bin/iverilog launcher is self-referential per S5.'
+- kind: command
+  path: null
+  command: python3 -m rtlctl validate SPI_MASTER_VLG
+  note: 'Result: SPI_MASTER_VLG: contract valid (recorded after the S7 manifest reached
+    ready_for_review).'
 blockers: []

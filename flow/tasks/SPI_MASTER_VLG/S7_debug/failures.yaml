@@ -1,0 +1,6 @@
+# S7_debug failure ledger for SPI_MASTER_VLG.
+# No failure was triaged in S7: the DUT=vlg smoke and full baselines are green,
+# and no failure record or patch is required. Add one record per triaged failure;
+# do not leave placeholder entries.
+# schema: id, category (spec|rtl|tb|tool|env), severity, status, repro, root_cause, patch, owner
+failures: []

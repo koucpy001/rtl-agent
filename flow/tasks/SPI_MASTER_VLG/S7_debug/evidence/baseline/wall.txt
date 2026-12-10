@@ -1,0 +1,12 @@
+S7_debug baseline wall-time record
+task: SPI_MASTER_VLG
+stage: S7_debug
+owner: debug-engineer
+method: make --eval wrapper around the unchanged smoke/full targets; whole seconds
+note: warm sim_build_vlg; S6 recorded 22 s smoke / 230 s full for the same tiers
+
+smoke_command: scripts/tb_make.sh SPI_MASTER_VLG --eval='baseline-smoke-timed: ; @t0=$$(date +%s); $(MAKE) --no-print-directory smoke DUT=vlg RESULTS_DIR=/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S7_debug/evidence/baseline; t1=$$(date +%s); echo BASELINE_SMOKE_WALL_SECONDS=$$((t1-t0))' baseline-smoke-timed
+smoke_wall_seconds: 9
+
+full_command: scripts/tb_make.sh SPI_MASTER_VLG --eval='baseline-full-timed: ; @t0=$$(date +%s); $(MAKE) --no-print-directory full DUT=vlg RESULTS_DIR=/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S7_debug/evidence/baseline; t1=$$(date +%s); echo BASELINE_FULL_WALL_SECONDS=$$((t1-t0))' baseline-full-timed
+full_wall_seconds: 266
