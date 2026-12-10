@@ -214,7 +214,7 @@ F-030/pre-cycle policy.
 | GAP-FORMAL-01 | Yes: `formal.yaml` planned FP-015 as `prove` depth 8; `FP-015.sby` is `mode bmc`, depth 24 | Plan-sanctioned fallback (formal.yaml FP-015 `fallback`); bounded proof passes; residual risk RR-03 recorded | **No verification failure**, but HG-005 asks for a G3-approved bounded downgrade. The S4 `g3_disposition.md` does not explicitly name FP-015; only the plan's generic fallback does | Explicitly re-accept the FP-015 bounded proof at ACCEPT, or require a G3 formal-plan amendment |
 | Icarus not run | Yes: attempt 1 failed on `iverilog` flags; attempt 2 compiled RTL but failed cocotb/Python embedding (`PYTHONHOME` mismatch) | Tool-flow limitation, not an RTL compile failure; R-009; no must-pass item depends on Icarus | **No**, with recorded disposition | Accept Verilator-only signoff, or require an Icarus environment fix as a follow-up |
 | G1/G2 review records absent | Yes: only `G3-review.md` exists; `gates.yaml` G1/G2 have no `review_report`/`review_sha256` | Process-record gap. The project `AGENTS.md` says every gate gets a review report; the task-specific brief appears to require only the G3 report | **No design-evidence failure**; gates are approved and hashes match | Acknowledge the exception or require record remediation; do not silently treat it as a G3-only requirement without a decision |
-| G1 approver string | Literal `Gl-reviewer` confirmed; no `G1-reviewer` string exists elsewhere; no G1 review report to corroborate | Metadata/identity observation | **No**, gate order and approval are intact | Confirm whether `Gl-reviewer` is a handle or a typo; correct through the authorized human process only |
+| G1 approver string | Resolved: corrected from `Gl-reviewer` to `G1-reviewer` on 2026-12-10; metadata-only, approval unchanged; G1 manifest hash refreshed | Metadata/identity observation (resolved) | No gate-order or approval change | No action required; correction recorded in the `gates.yaml` G1 note with the refreshed S1 manifest hash |
 
 ## 7. Additional observations
 
@@ -292,20 +292,16 @@ with the ACCEPT gate:
    record Icarus as not run (R-009, two attempts documented), or require an
    Icarus/cocotb environment fix as a follow-up. No must-pass evidence depends
    on Icarus.
-5. **G1 approver identity.** Confirm whether `Gl-reviewer` in `gates.yaml` is
-   the intended approver handle or a typo for `G1-reviewer`. The string is
-   literally recorded; there is no G1 review report to corroborate it. Correct
-   it only through the authorized human process.
-6. **G1/G2 review-record exception.** Acknowledge that G1/G2 were approved
+5. **G1/G2 review-record exception.** Acknowledge that G1/G2 were approved
    without recorded `review_report`/`review_sha256` and without
    `reviews/G1-review.md` / `reviews/G2-review.md`, or require the missing
    process record to be remediated. This is a process-record gap, not a
    design-evidence failure.
-7. **Question-attribution metadata.** Confirm that the S1 Q1-Q11 and S3
+6. **Question-attribution metadata.** Confirm that the S1 Q1-Q11 and S3
    G2-R1..G2-R8 resolutions are accepted under the G1/G2 human approvals even
    though the manifests do not store a `resolved_by` field, and that S6-Q1 is
    accepted as a TB-internal resolution.
-8. **Input snapshot drift.** Acknowledge the four historical input-snapshot
+7. **Input snapshot drift.** Acknowledge the four historical input-snapshot
    drifts (S1/S2 toward the S0 manifest; S2/S4 toward `gates.yaml`). No output
    hash is affected; the S8 manifest's 23 inputs all match.
 

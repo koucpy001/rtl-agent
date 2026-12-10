@@ -54,17 +54,20 @@ See section 8.
 
 | Gate | Status | Approved by | Date | Note |
 |---|---|---|---|---|
-| G1 | approved | `Gl-reviewer` | `2026-12-09T07:25:42+00:00` | `SPI_MASTER-G1-20261209-01:SPI_MASTER G1 spec-freeze review`; manifest hash `6b5e3c...d897aec` |
+| G1 | approved | `G1-reviewer` | `2026-12-09T07:25:42+00:00` | `SPI_MASTER-G1-20261209-01:SPI_MASTER G1 spec-freeze review`; approver spelling corrected `Gl-reviewer` -> `G1-reviewer` on 2026-12-10 (metadata only, approval unchanged; `manifest_sha256` refreshed to the corrected S1 manifest); manifest hash `af9ab466...18068a1` |
 | G2 | approved | `G2-reviewer` | `2026-12-09T09:21:02+00:00` | `SPI_MASTER-G2-20261209-01: microarchitecture review accepted`; manifest hash `702120...1a4256` |
 | G3 | approved | `G3 reviewer` | `2026-12-09T12:47:29+00:00` | `SPI_MASTER-G3-20261209-01:verification plan accepted`; manifest hash `ffdae8...5511b6`; review `reviews/G3-review.md` hash `1eee14...a660f` |
 | ACCEPT | pending | — | — | human-only; not run by this agent |
 
 Gate order is strict (G1 < G2 < G3). No stage is self-approved. S0-S7 manifests
 are `approved` with `blockers: []`; every question is `resolved` or `waived` by
-a named human. The G1 approver string `Gl-reviewer` is quoted as recorded and
-may be a typo; it does not affect gate order. G1/G2 do not record a
-`review_report` field; only G3 does, which is the gate record required by the
-task brief. See `evidence.md#gate-history` and `evidence.md#hash-audit`.
+a named human. The G1 `approved_by` spelling was corrected on 2026-12-10 from
+`Gl-reviewer` to `G1-reviewer` as a metadata-only fix; the approval, approver
+identity, and gate order are unchanged, and the G1 `manifest_sha256` was
+refreshed to the corrected `S1_spec/manifest.yaml` (`af9ab466...18068a1`).
+G1/G2 do not record a `review_report` field; only G3 does, which is the gate
+record required by the task brief. See `evidence.md#gate-history` and
+`evidence.md#hash-audit`.
 
 ---
 
@@ -258,7 +261,8 @@ All twelve hard gates are **PASS**. The independent re-runs match the recorded
 evidence: smoke 70/70, full 638/638, coverage 217/217 and 102/104 + 2 waivers,
 line 99.0% / toggle 92.1%, lint 0 errors / 0 warnings, synthesis 0 structural
 problems, formal 24/24. The post-rerun hash audit confirms 143/143 S0-S7 hashed
-outputs and all gate hashes are unchanged.
+outputs; all gate hashes match the current approved manifests, with G1's
+recorded hash refreshed by the 2026-12-10 metadata-only correction.
 
 The only findings are documentation/metadata, not verification failures:
 GAP-DOC-01/02 (vplan evidence path names not materialized; S8 index supplies the

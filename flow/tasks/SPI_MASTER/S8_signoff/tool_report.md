@@ -381,7 +381,10 @@ Logs: `evidence/hash_audit.log` and `evidence/hash_audit_post.log`.
 
 - 143/143 hashed file outputs across S0-S7 match their manifests.
 - 0 fail, 0 missing.
-- Gate hashes: G1, G2, G3 manifests and the G3 review report all match.
+- Gate hashes: G1, G2, G3 manifests and the G3 review report all match the
+  current approved manifests. G1's recorded `manifest_sha256` was refreshed to
+  `af9ab466...18068a1` by the 2026-12-10 metadata-only approver-spelling
+  correction; the log above predates that correction and is historical.
 - ACCEPT is pending in both runs.
 - The formal re-run regenerated sby work directories only; the hashed
   `FP-*.log` files and `formal_summary.log` are unchanged.

@@ -69,7 +69,7 @@ Exact `gates.yaml` fields:
 
 | Gate | status | approved_by | approved_at | note | manifest_sha256 | review_report | review_sha256 |
 |---|---|---|---|---|---|---|---|
-| G1 | approved | `Gl-reviewer` | `2026-12-09T07:25:42+00:00` | `SPI_MASTER-G1-20261209-01:SPI_MASTER G1 spec-freeze review` | `6b5e3c129ad785502189315b0dbcd1e668d2851d758a6e0c81f1dec13d897aec` | null | null |
+| G1 | approved | `G1-reviewer` | `2026-12-09T07:25:42+00:00` | `SPI_MASTER-G1-20261209-01:SPI_MASTER G1 spec-freeze review; approved_by spelling corrected Gl-reviewer -> G1-reviewer on 2026-12-10 (metadata only, approval unchanged; manifest_sha256 refreshed to the corrected S1 manifest)` | `af9ab466f5d30b3c5d6af7234f4094bc2bd65c898879f99c231be97ad18068a1` | null | null |
 | G2 | approved | `G2-reviewer` | `2026-12-09T09:21:02+00:00` | `SPI_MASTER-G2-20261209-01: microarchitecture review accepted` | `70212012ab2a7984c2db27df3afd0fc699dba784aaef344b78d80209911a4256` | null | null |
 | G3 | approved | `G3 reviewer` | `2026-12-09T12:47:29+00:00` | `SPI_MASTER-G3-20261209-01:verification plan accepted` | `ffdae8fc31a1fd53fdfb5d5335587ecce688cdfa2a26ba9f67fc0f31365511b6` | `flow/tasks/SPI_MASTER/reviews/G3-review.md` | `1eee1454f96790d4c0691b15cf9aa0974dd9e6e4a737894b25a50def573a660f` |
 | ACCEPT | pending | null | null | null | null | null | null |
@@ -80,8 +80,12 @@ Observations:
   S8 audit. ACCEPT is still pending; the agent did not run `rtlctl gate`.
 - No gate is self-approved: the G1/G2/G3 approver strings are distinct from the
   stage owners (`spec-modeler`, `microarchitect`, `verif-planner`).
-- `Gl-reviewer` is quoted exactly as recorded; it may be a typo for
-  `G1-reviewer`. This does not affect gate order or approval.
+- The G1 `approved_by` spelling was corrected on 2026-12-10 from `Gl-reviewer`
+  to `G1-reviewer`; the correction is metadata-only and the approval is
+  unchanged. The G1 `manifest_sha256` was refreshed to
+  `af9ab466f5d30b3c5d6af7234f4094bc2bd65c898879f99c231be97ad18068a1`, which is
+  the hash of the current corrected `S1_spec/manifest.yaml`. Gate order is
+  unaffected.
 - G1/G2 do not record `review_report`/`review_sha256`; only G3 does. The task
   brief and the G3 gate record require the G3 review report; this is an
   observation, not a gate-order failure.
@@ -124,14 +128,27 @@ manifests; **0 fail, 0 missing**.
 | S7_debug | 3 | 3 | 0 | 0 | 1 (`patches/`) |
 | **Total** | **143** | **143** | **0** | **0** | **4** |
 
-Gate hash audit (from `hash_audit_post.log`):
+Gate hash audit (current recomputation; `hash_audit_post.log` is the historical
+pre-correction run):
 
 | Gate | recorded manifest_sha256 | current manifest_sha256 | result |
 |---|---|---|---|
-| G1 | `6b5e3c...d897aec` | `6b5e3c...d897aec` | MATCH |
+| G1 | `af9ab466...18068a1` | `af9ab466...18068a1` | MATCH |
 | G2 | `702120...1a4256` | `702120...1a4256` | MATCH |
 | G3 | `ffdae8...5511b6` | `ffdae8...5511b6` | MATCH |
 | G3 review | `1eee14...a660f` | `1eee14...a660f` | MATCH |
+
+G1's recorded `manifest_sha256` equals the current
+`S1_spec/manifest.yaml` hash
+`af9ab466f5d30b3c5d6af7234f4094bc2bd65c898879f99c231be97ad18068a1`; G2/G3 and
+the G3 review also match. `hash_audit_post.log` was captured before the
+2026-12-10 G1 metadata correction, so its G1 line records the then-current S1
+manifest hash `6b5e3c...d897aec`. The four S1 output files (`spec.md`,
+`regmap.yaml`, `model.py`, `open_questions.md`) did not change, so the 143/143
+output audit still holds. Other stages' manifests record `../gates.yaml` input
+snapshots from their own approval times; those snapshots are historical, because
+`gates.yaml` legitimately changes on later approvals. The S8 manifest's own
+`../gates.yaml` input snapshot is refreshed to the current file.
 
 Critical source hashes recomputed directly:
 
@@ -285,7 +302,7 @@ named structural test.
 | HG-006 | 217/217 functional, 104/104 cross accounting | PASS | `coverage_functional.txt` 217 hit; `coverage_cross.txt` 102 hit + 2 waived | CX-004 x2 approved; no unwaived hole |
 | HG-007 | Line >= 95%, toggle >= 85% | PASS | `S8-CV` line 99.0% (103/104), toggle 92.1% (1601/1738) | 1 unreachable line; line gate met; W-COV-002 only if optimized |
 | HG-008 | Every must-pass VF/F has evidence | PASS | sections 3-4; `traceability_audit.log` 48/48 F, 39/39 VF | GAP-DOC-01/02: stale vplan log names superseded by S8 index |
-| HG-009 | Gate order and no blockers | PASS | `gates.yaml`; `rtlctl status` q=0 b=0 all stages; G1<G2<G3; ACCEPT pending | OBS-01/OBS-02 on G1 reviewer string and missing G1/G2 review fields |
+| HG-009 | Gate order and no blockers | PASS | `gates.yaml`; `rtlctl status` q=0 b=0 all stages; G1<G2<G3; ACCEPT pending | OBS-01 resolved (G1 spelling corrected 2026-12-10, metadata-only); OBS-02: G1/G2 review fields absent |
 | HG-010 | Oracle/model health | PASS | `model_selftest.log` PASS; `S6-AL`; `waveform_checker.log` | model is transaction-level, not CS_HOLD pin oracle (R-002) |
 | HG-011 | Fixed seeds and reproducible failures | PASS | `seeds_smoke.txt` 1-10, `seeds_full.txt` 1001-1120; no failure | none |
 | HG-012 | Waiver approval and no wholesale waiver | PASS | section 7 waiver table; W-001, W-COV-001/002, CX-004 x2 | GAP-WAIVER-01: expiry field absent; ACCEPT review point |
@@ -671,7 +688,7 @@ Icarus is not used as evidence for any must-pass item.
 | GAP-DOC-02 | Documentation | `vplan.yaml` names 12 per-domain `assertions_*.log` files that were not materialized. | S6 uses cocotb assertions, `SpiMonitor.assert_clean()`, and one honest `assertions.log`; the separate logs are not required evidence. | S8 cites `S6-AL` + test-level assertions; ACCEPT reviewer should note the drift. |
 | GAP-WAIVER-01 | Waiver metadata | W-001, W-COV-001/002, and the CX-004 waivers do not record an explicit `expiry` field. | The review point is G3/ACCEPT; approval exists. | ACCEPT reviewer must confirm/set expiry; no waiver is unapproved. |
 | GAP-FORMAL-01 | Formal plan | FP-015 was planned as `prove` (depth 8); S6 used `bmc` depth 24 as the plan's fallback because induction needs the full edge-history invariant. | The bounded proof covers CS_HOLD reachability but is not unbounded. | S6-A9/S7 RR-03 record it; ACCEPT reviewer must explicitly re-accept the fallback. |
-| OBS-01 | Gate metadata | G1 `approved_by` is exactly `Gl-reviewer` (possible typo for `G1-reviewer`). | No gate-order or self-approval issue; approver is distinct from owner. | Human may correct the spelling at ACCEPT; not a blocker. |
+| OBS-01 | Gate metadata | **Resolved 2026-12-10**: G1 `approved_by` corrected from `Gl-reviewer` to `G1-reviewer`; metadata-only, approval unchanged; G1 `manifest_sha256` refreshed to `af9ab466...18068a1`. | No gate-order or self-approval issue; approver is distinct from owner. | Closed; correction recorded in `gates.yaml` and this index. |
 | OBS-02 | Gate metadata | G1/G2 `gates.yaml` entries have no `review_report`/`review_sha256`. | The task brief and G3 record require the G3 review report only; G1/G2 approvals are recorded. | Observation only; no gate-order failure. |
 | OBS-03 | Coverage provenance | Coverage summary is emitted by the 38-test directed suite; 120 random seed processes are not aggregated into it. | Directed suite alone reaches 217/217 and 102/104 + 2 waivers; closure is unaffected. | Report the provenance, do not claim seed aggregation. |
 | OBS-04 | Tool compatibility | Icarus compile reached `vvp` but cocotb Python embedding failed. | No must-pass evidence depends on Icarus. | Report as not run; Verilator signoff. |

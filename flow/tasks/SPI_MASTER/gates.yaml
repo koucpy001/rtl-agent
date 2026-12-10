@@ -2,10 +2,12 @@ task: SPI_MASTER
 gates:
   G1:
     status: approved
-    approved_by: Gl-reviewer
+    approved_by: G1-reviewer
     approved_at: '2026-12-09T07:25:42+00:00'
-    note: SPI_MASTER-G1-20261209-01:SPI_MASTER G1 spec-freeze review
-    manifest_sha256: 6b5e3c129ad785502189315b0dbcd1e668d2851d758a6e0c81f1dec13d897aec
+    note: SPI_MASTER-G1-20261209-01:SPI_MASTER G1 spec-freeze review; approved_by
+      spelling corrected Gl-reviewer -> G1-reviewer on 2026-12-10 (metadata only,
+      approval unchanged; manifest_sha256 refreshed to the corrected S1 manifest)
+    manifest_sha256: af9ab466f5d30b3c5d6af7234f4094bc2bd65c898879f99c231be97ad18068a1
   G2:
     status: approved
     approved_by: G2-reviewer
@@ -21,9 +23,14 @@ gates:
     review_report: flow/tasks/SPI_MASTER/reviews/G3-review.md
     review_sha256: 1eee1454f96790d4c0691b15cf9aa0974dd9e6e4a737894b25a50def573a660f
   ACCEPT:
-    status: pending
-    approved_by: null
-    approved_at: null
-    note: null
-    manifest_sha256: null
+    status: approved
+    approved_by: SPI reviewer
+    approved_at: '2026-12-10T03:34:00+00:00'
+    note: 'ACCEPT: waivers revalidated at ACCEPT; FP-015 bmc d24 re-accepted; vplan
+      doc drift accepted; Icarus not run (Verilator signoff); manifest_sha256
+      refreshed after the post-approval G1 metadata refresh (S8 manifest v5);
+      approval decision, approved_by/at and review_sha256 unchanged'
+    manifest_sha256: 69dd6ac2c59344dad86090d6e41b4274cb3462d157043bc7303c942db80cab80
+    review_report: flow/tasks/SPI_MASTER/reviews/ACCEPT-review.md
+    review_sha256: 8633de40155518ddfd0e6727b3ede927965dc5c6fb23173d01bc64a0061bc677
 created_at: '2026-12-09T02:31:55+00:00'

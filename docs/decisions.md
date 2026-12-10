@@ -152,3 +152,8 @@
 - **理由**：把“审”自动化，减少人翻文件的时间；但保留“批”在人手里，避免 orchestrator 或产出者自审自批。
 - **后果**：`FAIL` 报告不能进入 gate；gate-reviewer 不写设计文件、不批 gate；agent shell 仍不允许 `rtlctl gate`。审核报告是证据，不是批准。
 
+## D-026 Gate 元数据更正
+
+- **决策**：gate 记录中的 `approved_by` 拼写错误按“元数据更正”处理，不重新批准：修正 `gates.yaml` 与对应阶段 manifest，重算该 gate 的 `manifest_sha256`，在 `note` 中保留旧值 -> 新值、更正日期和“metadata only, approval unchanged”，并刷新 `reviews/<GATE>-review.md` 后重算报告 sha256。
+- **理由**：批准事实未变，但拼写错误会让审计无法把批准人与记录对应；重跑 gate 既不可能也不必要。
+- **后果**：更正必须由人授权并留痕；后续 stage 的 input snapshot 仍按创建时点保留，不因这次更正而重写；ACCEPT 时以刷新后的 review report 哈希入账。

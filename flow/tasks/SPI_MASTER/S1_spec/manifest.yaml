@@ -178,5 +178,5 @@ evidence:
   note: 11 G1 questions resolved with accepted proposed defaults; resolutions and
     Q3 timing clarification are mirrored in this manifest.
 blockers: []
-approved_by: Gl-reviewer
+approved_by: G1-reviewer
 approved_at: '2026-12-09T07:25:42+00:00'

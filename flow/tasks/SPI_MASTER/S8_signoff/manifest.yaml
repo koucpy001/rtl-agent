@@ -1,14 +1,14 @@
 task: SPI_MASTER
 stage: S8_signoff
 owner: signoff-auditor
-status: ready_for_review
+status: approved
 gate: ACCEPT
-version: 3
+version: 5
 created_at: '2026-12-09T02:31:55+00:00'
-updated_at: '2026-12-10T01:06:33+00:00'
+updated_at: '2026-12-10T03:34:00+00:00'
 inputs:
 - path: ../gates.yaml
-  sha256: b46b64e1638bb0ba481948aa290b858ec6f082169371c89923e8f5a29b77ba95
+  sha256: 8cdfeb63e18d2e16826ded3db2ce4c5eeeb03c45e0c4ad5a9f83de8df38651c3
 - path: ../S1_spec/spec.md
   sha256: 6ca16ee650fa1d69318a9b2bbf2eb2589876ed7b2a34bb233648c36ca6eec5ea
 - path: ../S1_spec/regmap.yaml
@@ -55,15 +55,15 @@ inputs:
   sha256: ec656ca62607a075ad9cedfea57a797214cc5963f4e1b26d0253c8be03001d13
 outputs:
 - path: signoff.md
-  sha256: 4b579acf01c7be127032c840d83ad5b18ca28c36c7f63891a7eeaa384b71f248
+  sha256: 3df7921714ea0fdb506a9a4760526f52b572afbcdeda921d7dc476638143f136
   description: S8 signoff report with scope, gate history, HG evidence, regression/static/coverage/formal,
     integration notes, residual risks, and the Chinese acceptance summary.
 - path: evidence.md
-  sha256: f49bae74a878304d5ad9ea358289f75fb3ea6cc13bbae788729e9763b8dfbf1a
+  sha256: acd47d20ab5d7b2163c8605950bdac7ea893f00f86fa61ef521fd951e24e23c2
   description: Evidence index with gate/hash audit, F/VF traceability, HG evidence,
     coverage/formal/waiver tables, reproduction, residual risks, and gaps.
 - path: tool_report.md
-  sha256: eccef276a13d8b4880fb14b70354e3c978e8c1b56360df26020bb51e67524268
+  sha256: a20a30f6354fdb9494b58b321f19fbdfb3bdb8a0ab4480b3fba2ac7aaca9ab18
   description: Tool versions, exact commands, lint/synth/formal/coverage summaries,
     Icarus attempt, delivery hash verification, and anchor map.
 - path: evidence/audit_hashes_test.py
@@ -189,3 +189,5 @@ evidence:
   note: Icarus attempt 2 compiled RTL but vvp failed to initialize cocotb Python;
     reported as not run, Verilator remains signoff simulator.
 blockers: []
+approved_by: SPI reviewer
+approved_at: '2026-12-10T03:34:00+00:00'
