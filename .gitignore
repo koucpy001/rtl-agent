@@ -27,6 +27,9 @@ obj_dir/
 *.o
 *.so
 
+# sby work directories (regenerated; not evidence)
+flow/tasks/*/S6_tb/formal/*/
+
 # Local work products that must not be committed
 flow/tasks/*/S*/work/
 flow/tasks/*/S*/artifacts/
