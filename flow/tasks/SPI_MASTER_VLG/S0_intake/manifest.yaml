@@ -1,43 +1,44 @@
 task: SPI_MASTER_VLG
 stage: S0_intake
 owner: rtl-orchestrator
-status: blocked
+status: in_progress
 gate: null
-version: 1
+version: 2
 created_at: '2026-12-09T12:29:06+00:00'
-updated_at: '2026-12-09T12:29:06+00:00'
-
+updated_at: '2026-12-10T03:39:29+00:00'
 inputs:
-  - path: ../task.yaml
-    sha256: 81ea7359b392f490f5bdaf991b7ee5aff28db46d9e78b3c96f5b032bfed196d1
-
+- path: ../task.yaml
+  sha256: 81ea7359b392f490f5bdaf991b7ee5aff28db46d9e78b3c96f5b032bfed196d1
 outputs:
-  - path: ../task.yaml
-    sha256: 81ea7359b392f490f5bdaf991b7ee5aff28db46d9e78b3c96f5b032bfed196d1
-
+- path: ../task.yaml
+  sha256: 81ea7359b392f490f5bdaf991b7ee5aff28db46d9e78b3c96f5b032bfed196d1
 assumptions:
-  - "The Verilog port reuses the frozen SPI_MASTER S1-S3 artifacts; no new architecture or spec work is expected."
-  - "The S4 must-pass scope is reused; the port does not get a weaker verification plan."
-  - "One DUT is built and verified per run; SV and Verilog are compared by results, not run in the same simulation."
-
+- The Verilog port reuses the frozen SPI_MASTER S1-S3 artifacts; no new architecture
+  or spec work is expected.
+- The S4 must-pass scope is reused; the port does not get a weaker verification plan.
+- One DUT is built and verified per run; SV and Verilog are compared by results, not
+  run in the same simulation.
 open_questions:
-  - id: Q-VLG-1
-    question: "How should the TB select the SV vs Verilog DUT without changing the G3-approved vplan?"
-    status: open
-    needed_from: human
-    resolution: null
-    proposed_default: "A build profile (SV|VLG) selects the RTL source list; scenarios, seeds, and scoreboard stay identical."
-
+- id: Q-VLG-1
+  question: How should the TB select the SV vs Verilog DUT without changing the G3-approved
+    vplan?
+  status: open
+  needed_from: human
+  resolution: null
+  proposed_default: A build profile (SV|VLG) selects the RTL source list; scenarios,
+    seeds, and scoreboard stay identical.
 evidence:
-  - kind: task-brief
-    path: ../task.yaml
-    note: "Reserved derived-port task; blocked until SPI_MASTER ACCEPT."
-
+- kind: task-brief
+  path: ../task.yaml
+  note: Reserved derived-port task; blocked until SPI_MASTER ACCEPT.
 blockers:
-  - id: B1
-    reason: "Depends on SPI_MASTER ACCEPT and a TB DUT-selection mechanism."
-    owner: rtl-orchestrator
-    needed_from: human
-    status: open
-    created_at: '2026-12-09T12:29:06+00:00'
-    resolution: null
+- id: B1
+  reason: Depends on SPI_MASTER ACCEPT and a TB DUT-selection mechanism.
+  owner: rtl-orchestrator
+  needed_from: human
+  status: resolved
+  created_at: '2026-12-09T12:29:06+00:00'
+  resolution: SPI_MASTER ACCEPT approved on 2026-12-10 (approved_by SPI reviewer).
+    Dependency satisfied; Q-VLG-1 DUT-selection remains open for human decision before
+    TB changes.
+  resolved_at: '2026-12-10T03:39:29+00:00'
