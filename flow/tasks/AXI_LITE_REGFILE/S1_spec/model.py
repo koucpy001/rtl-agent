@@ -1,42 +1,52 @@
 #!/usr/bin/env python3
-"""Transaction-level reference model for AXI_LITE_REGFILE.
+"""Reference model for AXI_LITE_REGFILE.
 
-The model is the oracle for the S1 specification and is intended to be imported
-by the cocotb testbench. It is independent of RTL signal names: the TB talks to
-it through register transactions and interrupt-source samples.
+Register reads and writes are transaction-level. The IRQ input path is modeled
+cycle-by-cycle: each call to sample_irq_src() represents exactly one aclk sample
+of the asynchronous irq_src_i input, including the 2FF synchronizer, the
+second-stage edge detect, and the post-reset arming behavior.
 
 Cycle accuracy
 --------------
-This model is **transaction-level and cycle-approximate**.
+This model is **transaction-level for registers and cycle-aware for the IRQ
+synchronizer**.
 
-Modeled exactly at the transaction boundary:
-  * register read/write access rules and reset values;
+Modeled exactly:
+  * register read/write access rules, reset values, and byte strobes;
   * address decode, OKAY / SLVERR / DECERR responses;
-  * byte strobes and byte-wise updates;
-  * W1C clearing, sticky interrupt bits, enable mask, and irq_o;
-  * read-with-no-side-effect behavior.
+  * W1C clearing and sticky IRQ_STATUS bits;
+  * irq_src_i -> ff1 -> ff2 2FF synchronization;
+  * edge detect on ff2 vs ff2_q;
+  * per-bit reset arming: arming evaluates the current ff2 at the aclk edge
+    (not a next-state value); a bit held high through reset stays unarmed until
+    its synchronized input is observed low and then high; other bits with a
+    synchronized low arm normally;
+  * IRQ_ENABLE masking and the combinational irq_o equation.
 
 Not modeled:
   * AXI handshake timing, READY/VALID cycles, response latency, or backpressure;
-  * same-edge arbitration between an irq_src_i rising edge and a W1C write
-    (the specification gives the set event priority; call write() first and
-    set_irq_sources() second to model that same-edge ordering);
-  * same-edge read/write or read/IRQ-event ordering (the specification is
-    read-before-write and read-before-event; call read() before write() or
-    set_irq_sources() to model that same-edge ordering);
-  * X propagation, metastability, or asynchronous reset timing.
+  * metastability and the analog timing of the asynchronous input relative to
+    aclk; the model uses ideal discrete samples;
+  * the internal 2FF reset synchronizer's analog release window; reset()
+    represents the post-release architectural state;
+  * same-edge arbitration unless the caller uses the documented call order:
+      - call write() before sample_irq_src() for synchronized set-wins;
+      - call read() before write() or sample_irq_src() for read-before-write
+        and read-before-event;
+  * X propagation and asynchronous reset timing.
 
 Public API
 ----------
     reset()
     read(addr) -> (data, resp)
     write(addr, data, strb=0xF) -> resp
-    set_irq_sources(value) -> rising_edges
+    sample_irq_src(raw) -> rising_mask
     irq_o() -> int
     status() -> int
     read_reg(name) / write_reg(name, data, strb=0xF)
 
-Response encoding: OKAY=0, SLVERR=2, DECERR=3.
+sample_irq_src() must be called at most once per aclk cycle. Response encoding:
+OKAY=0, SLVERR=2, DECERR=3.
 
 Run the self-test:
     python3 flow/tasks/AXI_LITE_REGFILE/S1_spec/model.py
@@ -95,7 +105,7 @@ REG_ACCESS: Dict[int, str] = {
 
 _MAPPED = frozenset(REG_OFFSETS.values())
 
-ID_VALUE = 0x4158_4C52
+ID_VALUE = 0x4158_494C
 VERSION_VALUE = 0x0001_0000
 
 
@@ -117,7 +127,7 @@ def _merge_bytes(old: int, data: int, strb: int) -> int:
 
 
 class RegFileModel:
-    """Transaction-level model of the AXI_LITE_REGFILE register file."""
+    """Transaction-level registers with a cycle-aware IRQ synchronizer."""
 
     def __init__(self) -> None:
         self.reset()
@@ -127,13 +137,19 @@ class RegFileModel:
     # ------------------------------------------------------------------
 
     def reset(self) -> None:
-        """Reset all architectural state to the documented reset values."""
+        """Reset registers and the IRQ synchronizer/arming state."""
         self.scratch = 0
         self.scratch2 = 0
         self.ctrl_enable = 0
         self.irq_status = 0
         self.irq_enable = 0
-        self.prev_irq_src = 0
+
+        # IRQ synchronizer and arming state.
+        self.sync_ff1 = 0
+        self.sync_ff2 = 0
+        self.sync_q = 0
+        self.arm_count = 0
+        self.armed = [False, False, False, False]
 
     # ------------------------------------------------------------------
     # Register transactions
@@ -166,11 +182,10 @@ class RegFileModel:
         return 0, DECERR
 
     def write(self, addr: int, data: int, strb: int = 0xF) -> int:
-        """Apply a write transaction and return the response code.
+        """Apply a write transaction immediately and return the response code.
 
-        The specification gives a same-edge irq_src_i rising edge priority over
-        a W1C clear. The model applies calls in order, so model that same-edge
-        race by calling write() first and set_irq_sources() second.
+        For a same-edge W1C clear and synchronized IRQ set, call write() first
+        and sample_irq_src() second; the synchronized set then wins.
         """
         addr &= ADDR_MASK
         data &= DATA_MASK
@@ -200,19 +215,41 @@ class RegFileModel:
         return OKAY
 
     # ------------------------------------------------------------------
-    # Interrupt model
+    # IRQ synchronizer and arming
     # ------------------------------------------------------------------
 
-    def set_irq_sources(self, value: int) -> int:
-        """Model one aclk sample of irq_src_i.
+    def sample_irq_src(self, raw: int) -> int:
+        """Model exactly one aclk sample of the asynchronous irq_src_i input.
 
-        A 0-to-1 transition relative to the previous sample sets the matching
-        sticky IRQ_STATUS bit. Returns the rising-edge mask that was applied.
+        The chain is irq_src_i -> ff1 -> ff2. The edge is detected on the
+        current ff2 versus the previous ff2_q. Each bit must be armed before
+        its synchronized 0-to-1 can set IRQ_STATUS. Arming evaluates the
+        current ff2 at this aclk edge, not a next-state value. Returns the
+        per-bit rising-edge mask.
         """
-        value &= IRQ_MASK
-        rising = value & ~self.prev_irq_src
-        self.irq_status |= rising
-        self.prev_irq_src = value
+        raw &= IRQ_MASK
+
+        rising = 0
+        for bit in range(4):
+            mask = 1 << bit
+            if self.armed[bit] and (self.sync_ff2 & mask) and not (self.sync_q & mask):
+                rising |= mask
+        self.irq_status = (self.irq_status | rising) & IRQ_MASK
+
+        next_ff1 = raw
+        next_ff2 = self.sync_ff1
+        next_sync_q = self.sync_ff2
+
+        if self.arm_count < 2:
+            self.arm_count += 1
+        else:
+            for bit in range(4):
+                if not (self.sync_ff2 & (1 << bit)):
+                    self.armed[bit] = True
+
+        self.sync_ff1 = next_ff1
+        self.sync_ff2 = next_ff2
+        self.sync_q = next_sync_q
         return rising
 
     def irq_o(self) -> int:
@@ -247,31 +284,63 @@ def _expect_read(model: RegFileModel, addr: int, data: int, resp: int, label: st
     _check(got == expected, f"{label}: expected {expected}, got {got}")
 
 
+def _arm(model: RegFileModel, max_samples: int = 8) -> None:
+    """Drive synchronized low until all four IRQ bits are armed."""
+    for _ in range(max_samples):
+        if all(model.armed):
+            return
+        model.sample_irq_src(0)
+    raise AssertionError("IRQ path did not arm after reset")
+
+
+def _sample_until_rising(
+    model: RegFileModel, raw: int, max_samples: int = 8
+) -> int:
+    """Sample raw until a synchronized rising edge is reported."""
+    rising = 0
+    for _ in range(max_samples):
+        rising = model.sample_irq_src(raw)
+        if rising:
+            return rising
+    raise AssertionError(f"no synchronized rising edge for raw=0x{raw:X}")
+
+
+def _drop(model: RegFileModel, samples: int = 3) -> None:
+    """Drive low long enough to flush the 2FF pipeline and ff2_q."""
+    for _ in range(samples):
+        model.sample_irq_src(0)
+
+
 def selftest() -> None:
-    """Deterministic self-test of reset, access, strobe, W1C, and IRQ rules."""
+    """Deterministic self-test of registers, strobes, errors, and IRQ rules."""
     _check((OKAY, SLVERR, DECERR) == (0, 2, 3), "response encoding")
 
     model = RegFileModel()
 
     # Reset values.
-    _expect_read(model, REG_ID, ID_VALUE, OKAY, "ID reset")
+    _expect_read(model, REG_ID, 0x4158_494C, OKAY, "ID reset")
     _expect_read(model, REG_SCRATCH, 0, OKAY, "SCRATCH reset")
     _expect_read(model, REG_CTRL, 0, OKAY, "CTRL reset")
     _expect_read(model, REG_STATUS, 0, OKAY, "STATUS reset")
     _expect_read(model, REG_IRQ_STATUS, 0, OKAY, "IRQ_STATUS reset")
     _expect_read(model, REG_IRQ_ENABLE, 0, OKAY, "IRQ_ENABLE reset")
     _expect_read(model, REG_SCRATCH2, 0, OKAY, "SCRATCH2 reset")
-    _expect_read(model, REG_VERSION, VERSION_VALUE, OKAY, "VERSION reset")
+    _expect_read(model, REG_VERSION, 0x0001_0000, OKAY, "VERSION reset")
     _check(model.irq_o() == 0, "irq_o reset")
     _check(model.status() == 0, "status reset")
+    _check(model.sync_ff1 == 0, "sync_ff1 reset")
+    _check(model.sync_ff2 == 0, "sync_ff2 reset")
+    _check(model.sync_q == 0, "sync_q reset")
+    _check(model.arm_count == 0, "arm_count reset")
+    _check(model.armed == [False, False, False, False], "armed reset")
 
     # Read-only registers reject writes and keep their values.
     _check(model.write(REG_ID, 0xDEAD_BEEF) == SLVERR, "ID write response")
-    _expect_read(model, REG_ID, ID_VALUE, OKAY, "ID after write")
+    _expect_read(model, REG_ID, 0x4158_494C, OKAY, "ID after write")
     _check(model.write(REG_STATUS, 0xFFFF_FFFF) == SLVERR, "STATUS write response")
     _expect_read(model, REG_STATUS, 0, OKAY, "STATUS after write")
     _check(model.write(REG_VERSION, 0) == SLVERR, "VERSION write response")
-    _expect_read(model, REG_VERSION, VERSION_VALUE, OKAY, "VERSION after write")
+    _expect_read(model, REG_VERSION, 0x0001_0000, OKAY, "VERSION after write")
     _check(model.write(REG_ID, 0, 0x0) == SLVERR, "ID zero-strobe write response")
 
     # SCRATCH byte strobes.
@@ -312,64 +381,6 @@ def selftest() -> None:
     _check(model.write(REG_IRQ_ENABLE, 0x5, 0x1) == OKAY, "IRQ_ENABLE update")
     _expect_read(model, REG_IRQ_ENABLE, 0x5, OKAY, "IRQ_ENABLE update read")
 
-    # Rising-edge sticky status, masking, and W1C.
-    model.reset()
-    _check(model.set_irq_sources(0b0101) == 0b0101, "IRQ rising edges")
-    _expect_read(model, REG_IRQ_STATUS, 0b0101, OKAY, "IRQ_STATUS set")
-    _check(model.irq_o() == 0, "irq_o masked")
-    _check(model.set_irq_sources(0b0101) == 0, "IRQ no new edge")
-    _expect_read(model, REG_IRQ_STATUS, 0b0101, OKAY, "IRQ_STATUS held")
-    _check(model.write(REG_IRQ_ENABLE, 0b0100, 0x1) == OKAY, "IRQ enable bit 2")
-    _check(model.irq_o() == 1, "irq_o asserted")
-    _check(model.status() == 0b10, "STATUS irq bit")
-    _check(model.write(REG_IRQ_STATUS, 0b0001, 0x1) == OKAY, "W1C clear bit 0")
-    _expect_read(model, REG_IRQ_STATUS, 0b0100, OKAY, "W1C bit 0 result")
-    _check(model.irq_o() == 1, "irq_o after partial clear")
-    _check(model.set_irq_sources(0b0101) == 0, "clear while source high")
-    _expect_read(model, REG_IRQ_STATUS, 0b0100, OKAY, "clear while source high result")
-    _check(model.set_irq_sources(0b0100) == 0, "source low")
-    _check(model.set_irq_sources(0b0101) == 0b0001, "source rises again")
-    _expect_read(model, REG_IRQ_STATUS, 0b0101, OKAY, "source rises again result")
-    _check(model.write(REG_IRQ_STATUS, 0xF, 0x2) == OKAY, "W1C upper lane")
-    _expect_read(model, REG_IRQ_STATUS, 0b0101, OKAY, "W1C upper lane result")
-    _check(model.write(REG_IRQ_STATUS, 0xF, 0x1) == OKAY, "W1C clear all")
-    _expect_read(model, REG_IRQ_STATUS, 0, OKAY, "W1C clear all result")
-    _check(model.irq_o() == 0, "irq_o after clear all")
-    _expect_read(model, REG_IRQ_STATUS, 0, OKAY, "IRQ_STATUS read twice")
-    _expect_read(model, REG_IRQ_STATUS, 0, OKAY, "IRQ_STATUS read does not clear")
-
-    # Masked status bits still set; irq_o follows the mask.
-    model.reset()
-    _check(model.set_irq_sources(0xF) == 0xF, "masked sources set")
-    _check(model.irq_o() == 0, "masked irq_o low")
-    _check(model.write(REG_IRQ_ENABLE, 0x1, 0x1) == OKAY, "enable bit 0")
-    _check(model.irq_o() == 1, "irq_o after enable")
-    _check(model.write(REG_IRQ_ENABLE, 0x0, 0x1) == OKAY, "disable bit 0")
-    _check(model.irq_o() == 0, "irq_o after disable")
-    _expect_read(model, REG_IRQ_STATUS, 0xF, OKAY, "masked status retained")
-
-    # STATUS combines CTRL.ENABLE and irq_o.
-    model.reset()
-    _check(model.write(REG_CTRL, 1, 0x1) == OKAY, "STATUS test CTRL")
-    _check(model.set_irq_sources(0b0010) == 0b0010, "STATUS test IRQ")
-    _check(model.write(REG_IRQ_ENABLE, 0b0010, 0x1) == OKAY, "STATUS test enable")
-    _check(model.status() == 0b11, "STATUS combined value")
-    _expect_read(model, REG_STATUS, 0b11, OKAY, "STATUS combined read")
-    _expect_read(model, REG_CTRL, 1, OKAY, "STATUS test CTRL read")
-    _expect_read(model, REG_IRQ_STATUS, 0b0010, OKAY, "STATUS test IRQ read")
-
-    # Reset returns every register and the interrupt state to defaults.
-    model.reset()
-    _expect_read(model, REG_SCRATCH, 0, OKAY, "reset SCRATCH")
-    _expect_read(model, REG_CTRL, 0, OKAY, "reset CTRL")
-    _expect_read(model, REG_STATUS, 0, OKAY, "reset STATUS")
-    _expect_read(model, REG_IRQ_STATUS, 0, OKAY, "reset IRQ_STATUS")
-    _expect_read(model, REG_IRQ_ENABLE, 0, OKAY, "reset IRQ_ENABLE")
-    _expect_read(model, REG_SCRATCH2, 0, OKAY, "reset SCRATCH2")
-    _check(model.irq_o() == 0, "reset irq_o")
-    _check(model.set_irq_sources(0) == 0, "reset first sample low")
-    _check(model.set_irq_sources(0xF) == 0xF, "reset first high sample sets")
-
     # Address decode errors.
     model.reset()
     _expect_read(model, 0x001, 0, DECERR, "misaligned read 0x001")
@@ -384,7 +395,7 @@ def selftest() -> None:
     _expect_read(model, 0x002, 0, DECERR, "misaligned read 0x002")
     _check(model.write(0x002, 0xFFFF_FFFF) == DECERR, "misaligned write 0x002")
     _check(model.write(REG_ID, 0, 0x0) == SLVERR, "RO zero-strobe write")
-    _expect_read(model, REG_ID, ID_VALUE, OKAY, "RO zero-strobe no effect")
+    _expect_read(model, REG_ID, 0x4158_494C, OKAY, "RO zero-strobe no effect")
 
     # Name-based helpers.
     _check(model.write_reg("SCRATCH", 0x1234_5678) == OKAY, "write_reg")
@@ -392,18 +403,135 @@ def selftest() -> None:
     _check(model.write_reg("IRQ_ENABLE", 0x3) == OKAY, "write_reg IRQ")
     _check(model.read_reg("IRQ_ENABLE") == (0x3, OKAY), "read_reg IRQ")
 
-    # Same-edge ordering convention: clear first, then set means set wins.
+    # IRQ: low at reset, then high sets after 2FF latency + edge detect.
     model.reset()
-    _check(model.set_irq_sources(0) == 0, "race setup")
-    _check(model.write(REG_IRQ_STATUS, 0x1, 0x1) == OKAY, "race clear")
-    _check(model.set_irq_sources(0x1) == 0x1, "race set")
-    _expect_read(model, REG_IRQ_STATUS, 0x1, OKAY, "race set wins")
-    _check(model.write(REG_IRQ_STATUS, 0x1, 0x1) == OKAY, "race clear again")
-    _check(model.set_irq_sources(0x1) == 0, "race no new edge")
-    _expect_read(model, REG_IRQ_STATUS, 0, OKAY, "race clear while high")
-    _check(model.set_irq_sources(0x0) == 0, "race source low")
-    _check(model.set_irq_sources(0x1) == 0x1, "race new edge")
-    _expect_read(model, REG_IRQ_STATUS, 0x1, OKAY, "race new edge result")
+    _arm(model)
+    _check(all(model.armed), "IRQ armed after low samples")
+    _check(model.irq_status == 0, "IRQ status clear after arming")
+    _check(model.sample_irq_src(0xF) == 0, "IRQ first high sample")
+    _check(model.irq_status == 0, "IRQ status after first high sample")
+    _check(model.sample_irq_src(0xF) == 0, "IRQ second high sample")
+    _check(model.irq_status == 0, "IRQ status after second high sample")
+    rising = model.sample_irq_src(0xF)
+    _check(rising == 0xF, "IRQ third high sample rising")
+    _check(model.irq_status == 0xF, "IRQ status after third high sample")
+    _check(model.irq_o() == 0, "IRQ masked after set")
+    _check(model.status() == 0, "STATUS irq bit masked")
+
+    # High held does not retrigger after clear; low then high does.
+    _check(model.write(REG_IRQ_STATUS, 0xF, 0x1) == OKAY, "IRQ clear all")
+    _check(model.irq_status == 0, "IRQ clear all result")
+    for _ in range(6):
+        _check(model.sample_irq_src(0xF) == 0, "IRQ high held no retrigger")
+    _check(model.irq_status == 0, "IRQ high held status")
+    _drop(model)
+    _check(model.sample_irq_src(0xF) == 0, "IRQ low-high sample 1")
+    _check(model.sample_irq_src(0xF) == 0, "IRQ low-high sample 2")
+    _check(model.sample_irq_src(0xF) == 0xF, "IRQ low-high sample 3")
+    _check(model.irq_status == 0xF, "IRQ low-high result")
+
+    # W1C same-edge set-wins: clear with write(), then sample the edge.
+    model.reset()
+    _arm(model)
+    _check(model.sample_irq_src(0x1) == 0, "W1C race sample 1")
+    _check(model.sample_irq_src(0x1) == 0, "W1C race sample 2")
+    _check(model.irq_status == 0, "W1C race pre-clear")
+    _check(model.write(REG_IRQ_STATUS, 0x1, 0x1) == OKAY, "W1C race clear")
+    rising = model.sample_irq_src(0x1)
+    _check(rising == 0x1, "W1C race synchronized set")
+    _check(model.irq_status == 0x1, "W1C race set wins")
+
+    # Masked status still sets; only irq_o is masked.
+    model.reset()
+    _arm(model)
+    _check(model.write(REG_IRQ_ENABLE, 0x0, 0x1) == OKAY, "masked enable clear")
+    rising = _sample_until_rising(model, 0b0010)
+    _check(rising == 0b0010, "masked status rising")
+    _check(model.irq_status == 0b0010, "masked status set")
+    _check(model.irq_o() == 0, "masked irq_o low")
+    _check(model.write(REG_IRQ_ENABLE, 0b0010, 0x1) == OKAY, "masked enable bit 1")
+    _check(model.irq_o() == 1, "masked irq_o after enable")
+    _check(model.status() == 0b10, "masked STATUS irq bit")
+    _check(model.write(REG_IRQ_ENABLE, 0x0, 0x1) == OKAY, "masked enable clear again")
+    _check(model.irq_o() == 0, "masked irq_o after disable")
+    _expect_read(model, REG_IRQ_STATUS, 0b0010, OKAY, "masked status retained")
+
+    # High held through reset is ignored until low then high.
+    model.reset()
+    for _ in range(6):
+        _check(model.sample_irq_src(0xF) == 0, "reset-high ignored")
+    _check(not any(model.armed), "reset-high stays unarmed")
+    _check(model.irq_status == 0, "reset-high no status")
+    _check(model.irq_o() == 0, "reset-high no irq")
+    _arm(model)
+    _check(all(model.armed), "reset-high arms after low")
+    _check(model.irq_status == 0, "reset-high status after arm")
+    rising = _sample_until_rising(model, 0xF)
+    _check(rising == 0xF, "reset-high low-high rising")
+    _check(model.irq_status == 0xF, "reset-high low-high status")
+
+    # Partial W1C clear, upper lane does not clear, and read does not clear.
+    _check(model.write(REG_IRQ_STATUS, 0x1, 0x1) == OKAY, "W1C partial clear")
+    _check(model.irq_status == 0xE, "W1C partial clear result")
+    _check(model.write(REG_IRQ_STATUS, 0xF, 0x2) == OKAY, "W1C upper lane")
+    _check(model.irq_status == 0xE, "W1C upper lane result")
+    _check(model.write(REG_IRQ_STATUS, 0xF, 0x1) == OKAY, "W1C clear all again")
+    _check(model.irq_status == 0, "W1C clear all again result")
+    _expect_read(model, REG_IRQ_STATUS, 0, OKAY, "IRQ read no clear")
+    _expect_read(model, REG_IRQ_STATUS, 0, OKAY, "IRQ read no clear twice")
+
+    # Per-bit arming: bit 3 high through reset must not block bits 0-2.
+    model.reset()
+    for _ in range(6):
+        _check(model.sample_irq_src(0b1000) == 0, "per-bit reset-high no rise")
+    _check(model.armed == [True, True, True, False], "per-bit arming state")
+    _check(model.irq_status == 0, "per-bit reset-high no status")
+    rising = _sample_until_rising(model, 0b1111)
+    _check(rising == 0b0111, "per-bit low bits respond")
+    _check(model.irq_status == 0b0111, "per-bit low bits status")
+    _check(model.armed[3] is False, "per-bit bit3 still blocked")
+
+    # Clear, keep bit 3 high and bits 0-2 high: no retrigger.
+    _check(model.write(REG_IRQ_STATUS, 0xF, 0x1) == OKAY, "per-bit clear")
+    for _ in range(6):
+        _check(model.sample_irq_src(0b1111) == 0, "per-bit held no retrigger")
+    _check(model.irq_status == 0, "per-bit held clear")
+
+    # Drop bit 3 low while bits 0-2 stay high: bit 3 arms, then sets on high.
+    for _ in range(3):
+        model.sample_irq_src(0b0111)
+    _check(model.armed[3] is True, "per-bit bit3 arms after low")
+    rising = _sample_until_rising(model, 0b1111)
+    _check(rising == 0b1000, "per-bit bit3 responds")
+    _check(model.irq_status == 0b1000, "per-bit bit3 status")
+
+    # STATUS combines CTRL.ENABLE and irq_o.
+    model.reset()
+    _arm(model)
+    _check(model.write(REG_CTRL, 1, 0x1) == OKAY, "STATUS test CTRL")
+    rising = _sample_until_rising(model, 0b0010)
+    _check(rising == 0b0010, "STATUS test IRQ")
+    _check(model.write(REG_IRQ_ENABLE, 0b0010, 0x1) == OKAY, "STATUS test enable")
+    _check(model.status() == 0b11, "STATUS combined value")
+    _expect_read(model, REG_STATUS, 0b11, OKAY, "STATUS combined read")
+    _expect_read(model, REG_CTRL, 1, OKAY, "STATUS test CTRL read")
+    _expect_read(model, REG_IRQ_STATUS, 0b0010, OKAY, "STATUS test IRQ read")
+
+    # Reset clears registers and the IRQ pipeline/arming state.
+    model.reset()
+    _expect_read(model, REG_ID, 0x4158_494C, OKAY, "reset ID")
+    _expect_read(model, REG_SCRATCH, 0, OKAY, "reset SCRATCH")
+    _expect_read(model, REG_CTRL, 0, OKAY, "reset CTRL")
+    _expect_read(model, REG_STATUS, 0, OKAY, "reset STATUS")
+    _expect_read(model, REG_IRQ_STATUS, 0, OKAY, "reset IRQ_STATUS")
+    _expect_read(model, REG_IRQ_ENABLE, 0, OKAY, "reset IRQ_ENABLE")
+    _expect_read(model, REG_SCRATCH2, 0, OKAY, "reset SCRATCH2")
+    _expect_read(model, REG_VERSION, 0x0001_0000, OKAY, "reset VERSION")
+    _check(model.irq_o() == 0, "reset irq_o")
+    _check(model.sync_ff1 == 0 and model.sync_ff2 == 0 and model.sync_q == 0,
+           "reset synchronizer state")
+    _check(model.arm_count == 0, "reset arm_count")
+    _check(model.armed == [False, False, False, False], "reset armed")
 
 
 class _Tee:

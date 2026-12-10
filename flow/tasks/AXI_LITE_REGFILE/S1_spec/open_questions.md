@@ -26,23 +26,29 @@ G1 之后若需要改变接口信号、地址映射、寄存器字段、错误�
 | `D-01` | 地址解码与错误优先级 | 只映射 8 个 word 偏移；非对齐/未映射 `DECERR`；地址错误优先于 RO 写 `SLVERR`；无别名 | `F-020`、`F-021`、`F-022`、`F-027`、`F-049` | resolved |
 | `D-02` | RO 写响应 | `ID`、`STATUS`、`VERSION` 写返回 `SLVERR`，无副作用；全零 `wstrb` 也返回 `SLVERR` | `F-023`、`F-047` | resolved |
 | `D-03` | W1C 上部 bits 与字节选通 | `IRQ_STATUS[3:0]` 为 W1C；`[31:4]` 读 0、写忽略；只有 `wstrb[0]` 影响已实现位；写 1 清除、写 0 保持；写不能置位；读不清除 | `F-033`、`F-037`、`F-038`、`F-048` | resolved |
-| `D-04` | W1C 与 `irq_src_i` 上升沿同沿 | 置位优先；同沿清除后状态位仍为 1 | `F-039` | resolved |
-| `D-05` | `irq_src_i` 同步与复位释放 | 外部保证同步于 `aclk`；不插入同步器；复位后 `prev=0`；复位释放后首个高电平采样视为上升沿 | `F-041`、`F-045` | resolved |
+| `D-04` | W1C 与同步后的 IRQ 置位同沿 | 同步置位优先；同沿清除后状态位仍为 1 | `F-039` | resolved |
+| `D-05` | `irq_src_i` 类型、2FF 与复位 arming | 异步 level-sensitive、高有效、无最小脉宽；2FF synchronizer；复位后每 bit 独立 arming；某 bit 高穿复位只阻止该 bit | `F-041`、`F-045`、`F-051`、`F-053` | resolved |
 | `D-06` | `CTRL.ENABLE` 语义 | 只是状态位；不门控 AXI、寄存器、W1C 或 `irq_o`；只影响 `STATUS[0]` | `F-040` | resolved |
 | `D-07` | `awprot`/`arprot` | 忽略；不做特权/安全检查；不因 PROT 产生错误 | `F-008` | resolved |
 | `D-08` | One outstanding 定义 | 最多一个写事务和一个读事务同时未完成；读写通道独立；同通道响应完成前不接受第二个请求 | `F-015`、`F-016` | resolved |
-| `D-09` | READY 复位值与空闲行为 | 复位期间 `awready=wready=arready=1`；`bvalid=rvalid=0`；无复位恢复等待 | `F-005`、`F-007`、`F-010` | resolved |
-| `D-10` | 响应延迟与副作用时刻 | 写副作用在 AW/W 较晚握手沿；`bvalid` 下一周期；读数据在 AR 沿采样，`rvalid` 下一周期；固定 1 周期、无等待状态 | `F-017` | resolved |
-| `D-11` | 同沿读写顺序 | read-before-write；读返回该沿之前的寄存器值；同沿 W1C 清除不改变读值 | `F-018` | resolved |
-| `D-12` | 复位期间事务 | 中止未完成事务；不产生 B/R 响应；部分握手状态丢弃；已发生副作用被复位值覆盖；主机重试 | `F-006` | resolved |
+| `D-09` | 内部复位 READY 窗口 | 内部复位期间 READY=0、BVALID/RVALID=0；内部 `rst_n` 2FF 同步释放后 READY=1 | `F-005`、`F-007`、`F-010`、`F-052` | resolved |
+| `D-10` | 响应延迟与副作用时刻 | 写副作用在 AW/W 较晚握手沿；`bvalid` 下一周期；读数据在 AR 沿采样，`rvalid` 下一周期；固定 1 周期、无等待状态；内部复位期间无响应 | `F-017` | resolved |
+| `D-11` | 同沿读写与 IRQ 事件顺序 | read-before-write；读返回该沿之前的寄存器值；同沿 W1C 清除或同步 IRQ 置位不改变读值 | `F-018` | resolved |
+| `D-12` | 内部复位期间事务 | 2FF reset synchronizer；内部复位期间 READY=0；中止未完成事务；无 B/R；IRQ 同步器/每 bit arming 复位；主机重试 | `F-006`、`F-052` | resolved |
 | `D-13` | 保留位与保留地址 | 保留位读 0、写忽略、软件不能置 1；未映射/非对齐地址 `DECERR`；无别名 | `F-020`、`F-022`、`F-031`、`F-033`、`F-034`、`F-049` | resolved |
 | `D-14` | 全零 `wstrb` 写 | 映射 RW/W1C 返回 `OKAY` 且无状态变化；映射 RO 返回 `SLVERR` 且无状态变化 | `F-023`、`F-024`、`F-036` | resolved |
 | `D-15` | 读 `IRQ_STATUS` 与 W1C 方向 | 读不清除；W1C 只能清除，不能置位；无读副作用 | `F-033`、`F-038`、`F-048` | resolved |
 | `D-16` | `STATUS[1]` 与 `irq_o` | `STATUS[1]` 是当前组合 `irq_o`，不是粘滞副本；在 AR 采样沿反映当时值 | `F-032`、`F-043`、`F-044` | resolved |
-| `D-17` | `ID`/`VERSION` 常量 | `ID=0x4158_4C52`；`VERSION=0x0001_0000`；RO；写 `SLVERR`；不因地址访问改变 | `F-028`、`F-029` | resolved |
-| `D-18` | 复位释放时 `irq_src_i` 为高 | 复位后第一个采样沿参考值为 0；高电平视为 0→1 上升沿并置位粘滞位 | `F-045` | resolved |
+| `D-17` | `ID`/`VERSION` 常量 | `ID=0x4158_494C`；`VERSION=0x0001_0000`；RO；写 `SLVERR`；不因地址访问改变 | `F-028`、`F-029` | resolved |
+| `D-18` | 复位 arming 与高穿复位 | 复位后每 bit unarmed；每 bit 同步输入先低才 armed；某 bit 高电平只阻止该 bit；先低后高才置位 | `F-045`、`F-053` | resolved |
 | `D-19` | 错误响应与中断隔离 | `DECERR`/`SLVERR` 不改变 `IRQ_STATUS`、`IRQ_ENABLE` 或 `irq_o` | `F-047` | resolved |
-| `D-20` | 单时钟/无 CDC | 只使用 `aclk`；无 CDC、无同步器、无异步 FIFO；`irq_src_i` 由外部保证同步 | `F-002`、`F-009`、`F-050` | resolved |
+| `D-20` | 单时钟与受控 CDC | 只使用 `aclk`；仅 `irq_src_i` 2FF 和 reset 2FF；无其他 CDC/同步器/异步 FIFO | `F-002`、`F-009`、`F-050` | resolved |
+| `D-21` | IRQ 2FF + 第二级边沿检测 | `irq_src_i -> ff1 -> ff2`；`ff2` vs `ff2_q` 0→1；原始输入/`ff1` 不直接置位 | `F-041`、`F-051` | resolved |
+| `D-22` | 2FF reset synchronizer 与 READY 窗口 | `aresetn` 异步拉低内部 `rst_n`；2FF 同步释放；内部复位 READY=0；释放后 READY=1 | `F-003`、`F-005`、`F-052` | resolved |
+| `D-23` | per-bit armed/startup | reset 后每 bit unarmed；全局 2 拍 startup counter；前两个沿只递增，第三个沿起每 bit 在当前 `ff2[i]=0` 时 armed（非 next-state）；某 bit 高穿复位只阻止该 bit | `F-053` | resolved |
+| `D-24` | Level-sensitive vs pulse | `irq_src_i` 是 level-sensitive 高有效；无最小脉宽；W1C 清除；不是 pulse 输入 | `F-045`、`F-053` | resolved |
+| `D-25` | 新常量 | `ID=0x4158_494C`；`VERSION=0x0001_0000` | `F-004`、`F-028`、`F-029` | resolved |
+| `D-26` | 屏蔽状态仍置位 | `IRQ_ENABLE=0` 不阻止 `IRQ_STATUS` 置位；只屏蔽 `irq_o` | `F-044`、`F-054` | resolved |
 
 ---
 
@@ -101,38 +107,45 @@ G1 之后若需要改变接口信号、地址映射、寄存器字段、错误�
 状态保持 `0b0101`；写 `0x0000_0001` 且 `wstrb=0x1`，bit0 清除，状态变为
 `0b0100`；写 `0x0000_0001` 且 `wstrb=0x0`，状态不变。
 
-### D-04 W1C 与 `irq_src_i` 上升沿同沿
+### D-04 W1C 与同步后的 IRQ 置位同沿
 
 **决议：**
 
-- 若同一 `aclk` 沿既有 `irq_src_i[i]` 的 0→1 上升沿，又有对 `IRQ_STATUS[i]`
-  的 W1C 清除，置位优先，`IRQ_STATUS[i]` 在该沿后为 1。
+- 若同一 `aclk` 沿既有 2FF 同步后的 `irq_src_i[i]` 0→1 置位事件，又有对
+  `IRQ_STATUS[i]` 的 W1C 清除，同步置位优先，`IRQ_STATUS[i]` 在该沿后为 1。
 - 该规则只适用于同一 bit；不同 bit 的置位和清除互不影响。
-- `model.py` 不直接建模同沿并发。TB 若要复现“置位优先”，应在同一建模边沿先
-  调用 `write()` 清除，再调用 `set_irq_sources()` 置位。
+- `model.py` 的 `sample_irq_src()` 建模一个 `aclk` 采样。TB 若要复现“同步置位
+  优先”，应在同一建模边沿先调用 `write()` 清除，再调用 `sample_irq_src()`。
 
-**依据：** 粘滞中断的目标是不丢失事件；置位优先是 S1 的确定选择。`spec.md`
-`F-039`。
+**依据：** 粘滞中断的目标是不丢失事件；同步置位优先是 S1 的确定选择。`spec.md`
+`F-039`、`F-051`。
 
-**可观察行为：** 在源 bit0 上升沿与 W1C bit0 清除同沿发生时，`IRQ_STATUS[0]`
-在沿后为 1。
+**可观察行为：** 在同步后的 bit0 上升沿与 W1C bit0 清除同沿发生时，
+`IRQ_STATUS[0]` 在沿后为 1。
 
-### D-05 `irq_src_i` 同步与复位释放
+### D-05 `irq_src_i` 类型、2FF 与复位 arming
 
 **决议：**
 
-- `irq_src_i[3:0]` 由外部保证同步于 `aclk`。模块不插入同步器，不做 CDC。
-- 模块在每个 `aclk` 上升沿采样 `irq_src_i`，与上一采样值比较检测 0→1。
-- 复位后“上一采样值”为 0。复位释放后第一个采样沿若 `irq_src_i[i]=1`，视为
-  一次 0→1 上升沿并置位 `IRQ_STATUS[i]`。
-- 源保持高时 W1C 清除后不会自行重新置位；必须先回到 0 再出现新的 0→1。
+- `irq_src_i[3:0]` 是异步、level-sensitive、高有效输入，没有最小脉宽要求；
+  不是 pulse 输入。
+- 每个 bit 经过 `irq_src_i -> ff1 -> ff2` 两级 `aclk` 同步器。边沿检测比较
+  `ff2` 与上一拍的 `ff2_q`，在 `ff2 & ~ff2_q` 时置位 `IRQ_STATUS`。原始输入和
+  `ff1` 不直接参与置位。
+- 复位后每个 IRQ bit 独立 unarmed；在全局 2 拍 startup counter 完成后，每个
+  bit i 只有在当前 `aclk` 沿的 `ff2[i]` 被观察到低时才置 `armed[i]=1`（不使用
+  next-state 值）。复位期间保持高的 bit 只阻止该 bit armed，其他同步为低的 bit
+  仍正常 armed。
+- 源保持高时 W1C 清除后不会自行重新置位；该 bit 必须先回到低再出现新的同步
+  0→1。
 
-**依据：** `task.yaml` 将多时钟/CDC 列为 out of scope；`spec.md` `F-041`、
-`F-042`、`F-045`；假设 `A2`、`A12`。
+**依据：** `task.yaml:constraints.cdc`、`task_brief.md` §5/§7；`spec.md`
+`F-041`、`F-042`、`F-045`、`F-051`、`F-053`；假设 `A2`、`A12`、`A15`、`A16`；
+`D-23`。
 
-**可观察行为：** 复位释放后 `irq_src_i=0xF`，第一个采样沿后
-`IRQ_STATUS=0xF`；清除后保持 `irq_src_i=0xF`，状态仍为 0；先写
-`irq_src_i=0x0` 再写 `0xF`，状态重新置位。
+**可观察行为：** 复位释放后 bit3 保持高、bits0-2 为低时，bits0-2 正常 armed 并
+响应脉冲，bit3 保持 blocked；bit3 回到低后独立 armed，再拉高经过 2FF + 边沿
+检测置位。清除后保持高，状态仍为 0；先低后高才重新置位。
 
 ### D-06 `CTRL.ENABLE` 语义
 
@@ -177,22 +190,22 @@ G1 之后若需要改变接口信号、地址映射、寄存器字段、错误�
 等待 R 时，`awready`/`wready` 仍可为 1 并完成写事务；同一通道在响应完成前
 `ready` 为 0。
 
-### D-09 READY 复位值与空闲行为
+### D-09 内部复位 READY 窗口
 
 **决议：**
 
-- 复位期间 `awready=1`、`wready=1`、`arready=1`；`bvalid=0`、`rvalid=0`；
+- 内部复位期间 `awready=0`、`wready=0`、`arready=0`；`bvalid=0`、`rvalid=0`；
   `bresp=0`、`rresp=0`、`rdata=0`；`irq_o=0`。
-- 复位期间 READY 为 1 是允许的，因为合规主机在复位期间保持 VALID 为 0，不会
-  发生握手。
-- 复位释放后模块直接进入空闲状态，READY 保持为 1，无额外恢复周期。
-- 空闲时 READY 为 1，且不等待 VALID。
+- `aresetn` 异步拉低内部 `rst_n`；内部 `rst_n` 由 2FF reset synchronizer 在
+  `aclk` 上同步释放，释放延迟为 2 个 `aclk` 边沿。
+- 内部复位释放后模块进入空闲状态，空闲通道 READY=1，无额外恢复周期。
+- 内部复位期间 READY=0，主机不得依赖握手；释放后 READY=1 才接受请求。
 
-**依据：** AXI4-Lite 允许 READY 在复位期间为高；固定复位值便于验证；
-`spec.md` `F-005`、`F-007`、`F-010`。
+**依据：** 2FF reset synchronizer 契约；`spec.md` `F-005`、`F-007`、`F-010`、
+`F-052`；`D-22`。
 
-**可观察行为：** 复位期间 `awready=wready=arready=1`、`bvalid=rvalid=0`；
-复位释放后第一个 `aclk` 上升沿即可接受请求。
+**可观察行为：** 内部复位期间 `awready=wready=arready=0`、
+`bvalid=rvalid=0`；内部 `rst_n` 释放后 READY=1，空闲通道可接受请求。
 
 ### D-10 响应延迟与副作用时刻
 
@@ -205,44 +218,47 @@ G1 之后若需要改变接口信号、地址映射、寄存器字段、错误�
   `rready=1`，该周期完成 R 握手。
 - 固定 1 周期响应，不增加等待状态。
 - 写事务使用 AW 握手沿采样的地址和 W 握手沿采样的数据/字节选通。
+- 内部复位期间不产生 B/R 响应；内部复位释放后才接受并响应请求。
 
 **依据：** 简单寄存器文件，无内部处理流水线；固定延迟可测试；`spec.md`
-`F-017`。
+`F-017`、`F-052`；`D-22`。
 
 **可观察行为：** AW+W 同沿握手后，下一周期 `bvalid=1`；AR 握手后，下一周期
-`rvalid=1` 且 `rdata` 正确。
+`rvalid=1` 且 `rdata` 正确；内部复位期间无响应。
 
-### D-11 同沿读写顺序
+### D-11 同沿读写与 IRQ 事件顺序
 
 **决议：**
 
 - 读数据反映 AR 握手沿之前的寄存器状态。若同一 `aclk` 沿读和写都完成握手并访问
   同一地址，读数据返回该沿之前的寄存器值（read-before-write）。
 - 同沿 W1C 清除不影响该读返回值；同沿 `CTRL` 写也不影响该次 `STATUS` 读；同沿
-  `irq_src_i` 上升沿也不影响该次读。
+  同步后的 IRQ 置位也不影响该次读。
 - `model.py` 不直接建模同沿并发。TB 若要复现 read-before-write 或
   read-before-event，应在同一建模边沿先调用 `read()`，再调用 `write()` 或
-  `set_irq_sources()`。
+  `sample_irq_src()`。
 
-**依据：** 读数据路径在握手沿采样寄存器旧值，避免写透传；确定性的同沿行为便于
-scoreboard；`spec.md` `F-018`。
+**依据：** 读数据路径在握手沿采样寄存器旧值，避免写透传和事件透传；确定性的
+同沿行为便于 scoreboard；`spec.md` `F-018`。
 
 **可观察行为：** 同沿读 `SCRATCH` 并写 `SCRATCH`，读返回旧值；下一次读返回
-新值。
+新值。同沿读 `IRQ_STATUS` 和同步置位，读返回旧值。
 
-### D-12 复位期间事务
+### D-12 内部复位期间事务
 
 **决议：**
 
-- `aresetn` 在事务处理中置低时，模块放弃该事务。
+- `aresetn` 在事务处理中置低时，内部 `rst_n` 异步复位；模块放弃该事务。
 - 不产生 B 或 R 响应；部分 AW/W/AR 握手状态被丢弃。
 - 已经发生的寄存器副作用被复位值覆盖。
-- 主机在复位释放后重新发起事务。
+- IRQ 2FF synchronizer、`ff2_q`、`arm_count`、`armed[]` 同时复位。
+- 内部复位期间 READY=0；主机在内部 `rst_n` 释放后重新发起事务。
 
-**依据：** 异步复位语义；`spec.md` `F-006`、`F-047`。
+**依据：** 异步复位和 2FF 同步释放契约；`spec.md` `F-006`、`F-047`、`F-052`；
+`D-22`。
 
-**可观察行为：** 写事务中途复位，无 `bvalid`；复位释放后读寄存器为复位值；
-主机重试写成功。
+**可观察行为：** 写事务中途复位，无 `bvalid`；内部复位期间 READY=0；内部
+`rst_n` 释放后读寄存器为复位值，主机重试写成功。
 
 ### D-13 保留位与保留地址
 
@@ -293,6 +309,8 @@ W1C 写 `0x1` 只清除 bit0，不能把 bit0 从 0 置 1。
 - `STATUS[1]` 是当前组合 `irq_o`，不是粘滞副本。
 - `irq_o = |(IRQ_STATUS[3:0] & IRQ_ENABLE[3:0])`。
 - `STATUS` 读在 AR 握手沿采样；`STATUS[1]` 反映该沿之前的 `irq_o`。
+- 更新 `IRQ_STATUS` 或 `IRQ_ENABLE` 的 `aclk` 沿之后，组合 `irq_o` 在同一周期
+  反映新值；TB 在沿后采样。同沿 `STATUS` 读为 read-before-write，返回沿前值。
 - `irq_o` 是组合输出，不是寄存器输出，不做毛刺过滤。
 
 **依据：** 冻结寄存器映射 `STATUS` bit1=`irq_o`；冻结中断公式；`spec.md`
@@ -305,28 +323,34 @@ W1C 写 `0x1` 只清除 bit0，不能把 bit0 从 0 置 1。
 
 **决议：**
 
-- `ID=0x4158_4C52`，`VERSION=0x0001_0000`。
+- `ID=0x4158_494C`，`VERSION=0x0001_0000`。
 - 两者都是 RO；写返回 `SLVERR`，值不变。
 - 常量不因读地址、复位次数或相邻寄存器访问而改变。
 
-**依据：** 冻结寄存器映射；`spec.md` `F-028`、`F-029`。
+**依据：** 冻结寄存器映射和 G1 修订常量；`spec.md` `F-028`、`F-029`；`D-25`。
 
-**可观察行为：** 读 `0x000` 恒为 `0x4158_4C52`；读 `0x01C` 恒为
+**可观察行为：** 读 `0x000` 恒为 `0x4158_494C`；读 `0x01C` 恒为
 `0x0001_0000`；写后读值不变。
 
-### D-18 复位释放时 `irq_src_i` 为高
+### D-18 复位 arming 与高穿复位
 
 **决议：**
 
-- 复位后边沿检测的“上一采样值”为 0。
-- 复位释放后第一个采样沿若 `irq_src_i[i]=1`，视为 0→1 上升沿，置位
-  `IRQ_STATUS[i]`。
-- 若复位释放后第一个采样沿为 0，则不置位；之后的高电平才视为上升沿。
+- 复位后每个 IRQ bit 独立 unarmed；`sync_ff1=sync_ff2=sync_q=0`，`arm_count=0`，
+  `armed=[False, False, False, False]`。
+- 复位期间或复位释放后某 bit 保持高只阻止该 bit，其他同步为低的 bit 仍正常
+  armed；该 bit 不置位 `IRQ_STATUS`。
+- 全局 2 拍 startup counter 完成后，每个 bit 只有在当前 `aclk` 沿的 `ff2[i]`
+  为低时才置 `armed[i]=1`（非 next-state）；复位释放时为低的 bit 按正常 2FF
+  延迟独立 armed。
+- 高电平 bit 必须先低后高，才能产生新的同步 0→1 并置位。
+- 源保持高时 W1C 清除后不会自行重新置位。
 
-**依据：** 确定性的边沿检测复位值；`spec.md` `F-045`。
+**依据：** `task_brief.md` §5/§7；`spec.md` `F-045`、`F-053`；`D-23`。
 
-**可观察行为：** 复位释放后 `irq_src_i=0x1`，第一个采样沿后
-`IRQ_STATUS=0x1`；若先采到 0，再采到 1，也在第二个沿置位。
+**可观察行为：** 复位释放后 bit3 保持高、bits0-2 为低时，bits0-2 正常 armed 并
+响应脉冲，bit3 保持 unarmed；bit3 回到低后独立 armed，再拉高经过 2FF + 边沿
+检测置位。
 
 ### D-19 错误响应与中断隔离
 
@@ -334,25 +358,124 @@ W1C 写 `0x1` 只清除 bit0，不能把 bit0 从 0 置 1。
 
 - `DECERR` 和 `SLVERR` 只影响对应事务的响应，不改变 `IRQ_STATUS`、
   `IRQ_ENABLE` 或 `irq_o`。
-- 错误响应不设置任何中断标志；中断块只跟踪 `irq_src_i` 的上升沿。
+- 错误响应不设置任何中断标志；中断块只跟踪 2FF 同步后的 `irq_src_i` 0→1。
 
 **依据：** 冻结中断源定义；`spec.md` `F-047`。
 
 **可观察行为：** 在 `IRQ_STATUS=0`、`IRQ_ENABLE=0xF` 时执行未映射读/写，返回
 `DECERR`，`IRQ_STATUS` 和 `irq_o` 保持 0。
 
-### D-20 单时钟/无 CDC
+### D-20 单时钟与受控 CDC
 
 **决议：**
 
 - 模块只使用 `aclk`。
-- 没有异步 FIFO、同步器、CDC 路径或第二个时钟。
-- `irq_src_i` 由外部保证同步；模块直接采样。
+- 只允许两条 2FF CDC 路径：`irq_src_i` 同步器和复位释放同步器。
+- 没有其他 CDC、异步 FIFO、同步器或第二个时钟。
+- `irq_src_i` 是异步输入，不是 `aclk` 同步信号。
 
-**依据：** `task.yaml` 将多时钟/CDC 列为 out of scope；`spec.md` `F-002`、
-`F-009`、`F-050`。
+**依据：** `task.yaml:constraints.cdc`；`spec.md` `F-002`、`F-009`、`F-050`；
+`D-21`、`D-22`。
 
-**可观察行为：** 结构检查只有一个时钟端口；综合/形式检查无 CDC 单元。
+**可观察行为：** 结构检查只有一个时钟端口；只存在两条 2FF 同步路径；综合/形式
+检查无其他 CDC 单元。
+
+### D-21 IRQ 2FF + 第二级边沿检测
+
+**决议：**
+
+- 每个 `irq_src_i[i]` 经过 `irq_src_i -> ff1 -> ff2` 两级 `aclk` 同步器。
+- 边沿检测比较 `ff2` 与上一拍的 `ff2_q`，在 `ff2 & ~ff2_q` 时置位
+  `IRQ_STATUS[i]`。
+- 原始 `irq_src_i` 和 `ff1` 不直接参与置位。
+- `ff2` 在输入高后 2 个 `aclk` 采样变高；下一次 `ff2`/`ff2_q` 比较产生置位。
+  已 armed 时 raw high 到 status set 约为 2-3 个 `aclk` 周期；这是 IRQ 同步延迟。
+
+**依据：** `task.yaml:constraints.cdc`、`task_brief.md` §5；`spec.md`
+`F-041`、`F-051`；`D-05`。
+
+**可观察行为：** 输入低后拉高，`IRQ_STATUS` 在 2FF + 边沿检测后置位；高电平
+保持不会重复置位；原始输入或 `ff1` 的直接跳变不会置位。
+
+### D-22 2FF reset synchronizer 与 READY 窗口
+
+**决议：**
+
+- `aresetn` 异步拉低内部 `rst_n`；内部 `rst_n` 由 2FF reset synchronizer 在
+  `aclk` 上同步释放，释放延迟为 2 个 `aclk` 边沿。
+- 内部复位期间 `awready=wready=arready=0`、`bvalid=rvalid=0`、
+  `bresp=rresp=2'b00`、`rdata=0x0000_0000`、`irq_o=0`。
+- 内部复位释放后，空闲通道 READY=1。
+- 事务在 `aresetn` 置低时中止，不产生 B/R 响应；主机在内部复位释放后重试。
+
+**依据：** `task.yaml:constraints.cdc`、`task_brief.md` §5；`spec.md`
+`F-003`、`F-005`、`F-006`、`F-052`；`D-09`、`D-12`。
+
+**可观察行为：** 内部复位期间 READY=0 且无响应；内部 `rst_n` 释放后 READY=1；
+事务中途复位无 B/R，重试成功。
+
+### D-23 per-bit armed/startup
+
+**决议：**
+
+- 复位后每个 IRQ bit 独立 unarmed；`sync_ff1=sync_ff2=sync_q=0`，
+  `arm_count=0`，`armed=[False, False, False, False]`。
+- `arm_count` 是全局 2 拍 startup counter，不是 per-bit counter。内部复位释放后
+  从 0 开始；前两个 `aclk` 沿只递增 `arm_count`；从第三个 `aclk` 沿起，每个
+  current `ff2[i]` 为低的 bit 置 `armed[i]=True`。
+- arming 评估当前 `ff2`，不使用 next-state 值；某 bit 保持高不会阻止其他 bit
+  armed。某 bit 在第三个沿仍为高则保持 unarmed，直到后续某个沿 current `ff2`
+  为低。
+- 复位期间保持高电平的 bit 被忽略；该 bit 必须先低后高。
+- 复位释放时为低的 bit 按正常 2FF 延迟独立 armed。
+- 一旦某 bit armed，在复位前保持 armed。
+
+**依据：** `task_brief.md` §5/§7；`spec.md` `F-053`；`D-18`。
+
+**可观察行为：** bit3 高穿复位、bits0-2 为低时，bits0-2 armed 并响应脉冲，
+bit3 保持 blocked；bit3 回到低后独立 armed，再拉高产生置位。一个 bit 未 armed
+不影响其他 bit。
+
+### D-24 Level-sensitive vs pulse
+
+**决议：**
+
+- `irq_src_i` 是 level-sensitive、高有效输入；高电平表示中断请求 pending。
+- 没有最小脉宽要求；不是 pulse 输入。
+- 软件通过 W1C 清除 `IRQ_STATUS`；源保持高时清除后不会自行重新置位。
+- 2FF + 边沿检测仍将同步后的 0→1 转换为粘滞置位。
+
+**依据：** `task.yaml:scope.in_scope`、`task_brief.md` §5/§7；`spec.md`
+`F-045`、`F-053`；`D-05`、`D-18`。
+
+**可观察行为：** 源保持高只置位一次；W1C 清除后保持高不重设；先低后高再置位。
+
+### D-25 新常量
+
+**决议：**
+
+- `ID=0x4158_494C`；`VERSION=0x0001_0000`。
+- 两者都是 RO；写返回 `SLVERR`，值不变。
+
+**依据：** `task.yaml:brief`、`task_brief.md` §7；`spec.md` `F-004`、`F-028`、
+`F-029`；`D-17`。
+
+**可观察行为：** 读 `0x000` 返回 `0x4158_494C`；读 `0x01C` 返回
+`0x0001_0000`；写后不变。
+
+### D-26 屏蔽状态仍置位
+
+**决议：**
+
+- `IRQ_ENABLE[i]=0` 不阻止 `IRQ_STATUS[i]` 置位；使能位只屏蔽 `irq_o`。
+- `IRQ_STATUS` 的 sticky 行为、W1C 清除和读取与使能位无关。
+- `IRQ_ENABLE` 更新后的 `irq_o` 观察点遵循 `D-16`：沿后立即反映新值，TB 在沿后
+  采样；同沿 `STATUS` 读返回沿前值。
+
+**依据：** `task_brief.md` §7；`spec.md` `F-044`、`F-054`。
+
+**可观察行为：** 屏蔽时同步置位仍使 `IRQ_STATUS[i]=1`，`irq_o=0`；使能后
+`irq_o=1`；再次屏蔽后状态位仍为 1。
 
 ---
 
@@ -366,4 +489,4 @@ W1C 写 `0x1` 只清除 bit0，不能把 bit0 从 0 置 1。
 - 接口信号、地址映射、寄存器字段、错误响应策略或中断语义的变更必须回到 G1。
 - 微架构实现方式（状态机编码、寄存器实现、组合/时序划分）不属于 S1 契约，
   由 S2/S3 在 G1 冻结的接口内决定。
-- 验证计划必须从 `F-001` 到 `F-050` 派生，不得从 RTL 实现反向派生。
+- 验证计划必须从 `F-001` 到 `F-054` 派生，不得从 RTL 实现反向派生。

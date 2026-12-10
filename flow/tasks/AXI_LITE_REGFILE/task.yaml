@@ -2,7 +2,8 @@ id: AXI_LITE_REGFILE
 title: AXI4-Lite Register File
 type: greenfield
 brief: AXI4-Lite slave register file with RO/RW/W1C registers, byte strobes, DECERR/SLVERR
-  responses, and a sticky 4-bit interrupt block.
+  responses, a sticky 4-bit level-sensitive interrupt block, and internal 2FF synchronization
+  for irq_src_i and reset release.
 created_at: '2026-12-10T12:49:52+00:00'
 owner: rtl-orchestrator
 doc_language:
@@ -19,13 +20,17 @@ scope:
   in_scope:
   - AXI4-Lite slave, 32-bit data, 12-bit byte address (4 KB)
   - '8 x 32-bit registers: 3 RO, 4 RW, 1 W1C'
-  - Independent AW/W/B and AR/R channels, one outstanding transaction
-  - 4-bit sticky interrupt sources, enable mask, W1C clear, irq_o
-  - Byte strobes; misaligned/unmapped address errors; write-to-RO SLVERR
-  - Reset values, channel stability, no combinational VALID/READY dependency
+  - Independent AW/W/B and AR/R channels; one write and one read outstanding concurrently
+  - Level-sensitive 4-bit irq_src_i; 2FF synchronizer, reset arming, sticky status,
+    enable mask, W1C clear, combinational irq_o
+  - 'Internal 2FF reset synchronizer: asynchronous assert, synchronized release'
+  - Byte strobes; misaligned/unmapped address DECERR; write-to-RO SLVERR
+  - Fixed one-cycle response, channel stability, no combinational VALID/READY dependency
   out_of_scope:
   - AXI4 bursts, IDs, QoS, Region, multiple outstanding transactions
-  - Multi-clock/CDC, low power, DFT, STA
+  - Multi-clock designs; CDC beyond the two documented 2FF synchronizers (irq_src_i
+    and reset release)
+  - AXI clock converters, asynchronous bridges, low power, DFT, STA
   - Software driver, bus matrix, DMA
 constraints:
   process: SystemVerilog-2012
@@ -34,11 +39,16 @@ constraints:
   power: null
   interfaces:
   - AXI4-Lite slave
-  - irq_o[3:0]
+  - irq_src_i[3:0]
+  - irq_o
   toolchain: oss-cad-suite
   compute: 4 cores / 3 GB
+  cdc: Single aclk domain; irq_src_i is the only asynchronous data input; aresetn
+    is asynchronous reset. Both use documented 2FF synchronizers; no other CDC.
 dod:
 - Every must-pass S4 requirement has regression, formal, coverage, or analysis evidence.
+- The 2FF irq_src_i synchronizer, reset arming, and 2FF reset synchronizer are verified
+  in simulation and formal.
 - Fixed-seed full regression has 0 failures, 0 timeouts, and no unwaived skips.
 - Functional and cross coverage targets close; gaps have written waivers.
 - Lint has 0 errors; synthesis has no latch, multi-driver, or undriven logic.

@@ -3,58 +3,78 @@ stage: S1_spec
 owner: spec-modeler
 status: ready_for_review
 gate: G1
-version: 5
+version: 15
 created_at: '2026-12-10T12:49:52+00:00'
-updated_at: '2026-12-10T13:13:34+00:00'
+updated_at: '2026-12-10T16:13:17+00:00'
 inputs:
 - path: ../S0_intake/task_brief.md
-  sha256: 334950000f2739819659f016b9a68134175084eb3359a49f5c5e513c44c4dcdf
+  sha256: eda56927d183ebd1789f4b892a1394371adb691253dfd0ca644742b1407d9eed
 - path: ../S0_intake/manifest.yaml
-  sha256: 3f2417d5dde02bd0af46108e0cb18480496f753d92888f0021421597df1f9e1b
+  sha256: f7056ba7b4cd05ad76aed9d539bce4b6f22a23a5693dfa25ccc300a19898bd63
 context:
 - path: ../task.yaml
 - path: ../gates.yaml
 outputs:
 - path: spec.md
-  sha256: 0f8d7ca4d58fa71e3f77d3ec5179886dd4ac109d93fb0813a91b305a3deb9f82
+  sha256: c0ab07d6f477aeba1746cf7fd588a175fa46f16d157fc5711200ccfcf9a15e76
 - path: regmap.yaml
-  sha256: 388033a0867a7e401f5e7f9589a0119ddac4dc2a2817649d1dd08254399ba195
+  sha256: 9ec2f9142dcef8048eef18e578661f911204338684fb8b19d592b110f96b137d
 - path: model.py
-  sha256: c6509126bf1d2a0f006e88a7b805c81a429c8dafb7ad8232c0e6c2112dccdbee
+  sha256: ec4890e0407a05f11194e72c711673b80cf9cf3003c7b3eb48146d47372fafc7
 - path: open_questions.md
-  sha256: f5b5e6ed083404548c7de5b63c115d722068e5683b4dd1b42bf0881a5399c2f9
+  sha256: 0025b973a62c95386cc644c774b4d0652c8dce27c857cb0d25054ccc18d7064e
 assumptions:
 - 'A1: The AXI4-Lite master is compliant; VALID and payload stay stable until READY,
-  VALID is low during reset, and BREADY/RREADY may be high at any time.'
-- 'A2: irq_src_i is synchronous to aclk by external guarantee; the block does not
-  insert a synchronizer.'
-- 'A3: aresetn assertion is asynchronous and deassertion is synchronous to aclk by
-  external guarantee.'
-- 'A4: The block has exactly one clock (aclk) and no CDC.'
+  VALID is low during internal reset, and BREADY/RREADY may be high at any time.'
+- 'A2: irq_src_i is asynchronous, level-sensitive, active high, and has no minimum
+  pulse width; each bit uses a 2FF synchronizer to aclk.'
+- 'A3: aresetn asynchronously asserts internal rst_n; a 2FF reset synchronizer releases
+  internal rst_n synchronously after 2 aclk edges.'
+- 'A4: The block has exactly one clock (aclk); the only CDC paths are the irq_src_i
+  2FF synchronizer and the reset-release 2FF synchronizer.'
 - 'A5: awprot and arprot are ignored; no privilege or security access checks are implemented.'
 - 'A6: Only AXI4-Lite is implemented; there are no bursts, IDs, QoS, or Region signals.'
 - 'A7: At most one write transaction and one read transaction may be outstanding concurrently;
   the channels are independent.'
 - 'A8: CTRL.ENABLE is a software-visible status flag only; it does not gate AXI access,
   register writes, W1C logic, or irq_o.'
-- 'A9: Same-edge read/write is read-before-write; a same-edge irq_src_i rising edge
-  wins over a W1C clear.'
+- 'A9: Same-edge read/write is read-before-write; a synchronized IRQ set wins over
+  a same-edge W1C clear.'
 - 'A10: The response latency is fixed at one aclk cycle with no wait states.'
-- 'A11: During reset, awready/wready/arready are 1 and bvalid/rvalid are 0.'
-- 'A12: After reset release, a high irq_src_i sample is treated as a 0-to-1 rising
-  edge because the previous sample is 0.'
+- 'A11: During internal reset awready/wready/arready are 0 and bvalid/rvalid are 0;
+  after internal reset release the idle channels drive READY=1.'
+- 'A12: A high irq_src_i bit held through reset only blocks that bit; other bits with
+  a synchronized low arm normally. The affected bit must be observed low and then
+  high before its IRQ_STATUS bit can set.'
 - 'A13: No clock frequency, area, or power hard target is set; S1 does not claim timing
   closure.'
 - 'A14: DFT, low-power design, STA, software drivers, bus matrices, and DMA are out
   of scope.'
+- 'A15: irq_src_i is level-sensitive and active high, not a pulse input; no minimum
+  pulse width is required.'
+- 'A16: The IRQ synchronizer depth is fixed at 2FF; edge detection uses ff2 vs ff2_q
+  and is not performed on the raw input or ff1.'
+- 'A17: The internal reset synchronizer depth is fixed at 2FF; internal rst_n release
+  delay is 2 aclk edges.'
+- 'A18: IRQ_STATUS sets on synchronized edges; IRQ_ENABLE only masks irq_o, so masked
+  status bits still set.'
+- 'A19: ID=0x4158_494C and VERSION=0x0001_0000; both are read-only constants.'
+- 'A20: IRQ arming is per bit; arm_count is a global 2-cycle startup counter. After
+  internal reset release arm_count starts at 0; the first two aclk edges only increment
+  it; on the third edge, each bit with current ff2 low is armed. Arming evaluates
+  current ff2 at the aclk edge, not a next-state value. A bit high at that edge remains
+  unarmed until a later edge with current ff2 low. A high bit held through reset does
+  not block arming of other bits. ff2 goes high after 2 aclk samples; when already
+  armed, raw high to status set is about 2-3 aclk cycles.'
 open_questions: []
 evidence:
 - kind: review
   path: grill.md
-  note: S1 design grilling record with 18 questions covering address decode, error
-    response priority, W1C race, byte strobes, RO writes, AXI stability, reset, irq_o
-    timing, one-outstanding, synchronization, same-edge ordering, reserved-bit behavior,
-    and interrupt isolation. All 18 are resolved.
+  note: S1 G1-revision design grilling record with 28 questions covering level-sensitive
+    vs pulse input, 2FF depth, second-stage edge detection, per-bit arming, reset-time
+    high ignored for only the affected bit, global startup counter, 2FF reset synchronizer,
+    READY=0 window, same-edge synchronized W1C set-wins, masked status, new constants,
+    AXI stability, byte strobes, error priority, and one-outstanding. All 28 are resolved.
 - kind: model-selftest
   path: evidence/model_selftest.log
   note: Executed python3 flow/tasks/AXI_LITE_REGFILE/S1_spec/model.py; the model self-test

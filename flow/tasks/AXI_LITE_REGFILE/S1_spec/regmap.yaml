@@ -13,6 +13,34 @@ outstanding_transactions:
   read: 1
   note: "One write and one read may be outstanding concurrently; the channels are independent."
 
+clock_reset:
+  clock: aclk
+  clock_domains: 1
+  asynchronous_inputs:
+    - irq_src_i
+  reset:
+    signal: aresetn
+    polarity: active_low
+    assertion: asynchronous
+    release: "Internal rst_n is released synchronously by a 2FF reset synchronizer after 2 aclk edges."
+  internal_reset_outputs:
+    awready: 0
+    wready: 0
+    arready: 0
+    bvalid: 0
+    rvalid: 0
+    bresp: "2'b00"
+    rresp: "2'b00"
+    rdata: "0x0000_0000"
+    irq_o: 0
+  after_release: "Idle channels drive READY=1."
+  in_flight_transaction: "Aborted with no B/R response; the master retries after internal reset release."
+  cdc:
+    allowed:
+      - "irq_src_i 2FF synchronizer"
+      - "reset release 2FF synchronizer"
+    other_cdc: none
+
 response_encoding:
   OKAY: "2'b00"
   SLVERR: "2'b10"
@@ -40,7 +68,7 @@ address_decode:
 access_rules:
   RW: "Read returns the current value; write updates bytes selected by wstrb."
   RO: "Read returns the current value; write returns SLVERR and has no side effect."
-  W1C: "Read returns the current sticky bits; writing 1 clears the selected bit, writing 0 keeps it, and a write cannot set a bit."
+  W1C: "Read returns the current sticky bits; writing 1 clears the selected bit, writing 0 keeps it, and a write cannot set a bit. A same-edge synchronized set event wins over the clear."
   reserved_bits: "Read as 0; writes are ignored; software cannot set a reserved bit."
   reserved_addresses: "Read returns DECERR with rdata 0; write returns DECERR with no side effect."
   read_side_effects: none
@@ -53,19 +81,22 @@ write_timing:
   response: "bvalid is asserted in the first aclk cycle after that edge."
   read_data_capture: "At the AR handshake edge; rvalid is asserted in the first aclk cycle after that edge."
   same_edge_read_write: "read-before-write; the read returns the value before the same-edge write side effect."
+  same_edge_irq_set: "write() before sample_irq_src() models synchronized set-wins for the same aclk edge."
+  reset_window: "During internal reset READY=0 and no B/R response is produced; after internal reset release READY=1."
+  response_latency: "Fixed one aclk cycle; no extra wait states."
 
 registers:
   - name: ID
     offset: "0x000"
     width: 32
     access: RO
-    reset: "0x4158_4C52"
+    reset: "0x4158_494C"
     description: "Block identification constant."
     fields:
       - name: ID
         bits: "31:0"
         access: RO
-        reset: "0x4158_4C52"
+        reset: "0x4158_494C"
         description: "Constant identification value. Writes return SLVERR and have no effect."
     side_effects:
       - "Writes return SLVERR and do not change the value."
@@ -131,19 +162,21 @@ registers:
     width: 32
     access: W1C
     reset: "0x0000_0000"
-    description: "Sticky interrupt status. Bits 3:0 are set on rising edges of irq_src_i and cleared by W1C."
+    description: "Level-sensitive sticky interrupt status. Bits 3:0 are set on synchronized 0-to-1 edges of irq_src_i and cleared by W1C."
     fields:
       - name: IRQ
         bits: "3:0"
         access: W1C
         reset: "0x0"
-        description: "Sticky interrupt status. Bit i sets on a 0-to-1 transition of irq_src_i[i] and clears when software writes 1 to bit i with wstrb[0]=1."
+        description: "Sticky interrupt status. Bit i sets on the synchronized 0-to-1 edge of irq_src_i[i] (ff2 vs ff2_q) after that bit is armed; clears when software writes 1 to bit i with wstrb[0]=1."
     side_effects:
       - "W1C clear uses only byte lane 0: wstrb[0]=1 and wdata[i]=1 clears bit i; wdata[i]=0 keeps bit i; wstrb[0]=0 clears no bit."
       - "A W1C write cannot set a bit."
-      - "If a rising edge on irq_src_i[i] and a W1C clear of bit i occur in the same aclk edge, the set event wins and the bit remains 1."
+      - "If a synchronized set event on irq_src_i[i] and a W1C clear of bit i occur in the same aclk edge, the synchronized set wins and the bit remains 1."
+      - "After a clear, a source held high does not re-set the bit; the synchronized input must go low and then high again."
       - "Reading IRQ_STATUS has no effect."
       - "Bits 31:4 are reserved, read as 0, and ignore writes."
+      - "IRQ_ENABLE does not affect the set/clear behavior; masked status bits still set."
     reserved: "31:4"
 
   - name: IRQ_ENABLE
@@ -151,7 +184,7 @@ registers:
     width: 32
     access: RW
     reset: "0x0000_0000"
-    description: "Interrupt enable mask. Bits 3:0 enable the corresponding sticky status bits into irq_o."
+    description: "Interrupt enable mask. Bits 3:0 enable the corresponding sticky status bits into irq_o. Masked status bits still set."
     fields:
       - name: IRQ_ENABLE
         bits: "3:0"
@@ -212,24 +245,41 @@ interrupt:
   source:
     signal: irq_src_i
     width: 4
-    sampling: "Synchronous to aclk; sampled on every rising aclk edge."
-    reset_previous: "0x0"
+    type: level_sensitive
+    polarity: active_high
+    asynchronous: true
+    min_pulse_width: none
+    synchronizer:
+      stages: 2
+      chain: "irq_src_i -> ff1 -> ff2"
+      edge_detect: "ff2 & ~ff2_q"
+      edge_latency: "ff2 goes high after two aclk samples; IRQ_STATUS sets on the following ff2/ff2_q comparison. When already armed, raw high to status set is about 2-3 aclk cycles."
+    reset_arming:
+      initial: "per-bit unarmed"
+      startup_counter: "Global 2-cycle arm_count; not per-bit. It delays arming, so a high bit through reset remains unarmed until ff2 is low."
+      sample_point: "After internal reset release arm_count starts at 0. The first two aclk edges only increment arm_count; on the third edge, each bit with current ff2 low is armed. A bit high at that edge remains unarmed until a later edge with current ff2 low."
+      arm_condition: "After the global 2-cycle startup, each bit i arms when current ff2[i] is low at the aclk edge; arming does not use a next-state value."
+      high_through_reset: "Only the affected bit is ignored; other bits with a synchronized low arm normally."
+      low_at_release: "Each bit with a synchronized low arms normally after the synchronizer settles."
   status:
     register: IRQ_STATUS
     bits: "3:0"
-    set: "0-to-1 transition of irq_src_i[i] relative to the previous aclk sample."
+    set: "Synchronized 0-to-1 edge of irq_src_i[i] (ff2 vs ff2_q) while that bit is armed."
     clear: "W1C: wstrb[0]=1 and WDATA[i]=1."
-    race: "If a set event and a clear occur in the same aclk edge, the set event wins."
+    race: "A synchronized set event wins over a same-edge W1C clear."
+    held_high_after_clear: "Does not re-set; the synchronized input must go low and then high."
     read_effect: none
   enable:
     register: IRQ_ENABLE
     bits: "3:0"
     reset: "0x0"
+    masked_status: "IRQ_STATUS still sets when masked; only irq_o is masked."
   output:
     signal: irq_o
     type: combinational
     polarity: active_high
     equation: "irq_o = |(IRQ_STATUS[3:0] & IRQ_ENABLE[3:0])"
+    observation: "After the aclk edge that updates IRQ_STATUS or IRQ_ENABLE, irq_o reflects the new value in the same cycle; the TB samples after the edge. A same-edge STATUS read is read-before-write and returns the pre-edge value."
     reset: 0
 
 notes:
@@ -240,3 +290,11 @@ notes:
   - "AXI error responses do not modify the interrupt block."
   - "CTRL.ENABLE is a status flag only; it does not gate register access or interrupt logic."
   - "The register file has one write transaction and one read transaction outstanding at most; the channels are independent."
+  - "irq_src_i is the only asynchronous data input; it is level-sensitive and uses a 2FF synchronizer."
+  - "aresetn asynchronously asserts internal rst_n; a 2FF reset synchronizer releases it synchronously."
+  - "During internal reset READY=0; after internal reset release READY=1."
+  - "IRQ_STATUS sets on synchronized edges, not on raw irq_src_i edges."
+  - "IRQ timing: ff2 goes high after two aclk samples; IRQ_STATUS sets on the following ff2/ff2_q comparison; raw high to status set is about 2-3 aclk cycles when already armed."
+  - "Arming is per bit and evaluates the current ff2 at the aclk edge, not a next-state value; a high held through reset only blocks that bit, while other bits with a synchronized low arm normally."
+  - "Masked status bits still set; IRQ_ENABLE only masks irq_o."
+  - "ID=0x4158_494C; VERSION=0x0001_0000."
