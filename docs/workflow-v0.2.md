@@ -22,6 +22,23 @@ v0.2 必须是一个**与 SPI_MASTER 无关**的通用 RTL 设计工作流。核
 - `scripts/package_flow.sh` 只打包 core，并检查 `flow/tasks/` 没有泄漏。
 - 验收：解包后在空仓库里 `rtlctl init` 一个新任务，能走 S0-S8，不需要 SPI 文件。
 
+## 0.1 完整性
+
+解耦不等于可用。v0.2 的 core 必须自带“下载即可用”的最小闭环：
+
+| 能力 | 交付物 | 验收 |
+|---|---|---|
+| 安装 | `scripts/setup_python.sh`、`scripts/fetch_oss_cad_suite.sh`、`scripts/env.sh` | `make test` + `toolcheck` |
+| 新任务 | `rtlctl init --doc-language`、`S0 task_brief` 模板 | 空目录生成 S0-S8 |
+| 设计文档 | 每个 required output 有模板或明确的生成方法 | `flow/templates/README.md` 矩阵齐全 |
+| TB/formal | S6/S7/S8 模板 + skills | 新任务能产出证据 |
+| 上手 | `docs/quickstart.md` | 不读 SPI 也能走完 |
+| 发布 | `scripts/package_flow.sh` | core-only 包，无 fixtures |
+| 自检 | `scripts/verify_package.sh` | 解包、测试、init、validate 全过 |
+| CI | `.github/workflows/ci.yml` | push/PR 自动跑测试和包自检 |
+
+S5 RTL 和 S6 TB 没有“设计无关”的代码模板；它们由 `rtl-coding`、`rtl-cocotb-tb` skills 生成，模板只提供文档结构和检查单。
+
 ## 1. 目标
 
 1. 派生/复用任务不再重复走 G1/G2/G3。

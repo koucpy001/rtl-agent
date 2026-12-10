@@ -62,6 +62,9 @@ python -m rtlctl init MY_BLOCK --type greenfield --title "My block" \
   --brief "..." --doc-language zh-CN
 ```
 
+完整上手见 `docs/quickstart.md`；下载可用性用 `scripts/verify_package.sh` 验证。
+`SPI_MASTER` 是仓库里的验证样本，不是工作流依赖。
+
 ## 目录
 
 ```text
