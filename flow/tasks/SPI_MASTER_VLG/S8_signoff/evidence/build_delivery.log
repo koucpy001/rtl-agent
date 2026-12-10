@@ -1,0 +1,55 @@
+test_build_and_verify (build_delivery_test.Delivery.test_build_and_verify) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.025s
+
+OK
+
+== copying 40 files into deliver/SPI_MASTER_VLG ==
+OK flow/tasks/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_master_top.v -> deliver/SPI_MASTER_VLG/rtl/spi_master_top.v ffce312ba6cdab8f4be4dad199ac4b5c03d70b17553d7597349a3304e8bc4a1b
+OK flow/tasks/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_master_top.v -> deliver/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_master_top.v ffce312ba6cdab8f4be4dad199ac4b5c03d70b17553d7597349a3304e8bc4a1b
+OK flow/tasks/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_apb_regs.v -> deliver/SPI_MASTER_VLG/rtl/spi_apb_regs.v b9cc40b59b618124fd1f31ee9ba07b56376c4668c0f32078e129b78f30e15514
+OK flow/tasks/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_apb_regs.v -> deliver/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_apb_regs.v b9cc40b59b618124fd1f31ee9ba07b56376c4668c0f32078e129b78f30e15514
+OK flow/tasks/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_fifo.v -> deliver/SPI_MASTER_VLG/rtl/spi_fifo.v 2b94e6044101b6545c6f0f5d72241fa537de3fc28145770e2df962c4696ac155
+OK flow/tasks/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_fifo.v -> deliver/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_fifo.v 2b94e6044101b6545c6f0f5d72241fa537de3fc28145770e2df962c4696ac155
+OK flow/tasks/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_engine.v -> deliver/SPI_MASTER_VLG/rtl/spi_engine.v a6d74411f9e95837ba730a2efba471de7a9ca1f5105c991ebaa66e84235c8f69
+OK flow/tasks/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_engine.v -> deliver/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_engine.v a6d74411f9e95837ba730a2efba471de7a9ca1f5105c991ebaa66e84235c8f69
+OK flow/tasks/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_reset_sync.v -> deliver/SPI_MASTER_VLG/rtl/spi_reset_sync.v e65111ff949979df77cbf05ad5efbb6b7d4c1f38cc439246fd8e1e107acd630c
+OK flow/tasks/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_reset_sync.v -> deliver/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_reset_sync.v e65111ff949979df77cbf05ad5efbb6b7d4c1f38cc439246fd8e1e107acd630c
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/__init__.py -> deliver/SPI_MASTER_VLG/tb/__init__.py ee0e2ba50b84ca0d17385482ab24a812bd14239861fc3908cfd3ec19c600953c
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/__init__.py -> deliver/SPI_MASTER_VLG/S6_tb/tb/__init__.py ee0e2ba50b84ca0d17385482ab24a812bd14239861fc3908cfd3ec19c600953c
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/apb_driver.py -> deliver/SPI_MASTER_VLG/tb/apb_driver.py 74dc41a3d719dd7ea6dab023496abf4b7a2e848c8eed59b9866966b06c5e84ac
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/apb_driver.py -> deliver/SPI_MASTER_VLG/S6_tb/tb/apb_driver.py 74dc41a3d719dd7ea6dab023496abf4b7a2e848c8eed59b9866966b06c5e84ac
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/coverage_model.py -> deliver/SPI_MASTER_VLG/tb/coverage_model.py 7adc6feea2655016038aad0082aa279e80e5257b58e038332c6801b0bc345a8d
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/coverage_model.py -> deliver/SPI_MASTER_VLG/S6_tb/tb/coverage_model.py 7adc6feea2655016038aad0082aa279e80e5257b58e038332c6801b0bc345a8d
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/scoreboard.py -> deliver/SPI_MASTER_VLG/tb/scoreboard.py 3647bd51d331ca0f0335a212f12664fa069be1746cb1e8a50fc645d298401207
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/scoreboard.py -> deliver/SPI_MASTER_VLG/S6_tb/tb/scoreboard.py 3647bd51d331ca0f0335a212f12664fa069be1746cb1e8a50fc645d298401207
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/spi_monitor.py -> deliver/SPI_MASTER_VLG/tb/spi_monitor.py d7d709bae237debc11da1e371ccb275f3bfa30b4e37fdcb02cd9a91df81d7bca
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/spi_monitor.py -> deliver/SPI_MASTER_VLG/S6_tb/tb/spi_monitor.py d7d709bae237debc11da1e371ccb275f3bfa30b4e37fdcb02cd9a91df81d7bca
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/spi_slave.py -> deliver/SPI_MASTER_VLG/tb/spi_slave.py d3904fa55d116fb5a080a3bb0a204abfdedec77b6eab892959d16aec57c29782
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/spi_slave.py -> deliver/SPI_MASTER_VLG/S6_tb/tb/spi_slave.py d3904fa55d116fb5a080a3bb0a204abfdedec77b6eab892959d16aec57c29782
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/tb_env.py -> deliver/SPI_MASTER_VLG/tb/tb_env.py e2a118331af673c5788c63b4cd6023a967a7f86f4eb22a927ef98ac8d7023d02
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/tb_env.py -> deliver/SPI_MASTER_VLG/S6_tb/tb/tb_env.py e2a118331af673c5788c63b4cd6023a967a7f86f4eb22a927ef98ac8d7023d02
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/test_spi_coverage.py -> deliver/SPI_MASTER_VLG/tb/test_spi_coverage.py f59584ded2e60e17c5be1ac952c3eefafad025a740ccf6fabfbeb2c876f2926b
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/test_spi_coverage.py -> deliver/SPI_MASTER_VLG/S6_tb/tb/test_spi_coverage.py f59584ded2e60e17c5be1ac952c3eefafad025a740ccf6fabfbeb2c876f2926b
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/test_spi_smoke.py -> deliver/SPI_MASTER_VLG/tb/test_spi_smoke.py 741d08ae0f3982ab0602865d52134a04e2f37fe9d45ec78936d6b448af4e52a2
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/test_spi_smoke.py -> deliver/SPI_MASTER_VLG/S6_tb/tb/test_spi_smoke.py 741d08ae0f3982ab0602865d52134a04e2f37fe9d45ec78936d6b448af4e52a2
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/test_spi_full.py -> deliver/SPI_MASTER_VLG/tb/test_spi_full.py b3c74a1150f2660e38cc76fb436d8fc18b62f751ffb0c043f84a90c8c4786e2e
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/tb/test_spi_full.py -> deliver/SPI_MASTER_VLG/S6_tb/tb/test_spi_full.py b3c74a1150f2660e38cc76fb436d8fc18b62f751ffb0c043f84a90c8c4786e2e
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/sim/Makefile -> deliver/SPI_MASTER_VLG/tb/Makefile a8cf48b204afd8b22102cf9d6c713b310d9c2a7c39be0e62e569b927918d7e8a
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/sim/Makefile -> deliver/SPI_MASTER_VLG/S6_tb/sim/Makefile a8cf48b204afd8b22102cf9d6c713b310d9c2a7c39be0e62e569b927918d7e8a
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/sim/seeds_smoke.txt -> deliver/SPI_MASTER_VLG/tb/seeds_smoke.txt 4c6884608917cd7f4e7197673e7323910423b5423970770d7a21760bcb1f6cf5
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/sim/seeds_smoke.txt -> deliver/SPI_MASTER_VLG/S6_tb/sim/seeds_smoke.txt 4c6884608917cd7f4e7197673e7323910423b5423970770d7a21760bcb1f6cf5
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/sim/seeds_full.txt -> deliver/SPI_MASTER_VLG/tb/seeds_full.txt db9d800193dc82a1ab44e4aad9af358e4f27243dcb66e863a6dc483ed68061d5
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/sim/seeds_full.txt -> deliver/SPI_MASTER_VLG/S6_tb/sim/seeds_full.txt db9d800193dc82a1ab44e4aad9af358e4f27243dcb66e863a6dc483ed68061d5
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/sim/summarize.py -> deliver/SPI_MASTER_VLG/tb/summarize.py 4c0d2e6ecd374016d68465412210b3280f77294387fe9e407f53c60a14fd34c3
+OK flow/tasks/SPI_MASTER_VLG/S6_tb/sim/summarize.py -> deliver/SPI_MASTER_VLG/S6_tb/sim/summarize.py 4c0d2e6ecd374016d68465412210b3280f77294387fe9e407f53c60a14fd34c3
+OK flow/tasks/SPI_MASTER_VLG/S1_spec/model.py -> deliver/SPI_MASTER_VLG/S1_spec/model.py 7f81575c69a8b4c7c63c1ccb5ac91c134741ec476c247e14717fef494c13decc
+OK flow/tasks/SPI_MASTER_VLG/S1_spec/regmap.yaml -> deliver/SPI_MASTER_VLG/regmap.yaml a9165f759d9ebf6488d48ad9d4f9be10b3259583c681332e7b786025da3ef46c
+
+SHA256SUMS: 41 entries
+wrote profile_vlg_sources_s8.txt
+wrote profile_vlg_sources_s8_coverage.txt
+
+== delivery problems ==
+none

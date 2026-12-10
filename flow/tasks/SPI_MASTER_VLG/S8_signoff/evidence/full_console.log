@@ -1,0 +1,245 @@
+make: Entering directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/sim'
+FULL DIRECTED: PASS
+===== FULL SEED 1001 =====
+PASS seed 1001
+===== FULL SEED 1002 =====
+PASS seed 1002
+===== FULL SEED 1003 =====
+PASS seed 1003
+===== FULL SEED 1004 =====
+PASS seed 1004
+===== FULL SEED 1005 =====
+PASS seed 1005
+===== FULL SEED 1006 =====
+PASS seed 1006
+===== FULL SEED 1007 =====
+PASS seed 1007
+===== FULL SEED 1008 =====
+PASS seed 1008
+===== FULL SEED 1009 =====
+PASS seed 1009
+===== FULL SEED 1010 =====
+PASS seed 1010
+===== FULL SEED 1011 =====
+PASS seed 1011
+===== FULL SEED 1012 =====
+PASS seed 1012
+===== FULL SEED 1013 =====
+PASS seed 1013
+===== FULL SEED 1014 =====
+PASS seed 1014
+===== FULL SEED 1015 =====
+PASS seed 1015
+===== FULL SEED 1016 =====
+PASS seed 1016
+===== FULL SEED 1017 =====
+PASS seed 1017
+===== FULL SEED 1018 =====
+PASS seed 1018
+===== FULL SEED 1019 =====
+PASS seed 1019
+===== FULL SEED 1020 =====
+PASS seed 1020
+===== FULL SEED 1021 =====
+PASS seed 1021
+===== FULL SEED 1022 =====
+PASS seed 1022
+===== FULL SEED 1023 =====
+PASS seed 1023
+===== FULL SEED 1024 =====
+PASS seed 1024
+===== FULL SEED 1025 =====
+PASS seed 1025
+===== FULL SEED 1026 =====
+PASS seed 1026
+===== FULL SEED 1027 =====
+PASS seed 1027
+===== FULL SEED 1028 =====
+PASS seed 1028
+===== FULL SEED 1029 =====
+PASS seed 1029
+===== FULL SEED 1030 =====
+PASS seed 1030
+===== FULL SEED 1031 =====
+PASS seed 1031
+===== FULL SEED 1032 =====
+PASS seed 1032
+===== FULL SEED 1033 =====
+PASS seed 1033
+===== FULL SEED 1034 =====
+PASS seed 1034
+===== FULL SEED 1035 =====
+PASS seed 1035
+===== FULL SEED 1036 =====
+PASS seed 1036
+===== FULL SEED 1037 =====
+PASS seed 1037
+===== FULL SEED 1038 =====
+PASS seed 1038
+===== FULL SEED 1039 =====
+PASS seed 1039
+===== FULL SEED 1040 =====
+PASS seed 1040
+===== FULL SEED 1041 =====
+PASS seed 1041
+===== FULL SEED 1042 =====
+PASS seed 1042
+===== FULL SEED 1043 =====
+PASS seed 1043
+===== FULL SEED 1044 =====
+PASS seed 1044
+===== FULL SEED 1045 =====
+PASS seed 1045
+===== FULL SEED 1046 =====
+PASS seed 1046
+===== FULL SEED 1047 =====
+PASS seed 1047
+===== FULL SEED 1048 =====
+PASS seed 1048
+===== FULL SEED 1049 =====
+PASS seed 1049
+===== FULL SEED 1050 =====
+PASS seed 1050
+===== FULL SEED 1051 =====
+PASS seed 1051
+===== FULL SEED 1052 =====
+PASS seed 1052
+===== FULL SEED 1053 =====
+PASS seed 1053
+===== FULL SEED 1054 =====
+PASS seed 1054
+===== FULL SEED 1055 =====
+PASS seed 1055
+===== FULL SEED 1056 =====
+PASS seed 1056
+===== FULL SEED 1057 =====
+PASS seed 1057
+===== FULL SEED 1058 =====
+PASS seed 1058
+===== FULL SEED 1059 =====
+PASS seed 1059
+===== FULL SEED 1060 =====
+PASS seed 1060
+===== FULL SEED 1061 =====
+PASS seed 1061
+===== FULL SEED 1062 =====
+PASS seed 1062
+===== FULL SEED 1063 =====
+PASS seed 1063
+===== FULL SEED 1064 =====
+PASS seed 1064
+===== FULL SEED 1065 =====
+PASS seed 1065
+===== FULL SEED 1066 =====
+PASS seed 1066
+===== FULL SEED 1067 =====
+PASS seed 1067
+===== FULL SEED 1068 =====
+PASS seed 1068
+===== FULL SEED 1069 =====
+PASS seed 1069
+===== FULL SEED 1070 =====
+PASS seed 1070
+===== FULL SEED 1071 =====
+PASS seed 1071
+===== FULL SEED 1072 =====
+PASS seed 1072
+===== FULL SEED 1073 =====
+PASS seed 1073
+===== FULL SEED 1074 =====
+PASS seed 1074
+===== FULL SEED 1075 =====
+PASS seed 1075
+===== FULL SEED 1076 =====
+PASS seed 1076
+===== FULL SEED 1077 =====
+PASS seed 1077
+===== FULL SEED 1078 =====
+PASS seed 1078
+===== FULL SEED 1079 =====
+PASS seed 1079
+===== FULL SEED 1080 =====
+PASS seed 1080
+===== FULL SEED 1081 =====
+PASS seed 1081
+===== FULL SEED 1082 =====
+PASS seed 1082
+===== FULL SEED 1083 =====
+PASS seed 1083
+===== FULL SEED 1084 =====
+PASS seed 1084
+===== FULL SEED 1085 =====
+PASS seed 1085
+===== FULL SEED 1086 =====
+PASS seed 1086
+===== FULL SEED 1087 =====
+PASS seed 1087
+===== FULL SEED 1088 =====
+PASS seed 1088
+===== FULL SEED 1089 =====
+PASS seed 1089
+===== FULL SEED 1090 =====
+PASS seed 1090
+===== FULL SEED 1091 =====
+PASS seed 1091
+===== FULL SEED 1092 =====
+PASS seed 1092
+===== FULL SEED 1093 =====
+PASS seed 1093
+===== FULL SEED 1094 =====
+PASS seed 1094
+===== FULL SEED 1095 =====
+PASS seed 1095
+===== FULL SEED 1096 =====
+PASS seed 1096
+===== FULL SEED 1097 =====
+PASS seed 1097
+===== FULL SEED 1098 =====
+PASS seed 1098
+===== FULL SEED 1099 =====
+PASS seed 1099
+===== FULL SEED 1100 =====
+PASS seed 1100
+===== FULL SEED 1101 =====
+PASS seed 1101
+===== FULL SEED 1102 =====
+PASS seed 1102
+===== FULL SEED 1103 =====
+PASS seed 1103
+===== FULL SEED 1104 =====
+PASS seed 1104
+===== FULL SEED 1105 =====
+PASS seed 1105
+===== FULL SEED 1106 =====
+PASS seed 1106
+===== FULL SEED 1107 =====
+PASS seed 1107
+===== FULL SEED 1108 =====
+PASS seed 1108
+===== FULL SEED 1109 =====
+PASS seed 1109
+===== FULL SEED 1110 =====
+PASS seed 1110
+===== FULL SEED 1111 =====
+PASS seed 1111
+===== FULL SEED 1112 =====
+PASS seed 1112
+===== FULL SEED 1113 =====
+PASS seed 1113
+===== FULL SEED 1114 =====
+PASS seed 1114
+===== FULL SEED 1115 =====
+PASS seed 1115
+===== FULL SEED 1116 =====
+PASS seed 1116
+===== FULL SEED 1117 =====
+PASS seed 1117
+===== FULL SEED 1118 =====
+PASS seed 1118
+===== FULL SEED 1119 =====
+PASS seed 1119
+===== FULL SEED 1120 =====
+PASS seed 1120
+FULL SEEDS: PASS (120 seed(s))
+FULL: PASS (directed suite + seeds)
+make: Leaving directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/sim'

@@ -1,0 +1,26 @@
+make: Entering directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/sim'
+rm -f /data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S8_signoff/evidence/icarus_directed.xml
+mkdir -p /data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S8_signoff/evidence/sim_build_icarus
+/usr/bin/iverilog -o /data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S8_signoff/evidence/sim_build_icarus/sim.vvp -s spi_master_top -g2012 -f /data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S8_signoff/evidence/sim_build_icarus/cmds.f   /data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_master_top.v /data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_apb_regs.v /data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_fifo.v /data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_engine.v /data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S5_rtl/rtl/core/spi_reset_sync.v
+rm -f /data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S8_signoff/evidence/icarus_directed.xml
+COCOTB_TEST_MODULES=test_spi_smoke COCOTB_TESTCASE= COCOTB_TEST_FILTER=test_reset_values_and_apb_registers COCOTB_TOPLEVEL=spi_master_top TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/libs/libcocotbvpi_icarus.so   /data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S8_signoff/evidence/sim_build_icarus/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /data/opencode/rtl-agent/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796903749
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_spi_smoke.test_reset_values_and_apb_registers (1/1)
+                                                            VS-001, VS-002, VS-003, VS-004, VS-005, VS-011: reset values and APB rules.
+  1125.00ns INFO     cocotb.regression                  test_spi_smoke.test_reset_values_and_apb_registers passed
+  1125.00ns INFO     cocotb.regression                  ************************************************************************************************************
+                                                        ** TEST                                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************************
+                                                        ** test_spi_smoke.test_reset_values_and_apb_registers   PASS        1125.00           0.02      66503.64  **
+                                                        ************************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                                     1125.00           0.02      65038.86  **
+                                                        ************************************************************************************************************
+make: Leaving directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/sim'

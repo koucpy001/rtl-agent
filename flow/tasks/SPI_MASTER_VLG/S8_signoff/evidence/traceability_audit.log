@@ -1,0 +1,130 @@
+test_traceability (audit_traceability_test.Traceability.test_traceability) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.255s
+
+OK
+
+== plan counts ==
+features: 39 (must_pass=39)
+scenarios: 67
+functional coverpoints: 33, bins: 217
+cross coverpoints: 11, bins: 104
+analysis checks: 4
+formal properties: 19 (must_pass=19)
+
+== F-001..F-048 -> VF ==
+F-001: VF-001
+F-002: VF-001
+F-003: VF-001
+F-004: VF-002
+F-005: VF-003
+F-006: VF-005
+F-007: VF-004
+F-008: VF-008
+F-009: VF-008
+F-010: VF-009
+F-011: VF-010
+F-012: VF-011
+F-013: VF-012
+F-014: VF-013
+F-015: VF-014
+F-016: VF-015
+F-017: VF-016
+F-018: VF-017
+F-019: VF-018
+F-020: VF-019
+F-021: VF-020
+F-022: VF-021
+F-023: VF-022
+F-024: VF-023
+F-025: VF-024
+F-026: VF-014
+F-027: VF-025
+F-028: VF-026
+F-029: VF-027
+F-030: VF-028
+F-031: VF-029
+F-032: VF-030
+F-033: VF-030
+F-034: VF-031
+F-035: VF-032
+F-036: VF-033
+F-037: VF-034
+F-038: VF-031, VF-035
+F-039: VF-036
+F-040: VF-037
+F-041: VF-032
+F-042: VF-038
+F-043: VF-012
+F-044: VF-039
+F-045: VF-036
+F-046: VF-006
+F-047: VF-007
+F-048: VF-011
+mapped requirements: 48/48
+
+== VF evidence and scenario integrity ==
+scenarios referenced by features: 67/67
+
+== VLG directed re-run: 38 unique test names, failures=0 ==
+
+== VF -> VLG test ==
+VF-001: test_vs001_vs002_vs003_vs004_vs005_vs008_vs011_apb_matrix
+VF-002: test_vs001_vs002_vs003_vs004_vs005_vs008_vs011_apb_matrix
+VF-003: test_vs001_vs002_vs003_vs004_vs005_vs008_vs011_apb_matrix
+VF-004: test_vs001_vs002_vs003_vs004_vs005_vs008_vs011_apb_matrix
+VF-005: test_vs006_side_effect_only_in_access_phase, test_random_apb_traffic, test_vs064_vs065_vs066_boundary_writes
+VF-006: test_vs001_vs002_vs003_vs004_vs005_vs008_vs011_apb_matrix
+VF-007: test_random_apb_reads_active, test_vs010_rx_read_at_completion_full
+VF-008: test_vs012_vs013_reset_values_and_release
+VF-009: test_vs014_vs015_reset_during_frame_and_hold
+VF-010: test_vs016_vs043_vs051_start_gating_and_preload
+VF-011: test_vs023_vs044_single_clock_one_cs_analysis
+VF-012: test_vs017_vs018_divider_and_frame_timing
+VF-013: test_vs019_vs020_vs024_vs025_vs027_vs028_vs029_modes
+VF-014: test_vs019_vs020_vs024_vs025_vs027_vs028_vs029_modes, test_vs021_midframe_config_latch, test_random_config_latch, test_vs064_vs065_vs066_boundary_writes
+VF-015: test_vs019_vs020_vs024_vs025_vs027_vs028_vs029_modes
+VF-016: test_vs026_vs030_vs031_vs032_external_miso_and_loopback
+VF-017: test_vs019_vs020_vs024_vs025_vs027_vs028_vs029_modes
+VF-018: test_vs019_vs020_vs024_vs025_vs027_vs028_vs029_modes
+VF-019: test_vs026_vs030_vs031_vs032_external_miso_and_loopback, test_vs067_apb_read_backpressure
+VF-020: test_vs026_vs030_vs031_vs032_external_miso_and_loopback, test_vs033_loopback_selection_latched
+VF-021: test_vs034_vs035_vs036_vs037_cs_bursts, test_vs037_empty_fifo_boundary_push, test_vs038_vs039_cs_hold_busy, test_vs067_apb_read_backpressure
+VF-022: test_vs038_vs039_cs_hold_busy
+VF-023: test_vs040_vs041_vs042_vs050_disable_and_retention
+VF-024: test_vs034_vs035_vs036_vs037_cs_bursts, test_vs040_vs041_vs042_vs050_disable_and_retention
+VF-025: test_vs045_vs046_vs047_vs048_vs049_fifo_matrix
+VF-026: test_vs045_vs046_vs047_vs048_vs049_fifo_matrix
+VF-027: test_vs045_vs046_vs047_vs048_vs049_fifo_matrix
+VF-028: test_vs045_vs046_vs047_vs048_vs049_fifo_matrix, test_vs010_rx_read_at_completion_full
+VF-029: test_vs045_vs046_vs047_vs048_vs049_fifo_matrix
+VF-030: test_vs040_vs041_vs042_vs050_disable_and_retention, test_vs016_vs043_vs051_start_gating_and_preload
+VF-031: test_vs053_vs059_w1c_and_overflow, test_vs064_vs065_vs066_boundary_writes
+VF-032: test_vs055_vs056_vs057_threshold_edges
+VF-033: test_vs058_vs061_tx_done_timing_and_irq
+VF-034: test_vs053_vs059_w1c_and_overflow
+VF-035: test_vs064_vs065_vs066_boundary_writes, test_vs058_vs061_tx_done_timing_and_irq
+VF-036: test_vs060_vs063_int_en_masking
+VF-037: test_vs058_vs061_tx_done_timing_and_irq, test_random_irq_equation
+VF-038: test_vs016_vs043_vs051_start_gating_and_preload, test_vs023_vs044_single_clock_one_cs_analysis
+VF-039: test_vs052_simultaneous_push_pop, test_vs053_vs059_w1c_and_overflow
+
+Directed tests not used by a VF row: ['test_cov_cx001_cx003_div_modes', 'test_cov_cx004_cx007_rx_full', 'test_cov_cx005_cx006_cx009_events', 'test_cov_cx008_reset_states', 'test_cov_cx011_boundary_matrix', 'test_cov_rx_thresh_event_and_masking', 'test_cov_vc005_rx_levels_and_both_full', 'test_cov_vc033_sample_edges', 'test_coverage_registration_report', 'test_random_miso_bursts']
+
+== vplan evidence-path drift (inherited) ==
+plan evidence entries: 87; missing on disk: 74
+  MISSING flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-001.log
+  MISSING flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-011.log
+  MISSING flow/tasks/SPI_MASTER/S6_tb/sim/results/assertions_apb.log
+  MISSING flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-003.log
+  MISSING flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-004.log
+  MISSING flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-005.log
+  MISSING flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-006.log
+  MISSING flow/tasks/SPI_MASTER/S6_tb/sim/results/VS-007.log
+  ... 66 more
+Note: these are inherited SPI_MASTER per-scenario path names; the S8
+index maps each VF to the concrete VLG test/log instead.
+
+== problems ==
+none

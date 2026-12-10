@@ -1,0 +1,15 @@
+make: Entering directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal'
+python3 compare_equivalence.py ../sim/results ../sim/results/dut_sv_full full
+directed: vlg=38 sv=38
+full-random: vlg=600 sv=600 seeds=120/120
+coverage: identical (3 summary lines)
+  functional: 217/217 bins hit
+  cross:      102/104 bins hit
+  MISSING CX-004: rx_full0_discard, rx_full1_push
+
+RESULT: PASS - same tests, same statuses, same coverage summary
+python3 compare_equivalence.py ../sim/results ../sim/results/dut_sv smoke
+smoke: vlg=70 sv=70
+
+RESULT: PASS - same tests, same statuses, same coverage summary
+make: Leaving directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal'

@@ -1,0 +1,25 @@
+$ source scripts/env.sh
+$ make -C /data/opencode/rtl-agent/deliver/SPI_MASTER_VLG/S6_tb/sim smoke RESULTS_DIR=/tmp/opencode/deliver_smoke SIM_BUILD=/tmp/opencode/deliver_sim_build ARTIFACTS_DIR=/tmp/opencode/deliver_artifacts
+make: Entering directory '/data/opencode/rtl-agent/deliver/SPI_MASTER_VLG/S6_tb/sim'
+===== SMOKE SEED 1 =====
+PASS seed 1
+===== SMOKE SEED 2 =====
+PASS seed 2
+===== SMOKE SEED 3 =====
+PASS seed 3
+===== SMOKE SEED 4 =====
+PASS seed 4
+===== SMOKE SEED 5 =====
+PASS seed 5
+===== SMOKE SEED 6 =====
+PASS seed 6
+===== SMOKE SEED 7 =====
+PASS seed 7
+===== SMOKE SEED 8 =====
+PASS seed 8
+===== SMOKE SEED 9 =====
+PASS seed 9
+===== SMOKE SEED 10 =====
+PASS seed 10
+SMOKE: PASS (all seeds in seeds_smoke.txt)
+make: Leaving directory '/data/opencode/rtl-agent/deliver/SPI_MASTER_VLG/S6_tb/sim'

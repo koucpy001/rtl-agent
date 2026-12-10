@@ -1,0 +1,41 @@
+test_outputs_and_gates (audit_hashes_test.HashAudit.test_outputs_and_gates) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.144s
+
+OK
+
+== S0-S7 output hash audit ==
+stage          checked  pass  fail missing  dir no-hash
+S0_intake            1     1     0       0    0       0
+S1_spec              5     5     0       0    0       0
+S2_arch              3     3     0       0    0       0
+S3_microarch         5     5     0       0    0       0
+S4_vplan             5     5     0       0    0       0
+S5_rtl              11    10     0       0    1       0
+S6_tb              125   124     0       0    1       0
+S7_debug             4     3     0       0    1       0
+TOTAL              159   156     0       0    3       0
+
+== VLG gate hash audit ==
+G1 manifest_sha256 recorded=9f891ac76da3ed04212957f39fcd18e975063b5e617bd9e80547fb8724a67a9c actual=9f891ac76da3ed04212957f39fcd18e975063b5e617bd9e80547fb8724a67a9c -> MATCH
+G1 review_sha256 recorded=ed7de8e40e79984114d02da5847ae5a5e83df5ff5c8bb32679aba56081c665dd actual=ed7de8e40e79984114d02da5847ae5a5e83df5ff5c8bb32679aba56081c665dd -> MATCH
+G1 status=approved approved_by=SPI reviewer approved_at=2026-12-10T08:17:55+00:00
+G2 manifest_sha256 recorded=a25b268ef26c4420369aa0c703d9145bc83cbcc4dfede9d286b878c342cb3c17 actual=a25b268ef26c4420369aa0c703d9145bc83cbcc4dfede9d286b878c342cb3c17 -> MATCH
+G2 review_sha256 recorded=55440047c5a53361f9450f9c350929a9faee2e24c27f5f34faab5bc259960a98 actual=55440047c5a53361f9450f9c350929a9faee2e24c27f5f34faab5bc259960a98 -> MATCH
+G2 status=approved approved_by=SPI reviewer approved_at=2026-12-10T08:20:39+00:00
+G3 manifest_sha256 recorded=dfae2895d6429f273530f2acb0b4853dc0f9ac5808e0c729fcd7fe76b9c07da9 actual=dfae2895d6429f273530f2acb0b4853dc0f9ac5808e0c729fcd7fe76b9c07da9 -> MATCH
+G3 review_sha256 recorded=ecda154558cde941f76856a4a3fe1c991f5f6b8820c51e3e2058a1dbd9cab8bc actual=ecda154558cde941f76856a4a3fe1c991f5f6b8820c51e3e2058a1dbd9cab8bc -> MATCH
+G3 status=approved approved_by=SPI reviewer approved_at=2026-12-10T08:20:40+00:00
+
+== SPI_MASTER dependency (ACCEPT) ==
+ACCEPT status=approved approved_by=SPI reviewer approved_at=2026-12-10T03:34:00+00:00
+ACCEPT manifest_sha256 recorded=69dd6ac2c59344dad86090d6e41b4274cb3462d157043bc7303c942db80cab80 actual=69dd6ac2c59344dad86090d6e41b4274cb3462d157043bc7303c942db80cab80 -> MATCH
+ACCEPT review_sha256 recorded=8633de40155518ddfd0e6727b3ede927965dc5c6fb23173d01bc64a0061bc677 actual=8633de40155518ddfd0e6727b3ede927965dc5c6fb23173d01bc64a0061bc677 -> MATCH
+
+== task.yaml ==
+task.yaml sha256: 81ea7359b392f490f5bdaf991b7ee5aff28db46d9e78b3c96f5b032bfed196d1
+gates.yaml sha256: 5a0b5320b4bc8bc682ad499b579cd8a9ada1238168d3c1ad6a146ed0ca1f8313
+
+== problems ==
+none

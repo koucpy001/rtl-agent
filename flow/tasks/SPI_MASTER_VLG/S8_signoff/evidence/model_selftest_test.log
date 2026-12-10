@@ -1,0 +1,9 @@
+test_model_selftest (model_selftest_test.ModelSelfTest.test_model_selftest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.032s
+
+OK
+
+SPI_MASTER S1 model self-test: PASS
+exit: 0

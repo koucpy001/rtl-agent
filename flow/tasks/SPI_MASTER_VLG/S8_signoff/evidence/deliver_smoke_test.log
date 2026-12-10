@@ -1,0 +1,14 @@
+test_deliver_smoke (deliver_smoke_test.DeliverSmoke.test_deliver_smoke) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 11.230s
+
+OK
+
+command: make -C /data/opencode/rtl-agent/deliver/SPI_MASTER_VLG/S6_tb/sim smoke RESULTS_DIR=/tmp/opencode/deliver_smoke SIM_BUILD=/tmp/opencode/deliver_sim_build ARTIFACTS_DIR=/tmp/opencode/deliver_artifacts
+exit: 0
+PASS seed 9
+===== SMOKE SEED 10 =====
+PASS seed 10
+SMOKE: PASS (all seeds in seeds_smoke.txt)
+make: Leaving directory '/data/opencode/rtl-agent/deliver/SPI_MASTER_VLG/S6_tb/sim'

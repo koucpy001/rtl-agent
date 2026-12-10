@@ -1,0 +1,5 @@
+make: Entering directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/sim'
+COVERAGE SIM: PASS
+COVERAGE REPORT: /data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S8_signoff/evidence/coverage/coverage_line_toggle.txt
+COVERAGE: PASS (/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S8_signoff/evidence/coverage/coverage_line_toggle.txt)
+make: Leaving directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/sim'

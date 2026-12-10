@@ -1,0 +1,3068 @@
+make: Entering directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal'
+/data/opencode/tools/oss-cad-suite/bin/yosys -p "read_verilog ../../S5_rtl/rtl/core/spi_master_top.v ../../S5_rtl/rtl/core/spi_apb_regs.v ../../S5_rtl/rtl/core/spi_fifo.v ../../S5_rtl/rtl/core/spi_engine.v ../../S5_rtl/rtl/core/spi_reset_sync.v; synth -top spi_master_top; check; stat"
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+218 (git sha1 6291ebf7e, Release, Clang /usr/bin/clang++ 21.1.8)
+
+-- Running command `read_verilog ../../S5_rtl/rtl/core/spi_master_top.v ../../S5_rtl/rtl/core/spi_apb_regs.v ../../S5_rtl/rtl/core/spi_fifo.v ../../S5_rtl/rtl/core/spi_engine.v ../../S5_rtl/rtl/core/spi_reset_sync.v; synth -top spi_master_top; check; stat' --
+
+1. Executing Verilog-2005 frontend: ../../S5_rtl/rtl/core/spi_master_top.v
+Parsing Verilog input from `../../S5_rtl/rtl/core/spi_master_top.v' to AST representation.
+Generating RTLIL representation for module `\spi_master_top'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: ../../S5_rtl/rtl/core/spi_apb_regs.v
+Parsing Verilog input from `../../S5_rtl/rtl/core/spi_apb_regs.v' to AST representation.
+Generating RTLIL representation for module `\spi_apb_regs'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: ../../S5_rtl/rtl/core/spi_fifo.v
+Parsing Verilog input from `../../S5_rtl/rtl/core/spi_fifo.v' to AST representation.
+Generating RTLIL representation for module `\spi_fifo'.
+Warning: Replacing memory \mem with list of registers. See ../../S5_rtl/rtl/core/spi_fifo.v:60
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: ../../S5_rtl/rtl/core/spi_engine.v
+Parsing Verilog input from `../../S5_rtl/rtl/core/spi_engine.v' to AST representation.
+Generating RTLIL representation for module `\spi_engine'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: ../../S5_rtl/rtl/core/spi_reset_sync.v
+Parsing Verilog input from `../../S5_rtl/rtl/core/spi_reset_sync.v' to AST representation.
+Generating RTLIL representation for module `\spi_reset_sync'.
+Successfully finished Verilog frontend.
+
+6. Executing SYNTH pass.
+
+6.1. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1.1. Analyzing design hierarchy..
+Top module:  \spi_master_top
+Used module:     \spi_engine
+Used module:     \spi_apb_regs
+Used module:     \spi_fifo
+Used module:     \spi_reset_sync
+Parameter \DIV_W = 16
+Parameter \DATA_W = 8
+
+6.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\spi_engine'.
+Parameter \DIV_W = 16
+Parameter \DATA_W = 8
+Generating RTLIL representation for module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Parameter \ADDR_W = 12
+Parameter \DATA_W = 32
+Parameter \LEVEL_W = 5
+
+6.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\spi_apb_regs'.
+Parameter \ADDR_W = 12
+Parameter \DATA_W = 32
+Parameter \LEVEL_W = 5
+Generating RTLIL representation for module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Parameter \DW = 8
+Parameter \DEPTH = 16
+Parameter \PTR_W = 4
+Parameter \LEVEL_W = 5
+
+6.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\spi_fifo'.
+Parameter \DW = 8
+Parameter \DEPTH = 16
+Parameter \PTR_W = 4
+Parameter \LEVEL_W = 5
+Generating RTLIL representation for module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Warning: Replacing memory \mem with list of registers. See ../../S5_rtl/rtl/core/spi_fifo.v:60
+Parameter \DW = 8
+Parameter \DEPTH = 16
+Parameter \PTR_W = 4
+Parameter \LEVEL_W = 5
+Found cached RTLIL representation for module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Parameter \STAGES = 2
+
+6.1.5. Executing AST frontend in derive mode using pre-parsed AST for module `\spi_reset_sync'.
+Parameter \STAGES = 2
+Generating RTLIL representation for module `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+
+6.1.6. Analyzing design hierarchy..
+Top module:  \spi_master_top
+Used module:     $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine
+Used module:     $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs
+Used module:     $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo
+Used module:     $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010
+
+6.1.7. Analyzing design hierarchy..
+Top module:  \spi_master_top
+Used module:     $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine
+Used module:     $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs
+Used module:     $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo
+Used module:     $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010
+Removing unused module `\spi_reset_sync'.
+Removing unused module `\spi_engine'.
+Removing unused module `\spi_fifo'.
+Removing unused module `\spi_apb_regs'.
+Removed 4 unused modules.
+
+6.2. Executing PROC pass (convert processes to netlists).
+
+6.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $../../S5_rtl/rtl/core/spi_reset_sync.v:27$proc$406 in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+Removed 1 dead cases from process $../../S5_rtl/rtl/core/spi_fifo.v:52$proc$403 in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+Marked 1 switch rules as full_case in process $../../S5_rtl/rtl/core/spi_fifo.v:52$proc$403 in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+Marked 3 switch rules as full_case in process $../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393 in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+Marked 1 switch rules as full_case in process $../../S5_rtl/rtl/core/spi_apb_regs.v:233$proc$377 in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+Marked 2 switch rules as full_case in process $../../S5_rtl/rtl/core/spi_apb_regs.v:221$proc$376 in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+Marked 1 switch rules as full_case in process $../../S5_rtl/rtl/core/spi_apb_regs.v:184$proc$375 in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+Marked 1 switch rules as full_case in process $../../S5_rtl/rtl/core/spi_engine.v:304$proc$309 in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Marked 3 switch rules as full_case in process $../../S5_rtl/rtl/core/spi_engine.v:289$proc$300 in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Marked 1 switch rules as full_case in process $../../S5_rtl/rtl/core/spi_engine.v:274$proc$293 in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Marked 3 switch rules as full_case in process $../../S5_rtl/rtl/core/spi_engine.v:259$proc$284 in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Marked 4 switch rules as full_case in process $../../S5_rtl/rtl/core/spi_engine.v:239$proc$265 in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Marked 3 switch rules as full_case in process $../../S5_rtl/rtl/core/spi_engine.v:222$proc$259 in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Marked 3 switch rules as full_case in process $../../S5_rtl/rtl/core/spi_engine.v:205$proc$255 in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Marked 7 switch rules as full_case in process $../../S5_rtl/rtl/core/spi_engine.v:176$proc$248 in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Marked 1 switch rules as full_case in process $../../S5_rtl/rtl/core/spi_engine.v:165$proc$246 in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Marked 2 switch rules as full_case in process $../../S5_rtl/rtl/core/spi_engine.v:93$proc$205 in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Removed a total of 1 dead cases.
+
+6.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 8 redundant assignments.
+Promoted 25 assignments to connections.
+
+6.2.4. Executing PROC_INIT pass (extract init attributes).
+
+6.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \PRESETn in `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.$../../S5_rtl/rtl/core/spi_reset_sync.v:27$proc$406'.
+Found async reset \rst_sync_n in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+Found async reset \rst_sync_n in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:233$proc$377'.
+Found async reset \rst_sync_n in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:304$proc$309'.
+Found async reset \rst_sync_n in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:289$proc$300'.
+Found async reset \rst_sync_n in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:274$proc$293'.
+Found async reset \rst_sync_n in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:259$proc$284'.
+Found async reset \rst_sync_n in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:239$proc$265'.
+Found async reset \rst_sync_n in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:222$proc$259'.
+Found async reset \rst_sync_n in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:205$proc$255'.
+Found async reset \rst_sync_n in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:176$proc$248'.
+Found async reset \rst_sync_n in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:165$proc$246'.
+
+6.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~39 debug messages>
+
+6.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.$../../S5_rtl/rtl/core/spi_reset_sync.v:27$proc$406'.
+     1/1: $0\sync_q[1:0]
+Creating decoders for process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:52$proc$403'.
+     1/1: $1$mem2reg_rd$\mem$../../S5_rtl/rtl/core/spi_fifo.v:52$379_DATA[7:0]$405
+Creating decoders for process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+     1/24: $2$mem2reg_wr$\mem$../../S5_rtl/rtl/core/spi_fifo.v:64$380_ADDR[3:0]$399
+     2/24: $2$mem2reg_wr$\mem$../../S5_rtl/rtl/core/spi_fifo.v:64$380_DATA[7:0]$400
+     3/24: $0\level_q[4:0]
+     4/24: $1$mem2reg_wr$\mem$../../S5_rtl/rtl/core/spi_fifo.v:64$380_DATA[7:0]$398
+     5/24: $1$mem2reg_wr$\mem$../../S5_rtl/rtl/core/spi_fifo.v:64$380_ADDR[3:0]$397
+     6/24: $1\i[31:0]
+     7/24: $0\mem[15][7:0]
+     8/24: $0\mem[14][7:0]
+     9/24: $0\mem[13][7:0]
+    10/24: $0\mem[12][7:0]
+    11/24: $0\mem[11][7:0]
+    12/24: $0\mem[10][7:0]
+    13/24: $0\mem[9][7:0]
+    14/24: $0\mem[8][7:0]
+    15/24: $0\mem[7][7:0]
+    16/24: $0\mem[6][7:0]
+    17/24: $0\mem[5][7:0]
+    18/24: $0\mem[4][7:0]
+    19/24: $0\mem[3][7:0]
+    20/24: $0\mem[2][7:0]
+    21/24: $0\mem[1][7:0]
+    22/24: $0\mem[0][7:0]
+    23/24: $0\rd_ptr[3:0]
+    24/24: $0\wr_ptr[3:0]
+Creating decoders for process `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:233$proc$377'.
+     1/10: $0\rx_high_prev_q[0:0]
+     2/10: $0\tx_low_prev_q[0:0]
+     3/10: $0\int_status_q[4:0]
+     4/10: $0\rx_thresh_q[4:0]
+     5/10: $0\tx_thresh_q[4:0]
+     6/10: $0\int_en_q[4:0]
+     7/10: $0\cfg_div[15:0]
+     8/10: $0\cfg_loopback[0:0]
+     9/10: $0\cfg_mode[1:0]
+    10/10: $0\cfg_enable[0:0]
+Creating decoders for process `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:221$proc$376'.
+     1/2: $2\PRDATA[31:0]
+     2/2: $1\PRDATA[31:0]
+Creating decoders for process `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:184$proc$375'.
+     1/1: $1\regfile_rdata[31:0]
+Creating decoders for process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:304$proc$309'.
+     1/1: $0\cs_n_q[0:0]
+Creating decoders for process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:289$proc$300'.
+     1/1: $0\sclk_q[0:0]
+Creating decoders for process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:274$proc$293'.
+     1/3: $0\loopback_q[0:0]
+     2/3: $0\mode_q[1:0]
+     3/3: $0\div_q[15:0]
+Creating decoders for process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:259$proc$284'.
+     1/1: $0\rx_shift[7:0]
+Creating decoders for process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:239$proc$265'.
+     1/1: $0\mosi_q[0:0]
+Creating decoders for process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:222$proc$259'.
+     1/1: $0\tx_shift[7:0]
+Creating decoders for process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:205$proc$255'.
+     1/1: $0\half_edge[3:0]
+Creating decoders for process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:176$proc$248'.
+     1/1: $0\div_cnt[15:0]
+Creating decoders for process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:165$proc$246'.
+     1/1: $0\state[1:0]
+Creating decoders for process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+     1/2: $2\state_next[1:0]
+     2/2: $1\state_next[1:0]
+
+6.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$mem2reg_rd$\mem$../../S5_rtl/rtl/core/spi_fifo.v:52$379_DATA' from process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:52$proc$403'.
+No latch inferred for signal `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.\PRDATA' from process `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:221$proc$376'.
+No latch inferred for signal `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.\regfile_rdata' from process `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:184$proc$375'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\tx_pop' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\frame_complete' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\state_next' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\enable_eff' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\start' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\continue_run' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\mode_eff' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\cpol_eff' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\cpha_eff' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\loopback_eff' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\div_eff' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\half_tick' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\half_tick_h' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\last_edge' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\is_sample' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\is_shift' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\tx_shift_en' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\miso_sel' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+No latch inferred for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\rx_byte_next' from process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+
+6.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.\sync_q' using process `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.$../../S5_rtl/rtl/core/spi_reset_sync.v:27$proc$406'.
+  created $adff cell `$procdff$755' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\i' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$760' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\wr_ptr' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$765' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\rd_ptr' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$770' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\level_q' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$775' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\mem[0]' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$780' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\mem[1]' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$785' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\mem[2]' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$790' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\mem[3]' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$795' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\mem[4]' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$800' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\mem[5]' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$805' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\mem[6]' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$810' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\mem[7]' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$815' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\mem[8]' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$820' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\mem[9]' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$825' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\mem[10]' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$830' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\mem[11]' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$835' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\mem[12]' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$840' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\mem[13]' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$845' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\mem[14]' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$850' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.\mem[15]' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$855' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$mem2reg_wr$\mem$../../S5_rtl/rtl/core/spi_fifo.v:64$380_ADDR' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$860' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$mem2reg_wr$\mem$../../S5_rtl/rtl/core/spi_fifo.v:64$380_DATA' using process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+  created $adff cell `$procdff$865' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.\cfg_enable' using process `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:233$proc$377'.
+  created $adff cell `$procdff$870' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.\cfg_mode' using process `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:233$proc$377'.
+  created $adff cell `$procdff$875' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.\cfg_loopback' using process `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:233$proc$377'.
+  created $adff cell `$procdff$880' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.\cfg_div' using process `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:233$proc$377'.
+  created $adff cell `$procdff$885' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.\int_en_q' using process `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:233$proc$377'.
+  created $adff cell `$procdff$890' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.\int_status_q' using process `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:233$proc$377'.
+  created $adff cell `$procdff$895' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.\tx_thresh_q' using process `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:233$proc$377'.
+  created $adff cell `$procdff$900' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.\rx_thresh_q' using process `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:233$proc$377'.
+  created $adff cell `$procdff$905' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.\tx_low_prev_q' using process `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:233$proc$377'.
+  created $adff cell `$procdff$910' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.\rx_high_prev_q' using process `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:233$proc$377'.
+  created $adff cell `$procdff$915' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\cs_n_q' using process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:304$proc$309'.
+  created $adff cell `$procdff$920' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\sclk_q' using process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:289$proc$300'.
+  created $adff cell `$procdff$925' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\div_q' using process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:274$proc$293'.
+  created $adff cell `$procdff$930' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\mode_q' using process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:274$proc$293'.
+  created $adff cell `$procdff$935' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\loopback_q' using process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:274$proc$293'.
+  created $adff cell `$procdff$940' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\rx_shift' using process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:259$proc$284'.
+  created $adff cell `$procdff$945' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\mosi_q' using process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:239$proc$265'.
+  created $adff cell `$procdff$950' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\tx_shift' using process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:222$proc$259'.
+  created $adff cell `$procdff$955' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\half_edge' using process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:205$proc$255'.
+  created $adff cell `$procdff$960' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\div_cnt' using process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:176$proc$248'.
+  created $adff cell `$procdff$965' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.\state' using process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:165$proc$246'.
+  created $adff cell `$procdff$970' with positive edge clock and positive level reset.
+
+6.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.$../../S5_rtl/rtl/core/spi_reset_sync.v:27$proc$406'.
+Found and cleaned up 1 empty switch in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:52$proc$403'.
+Removing empty process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:52$proc$403'.
+Found and cleaned up 3 empty switches in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+Removing empty process `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:54$proc$393'.
+Found and cleaned up 5 empty switches in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:233$proc$377'.
+Removing empty process `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:233$proc$377'.
+Found and cleaned up 2 empty switches in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:221$proc$376'.
+Removing empty process `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:221$proc$376'.
+Found and cleaned up 1 empty switch in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:184$proc$375'.
+Removing empty process `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:184$proc$375'.
+Removing empty process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:304$proc$309'.
+Found and cleaned up 3 empty switches in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:289$proc$300'.
+Removing empty process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:289$proc$300'.
+Found and cleaned up 1 empty switch in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:274$proc$293'.
+Removing empty process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:274$proc$293'.
+Found and cleaned up 3 empty switches in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:259$proc$284'.
+Removing empty process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:259$proc$284'.
+Found and cleaned up 5 empty switches in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:239$proc$265'.
+Removing empty process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:239$proc$265'.
+Found and cleaned up 4 empty switches in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:222$proc$259'.
+Removing empty process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:222$proc$259'.
+Found and cleaned up 3 empty switches in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:205$proc$255'.
+Removing empty process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:205$proc$255'.
+Found and cleaned up 6 empty switches in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:176$proc$248'.
+Removing empty process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:176$proc$248'.
+Removing empty process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:165$proc$246'.
+Found and cleaned up 2 empty switches in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+Removing empty process `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:93$proc$205'.
+Cleaned up 39 empty switches.
+
+6.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+<suppressed ~2 debug messages>
+Optimizing module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+<suppressed ~48 debug messages>
+Optimizing module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+<suppressed ~24 debug messages>
+Optimizing module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+<suppressed ~35 debug messages>
+Optimizing module spi_master_top.
+
+6.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+Optimizing module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+Optimizing module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+Optimizing module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Optimizing module spi_master_top.
+
+6.4. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010...
+Checking module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo...
+Checking module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs...
+Checking module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine...
+Checking module spi_master_top...
+Found and reported 0 problems.
+
+6.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+Finding unused cells or wires in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+Finding unused cells or wires in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+Finding unused cells or wires in module \spi_master_top..
+Removed 62 unused cells and 301 unused wires.
+<suppressed ~67 debug messages>
+
+6.6. Executing OPT pass (performing simple optimizations).
+
+6.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+Optimizing module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+Optimizing module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+Optimizing module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Optimizing module spi_master_top.
+
+6.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Computing hashes of 1 cells of `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding duplicate cells in `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding identical cells in module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 100 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding identical cells in module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 87 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 79 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+<suppressed ~24 debug messages>
+Finding identical cells in module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 133 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 108 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 100 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 96 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 92 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 90 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+<suppressed ~129 debug messages>
+Finding identical cells in module `\spi_master_top'.
+Computing hashes of 5 cells of `\spi_master_top'.
+Finding duplicate cells in `\spi_master_top'.
+Removed a total of 51 cells.
+
+6.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$654.
+Running muxtree optimizer on module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$744.
+Running muxtree optimizer on module \spi_master_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 2 multiplexer ports.
+<suppressed ~148 debug messages>
+
+6.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+  Optimizing cells in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+  Optimizing cells in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+  Optimizing cells in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+  Optimizing cells in module \spi_master_top.
+Performed a total of 0 changes.
+
+6.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Computing hashes of 1 cells of `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding duplicate cells in `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding identical cells in module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 100 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding identical cells in module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 78 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 76 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 89 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding identical cells in module `\spi_master_top'.
+Computing hashes of 5 cells of `\spi_master_top'.
+Finding duplicate cells in `\spi_master_top'.
+Removed a total of 2 cells.
+
+6.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+Finding unused cells or wires in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+Finding unused cells or wires in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+Finding unused cells or wires in module \spi_master_top..
+Removed 0 unused cells and 55 unused wires.
+<suppressed ~2 debug messages>
+
+6.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+Optimizing module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+Optimizing module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+Optimizing module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Optimizing module spi_master_top.
+
+6.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \spi_master_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~142 debug messages>
+
+6.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+  Optimizing cells in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+  Optimizing cells in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+  Optimizing cells in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+  Optimizing cells in module \spi_master_top.
+Performed a total of 0 changes.
+
+6.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Computing hashes of 1 cells of `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding duplicate cells in `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding identical cells in module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 100 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding identical cells in module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 76 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding identical cells in module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 89 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding identical cells in module `\spi_master_top'.
+Computing hashes of 5 cells of `\spi_master_top'.
+Finding duplicate cells in `\spi_master_top'.
+Removed a total of 0 cells.
+
+6.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+Finding unused cells or wires in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+Finding unused cells or wires in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+Finding unused cells or wires in module \spi_master_top..
+
+6.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+Optimizing module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+Optimizing module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+Optimizing module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Optimizing module spi_master_top.
+
+6.6.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6.7. Executing FSM pass (extract and optimize FSM).
+
+6.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+
+6.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+6.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+Finding unused cells or wires in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+Finding unused cells or wires in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+Finding unused cells or wires in module \spi_master_top..
+
+6.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+6.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+6.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+6.8. Executing OPT pass (performing simple optimizations).
+
+6.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+Optimizing module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+Optimizing module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+Optimizing module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Optimizing module spi_master_top.
+
+6.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Computing hashes of 1 cells of `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding duplicate cells in `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding identical cells in module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 100 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding identical cells in module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 76 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding identical cells in module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 89 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding identical cells in module `\spi_master_top'.
+Computing hashes of 5 cells of `\spi_master_top'.
+Finding duplicate cells in `\spi_master_top'.
+Removed a total of 0 cells.
+
+6.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \spi_master_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~142 debug messages>
+
+6.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+  Optimizing cells in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+  Optimizing cells in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+  Optimizing cells in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+  Optimizing cells in module \spi_master_top.
+Performed a total of 0 changes.
+
+6.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Computing hashes of 1 cells of `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding duplicate cells in `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding identical cells in module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 100 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding identical cells in module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 76 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding identical cells in module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 89 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding identical cells in module `\spi_master_top'.
+Computing hashes of 5 cells of `\spi_master_top'.
+Finding duplicate cells in `\spi_master_top'.
+Removed a total of 0 cells.
+
+6.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$840 ($adff) from module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo (D = \push_data, Q = \mem[12]).
+Adding EN signal on $procdff$790 ($adff) from module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo (D = \push_data, Q = \mem[2]).
+Adding EN signal on $procdff$825 ($adff) from module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo (D = \push_data, Q = \mem[9]).
+Adding EN signal on $procdff$795 ($adff) from module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo (D = \push_data, Q = \mem[3]).
+Adding EN signal on $procdff$855 ($adff) from module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo (D = \push_data, Q = \mem[15]).
+Adding EN signal on $procdff$800 ($adff) from module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo (D = \push_data, Q = \mem[4]).
+Adding EN signal on $procdff$820 ($adff) from module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo (D = \push_data, Q = \mem[8]).
+Adding EN signal on $procdff$830 ($adff) from module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo (D = \push_data, Q = \mem[10]).
+Adding EN signal on $procdff$765 ($adff) from module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo (D = $../../S5_rtl/rtl/core/spi_fifo.v:65$add$401_Y, Q = \wr_ptr).
+Adding EN signal on $procdff$845 ($adff) from module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo (D = \push_data, Q = \mem[13]).
+Adding EN signal on $procdff$785 ($adff) from module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo (D = \push_data, Q = \mem[1]).
+Adding EN signal on $procdff$770 ($adff) from module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo (D = $../../S5_rtl/rtl/core/spi_fifo.v:68$add$402_Y, Q = \rd_ptr).
+Adding EN signal on $procdff$805 ($adff) from module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo (D = \push_data, Q = \mem[5]).
+Adding EN signal on $procdff$850 ($adff) from module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo (D = \push_data, Q = \mem[14]).
+Adding EN signal on $procdff$815 ($adff) from module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo (D = \push_data, Q = \mem[7]).
+Adding EN signal on $procdff$835 ($adff) from module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo (D = \push_data, Q = \mem[11]).
+Adding EN signal on $procdff$780 ($adff) from module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo (D = \push_data, Q = \mem[0]).
+Adding EN signal on $procdff$810 ($adff) from module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo (D = \push_data, Q = \mem[6]).
+Adding EN signal on $procdff$870 ($adff) from module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs (D = \PWDATA [0], Q = \cfg_enable).
+Adding EN signal on $procdff$880 ($adff) from module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs (D = \PWDATA [3], Q = \cfg_loopback).
+Adding EN signal on $procdff$875 ($adff) from module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs (D = \PWDATA [2:1], Q = \cfg_mode).
+Adding EN signal on $procdff$890 ($adff) from module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs (D = \PWDATA [4:0], Q = \int_en_q).
+Adding EN signal on $procdff$885 ($adff) from module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs (D = \PWDATA [15:0], Q = \cfg_div).
+Adding EN signal on $procdff$930 ($adff) from module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine (D = \div_eff, Q = \div_q).
+Adding EN signal on $procdff$945 ($adff) from module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine (D = $0\rx_shift[7:0], Q = \rx_shift).
+Adding EN signal on $procdff$955 ($adff) from module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine (D = $0\tx_shift[7:0], Q = \tx_shift).
+Adding EN signal on $procdff$940 ($adff) from module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine (D = \loopback_eff, Q = \loopback_q).
+Adding EN signal on $procdff$950 ($adff) from module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine (D = $0\mosi_q[0:0], Q = \mosi_q).
+Adding EN signal on $procdff$960 ($adff) from module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine (D = $0\half_edge[3:0], Q = \half_edge).
+Adding EN signal on $procdff$925 ($adff) from module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine (D = $0\sclk_q[0:0], Q = \sclk_q).
+Adding EN signal on $procdff$935 ($adff) from module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine (D = \mode_eff, Q = \mode_q).
+
+6.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+Finding unused cells or wires in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+Finding unused cells or wires in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+Finding unused cells or wires in module \spi_master_top..
+Removed 42 unused cells and 42 unused wires.
+<suppressed ~45 debug messages>
+
+6.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+Optimizing module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+Optimizing module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+Optimizing module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+<suppressed ~5 debug messages>
+Optimizing module spi_master_top.
+
+6.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \spi_master_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~72 debug messages>
+
+6.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+  Optimizing cells in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+  Optimizing cells in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+  Optimizing cells in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+  Optimizing cells in module \spi_master_top.
+Performed a total of 0 changes.
+
+6.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Computing hashes of 1 cells of `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding duplicate cells in `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding identical cells in module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 82 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding identical cells in module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 71 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding identical cells in module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 95 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding identical cells in module `\spi_master_top'.
+Computing hashes of 5 cells of `\spi_master_top'.
+Finding duplicate cells in `\spi_master_top'.
+Removed a total of 0 cells.
+
+6.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+Finding unused cells or wires in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+Finding unused cells or wires in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+Finding unused cells or wires in module \spi_master_top..
+
+6.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+Optimizing module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+Optimizing module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+Optimizing module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Optimizing module spi_master_top.
+
+6.8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 4 bits (of 5) from mux cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:47$ternary$387 ($mux).
+Removed top 4 bits (of 5) from port B of cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:47$add$388 ($add).
+Removed top 4 bits (of 5) from mux cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:48$ternary$389 ($mux).
+Removed top 4 bits (of 5) from port B of cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:47$sub$390 ($sub).
+Removed top 3 bits (of 4) from port B of cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:65$add$401 ($add).
+Removed top 3 bits (of 4) from port B of cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:68$add$402 ($add).
+Removed top 1 bits (of 4) from port B of cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$procmux$417_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$procmux$418_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$procmux$419_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$procmux$420_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$procmux$421_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$procmux$422_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$procmux$423_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$procmux$509_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$procmux$523_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$procmux$538_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$procmux$554_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$procmux$571_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$procmux$589_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$procmux$608_CMP0 ($eq).
+Removed top 4 bits (of 5) from wire $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:48$ternary$389_Y.
+Removed top 4 bits (of 5) from wire $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.$../../S5_rtl/rtl/core/spi_fifo.v:47$ternary$387_Y.
+Removed top 6 bits (of 10) from port B of cell $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:128$le$316 ($le).
+Removed top 7 bits (of 10) from port B of cell $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:137$eq$333 ($eq).
+Removed top 7 bits (of 10) from port B of cell $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:180$eq$367 ($eq).
+Removed top 7 bits (of 10) from port B of cell $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$../../S5_rtl/rtl/core/spi_apb_regs.v:182$ne$372 ($ne).
+Removed top 6 bits (of 10) from port B of cell $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$procmux$661_CMP0 ($eq).
+Removed top 16 bits (of 32) from mux cell $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$procmux$660 ($pmux).
+Removed top 7 bits (of 10) from port B of cell $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$procmux$662_CMP0 ($eq).
+Removed top 7 bits (of 10) from port B of cell $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$procmux$663_CMP0 ($eq).
+Removed top 8 bits (of 10) from port B of cell $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$procmux$664_CMP0 ($eq).
+Removed top 8 bits (of 10) from port B of cell $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$procmux$665_CMP0 ($eq).
+Removed top 9 bits (of 10) from port B of cell $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.$procmux$666_CMP0 ($eq).
+Removed top 16 bits (of 32) from wire $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.regfile_rdata.
+Removed top 1 bits (of 2) from FF cell $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$auto$ff.cc:337:slice$1051 ($adffe).
+Removed top 1 bits (of 2) from mux cell $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:144$ternary$242 ($mux).
+Removed top 15 bits (of 16) from port B of cell $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:195$sub$254 ($sub).
+Removed top 3 bits (of 4) from port B of cell $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:212$add$258 ($add).
+Removed top 1 bits (of 2) from port B of cell $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$procmux$749_CMP0 ($eq).
+Removed top 1 bits (of 2) from wire $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.$../../S5_rtl/rtl/core/spi_engine.v:144$ternary$242_Y.
+Removed top 1 bits (of 2) from wire $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.mode_q.
+
+6.10. Executing PEEPOPT pass (run peephole optimizers).
+
+6.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+Finding unused cells or wires in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+Finding unused cells or wires in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+Finding unused cells or wires in module \spi_master_top..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~3 debug messages>
+
+6.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo:
+  creating $macc model for $../../S5_rtl/rtl/core/spi_fifo.v:68$add$402 ($add).
+  creating $macc model for $../../S5_rtl/rtl/core/spi_fifo.v:65$add$401 ($add).
+  creating $macc model for $../../S5_rtl/rtl/core/spi_fifo.v:47$sub$390 ($sub).
+  creating $macc model for $../../S5_rtl/rtl/core/spi_fifo.v:47$add$388 ($add).
+  merging $macc model for $../../S5_rtl/rtl/core/spi_fifo.v:47$add$388 into $../../S5_rtl/rtl/core/spi_fifo.v:47$sub$390.
+  creating $alu model for $macc $../../S5_rtl/rtl/core/spi_fifo.v:65$add$401.
+  creating $alu model for $macc $../../S5_rtl/rtl/core/spi_fifo.v:68$add$402.
+  creating $macc cell for $../../S5_rtl/rtl/core/spi_fifo.v:47$sub$390: $auto$alumacc.cc:427:replace_macc$1057
+  creating $alu cell for $../../S5_rtl/rtl/core/spi_fifo.v:68$add$402: $auto$alumacc.cc:578:replace_alu$1058
+  creating $alu cell for $../../S5_rtl/rtl/core/spi_fifo.v:65$add$401: $auto$alumacc.cc:578:replace_alu$1061
+  created 2 $alu and 1 $macc cells.
+Extracting $alu and $macc cells in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs:
+  creating $alu model for $../../S5_rtl/rtl/core/spi_apb_regs.v:163$ge$351 ($ge): new $alu
+  creating $alu model for $../../S5_rtl/rtl/core/spi_apb_regs.v:162$ge$349 ($ge): new $alu
+  creating $alu model for $../../S5_rtl/rtl/core/spi_apb_regs.v:158$le$344 ($le): new $alu
+  creating $alu model for $../../S5_rtl/rtl/core/spi_apb_regs.v:157$le$342 ($le): new $alu
+  creating $alu model for $../../S5_rtl/rtl/core/spi_apb_regs.v:128$le$316 ($le): new $alu
+  creating $alu model for $procmux$661_CMP0 ($eq): merged with $../../S5_rtl/rtl/core/spi_apb_regs.v:128$le$316.
+  creating $alu cell for $../../S5_rtl/rtl/core/spi_apb_regs.v:128$le$316, $procmux$661_CMP0: $auto$alumacc.cc:578:replace_alu$1069
+  creating $alu cell for $../../S5_rtl/rtl/core/spi_apb_regs.v:157$le$342: $auto$alumacc.cc:578:replace_alu$1078
+  creating $alu cell for $../../S5_rtl/rtl/core/spi_apb_regs.v:158$le$344: $auto$alumacc.cc:578:replace_alu$1087
+  creating $alu cell for $../../S5_rtl/rtl/core/spi_apb_regs.v:162$ge$349: $auto$alumacc.cc:578:replace_alu$1096
+  creating $alu cell for $../../S5_rtl/rtl/core/spi_apb_regs.v:163$ge$351: $auto$alumacc.cc:578:replace_alu$1109
+  created 5 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine:
+  creating $macc model for $../../S5_rtl/rtl/core/spi_engine.v:212$add$258 ($add).
+  creating $macc model for $../../S5_rtl/rtl/core/spi_engine.v:195$sub$254 ($sub).
+  creating $alu model for $macc $../../S5_rtl/rtl/core/spi_engine.v:195$sub$254.
+  creating $alu model for $macc $../../S5_rtl/rtl/core/spi_engine.v:212$add$258.
+  creating $alu cell for $../../S5_rtl/rtl/core/spi_engine.v:212$add$258: $auto$alumacc.cc:578:replace_alu$1122
+  creating $alu cell for $../../S5_rtl/rtl/core/spi_engine.v:195$sub$254: $auto$alumacc.cc:578:replace_alu$1125
+  created 2 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module spi_master_top:
+  created 0 $alu and 0 $macc cells.
+
+6.13. Executing SHARE pass (SAT-based resource sharing).
+
+6.14. Executing OPT pass (performing simple optimizations).
+
+6.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+Optimizing module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+Optimizing module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+Optimizing module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Optimizing module spi_master_top.
+
+6.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Computing hashes of 1 cells of `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding duplicate cells in `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding identical cells in module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 82 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding identical cells in module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 89 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding identical cells in module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 95 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding identical cells in module `\spi_master_top'.
+Computing hashes of 5 cells of `\spi_master_top'.
+Finding duplicate cells in `\spi_master_top'.
+Removed a total of 0 cells.
+
+6.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \spi_master_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~72 debug messages>
+
+6.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+  Optimizing cells in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+  Optimizing cells in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+  Optimizing cells in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+  Optimizing cells in module \spi_master_top.
+Performed a total of 0 changes.
+
+6.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Computing hashes of 1 cells of `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding duplicate cells in `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding identical cells in module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 82 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding identical cells in module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 89 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding identical cells in module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 95 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding identical cells in module `\spi_master_top'.
+Computing hashes of 5 cells of `\spi_master_top'.
+Finding duplicate cells in `\spi_master_top'.
+Removed a total of 0 cells.
+
+6.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+Finding unused cells or wires in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+Finding unused cells or wires in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+Finding unused cells or wires in module \spi_master_top..
+Removed 1 unused cells and 7 unused wires.
+<suppressed ~3 debug messages>
+
+6.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+Optimizing module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+Optimizing module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+Optimizing module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Optimizing module spi_master_top.
+
+6.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \spi_master_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~72 debug messages>
+
+6.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+  Optimizing cells in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+  Optimizing cells in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+  Optimizing cells in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+  Optimizing cells in module \spi_master_top.
+Performed a total of 0 changes.
+
+6.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Computing hashes of 1 cells of `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding duplicate cells in `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding identical cells in module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 81 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding identical cells in module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 89 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding identical cells in module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 95 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding identical cells in module `\spi_master_top'.
+Computing hashes of 5 cells of `\spi_master_top'.
+Finding duplicate cells in `\spi_master_top'.
+Removed a total of 0 cells.
+
+6.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+Finding unused cells or wires in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+Finding unused cells or wires in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+Finding unused cells or wires in module \spi_master_top..
+
+6.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+Optimizing module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+Optimizing module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+Optimizing module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Optimizing module spi_master_top.
+
+6.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6.15. Executing MEMORY pass.
+
+6.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+6.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+6.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+6.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+6.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+Finding unused cells or wires in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+Finding unused cells or wires in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+Finding unused cells or wires in module \spi_master_top..
+
+6.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+6.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+6.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+Finding unused cells or wires in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+Finding unused cells or wires in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+Finding unused cells or wires in module \spi_master_top..
+
+6.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+Finding unused cells or wires in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+Finding unused cells or wires in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+Finding unused cells or wires in module \spi_master_top..
+
+6.17. Executing OPT pass (performing simple optimizations).
+
+6.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+Optimizing module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+<suppressed ~3 debug messages>
+Optimizing module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+<suppressed ~1 debug messages>
+Optimizing module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+<suppressed ~8 debug messages>
+Optimizing module spi_master_top.
+
+6.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Computing hashes of 1 cells of `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding duplicate cells in `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding identical cells in module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 79 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding identical cells in module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 92 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding identical cells in module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 87 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding identical cells in module `\spi_master_top'.
+Computing hashes of 5 cells of `\spi_master_top'.
+Finding duplicate cells in `\spi_master_top'.
+Removed a total of 0 cells.
+
+6.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+Finding unused cells or wires in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+Finding unused cells or wires in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+Finding unused cells or wires in module \spi_master_top..
+Removed 1 unused cells and 14 unused wires.
+<suppressed ~4 debug messages>
+
+6.17.5. Finished fast OPT passes.
+
+6.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6.19. Executing OPT pass (performing simple optimizations).
+
+6.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+Optimizing module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+Optimizing module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+Optimizing module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+<suppressed ~1 debug messages>
+Optimizing module spi_master_top.
+
+6.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Computing hashes of 1 cells of `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding duplicate cells in `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding identical cells in module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 78 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding identical cells in module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 92 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding identical cells in module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 87 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding identical cells in module `\spi_master_top'.
+Computing hashes of 5 cells of `\spi_master_top'.
+Finding duplicate cells in `\spi_master_top'.
+Removed a total of 0 cells.
+
+6.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \spi_master_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~59 debug messages>
+
+6.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+  Optimizing cells in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+  Optimizing cells in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+    Consolidated identical input bits for $mux cell $procmux$651:
+      Old ports: A=0, B={ 16'0000000000000000 \regfile_rdata }, Y=$2\PRDATA[31:0]
+      New ports: A=16'0000000000000000, B=\regfile_rdata, Y=$2\PRDATA[31:0] [15:0]
+      New connections: $2\PRDATA[31:0] [31:16] = 16'0000000000000000
+  Optimizing cells in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+    Consolidated identical input bits for $mux cell $procmux$657:
+      Old ports: A=$2\PRDATA[31:0], B={ 24'000000000000000000000000 \rx_rdata }, Y=\PRDATA
+      New ports: A=$2\PRDATA[31:0] [15:0], B={ 8'00000000 \rx_rdata }, Y=\PRDATA [15:0]
+      New connections: \PRDATA [31:16] = 16'0000000000000000
+  Optimizing cells in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+  Optimizing cells in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+    Consolidated identical input bits for $mux cell $../../S5_rtl/rtl/core/spi_engine.v:154$ternary$245:
+      Old ports: A=2'10, B=2'00, Y=$../../S5_rtl/rtl/core/spi_engine.v:154$ternary$245_Y
+      New ports: A=1'1, B=1'0, Y=$../../S5_rtl/rtl/core/spi_engine.v:154$ternary$245_Y [1]
+      New connections: $../../S5_rtl/rtl/core/spi_engine.v:154$ternary$245_Y [0] = 1'0
+  Optimizing cells in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+  Optimizing cells in module \spi_master_top.
+Performed a total of 3 changes.
+
+6.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Computing hashes of 1 cells of `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding duplicate cells in `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding identical cells in module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 78 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding identical cells in module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 92 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding identical cells in module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 87 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding identical cells in module `\spi_master_top'.
+Computing hashes of 5 cells of `\spi_master_top'.
+Finding duplicate cells in `\spi_master_top'.
+Removed a total of 0 cells.
+
+6.19.6. Executing OPT_SHARE pass.
+
+6.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+Finding unused cells or wires in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+Finding unused cells or wires in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+Finding unused cells or wires in module \spi_master_top..
+
+6.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+Optimizing module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+Optimizing module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+Optimizing module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+<suppressed ~1 debug messages>
+Optimizing module spi_master_top.
+
+6.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \spi_master_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+6.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+  Optimizing cells in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+  Optimizing cells in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+  Optimizing cells in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+  Optimizing cells in module \spi_master_top.
+Performed a total of 0 changes.
+
+6.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Computing hashes of 1 cells of `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding duplicate cells in `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding identical cells in module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 78 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding identical cells in module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 92 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding identical cells in module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 87 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding identical cells in module `\spi_master_top'.
+Computing hashes of 5 cells of `\spi_master_top'.
+Finding duplicate cells in `\spi_master_top'.
+Removed a total of 0 cells.
+
+6.19.14. Executing OPT_SHARE pass.
+
+6.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+Finding unused cells or wires in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+Finding unused cells or wires in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+Finding unused cells or wires in module \spi_master_top..
+
+6.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+Optimizing module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+Optimizing module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+Optimizing module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+Optimizing module spi_master_top.
+
+6.19.18. Finished fast OPT passes. (There is nothing left to do.)
+
+6.20. Executing TECHMAP pass (map to technology primitives).
+
+6.20.1. Executing Verilog-2005 frontend: /data/opencode/tools/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/data/opencode/tools/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+6.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$a1665ef28c749ebcdbe9aecd466e644647b56463\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$10ed987432f06055e5279101f9ec60a49861b43c\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$b18e16801adf491a64caa0542270798e5d4ac6b6\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \level_q (5 bits, unsigned)
+  add \push_ok (1 bits, unsigned)
+  sub \pop_ok (1 bits, unsigned)
+  packed 1 (1) bits / 1 words into adder tree
+No more expansions possible.
+<suppressed ~1126 debug messages>
+
+6.21. Executing OPT pass (performing simple optimizations).
+
+6.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+Optimizing module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+<suppressed ~246 debug messages>
+Optimizing module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+<suppressed ~339 debug messages>
+Optimizing module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+<suppressed ~214 debug messages>
+Optimizing module spi_master_top.
+
+6.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Computing hashes of 2 cells of `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding duplicate cells in `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding identical cells in module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 686 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 599 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 560 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 558 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+<suppressed ~384 debug messages>
+Finding identical cells in module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 569 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 518 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 502 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 501 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 500 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 499 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+<suppressed ~210 debug messages>
+Finding identical cells in module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 435 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 428 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+<suppressed ~21 debug messages>
+Finding identical cells in module `\spi_master_top'.
+Computing hashes of 5 cells of `\spi_master_top'.
+Finding duplicate cells in `\spi_master_top'.
+Removed a total of 205 cells.
+
+6.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+Finding unused cells or wires in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+Finding unused cells or wires in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+Finding unused cells or wires in module \spi_master_top..
+Removed 61 unused cells and 804 unused wires.
+<suppressed ~64 debug messages>
+
+6.21.5. Finished fast OPT passes.
+
+6.22. Executing ABC pass (technology mapping using ABC).
+
+6.22.1. Summary of detected clock domains:
+  21 cells in clk=\PCLK, en=$auto$simple.cc:230:make_patterns_logic$972, arst=!\rst_sync_n, srst={ }
+  21 cells in clk=\PCLK, en=$auto$simple.cc:230:make_patterns_logic$975, arst=!\rst_sync_n, srst={ }
+  21 cells in clk=\PCLK, en=$auto$simple.cc:230:make_patterns_logic$978, arst=!\rst_sync_n, srst={ }
+  21 cells in clk=\PCLK, en=$auto$simple.cc:230:make_patterns_logic$981, arst=!\rst_sync_n, srst={ }
+  21 cells in clk=\PCLK, en=$auto$simple.cc:230:make_patterns_logic$984, arst=!\rst_sync_n, srst={ }
+  21 cells in clk=\PCLK, en=$auto$simple.cc:230:make_patterns_logic$987, arst=!\rst_sync_n, srst={ }
+  21 cells in clk=\PCLK, en=$auto$simple.cc:230:make_patterns_logic$990, arst=!\rst_sync_n, srst={ }
+  21 cells in clk=\PCLK, en=$auto$simple.cc:230:make_patterns_logic$993, arst=!\rst_sync_n, srst={ }
+  23 cells in clk=\PCLK, en=\push_ok, arst=!\rst_sync_n, srst={ }
+  22 cells in clk=\PCLK, en=$auto$simple.cc:230:make_patterns_logic$997, arst=!\rst_sync_n, srst={ }
+  21 cells in clk=\PCLK, en=$auto$simple.cc:230:make_patterns_logic$1000, arst=!\rst_sync_n, srst={ }
+  22 cells in clk=\PCLK, en=\pop_ok, arst=!\rst_sync_n, srst={ }
+  21 cells in clk=\PCLK, en=$auto$simple.cc:230:make_patterns_logic$1004, arst=!\rst_sync_n, srst={ }
+  22 cells in clk=\PCLK, en=$auto$simple.cc:230:make_patterns_logic$1007, arst=!\rst_sync_n, srst={ }
+  22 cells in clk=\PCLK, en=$auto$simple.cc:230:make_patterns_logic$1010, arst=!\rst_sync_n, srst={ }
+  22 cells in clk=\PCLK, en=$auto$simple.cc:230:make_patterns_logic$1013, arst=!\rst_sync_n, srst={ }
+  145 cells in clk=\PCLK, en=$auto$simple.cc:230:make_patterns_logic$1016, arst=!\rst_sync_n, srst={ }
+  21 cells in clk=\PCLK, en=$auto$simple.cc:230:make_patterns_logic$1019, arst=!\rst_sync_n, srst={ }
+  40 cells in clk=\PCLK, en={ }, arst=!\rst_sync_n, srst={ }
+
+6.22.2. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:230:make_patterns_logic$972, asynchronously reset by !\rst_sync_n
+
+6.22.3. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:230:make_patterns_logic$975, asynchronously reset by !\rst_sync_n
+
+6.22.4. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:230:make_patterns_logic$978, asynchronously reset by !\rst_sync_n
+
+6.22.5. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:230:make_patterns_logic$981, asynchronously reset by !\rst_sync_n
+
+6.22.6. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:230:make_patterns_logic$984, asynchronously reset by !\rst_sync_n
+
+6.22.7. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:230:make_patterns_logic$987, asynchronously reset by !\rst_sync_n
+
+6.22.8. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:230:make_patterns_logic$990, asynchronously reset by !\rst_sync_n
+
+6.22.9. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:230:make_patterns_logic$993, asynchronously reset by !\rst_sync_n
+
+6.22.10. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by \push_ok, asynchronously reset by !\rst_sync_n
+
+6.22.11. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:230:make_patterns_logic$997, asynchronously reset by !\rst_sync_n
+
+6.22.11.1. Executed ABC.
+Extracted 13 gates and 26 wires to a netlist network with 13 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Dec  8 2026 10:58:35)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+6.22.11.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+6.22.11.1. Executed ABC.
+Extracted 13 gates and 26 wires to a netlist network with 13 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Dec  8 2026 10:58:35)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+6.22.11.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+6.22.11.1. Executed ABC.
+Extracted 13 gates and 26 wires to a netlist network with 13 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Dec  8 2026 10:58:35)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+6.22.11.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+6.22.11.1. Executed ABC.
+Extracted 13 gates and 26 wires to a netlist network with 13 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: empty
+ABC: abc 07> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 13> echo YOSYS_ABC_END
+
+6.22.11.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+6.22.12. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:230:make_patterns_logic$1000, asynchronously reset by !\rst_sync_n
+
+6.22.12.1. Executed ABC.
+Extracted 13 gates and 26 wires to a netlist network with 13 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: empty
+ABC: abc 13> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 19> echo YOSYS_ABC_END
+
+6.22.12.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+6.22.13. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by \pop_ok, asynchronously reset by !\rst_sync_n
+
+6.22.13.1. Executed ABC.
+Extracted 13 gates and 26 wires to a netlist network with 13 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: empty
+ABC: abc 07> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 13> echo YOSYS_ABC_END
+
+6.22.13.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+6.22.14. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:230:make_patterns_logic$1004, asynchronously reset by !\rst_sync_n
+
+6.22.15. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:230:make_patterns_logic$1007, asynchronously reset by !\rst_sync_n
+
+6.22.16. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:230:make_patterns_logic$1010, asynchronously reset by !\rst_sync_n
+
+6.22.16.1. Executed ABC.
+Extracted 13 gates and 26 wires to a netlist network with 13 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 07> empty
+ABC: abc 07> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 13> echo YOSYS_ABC_END
+
+6.22.16.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+6.22.16.1. Executed ABC.
+Extracted 13 gates and 26 wires to a netlist network with 13 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 19> empty
+ABC: abc 19> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 25> echo YOSYS_ABC_END
+
+6.22.16.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+6.22.16.1. Executed ABC.
+Extracted 19 gates and 27 wires to a netlist network with 8 inputs and 15 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 13> empty
+ABC: abc 13> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 19> echo YOSYS_ABC_END
+
+6.22.16.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        4
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:              XNOR cells:        2
+ABC RESULTS:        internal signals:        4
+ABC RESULTS:           input signals:        8
+ABC RESULTS:          output signals:       15
+Removing temp directory.
+
+6.22.17. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:230:make_patterns_logic$1013, asynchronously reset by !\rst_sync_n
+
+6.22.17.1. Executed ABC.
+Extracted 14 gates and 28 wires to a netlist network with 14 inputs and 11 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 25> empty
+ABC: abc 25> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 31> echo YOSYS_ABC_END
+
+6.22.17.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       14
+ABC RESULTS:          output signals:       11
+Removing temp directory.
+
+6.22.18. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:230:make_patterns_logic$1016, asynchronously reset by !\rst_sync_n
+
+6.22.18.1. Executed ABC.
+Extracted 13 gates and 26 wires to a netlist network with 13 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 19> empty
+ABC: abc 19> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 25> echo YOSYS_ABC_END
+
+6.22.18.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+6.22.19. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:230:make_patterns_logic$1019, asynchronously reset by !\rst_sync_n
+
+6.22.19.1. Executed ABC.
+Extracted 18 gates and 25 wires to a netlist network with 7 inputs and 15 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 13> empty
+ABC: abc 13> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 19> echo YOSYS_ABC_END
+
+6.22.19.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOT cells:        5
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:              XNOR cells:        2
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:       15
+Removing temp directory.
+
+6.22.20. Extracting gate netlist of module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, asynchronously reset by !\rst_sync_n
+
+6.22.21. Summary of detected clock domains:
+  25 cells in clk=\PCLK, en=\apb_ctrl_wr, arst=!\rst_sync_n, srst={ }
+  22 cells in clk=\PCLK, en=\wr_int_en, arst=!\rst_sync_n, srst={ }
+  124 cells in clk=\PCLK, en=\apb_div_wr, arst=!\rst_sync_n, srst={ }
+  289 cells in clk=\PCLK, en={ }, arst=!\rst_sync_n, srst={ }
+
+6.22.21.1. Executed ABC.
+Extracted 13 gates and 26 wires to a netlist network with 13 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 31> empty
+ABC: abc 31> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 37> echo YOSYS_ABC_END
+
+6.22.21.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+6.22.21.1. Executed ABC.
+Extracted 14 gates and 28 wires to a netlist network with 14 inputs and 11 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 25> empty
+ABC: abc 25> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 31> echo YOSYS_ABC_END
+
+6.22.21.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       14
+ABC RESULTS:          output signals:       11
+Removing temp directory.
+
+6.22.22. Extracting gate netlist of module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by \apb_ctrl_wr, asynchronously reset by !\rst_sync_n
+
+6.22.22.1. Executed ABC.
+Extracted 14 gates and 28 wires to a netlist network with 14 inputs and 11 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 19> empty
+ABC: abc 19> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 25> echo YOSYS_ABC_END
+
+6.22.22.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       14
+ABC RESULTS:          output signals:       11
+Removing temp directory.
+
+6.22.22.1. Executed ABC.
+Extracted 14 gates and 28 wires to a netlist network with 14 inputs and 11 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 37> empty
+ABC: abc 37> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 43> echo YOSYS_ABC_END
+
+6.22.22.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       14
+ABC RESULTS:          output signals:       11
+Removing temp directory.
+
+6.22.23. Extracting gate netlist of module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by \wr_int_en, asynchronously reset by !\rst_sync_n
+
+6.22.24. Extracting gate netlist of module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by \apb_div_wr, asynchronously reset by !\rst_sync_n
+
+6.22.25. Extracting gate netlist of module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, asynchronously reset by !\rst_sync_n
+
+6.22.26. Summary of detected clock domains:
+  10 cells in clk=\PCLK, en=$auto$simple.cc:230:make_patterns_logic$1043, arst=!\rst_sync_n, srst={ }
+  8 cells in clk=\PCLK, en=$auto$simple.cc:213:make_patterns_logic$1049, arst=!\rst_sync_n, srst={ }
+  77 cells in clk=\PCLK, en=\tx_pop, arst=!\rst_sync_n, srst={ }
+  37 cells in clk=\PCLK, en=$auto$simple.cc:213:make_patterns_logic$1028, arst=!\rst_sync_n, srst={ }
+  40 cells in clk=\PCLK, en=$auto$simple.cc:230:make_patterns_logic$1035, arst=!\rst_sync_n, srst={ }
+  25 cells in clk=\PCLK, en=$auto$simple.cc:213:make_patterns_logic$1046, arst=!\rst_sync_n, srst={ }
+  218 cells in clk=\PCLK, en={ }, arst=!\rst_sync_n, srst={ }
+
+6.22.27. Extracting gate netlist of module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:230:make_patterns_logic$1043, asynchronously reset by !\rst_sync_n
+
+6.22.28. Extracting gate netlist of module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:213:make_patterns_logic$1049, asynchronously reset by !\rst_sync_n
+
+6.22.29. Extracting gate netlist of module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by \tx_pop, asynchronously reset by !\rst_sync_n
+
+6.22.30. Extracting gate netlist of module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:213:make_patterns_logic$1028, asynchronously reset by !\rst_sync_n
+
+6.22.30.1. Executed ABC.
+Extracted 137 gates and 283 wires to a netlist network with 146 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 31> empty
+ABC: abc 31> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 37> echo YOSYS_ABC_END
+
+6.22.30.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       45
+ABC RESULTS:            ANDNOT cells:       11
+ABC RESULTS:               MUX cells:        8
+ABC RESULTS:              NAND cells:        9
+ABC RESULTS:               NOR cells:       63
+ABC RESULTS:        internal signals:      128
+ABC RESULTS:           input signals:      146
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+6.22.30.1. Executed ABC.
+Extracted 13 gates and 26 wires to a netlist network with 13 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 43> empty
+ABC: abc 43> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 49> echo YOSYS_ABC_END
+
+6.22.30.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+6.22.30.1. Executed ABC.
+Extracted 35 gates and 42 wires to a netlist network with 7 inputs and 8 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 25> empty
+ABC: abc 25> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 31> echo YOSYS_ABC_END
+
+6.22.30.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:              NAND cells:        6
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        6
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:              XNOR cells:        4
+ABC RESULTS:               XOR cells:        4
+ABC RESULTS:        internal signals:       27
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        8
+Removing temp directory.
+
+6.22.30.1. Executed ABC.
+Extracted 21 gates and 42 wires to a netlist network with 21 inputs and 7 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 49> empty
+ABC: abc 49> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 55> echo YOSYS_ABC_END
+
+6.22.30.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:              NAND cells:        9
+ABC RESULTS:               NOR cells:        7
+ABC RESULTS:                OR cells:        3
+ABC RESULTS:        internal signals:       14
+ABC RESULTS:           input signals:       21
+ABC RESULTS:          output signals:        7
+Removing temp directory.
+
+6.22.30.1. Executed ABC.
+Extracted 17 gates and 32 wires to a netlist network with 15 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 55> empty
+ABC: abc 55> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 61> echo YOSYS_ABC_END
+
+6.22.30.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:              NAND cells:        6
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        8
+ABC RESULTS:           input signals:       15
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+6.22.31. Extracting gate netlist of module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:230:make_patterns_logic$1035, asynchronously reset by !\rst_sync_n
+
+6.22.32. Extracting gate netlist of module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, enabled by $auto$simple.cc:213:make_patterns_logic$1046, asynchronously reset by !\rst_sync_n
+
+6.22.33. Extracting gate netlist of module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, asynchronously reset by !\rst_sync_n
+
+6.22.34. Summary of detected clock domains:
+  5 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+6.22.34.1. Executed ABC.
+Extracted 108 gates and 200 wires to a netlist network with 91 inputs and 45 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 31> empty
+ABC: abc 31> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 37> echo YOSYS_ABC_END
+
+6.22.34.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       41
+ABC RESULTS:            ANDNOT cells:       10
+ABC RESULTS:               MUX cells:        8
+ABC RESULTS:              NAND cells:       10
+ABC RESULTS:               NOR cells:        4
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:       24
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       64
+ABC RESULTS:           input signals:       91
+ABC RESULTS:          output signals:       45
+Removing temp directory.
+
+6.22.35. Extracting gate netlist of module `\spi_master_top' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+6.22.36. Summary of detected clock domains:
+  2 cells in clk=\PCLK, en={ }, arst=!\PRESETn, srst={ }
+
+6.22.37. Extracting gate netlist of module `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \PCLK, asynchronously reset by !\PRESETn
+
+6.22.37.1. Executed ABC.
+Extracted 272 gates and 362 wires to a netlist network with 89 inputs and 68 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 61> empty
+ABC: abc 61> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 67> echo YOSYS_ABC_END
+
+6.22.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       61
+ABC RESULTS:            ANDNOT cells:       16
+ABC RESULTS:               MUX cells:       12
+ABC RESULTS:              NAND cells:       49
+ABC RESULTS:               NOR cells:       13
+ABC RESULTS:               NOT cells:        9
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:       31
+ABC RESULTS:        internal signals:      205
+ABC RESULTS:           input signals:       89
+ABC RESULTS:          output signals:       68
+Removing temp directory.
+
+6.22.37.1. Executed ABC.
+Extracted 9 gates and 17 wires to a netlist network with 8 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 37> empty
+ABC: abc 37> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 43> echo YOSYS_ABC_END
+
+6.22.37.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:        8
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+6.22.37.1. Executed ABC.
+Extracted 7 gates and 15 wires to a netlist network with 8 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 43> empty
+ABC: abc 43> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 49> echo YOSYS_ABC_END
+
+6.22.37.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:        3
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:        internal signals:        4
+ABC RESULTS:           input signals:        8
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+6.22.37.1. Executed ABC.
+Extracted 59 gates and 137 wires to a netlist network with 78 inputs and 47 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 49> empty
+ABC: abc 49> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 55> echo YOSYS_ABC_END
+
+6.22.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       10
+ABC RESULTS:               MUX cells:       35
+ABC RESULTS:               NOR cells:        7
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:               XOR cells:        1
+ABC RESULTS:        internal signals:       12
+ABC RESULTS:           input signals:       78
+ABC RESULTS:          output signals:       47
+Removing temp directory.
+
+6.22.37.1. Executed ABC.
+Extracted 29 gates and 45 wires to a netlist network with 15 inputs and 19 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 37> empty
+ABC: abc 37> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 43> echo YOSYS_ABC_END
+
+6.22.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        9
+ABC RESULTS:            ANDNOT cells:        9
+ABC RESULTS:               MUX cells:        8
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:       11
+ABC RESULTS:           input signals:       15
+ABC RESULTS:          output signals:       19
+Removing temp directory.
+
+6.22.37.1. Executed ABC.
+Extracted 32 gates and 60 wires to a netlist network with 27 inputs and 13 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 43> empty
+ABC: abc 43> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 49> echo YOSYS_ABC_END
+
+6.22.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:        7
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:                OR cells:        3
+ABC RESULTS:        internal signals:       20
+ABC RESULTS:           input signals:       27
+ABC RESULTS:          output signals:       13
+Removing temp directory.
+
+6.22.37.1. Executed ABC.
+Extracted 21 gates and 29 wires to a netlist network with 7 inputs and 11 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 55> empty
+ABC: abc 55> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 61> echo YOSYS_ABC_END
+
+6.22.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        4
+ABC RESULTS:                OR cells:        3
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:        internal signals:       11
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:       11
+Removing temp directory.
+
+6.22.37.1. Executed ABC.
+Extracted 199 gates and 260 wires to a netlist network with 59 inputs and 34 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 49> empty
+ABC: abc 49> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 55> echo YOSYS_ABC_END
+
+6.22.37.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       19
+ABC RESULTS:            ANDNOT cells:       14
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:              NAND cells:       64
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:               NOT cells:        4
+ABC RESULTS:                OR cells:       23
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:              XNOR cells:       12
+ABC RESULTS:               XOR cells:        3
+ABC RESULTS:        internal signals:      167
+ABC RESULTS:           input signals:       59
+ABC RESULTS:          output signals:       34
+Removing temp directory.
+
+6.22.37.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+6.22.37.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+Removing global temp directory.
+
+6.23. Executing OPT pass (performing simple optimizations).
+
+6.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010.
+Optimizing module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo.
+Optimizing module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs.
+Optimizing module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine.
+<suppressed ~1 debug messages>
+Optimizing module spi_master_top.
+
+6.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Computing hashes of 2 cells of `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding duplicate cells in `$paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010'.
+Finding identical cells in module `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 507 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Computing hashes of 497 cells of `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+Finding duplicate cells in `$paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo'.
+<suppressed ~30 debug messages>
+Finding identical cells in module `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 378 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Computing hashes of 376 cells of `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+Finding duplicate cells in `$paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 344 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 342 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Computing hashes of 340 cells of `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+Finding duplicate cells in `$paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine'.
+<suppressed ~12 debug messages>
+Finding identical cells in module `\spi_master_top'.
+Computing hashes of 5 cells of `\spi_master_top'.
+Finding duplicate cells in `\spi_master_top'.
+Removed a total of 16 cells.
+
+6.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo..
+Finding unused cells or wires in module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs..
+Finding unused cells or wires in module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine..
+Finding unused cells or wires in module \spi_master_top..
+Removed 0 unused cells and 1612 unused wires.
+<suppressed ~17 debug messages>
+
+6.23.5. Finished fast OPT passes.
+
+6.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `spi_master_top'. Setting top module to spi_master_top.
+
+6.24.1. Analyzing design hierarchy..
+Top module:  \spi_master_top
+Used module:     $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine
+Used module:     $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs
+Used module:     $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo
+Used module:     $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010
+
+6.24.2. Analyzing design hierarchy..
+Top module:  \spi_master_top
+Used module:     $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine
+Used module:     $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs
+Used module:     $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo
+Used module:     $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010
+Removed 0 unused modules.
+
+6.25. Printing statistics.
+
+=== $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+        5 wire bits
+        4 public wires
+        5 public wire bits
+        3 ports
+        3 port bits
+        2 cells
+        2   $_DFF_PN0_
+
+=== $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      366 wires
+      526 wire bits
+       31 public wires
+      175 public wire bits
+       12 ports
+       34 port bits
+      497 cells
+       29   $_ANDNOT_
+      173   $_AND_
+      136   $_DFFE_PN0P_
+        5   $_DFF_PN0_
+        9   $_MUX_
+       17   $_NAND_
+       81   $_NOR_
+       10   $_NOT_
+       11   $_ORNOT_
+       14   $_OR_
+        8   $_XNOR_
+        4   $_XOR_
+
+=== $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      319 wires
+      549 wire bits
+       62 public wires
+      255 public wire bits
+       36 ports
+      173 port bits
+      376 cells
+       26   $_ANDNOT_
+      110   $_AND_
+       25   $_DFFE_PN0P_
+       15   $_DFF_PN0_
+        2   $_DFF_PN1_
+       20   $_MUX_
+       74   $_NAND_
+       24   $_NOR_
+       10   $_NOT_
+       35   $_ORNOT_
+       35   $_OR_
+
+=== $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      254 wires
+      409 wire bits
+       45 public wires
+      165 public wire bits
+       20 ports
+       68 port bits
+      340 cells
+       26   $_ANDNOT_
+       49   $_AND_
+       40   $_DFFE_PN0P_
+       18   $_DFF_PN0_
+        1   $_DFF_PN1_
+       56   $_MUX_
+       72   $_NAND_
+       12   $_NOR_
+       12   $_NOT_
+        5   $_ORNOT_
+       32   $_OR_
+       13   $_XNOR_
+        4   $_XOR_
+
+=== spi_master_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       52 wires
+      234 wire bits
+       52 public wires
+      234 public wire bits
+       15 ports
+       88 port bits
+        5 submodules
+        1   $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs
+        1   $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine
+        2   $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo
+        1   $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     1712 spi_master_top
+      376 $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs
+      340 $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine
+      497 $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo
+        2 $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010
+
+        +----------Count including submodules.
+        | 
+     1361 wires
+     2249 wire bits
+      225 public wires
+     1009 public wire bits
+       98 ports
+      400 port bits
+        - memories
+        - memory bits
+        - processes
+     1712 cells
+      110   $_ANDNOT_
+      505   $_AND_
+      337   $_DFFE_PN0P_
+       45   $_DFF_PN0_
+        3   $_DFF_PN1_
+       94   $_MUX_
+      180   $_NAND_
+      198   $_NOR_
+       42   $_NOT_
+       62   $_ORNOT_
+       95   $_OR_
+       29   $_XNOR_
+       12   $_XOR_
+        5 submodules
+        1   $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs
+        1   $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine
+        2   $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo
+        1   $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010
+
+6.26. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010...
+Checking module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo...
+Checking module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs...
+Checking module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine...
+Checking module spi_master_top...
+Found and reported 0 problems.
+
+7. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010...
+Checking module $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo...
+Checking module $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs...
+Checking module $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine...
+Checking module spi_master_top...
+Found and reported 0 problems.
+
+8. Printing statistics.
+
+=== $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+        5 wire bits
+        4 public wires
+        5 public wire bits
+        3 ports
+        3 port bits
+        2 cells
+        2   $_DFF_PN0_
+
+=== $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      366 wires
+      526 wire bits
+       31 public wires
+      175 public wire bits
+       12 ports
+       34 port bits
+      497 cells
+       29   $_ANDNOT_
+      173   $_AND_
+      136   $_DFFE_PN0P_
+        5   $_DFF_PN0_
+        9   $_MUX_
+       17   $_NAND_
+       81   $_NOR_
+       10   $_NOT_
+       11   $_ORNOT_
+       14   $_OR_
+        8   $_XNOR_
+        4   $_XOR_
+
+=== $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      319 wires
+      549 wire bits
+       62 public wires
+      255 public wire bits
+       36 ports
+      173 port bits
+      376 cells
+       26   $_ANDNOT_
+      110   $_AND_
+       25   $_DFFE_PN0P_
+       15   $_DFF_PN0_
+        2   $_DFF_PN1_
+       20   $_MUX_
+       74   $_NAND_
+       24   $_NOR_
+       10   $_NOT_
+       35   $_ORNOT_
+       35   $_OR_
+
+=== $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      254 wires
+      409 wire bits
+       45 public wires
+      165 public wire bits
+       20 ports
+       68 port bits
+      340 cells
+       26   $_ANDNOT_
+       49   $_AND_
+       40   $_DFFE_PN0P_
+       18   $_DFF_PN0_
+        1   $_DFF_PN1_
+       56   $_MUX_
+       72   $_NAND_
+       12   $_NOR_
+       12   $_NOT_
+        5   $_ORNOT_
+       32   $_OR_
+       13   $_XNOR_
+        4   $_XOR_
+
+=== spi_master_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       52 wires
+      234 wire bits
+       52 public wires
+      234 public wire bits
+       15 ports
+       88 port bits
+        5 submodules
+        1   $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs
+        1   $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine
+        2   $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo
+        1   $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     1712 spi_master_top
+      376 $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs
+      340 $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine
+      497 $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo
+        2 $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010
+
+        +----------Count including submodules.
+        | 
+     1361 wires
+     2249 wire bits
+      225 public wires
+     1009 public wire bits
+       98 ports
+      400 port bits
+        - memories
+        - memory bits
+        - processes
+     1712 cells
+      110   $_ANDNOT_
+      505   $_AND_
+      337   $_DFFE_PN0P_
+       45   $_DFF_PN0_
+        3   $_DFF_PN1_
+       94   $_MUX_
+      180   $_NAND_
+      198   $_NOR_
+       42   $_NOT_
+       62   $_ORNOT_
+       95   $_OR_
+       29   $_XNOR_
+       12   $_XOR_
+        5 submodules
+        1   $paramod$833da5e9d57a654cae5cd08b441aa52f478364ab\spi_apb_regs
+        1   $paramod$95c406961fbeafec6f37e1b1ae35f90d194a4a57\spi_engine
+        2   $paramod$c9e2e51ce1325bf1de0fb0be2f5c3243c7caecfa\spi_fifo
+        1   $paramod\spi_reset_sync\STAGES=s32'00000000000000000000000000000010
+
+Warnings: 1 unique messages, 2 total
+End of script. Logfile hash: 5eaeb87667, time: 0.39s, user: 0.24s, system: 0.03s, MEM: 27.62 MB peak
+Yosys 0.71+218 (git sha1 6291ebf7e, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 65% 1x abc (0 sec), 6% 21x opt_clean (0 sec), ...
+make: Leaving directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal'

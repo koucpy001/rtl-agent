@@ -1,14 +1,162 @@
 task: SPI_MASTER_VLG
 stage: S8_signoff
 owner: signoff-auditor
-status: draft
+status: ready_for_review
 gate: ACCEPT
-version: 1
+version: 2
 created_at: '2026-12-09T12:29:06+00:00'
-updated_at: '2026-12-09T12:29:06+00:00'
-inputs: []
-outputs: []
-assumptions: []
+updated_at: '2026-12-10T12:19:57+00:00'
+inputs:
+- path: ../task.yaml
+  sha256: 81ea7359b392f490f5bdaf991b7ee5aff28db46d9e78b3c96f5b032bfed196d1
+  description: VLG task brief; ACCEPT dependency on SPI_MASTER.
+- path: ../gates.yaml
+  sha256: 5a0b5320b4bc8bc682ad499b579cd8a9ada1238168d3c1ad6a146ed0ca1f8313
+  description: VLG gate records; G1/G2/G3 approved, ACCEPT pending.
+- path: ../S0_intake/manifest.yaml
+  sha256: 139ae31b68c651559963671424458903271b71217a94e3561fcfebadac5166a8
+  description: S0 intake; Q-VLG-1 resolved as the DUT=sv|vlg build profile.
+- path: ../S1_spec/manifest.yaml
+  sha256: 9f891ac76da3ed04212957f39fcd18e975063b5e617bd9e80547fb8724a67a9c
+  description: G1-approved S1 reuse manifest.
+- path: ../S2_arch/manifest.yaml
+  sha256: 2fcb00178bd38445dcd6976affdf87d487a6fb76c1f1c2ac3c38ffda3a118fab
+  description: S2 reuse manifest; no new architecture work.
+- path: ../S3_microarch/manifest.yaml
+  sha256: a25b268ef26c4420369aa0c703d9145bc83cbcc4dfede9d286b878c342cb3c17
+  description: G2-approved S3 reuse manifest.
+- path: ../S4_vplan/manifest.yaml
+  sha256: dfae2895d6429f273530f2acb0b4853dc0f9ac5808e0c729fcd7fe76b9c07da9
+  description: G3-approved S4 reuse manifest.
+- path: ../S5_rtl/manifest.yaml
+  sha256: 6a314f234aa1c3e97c03feae9d3efa06d0130189086bb375d0cea527c1284866
+  description: Approved S5 Verilog-2001 port manifest.
+- path: ../S6_tb/manifest.yaml
+  sha256: 88015974dffdda2d8a372c6340955b354d230d0a5f8813e97448450e4b15e742
+  description: Approved S6 TB/equivalence/formal manifest.
+- path: ../S7_debug/manifest.yaml
+  sha256: 3f789ebf2f0d377e55e66c2614165cb52d28bdd6734f5c5e711ab4b797c50bd2
+  description: Approved S7 no-failure triage manifest.
+- path: ../S4_vplan/vplan.yaml
+  sha256: 3dbf2d3ee8f595f2b68bd05269570a2458d2c59858000f00ac7231017445224d
+  description: Frozen 39 VF / 67 VS plan reused unchanged.
+- path: ../S4_vplan/coverage.yaml
+  sha256: 9dcafb3ec25db9cc8ca887575eefa32d1adb1da73bee6d7319e3a0f43565b596
+  description: Frozen 217 functional / 104 cross bins and inherited waivers.
+- path: ../S4_vplan/formal.yaml
+  sha256: 42acba309dde157bd0365ad405f8b6908c950a5bad01ea21dfa41e493b8c467b
+  description: Frozen 19 formal properties with modes/depths.
+- path: ../S4_vplan/signoff.yaml
+  sha256: 80f8874c5caa0e3867c862a3f62c5e5a712bbbdceb22e2b749c9a4a7556ae22c
+  description: Frozen 12 hard gates, seed policy, and residual risks.
+- path: ../S5_rtl/evidence/port_diff.md
+  sha256: 86e8b7c7b446e531b16a81101f8648afc147a15f8cfc9e7eb7718602b1f22dea
+  description: S5 port parity, construct mapping, and 385 FF / 1712 cell profile.
+- path: ../S6_tb/equivalence.md
+  sha256: 480057b69a42bdfca7714350db86a773cb2724723601d0409d2b011a0fa3a2ae
+  description: SV-vs-VLG equivalence report; comparison basis and limits.
+- path: ../S7_debug/triage.md
+  sha256: ff25cc4f9fbf9957f22606c64f3f460719fe274fe689344af47cab796e07aa09
+  description: S7 no-failure triage and S8 rerun recipe.
+outputs:
+- path: signoff.md
+  sha256: 1af4e7c606ed90a7df566e99f8d5af7bdb3b35785b3741bcd61980fa93cfa7c7
+  description: S8 independent audit, gate history, verification evidence, residual
+    risks, and Chinese acceptance conclusion.
+- path: evidence.md
+  sha256: 61e01edc126f558d0e743ff02f46d77db3e8ba447733dc9c3ad6f7bd9d735da9
+  description: Evidence index with gate/hash audit, F/VF traceability, static/coverage/formal/equivalence/Icarus
+    evidence, waivers, residual risks, and delivery record.
+- path: tool_report.md
+  sha256: 388183d6fa55b0015d65a1b1dc2d0af7ebb4bbe94ab972b7e627bdb21d257071
+  description: Tool versions and exact S8 commands with lint/synth/formal/coverage/Icarus
+    results.
+- path: evidence
+  description: S8-owned raw rerun logs, XML results, audits, and build records.
+assumptions:
+- This stage is an independent audit only; no RTL, TB, spec, register map, microarchitecture,
+  or verification-plan file was edited.
+- G1/G2/G3 are inherited reuse approvals from SPI_MASTER and were re-issued for SPI_MASTER_VLG
+  by SPI reviewer; SPI_MASTER ACCEPT satisfies the task dependency.
+- S8 re-runs used DUT=vlg and wrote only under S8_signoff/evidence; the post-rerun
+  hash audit confirms S0-S7 hashed outputs are unchanged.
+- FP-003/FP-015/FP-019 are bounded bmc at the fallback depths documented in formal.yaml;
+  they are the same modes/depths used on the signed-off SV baseline and must be re-accepted
+  at ACCEPT.
+- The delivery view is a byte-identical copy of the approved S5/S6 sources and is
+  VLG-only (the DUT=sv profile points outside the delivery tree).
 open_questions: []
-evidence: []
+evidence:
+- kind: command
+  path: evidence/lint.log
+  sha256: dd66abbb8ec54d8c6f87b807b4b46777d5e6a1630bd0fe56d88a8145d13506eb
+  note: rtlctl lint SPI_MASTER_VLG; status pass (exit 0), Verilator 0 errors / 0 warnings.
+- kind: command
+  path: evidence/synth.log
+  sha256: 52875f78080e7bda95bc1e81bdb64f5ef829cee3ce92f53242a99521ba94fb55
+  note: rtlctl synth SPI_MASTER_VLG --top spi_master_top; 0 check problems, 385 FF / 1712 cells.
+- kind: command
+  path: evidence/synth_strict_v2001.log
+  sha256: a38765af0facb4bfc1b2dee16121f9415a8b50015a5beafd43bb0690f7ddd96c
+  note: Yosys read_verilog without -sv; 0 problems, 385 FF / 1712 cells.
+- kind: command
+  path: evidence/formal_rerun.log
+  sha256: 8e79a194602795034f46f83dcf8801d5fbe39dbbea1a89d8bed09a98b89f0932
+  note: rtlctl formal SPI_MASTER_VLG; 24/24 sby pass covering 19 properties plus recovery.
+- kind: check
+  path: evidence/model_selftest.log
+  sha256: 0352fc18b443c14d1156bc55f67089c4244acd2e233e9bd7b7a8dcd8efe39bc7
+  note: S1 reference model self-test PASS from the VLG copy; model is byte-identical
+    to the SPI_MASTER S1 model.
+- kind: command
+  path: evidence/sim_smoke/smoke.log
+  sha256: b4ba6501c4712e50f8995517e804171a3274a40bec1f0675e528a4c04d661bf5
+  note: S8 smoke DUT=vlg; seeds 1-10, 70/70 pass, SMOKE PASS.
+- kind: command
+  path: evidence/sim_full/full.log
+  sha256: 1224e481cef26e308c902690e44a30ce46797bdcecc1429f877bee63db9ab553
+  note: S8 full DUT=vlg; 38 directed + 600 random = 638/638, FULL PASS.
+- kind: command
+  path: evidence/coverage/coverage_line_toggle.txt
+  sha256: 5dc25096dcbfdfb752b5e0b027a38081225a16df8d2035a2a2fe9afe1e1ea2f0
+  note: Line 99.0% (103/104), toggle 92.1% (1601/1738); targets met.
+- kind: command
+  path: evidence/coverage/coverage/coverage.log
+  sha256: 74efc046a8cd256d4b831063e120af3971dec8bf357df794c64769b5e36bb408
+  note: Coverage-instrumented directed suite 38/38; 217/217 functional, 102/104 cross, unknown 0.
+- kind: command
+  path: evidence/equivalence_compare.log
+  sha256: 45287796d70739c4e43d369f3e496a16a09e8925650d0b5b29ac914324a0fed8
+  note: SV-vs-VLG comparator PASS; 38/38 directed, 600/600 random, 70/70 smoke, identical coverage.
+- kind: command
+  path: evidence/harness_verify_copies.log
+  sha256: e2706cbdc86daa10e3a478fa2a67aeb22ed62fb6e4b44fc6b3044d855ed1c19f
+  note: Formal harness copy check PASS (24 sby, 5 gen, 24 wrappers).
+- kind: command
+  path: evidence/icarus_smoke.log
+  sha256: b5f0e58e6b8941e2542ca6e0682041c68fb2a13143ded0c6575c6937b14f0602
+  note: Icarus 12.0 directed smoke PASS (1/1); cocotb Icarus makefile compiled with -g2012.
+- kind: command
+  path: evidence/icarus_g2001_compile.log
+  sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+  note: iverilog -g2001 strict compile; exit 0, no diagnostics (empty log).
+- kind: check
+  path: evidence/hash_audit_post.log
+  sha256: 31fa5ae4f42435221c68d4c67ca69a7061666e96f08d7f1fc43ae06c24389bb6
+  note: 156/156 hashed S0-S7 outputs match; VLG gate and SPI_MASTER ACCEPT hashes MATCH.
+- kind: check
+  path: evidence/traceability_audit.log
+  sha256: 297320e239024e53b16619806bd56209cb31ee6aeaee536e6740fed3487d537a
+  note: 48/48 F mapped, 39/39 VF must-pass, 67/67 VS referenced, 38/38 VLG tests matched.
+- kind: check
+  path: evidence/build_delivery.log
+  sha256: 6e878e2943423ba05352bb04ed549e3bccf6c629a04254a86b4fbc3ad283105f
+  note: 40 files copied byte-identically; SHA256SUMS 41 entries re-verified.
+- kind: command
+  path: evidence/deliver_smoke.log
+  sha256: 25523b908c66277618014016d92677f32d93ed95dc9385829cf70afd6642cdbf
+  note: Delivery-tree smoke 70/70 PASS with results/build redirected to /tmp.
+- kind: delivery
+  path: ../../../../deliver/SPI_MASTER_VLG
+  note: Self-contained delivery view with rtl/, tb/, runnable S6_tb tree, regmap, README, and SHA256SUMS.
 blockers: []

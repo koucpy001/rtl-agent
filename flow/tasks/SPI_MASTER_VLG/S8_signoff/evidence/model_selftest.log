@@ -1,0 +1,3 @@
+$ /usr/bin/python3 flow/tasks/SPI_MASTER_VLG/S1_spec/model.py
+SPI_MASTER S1 model self-test: PASS
+exit: 0

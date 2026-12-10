@@ -1,0 +1,1526 @@
+== FP-001-recovery.sby: pass
+status: pass (exit 0)
+SBY 19:56:17 [FP-001-recovery] Removing directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-001-recovery'.
+SBY 19:56:17 [FP-001-recovery] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/../../S5_rtl/rtl/core/spi_engine.v' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-001-recovery/src/spi_engine.v'.
+SBY 19:56:17 [FP-001-recovery] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/gen_engine_recovery.ys' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-001-recovery/src/gen_engine_recovery.ys'.
+SBY 19:56:17 [FP-001-recovery] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/fp_001_recovery.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-001-recovery/src/fp_001_recovery.sv'.
+SBY 19:56:17 [FP-001-recovery] engine_0: smtbmc
+SBY 19:56:17 [FP-001-recovery] base: starting process "cd FP-001-recovery/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:56:17 [FP-001-recovery] base: finished (returncode=0)
+SBY 19:56:17 [FP-001-recovery] prep: starting process "cd FP-001-recovery/model; yosys -ql design_prep.log design_prep.ys"
+SBY 19:56:17 [FP-001-recovery] prep: finished (returncode=0)
+SBY 19:56:17 [FP-001-recovery] smt2: starting process "cd FP-001-recovery/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:56:17 [FP-001-recovery] smt2: finished (returncode=0)
+SBY 19:56:17 [FP-001-recovery] engine_0.basecase: starting process "cd FP-001-recovery; yosys-smtbmc --presat --unroll --noprogress -t 6  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:56:17 [FP-001-recovery] engine_0.induction: starting process "cd FP-001-recovery; yosys-smtbmc --presat --unroll -i --noprogress -t 6  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 19:56:17 [FP-001-recovery] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 19:56:17 [FP-001-recovery] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 19:56:17 [FP-001-recovery] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:56:17 [FP-001-recovery] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 19:56:17 [FP-001-recovery] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:56:17 [FP-001-recovery] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 19:56:17 [FP-001-recovery] engine_0.induction: ##   0:00:00  Trying induction in step 6..
+SBY 19:56:17 [FP-001-recovery] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:56:17 [FP-001-recovery] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 19:56:17 [FP-001-recovery] engine_0.induction: ##   0:00:00  Trying induction in step 5..
+SBY 19:56:17 [FP-001-recovery] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:56:17 [FP-001-recovery] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 19:56:17 [FP-001-recovery] engine_0.induction: ##   0:00:00  Trying induction in step 4..
+SBY 19:56:17 [FP-001-recovery] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:56:17 [FP-001-recovery] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 19:56:17 [FP-001-recovery] engine_0.induction: ##   0:00:00  Trying induction in step 3..
+SBY 19:56:17 [FP-001-recovery] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 19:56:17 [FP-001-recovery] engine_0.induction: ##   0:00:00  Status: passed
+SBY 19:56:17 [FP-001-recovery] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:56:17 [FP-001-recovery] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 19:56:17 [FP-001-recovery] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 19:56:17 [FP-001-recovery] engine_0.induction: finished (returncode=0)
+SBY 19:56:17 [FP-001-recovery] engine_0.induction: Status returned by engine for induction: pass
+SBY 19:56:17 [FP-001-recovery] engine_0.basecase: finished (returncode=0)
+SBY 19:56:17 [FP-001-recovery] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:17 [FP-001-recovery] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:17 [FP-001-recovery] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:17 [FP-001-recovery] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:17 [FP-001-recovery] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:17 [FP-001-recovery] summary: engine_0 did not produce any traces
+SBY 19:56:17 [FP-001-recovery] summary: successful proof by k-induction.
+SBY 19:56:17 [FP-001-recovery] DONE (PASS, rc=0)
+
+== FP-001.sby: pass
+status: pass (exit 0)
+SBY 19:56:17 [FP-001] Removing directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-001'.
+SBY 19:56:17 [FP-001] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/../../S5_rtl/rtl/core/spi_engine.v' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-001/src/spi_engine.v'.
+SBY 19:56:17 [FP-001] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/gen_engine.ys' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-001/src/gen_engine.ys'.
+SBY 19:56:17 [FP-001] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/formal_engine_env.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-001/src/formal_engine_env.sv'.
+SBY 19:56:17 [FP-001] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/fp_001.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-001/src/fp_001.sv'.
+SBY 19:56:17 [FP-001] engine_0: smtbmc
+SBY 19:56:17 [FP-001] base: starting process "cd FP-001/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:56:18 [FP-001] base: finished (returncode=0)
+SBY 19:56:18 [FP-001] prep: starting process "cd FP-001/model; yosys -ql design_prep.log design_prep.ys"
+SBY 19:56:18 [FP-001] prep: finished (returncode=0)
+SBY 19:56:18 [FP-001] smt2: starting process "cd FP-001/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:56:18 [FP-001] smt2: finished (returncode=0)
+SBY 19:56:18 [FP-001] engine_0.basecase: starting process "cd FP-001; yosys-smtbmc --presat --unroll --noprogress -t 12  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:56:18 [FP-001] engine_0.induction: starting process "cd FP-001; yosys-smtbmc --presat --unroll -i --noprogress -t 12  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 19:56:18 [FP-001] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 19:56:18 [FP-001] engine_0.induction: ##   0:00:00  Trying induction in step 12..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 19:56:18 [FP-001] engine_0.induction: ##   0:00:00  Trying induction in step 11..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 19:56:18 [FP-001] engine_0.induction: ##   0:00:00  Trying induction in step 10..
+SBY 19:56:18 [FP-001] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 19:56:18 [FP-001] engine_0.induction: ##   0:00:00  Status: passed
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 19:56:18 [FP-001] engine_0.induction: finished (returncode=0)
+SBY 19:56:18 [FP-001] engine_0.induction: Status returned by engine for induction: pass
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY 19:56:18 [FP-001] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 19:56:18 [FP-001] engine_0.basecase: finished (returncode=0)
+SBY 19:56:18 [FP-001] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:18 [FP-001] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:18 [FP-001] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:18 [FP-001] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:18 [FP-001] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:18 [FP-001] summary: engine_0 did not produce any traces
+SBY 19:56:18 [FP-001] summary: successful proof by k-induction.
+SBY 19:56:18 [FP-001] DONE (PASS, rc=0)
+
+== FP-002_div0.sby: pass
+status: pass (exit 0)
+p 11..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 14..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 14..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 15..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 15..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 16..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 16..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 17..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 17..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 18..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 18..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 19..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 19..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 20..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 20..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 21..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 21..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 22..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 22..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 23..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 23..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 24..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 24..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 25..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 25..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 26..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 26..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 27..
+SBY 19:56:18 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 27..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 28..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 28..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 29..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 29..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 30..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 30..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 31..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 31..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 32..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 32..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 33..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 33..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 34..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 34..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 35..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 35..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 36..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 36..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 37..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 37..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 38..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 38..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 39..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 39..
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: finished (returncode=0)
+SBY 19:56:19 [FP-002_div0] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:19 [FP-002_div0] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:19 [FP-002_div0] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 19:56:19 [FP-002_div0] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:19 [FP-002_div0] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:19 [FP-002_div0] summary: engine_0 did not produce any traces
+SBY 19:56:19 [FP-002_div0] summary: successful proof by k-induction.
+SBY 19:56:19 [FP-002_div0] DONE (PASS, rc=0)
+
+== FP-002_div1.sby: pass
+status: pass (exit 0)
+p 43..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 44..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 44..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 45..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 45..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 46..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 46..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 47..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 47..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 48..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 48..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 49..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 49..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 50..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 50..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 51..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 51..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 52..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 52..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 53..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 53..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 54..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 54..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 55..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 55..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 56..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 56..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 57..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 57..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 58..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 58..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 59..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 59..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 60..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 60..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 61..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 61..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 62..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 62..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 63..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 63..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 64..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 64..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 65..
+SBY 19:56:20 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 65..
+SBY 19:56:21 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 66..
+SBY 19:56:21 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 66..
+SBY 19:56:21 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 67..
+SBY 19:56:21 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 67..
+SBY 19:56:21 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 68..
+SBY 19:56:21 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 68..
+SBY 19:56:21 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 69..
+SBY 19:56:21 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 69..
+SBY 19:56:21 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 70..
+SBY 19:56:21 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 70..
+SBY 19:56:21 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 71..
+SBY 19:56:21 [FP-002_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 71..
+SBY 19:56:21 [FP-002_div1] engine_0.basecase: ##   0:00:01  Status: passed
+SBY 19:56:21 [FP-002_div1] engine_0.basecase: finished (returncode=0)
+SBY 19:56:21 [FP-002_div1] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:21 [FP-002_div1] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 19:56:21 [FP-002_div1] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY 19:56:21 [FP-002_div1] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:21 [FP-002_div1] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:21 [FP-002_div1] summary: engine_0 did not produce any traces
+SBY 19:56:21 [FP-002_div1] summary: successful proof by k-induction.
+SBY 19:56:21 [FP-002_div1] DONE (PASS, rc=0)
+
+== FP-003_div0.sby: pass
+status: pass (exit 0)
+  0:00:00  Checking assertions in step 7..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 12..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 13..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 13..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 14..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 14..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 15..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 15..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 16..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 16..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 17..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 17..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 18..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 18..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 19..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 19..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 20..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 20..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 21..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 21..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 22..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 22..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 23..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 23..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 24..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 24..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 25..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 25..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 26..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 26..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 27..
+SBY 19:56:21 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 27..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 28..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 28..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 29..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 29..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 30..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 30..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 31..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 31..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 32..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 32..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 33..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 33..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 34..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 34..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 35..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 35..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 36..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 36..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 37..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 37..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 38..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 38..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assumptions in step 39..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Checking assertions in step 39..
+SBY 19:56:22 [FP-003_div0] engine_0: ##   0:00:00  Status: passed
+SBY 19:56:22 [FP-003_div0] engine_0: finished (returncode=0)
+SBY 19:56:22 [FP-003_div0] engine_0: Status returned by engine: pass
+SBY 19:56:22 [FP-003_div0] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 19:56:22 [FP-003_div0] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 19:56:22 [FP-003_div0] summary: engine_0 (smtbmc) returned pass
+SBY 19:56:22 [FP-003_div0] summary: engine_0 did not produce any traces
+SBY 19:56:22 [FP-003_div0] DONE (PASS, rc=0)
+
+== FP-003_div1.sby: pass
+status: pass (exit 0)
+0:01  Checking assertions in step 39..
+SBY 19:56:23 [FP-003_div1] engine_0: ##   0:00:01  Checking assumptions in step 40..
+SBY 19:56:23 [FP-003_div1] engine_0: ##   0:00:01  Checking assertions in step 40..
+SBY 19:56:23 [FP-003_div1] engine_0: ##   0:00:01  Checking assumptions in step 41..
+SBY 19:56:23 [FP-003_div1] engine_0: ##   0:00:01  Checking assertions in step 41..
+SBY 19:56:23 [FP-003_div1] engine_0: ##   0:00:01  Checking assumptions in step 42..
+SBY 19:56:23 [FP-003_div1] engine_0: ##   0:00:01  Checking assertions in step 42..
+SBY 19:56:23 [FP-003_div1] engine_0: ##   0:00:01  Checking assumptions in step 43..
+SBY 19:56:23 [FP-003_div1] engine_0: ##   0:00:01  Checking assertions in step 43..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:01  Checking assumptions in step 44..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:01  Checking assertions in step 44..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:01  Checking assumptions in step 45..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:01  Checking assertions in step 45..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:01  Checking assumptions in step 46..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:01  Checking assertions in step 46..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:01  Checking assumptions in step 47..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:01  Checking assertions in step 47..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:01  Checking assumptions in step 48..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:01  Checking assertions in step 48..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:01  Checking assumptions in step 49..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:01  Checking assertions in step 49..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:01  Checking assumptions in step 50..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:01  Checking assertions in step 50..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:01  Checking assumptions in step 51..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:01  Checking assertions in step 51..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:02  Checking assumptions in step 52..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:02  Checking assertions in step 52..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:02  Checking assumptions in step 53..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:02  Checking assertions in step 53..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:02  Checking assumptions in step 54..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:02  Checking assertions in step 54..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:02  Checking assumptions in step 55..
+SBY 19:56:24 [FP-003_div1] engine_0: ##   0:00:02  Checking assertions in step 55..
+SBY 19:56:25 [FP-003_div1] engine_0: ##   0:00:02  Checking assumptions in step 56..
+SBY 19:56:25 [FP-003_div1] engine_0: ##   0:00:02  Checking assertions in step 56..
+SBY 19:56:25 [FP-003_div1] engine_0: ##   0:00:02  Checking assumptions in step 57..
+SBY 19:56:25 [FP-003_div1] engine_0: ##   0:00:02  Checking assertions in step 57..
+SBY 19:56:25 [FP-003_div1] engine_0: ##   0:00:02  Checking assumptions in step 58..
+SBY 19:56:25 [FP-003_div1] engine_0: ##   0:00:02  Checking assertions in step 58..
+SBY 19:56:25 [FP-003_div1] engine_0: ##   0:00:02  Checking assumptions in step 59..
+SBY 19:56:25 [FP-003_div1] engine_0: ##   0:00:02  Checking assertions in step 59..
+SBY 19:56:25 [FP-003_div1] engine_0: ##   0:00:02  Checking assumptions in step 60..
+SBY 19:56:25 [FP-003_div1] engine_0: ##   0:00:02  Checking assertions in step 60..
+SBY 19:56:25 [FP-003_div1] engine_0: ##   0:00:03  Checking assumptions in step 61..
+SBY 19:56:25 [FP-003_div1] engine_0: ##   0:00:03  Checking assertions in step 61..
+SBY 19:56:25 [FP-003_div1] engine_0: ##   0:00:03  Checking assumptions in step 62..
+SBY 19:56:25 [FP-003_div1] engine_0: ##   0:00:03  Checking assertions in step 62..
+SBY 19:56:25 [FP-003_div1] engine_0: ##   0:00:03  Checking assumptions in step 63..
+SBY 19:56:25 [FP-003_div1] engine_0: ##   0:00:03  Checking assertions in step 63..
+SBY 19:56:25 [FP-003_div1] engine_0: ##   0:00:03  Checking assumptions in step 64..
+SBY 19:56:26 [FP-003_div1] engine_0: ##   0:00:03  Checking assertions in step 64..
+SBY 19:56:26 [FP-003_div1] engine_0: ##   0:00:03  Checking assumptions in step 65..
+SBY 19:56:26 [FP-003_div1] engine_0: ##   0:00:03  Checking assertions in step 65..
+SBY 19:56:26 [FP-003_div1] engine_0: ##   0:00:03  Checking assumptions in step 66..
+SBY 19:56:26 [FP-003_div1] engine_0: ##   0:00:03  Checking assertions in step 66..
+SBY 19:56:26 [FP-003_div1] engine_0: ##   0:00:03  Checking assumptions in step 67..
+SBY 19:56:26 [FP-003_div1] engine_0: ##   0:00:03  Checking assertions in step 67..
+SBY 19:56:26 [FP-003_div1] engine_0: ##   0:00:03  Checking assumptions in step 68..
+SBY 19:56:26 [FP-003_div1] engine_0: ##   0:00:03  Checking assertions in step 68..
+SBY 19:56:26 [FP-003_div1] engine_0: ##   0:00:04  Checking assumptions in step 69..
+SBY 19:56:26 [FP-003_div1] engine_0: ##   0:00:04  Checking assertions in step 69..
+SBY 19:56:26 [FP-003_div1] engine_0: ##   0:00:04  Checking assumptions in step 70..
+SBY 19:56:26 [FP-003_div1] engine_0: ##   0:00:04  Checking assertions in step 70..
+SBY 19:56:27 [FP-003_div1] engine_0: ##   0:00:04  Checking assumptions in step 71..
+SBY 19:56:27 [FP-003_div1] engine_0: ##   0:00:04  Checking assertions in step 71..
+SBY 19:56:27 [FP-003_div1] engine_0: ##   0:00:04  Status: passed
+SBY 19:56:27 [FP-003_div1] engine_0: finished (returncode=0)
+SBY 19:56:27 [FP-003_div1] engine_0: Status returned by engine: pass
+SBY 19:56:27 [FP-003_div1] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:04 (4)
+SBY 19:56:27 [FP-003_div1] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:05 (5)
+SBY 19:56:27 [FP-003_div1] summary: engine_0 (smtbmc) returned pass
+SBY 19:56:27 [FP-003_div1] summary: engine_0 did not produce any traces
+SBY 19:56:27 [FP-003_div1] DONE (PASS, rc=0)
+
+== FP-004.sby: pass
+status: pass (exit 0)
+SBY 19:56:27 [FP-004] Removing directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-004'.
+SBY 19:56:27 [FP-004] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/../../S5_rtl/rtl/core/spi_engine.v' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-004/src/spi_engine.v'.
+SBY 19:56:27 [FP-004] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/gen_engine.ys' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-004/src/gen_engine.ys'.
+SBY 19:56:27 [FP-004] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/formal_engine_env.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-004/src/formal_engine_env.sv'.
+SBY 19:56:27 [FP-004] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/fp_004.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-004/src/fp_004.sv'.
+SBY 19:56:27 [FP-004] engine_0: smtbmc
+SBY 19:56:27 [FP-004] base: starting process "cd FP-004/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:56:27 [FP-004] base: finished (returncode=0)
+SBY 19:56:27 [FP-004] prep: starting process "cd FP-004/model; yosys -ql design_prep.log design_prep.ys"
+SBY 19:56:27 [FP-004] prep: finished (returncode=0)
+SBY 19:56:27 [FP-004] smt2: starting process "cd FP-004/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:56:27 [FP-004] smt2: finished (returncode=0)
+SBY 19:56:27 [FP-004] engine_0.basecase: starting process "cd FP-004; yosys-smtbmc --presat --unroll --noprogress -t 10  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:56:27 [FP-004] engine_0.induction: starting process "cd FP-004; yosys-smtbmc --presat --unroll -i --noprogress -t 10  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 19:56:27 [FP-004] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 19:56:27 [FP-004] engine_0.induction: ##   0:00:00  Trying induction in step 10..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 19:56:27 [FP-004] engine_0.induction: ##   0:00:00  Trying induction in step 9..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 19:56:27 [FP-004] engine_0.induction: ##   0:00:00  Trying induction in step 8..
+SBY 19:56:27 [FP-004] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 19:56:27 [FP-004] engine_0.induction: ##   0:00:00  Status: passed
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 19:56:27 [FP-004] engine_0.induction: finished (returncode=0)
+SBY 19:56:27 [FP-004] engine_0.induction: Status returned by engine for induction: pass
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY 19:56:27 [FP-004] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 19:56:27 [FP-004] engine_0.basecase: finished (returncode=0)
+SBY 19:56:27 [FP-004] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:27 [FP-004] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:27 [FP-004] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:27 [FP-004] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:27 [FP-004] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:27 [FP-004] summary: engine_0 did not produce any traces
+SBY 19:56:27 [FP-004] summary: successful proof by k-induction.
+SBY 19:56:27 [FP-004] DONE (PASS, rc=0)
+
+== FP-005.sby: pass
+status: pass (exit 0)
+.ys"
+SBY 19:56:27 [FP-005] base: Warning: Replacing memory \mem with list of registers. See spi_fifo.v:60
+SBY 19:56:27 [FP-005] base: finished (returncode=0)
+SBY 19:56:27 [FP-005] prep: starting process "cd FP-005/model; yosys -ql design_prep.log design_prep.ys"
+SBY 19:56:27 [FP-005] prep: finished (returncode=0)
+SBY 19:56:27 [FP-005] smt2: starting process "cd FP-005/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:56:27 [FP-005] smt2: finished (returncode=0)
+SBY 19:56:27 [FP-005] engine_0.basecase: starting process "cd FP-005; yosys-smtbmc --presat --unroll --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:56:27 [FP-005] engine_0.induction: starting process "cd FP-005; yosys-smtbmc --presat --unroll -i --noprogress -t 20  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 19:56:27 [FP-005] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 19:56:27 [FP-005] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 19:56:27 [FP-005] engine_0.induction: ##   0:00:00  Trying induction in step 20..
+SBY 19:56:27 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:56:27 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 19:56:27 [FP-005] engine_0.induction: ##   0:00:00  Trying induction in step 19..
+SBY 19:56:27 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:56:27 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 19:56:27 [FP-005] engine_0.induction: ##   0:00:00  Trying induction in step 18..
+SBY 19:56:27 [FP-005] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 19:56:27 [FP-005] engine_0.induction: ##   0:00:00  Status: passed
+SBY 19:56:27 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:56:27 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 19:56:28 [FP-005] engine_0.induction: finished (returncode=0)
+SBY 19:56:28 [FP-005] engine_0.induction: Status returned by engine for induction: pass
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 14..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 14..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 15..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 15..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 16..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 16..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 17..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 17..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 18..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 18..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assumptions in step 19..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Checking assertions in step 19..
+SBY 19:56:28 [FP-005] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 19:56:28 [FP-005] engine_0.basecase: finished (returncode=0)
+SBY 19:56:28 [FP-005] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:28 [FP-005] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:28 [FP-005] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:28 [FP-005] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:28 [FP-005] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:28 [FP-005] summary: engine_0 did not produce any traces
+SBY 19:56:28 [FP-005] summary: successful proof by k-induction.
+SBY 19:56:28 [FP-005] DONE (PASS, rc=0)
+
+== FP-006.sby: pass
+status: pass (exit 0)
+] Removing directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-006'.
+SBY 19:56:28 [FP-006] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/../../S5_rtl/rtl/core/spi_fifo.v' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-006/src/spi_fifo.v'.
+SBY 19:56:28 [FP-006] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/gen_fifo.ys' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-006/src/gen_fifo.ys'.
+SBY 19:56:28 [FP-006] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/formal_fifo_env.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-006/src/formal_fifo_env.sv'.
+SBY 19:56:28 [FP-006] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/fp_006.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-006/src/fp_006.sv'.
+SBY 19:56:28 [FP-006] engine_0: smtbmc
+SBY 19:56:28 [FP-006] base: starting process "cd FP-006/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:56:28 [FP-006] base: Warning: Replacing memory \mem with list of registers. See spi_fifo.v:60
+SBY 19:56:28 [FP-006] base: finished (returncode=0)
+SBY 19:56:28 [FP-006] prep: starting process "cd FP-006/model; yosys -ql design_prep.log design_prep.ys"
+SBY 19:56:28 [FP-006] prep: finished (returncode=0)
+SBY 19:56:28 [FP-006] smt2: starting process "cd FP-006/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:56:28 [FP-006] smt2: finished (returncode=0)
+SBY 19:56:28 [FP-006] engine_0.basecase: starting process "cd FP-006; yosys-smtbmc --presat --unroll --noprogress -t 14  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:56:28 [FP-006] engine_0.induction: starting process "cd FP-006; yosys-smtbmc --presat --unroll -i --noprogress -t 14  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 19:56:28 [FP-006] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 19:56:28 [FP-006] engine_0.induction: ##   0:00:00  Trying induction in step 14..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 19:56:28 [FP-006] engine_0.induction: ##   0:00:00  Trying induction in step 13..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 19:56:28 [FP-006] engine_0.induction: ##   0:00:00  Trying induction in step 12..
+SBY 19:56:28 [FP-006] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 19:56:28 [FP-006] engine_0.induction: ##   0:00:00  Status: passed
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 19:56:28 [FP-006] engine_0.induction: finished (returncode=0)
+SBY 19:56:28 [FP-006] engine_0.induction: Status returned by engine for induction: pass
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY 19:56:28 [FP-006] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 19:56:28 [FP-006] engine_0.basecase: finished (returncode=0)
+SBY 19:56:28 [FP-006] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:28 [FP-006] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:28 [FP-006] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:28 [FP-006] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:28 [FP-006] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:28 [FP-006] summary: engine_0 did not produce any traces
+SBY 19:56:28 [FP-006] summary: successful proof by k-induction.
+SBY 19:56:28 [FP-006] DONE (PASS, rc=0)
+
+== FP-007.sby: pass
+status: pass (exit 0)
+R_VLG/S6_tb/formal/FP-007/src/fp_007.sv'.
+SBY 19:56:28 [FP-007] engine_0: smtbmc
+SBY 19:56:28 [FP-007] base: starting process "cd FP-007/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:56:28 [FP-007] base: finished (returncode=0)
+SBY 19:56:28 [FP-007] prep: starting process "cd FP-007/model; yosys -ql design_prep.log design_prep.ys"
+SBY 19:56:28 [FP-007] prep: finished (returncode=0)
+SBY 19:56:28 [FP-007] smt2: starting process "cd FP-007/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:56:28 [FP-007] smt2: finished (returncode=0)
+SBY 19:56:28 [FP-007] engine_0.basecase: starting process "cd FP-007; yosys-smtbmc --presat --unroll --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:56:28 [FP-007] engine_0.induction: starting process "cd FP-007; yosys-smtbmc --presat --unroll -i --noprogress -t 20  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 19:56:28 [FP-007] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 19:56:28 [FP-007] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 19:56:28 [FP-007] engine_0.induction: ##   0:00:00  Trying induction in step 20..
+SBY 19:56:28 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:56:28 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 19:56:28 [FP-007] engine_0.induction: ##   0:00:00  Trying induction in step 19..
+SBY 19:56:28 [FP-007] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 19:56:28 [FP-007] engine_0.induction: ##   0:00:00  Status: passed
+SBY 19:56:28 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:56:28 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 19:56:28 [FP-007] engine_0.induction: finished (returncode=0)
+SBY 19:56:28 [FP-007] engine_0.induction: Status returned by engine for induction: pass
+SBY 19:56:28 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:56:28 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 19:56:28 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:56:28 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 19:56:28 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:56:28 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 14..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 14..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 15..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 15..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 16..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 16..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 17..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 17..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 18..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 18..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assumptions in step 19..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Checking assertions in step 19..
+SBY 19:56:29 [FP-007] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 19:56:29 [FP-007] engine_0.basecase: finished (returncode=0)
+SBY 19:56:29 [FP-007] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:29 [FP-007] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:29 [FP-007] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:29 [FP-007] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:29 [FP-007] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:29 [FP-007] summary: engine_0 did not produce any traces
+SBY 19:56:29 [FP-007] summary: successful proof by k-induction.
+SBY 19:56:29 [FP-007] DONE (PASS, rc=0)
+
+== FP-008.sby: pass
+status: pass (exit 0)
+SBY 19:56:29 [FP-008] Removing directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-008'.
+SBY 19:56:29 [FP-008] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/../../S5_rtl/rtl/core/spi_apb_regs.v' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-008/src/spi_apb_regs.v'.
+SBY 19:56:29 [FP-008] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/gen_apb.ys' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-008/src/gen_apb.ys'.
+SBY 19:56:29 [FP-008] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/formal_apb_env.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-008/src/formal_apb_env.sv'.
+SBY 19:56:29 [FP-008] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/fp_008.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-008/src/fp_008.sv'.
+SBY 19:56:29 [FP-008] engine_0: smtbmc
+SBY 19:56:29 [FP-008] base: starting process "cd FP-008/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:56:29 [FP-008] base: finished (returncode=0)
+SBY 19:56:29 [FP-008] prep: starting process "cd FP-008/model; yosys -ql design_prep.log design_prep.ys"
+SBY 19:56:29 [FP-008] prep: finished (returncode=0)
+SBY 19:56:29 [FP-008] smt2: starting process "cd FP-008/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:56:29 [FP-008] smt2: finished (returncode=0)
+SBY 19:56:29 [FP-008] engine_0.basecase: starting process "cd FP-008; yosys-smtbmc --presat --unroll --noprogress -t 10  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:56:29 [FP-008] engine_0.induction: starting process "cd FP-008; yosys-smtbmc --presat --unroll -i --noprogress -t 10  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 19:56:29 [FP-008] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 19:56:29 [FP-008] engine_0.induction: ##   0:00:00  Trying induction in step 10..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 19:56:29 [FP-008] engine_0.induction: ##   0:00:00  Trying induction in step 9..
+SBY 19:56:29 [FP-008] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 19:56:29 [FP-008] engine_0.induction: ##   0:00:00  Status: passed
+SBY 19:56:29 [FP-008] engine_0.induction: finished (returncode=0)
+SBY 19:56:29 [FP-008] engine_0.induction: Status returned by engine for induction: pass
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY 19:56:29 [FP-008] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 19:56:29 [FP-008] engine_0.basecase: finished (returncode=0)
+SBY 19:56:29 [FP-008] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:29 [FP-008] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:29 [FP-008] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:29 [FP-008] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:29 [FP-008] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:29 [FP-008] summary: engine_0 did not produce any traces
+SBY 19:56:29 [FP-008] summary: successful proof by k-induction.
+SBY 19:56:29 [FP-008] DONE (PASS, rc=0)
+
+== FP-009.sby: pass
+status: pass (exit 0)
+R_VLG/S6_tb/formal/FP-009/src/fp_009.sv'.
+SBY 19:56:29 [FP-009] engine_0: smtbmc
+SBY 19:56:29 [FP-009] base: starting process "cd FP-009/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:56:29 [FP-009] base: finished (returncode=0)
+SBY 19:56:29 [FP-009] prep: starting process "cd FP-009/model; yosys -ql design_prep.log design_prep.ys"
+SBY 19:56:29 [FP-009] prep: finished (returncode=0)
+SBY 19:56:29 [FP-009] smt2: starting process "cd FP-009/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:56:29 [FP-009] smt2: finished (returncode=0)
+SBY 19:56:29 [FP-009] engine_0.basecase: starting process "cd FP-009; yosys-smtbmc --presat --unroll --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:56:29 [FP-009] engine_0.induction: starting process "cd FP-009; yosys-smtbmc --presat --unroll -i --noprogress -t 20  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 19:56:29 [FP-009] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 19:56:29 [FP-009] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 19:56:29 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:56:29 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 19:56:29 [FP-009] engine_0.induction: ##   0:00:00  Trying induction in step 20..
+SBY 19:56:29 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:56:29 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 19:56:29 [FP-009] engine_0.induction: ##   0:00:00  Trying induction in step 19..
+SBY 19:56:29 [FP-009] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 19:56:29 [FP-009] engine_0.induction: ##   0:00:00  Status: passed
+SBY 19:56:29 [FP-009] engine_0.induction: finished (returncode=0)
+SBY 19:56:29 [FP-009] engine_0.induction: Status returned by engine for induction: pass
+SBY 19:56:29 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:56:29 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 14..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 14..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 15..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 15..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 16..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 16..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 17..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 17..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 18..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 18..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assumptions in step 19..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Checking assertions in step 19..
+SBY 19:56:30 [FP-009] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 19:56:30 [FP-009] engine_0.basecase: finished (returncode=0)
+SBY 19:56:30 [FP-009] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:30 [FP-009] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:30 [FP-009] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:30 [FP-009] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:30 [FP-009] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:30 [FP-009] summary: engine_0 did not produce any traces
+SBY 19:56:30 [FP-009] summary: successful proof by k-induction.
+SBY 19:56:30 [FP-009] DONE (PASS, rc=0)
+
+== FP-010.sby: pass
+status: pass (exit 0)
+0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:56:30 [FP-010] engine_0.induction: starting process "cd FP-010; yosys-smtbmc --presat --unroll -i --noprogress -t 24  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 19:56:30 [FP-010] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 19:56:30 [FP-010] engine_0.induction: ##   0:00:00  Trying induction in step 24..
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 19:56:30 [FP-010] engine_0.induction: ##   0:00:00  Trying induction in step 23..
+SBY 19:56:30 [FP-010] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 19:56:30 [FP-010] engine_0.induction: ##   0:00:00  Status: passed
+SBY 19:56:30 [FP-010] engine_0.induction: finished (returncode=0)
+SBY 19:56:30 [FP-010] engine_0.induction: Status returned by engine for induction: pass
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY 19:56:30 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 14..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 14..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 15..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 15..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 16..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 16..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 17..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 17..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 18..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 18..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 19..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 19..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 20..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 20..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 21..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 21..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 22..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 22..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assumptions in step 23..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Checking assertions in step 23..
+SBY 19:56:31 [FP-010] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 19:56:31 [FP-010] engine_0.basecase: finished (returncode=0)
+SBY 19:56:31 [FP-010] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:31 [FP-010] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 19:56:31 [FP-010] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 19:56:31 [FP-010] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:31 [FP-010] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:31 [FP-010] summary: engine_0 did not produce any traces
+SBY 19:56:31 [FP-010] summary: successful proof by k-induction.
+SBY 19:56:31 [FP-010] DONE (PASS, rc=0)
+
+== FP-011.sby: pass
+status: pass (exit 0)
+SBY 19:56:31 [FP-011] Removing directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-011'.
+SBY 19:56:31 [FP-011] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/../../S5_rtl/rtl/core/spi_apb_regs.v' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-011/src/spi_apb_regs.v'.
+SBY 19:56:31 [FP-011] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/gen_apb.ys' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-011/src/gen_apb.ys'.
+SBY 19:56:31 [FP-011] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/formal_apb_env.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-011/src/formal_apb_env.sv'.
+SBY 19:56:31 [FP-011] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/fp_011.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-011/src/fp_011.sv'.
+SBY 19:56:31 [FP-011] engine_0: smtbmc
+SBY 19:56:31 [FP-011] base: starting process "cd FP-011/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:56:31 [FP-011] base: finished (returncode=0)
+SBY 19:56:31 [FP-011] prep: starting process "cd FP-011/model; yosys -ql design_prep.log design_prep.ys"
+SBY 19:56:31 [FP-011] prep: finished (returncode=0)
+SBY 19:56:31 [FP-011] smt2: starting process "cd FP-011/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:56:31 [FP-011] smt2: finished (returncode=0)
+SBY 19:56:31 [FP-011] engine_0.basecase: starting process "cd FP-011; yosys-smtbmc --presat --unroll --noprogress -t 6  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:56:31 [FP-011] engine_0.induction: starting process "cd FP-011; yosys-smtbmc --presat --unroll -i --noprogress -t 6  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 19:56:31 [FP-011] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 19:56:31 [FP-011] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 19:56:31 [FP-011] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:56:31 [FP-011] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 19:56:31 [FP-011] engine_0.induction: ##   0:00:00  Trying induction in step 6..
+SBY 19:56:31 [FP-011] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:56:31 [FP-011] engine_0.induction: ##   0:00:00  Trying induction in step 5..
+SBY 19:56:31 [FP-011] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 19:56:31 [FP-011] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 19:56:31 [FP-011] engine_0.induction: ##   0:00:00  Status: passed
+SBY 19:56:31 [FP-011] engine_0.induction: finished (returncode=0)
+SBY 19:56:31 [FP-011] engine_0.induction: Status returned by engine for induction: pass
+SBY 19:56:31 [FP-011] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:56:31 [FP-011] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 19:56:31 [FP-011] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:56:31 [FP-011] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 19:56:31 [FP-011] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:56:31 [FP-011] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 19:56:31 [FP-011] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:56:31 [FP-011] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 19:56:31 [FP-011] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 19:56:31 [FP-011] engine_0.basecase: finished (returncode=0)
+SBY 19:56:31 [FP-011] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:31 [FP-011] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:31 [FP-011] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:31 [FP-011] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:31 [FP-011] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:31 [FP-011] summary: engine_0 did not produce any traces
+SBY 19:56:31 [FP-011] summary: successful proof by k-induction.
+SBY 19:56:31 [FP-011] DONE (PASS, rc=0)
+
+== FP-012_div0.sby: pass
+status: pass (exit 0)
+el/design_smt2.smt2"
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 19:56:32 [FP-012_div0] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 19:56:32 [FP-012_div0] engine_0.induction: ##   0:00:00  Trying induction in step 24..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 19:56:32 [FP-012_div0] engine_0.induction: ##   0:00:00  Trying induction in step 23..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 19:56:32 [FP-012_div0] engine_0.induction: ##   0:00:00  Trying induction in step 22..
+SBY 19:56:32 [FP-012_div0] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 19:56:32 [FP-012_div0] engine_0.induction: ##   0:00:00  Status: passed
+SBY 19:56:32 [FP-012_div0] engine_0.induction: finished (returncode=0)
+SBY 19:56:32 [FP-012_div0] engine_0.induction: Status returned by engine for induction: pass
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 14..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 14..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 15..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 15..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 16..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 16..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 17..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 17..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 18..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 18..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 19..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 19..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 20..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 20..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 21..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 21..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 22..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 22..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assumptions in step 23..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Checking assertions in step 23..
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: finished (returncode=0)
+SBY 19:56:32 [FP-012_div0] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:32 [FP-012_div0] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:32 [FP-012_div0] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:32 [FP-012_div0] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:32 [FP-012_div0] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:32 [FP-012_div0] summary: engine_0 did not produce any traces
+SBY 19:56:32 [FP-012_div0] summary: successful proof by k-induction.
+SBY 19:56:32 [FP-012_div0] DONE (PASS, rc=0)
+
+== FP-012_div1.sby: pass
+status: pass (exit 0)
+p 11..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 14..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 14..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 15..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 15..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 16..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 16..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 17..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 17..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 18..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 18..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 19..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 19..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 20..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 20..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 21..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 21..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 22..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 22..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 23..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 23..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 24..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 24..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 25..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 25..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 26..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 26..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 27..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 27..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 28..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 28..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 29..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 29..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 30..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 30..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 31..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 31..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 32..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 32..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 33..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 33..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 34..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 34..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 35..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 35..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assumptions in step 36..
+SBY 19:56:33 [FP-012_div1] engine_0.basecase: ##   0:00:00  Checking assertions in step 36..
+SBY 19:56:34 [FP-012_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 37..
+SBY 19:56:34 [FP-012_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 37..
+SBY 19:56:34 [FP-012_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 38..
+SBY 19:56:34 [FP-012_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 38..
+SBY 19:56:34 [FP-012_div1] engine_0.basecase: ##   0:00:01  Checking assumptions in step 39..
+SBY 19:56:34 [FP-012_div1] engine_0.basecase: ##   0:00:01  Checking assertions in step 39..
+SBY 19:56:34 [FP-012_div1] engine_0.basecase: ##   0:00:01  Status: passed
+SBY 19:56:34 [FP-012_div1] engine_0.basecase: finished (returncode=0)
+SBY 19:56:34 [FP-012_div1] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:34 [FP-012_div1] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 19:56:34 [FP-012_div1] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 19:56:34 [FP-012_div1] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:34 [FP-012_div1] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:34 [FP-012_div1] summary: engine_0 did not produce any traces
+SBY 19:56:34 [FP-012_div1] summary: successful proof by k-induction.
+SBY 19:56:34 [FP-012_div1] DONE (PASS, rc=0)
+
+== FP-013.sby: pass
+status: pass (exit 0)
+SBY 19:56:34 [FP-013] Removing directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-013'.
+SBY 19:56:34 [FP-013] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/../../S5_rtl/rtl/core/spi_apb_regs.v' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-013/src/spi_apb_regs.v'.
+SBY 19:56:34 [FP-013] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/gen_apb.ys' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-013/src/gen_apb.ys'.
+SBY 19:56:34 [FP-013] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/formal_apb_env.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-013/src/formal_apb_env.sv'.
+SBY 19:56:34 [FP-013] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/fp_013.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-013/src/fp_013.sv'.
+SBY 19:56:34 [FP-013] engine_0: smtbmc
+SBY 19:56:34 [FP-013] base: starting process "cd FP-013/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:56:34 [FP-013] base: finished (returncode=0)
+SBY 19:56:34 [FP-013] prep: starting process "cd FP-013/model; yosys -ql design_prep.log design_prep.ys"
+SBY 19:56:34 [FP-013] prep: finished (returncode=0)
+SBY 19:56:34 [FP-013] smt2: starting process "cd FP-013/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:56:34 [FP-013] smt2: finished (returncode=0)
+SBY 19:56:34 [FP-013] engine_0.basecase: starting process "cd FP-013; yosys-smtbmc --presat --unroll --noprogress -t 6  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:56:34 [FP-013] engine_0.induction: starting process "cd FP-013; yosys-smtbmc --presat --unroll -i --noprogress -t 6  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 19:56:34 [FP-013] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 19:56:34 [FP-013] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 19:56:34 [FP-013] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:56:34 [FP-013] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 19:56:34 [FP-013] engine_0.induction: ##   0:00:00  Trying induction in step 6..
+SBY 19:56:34 [FP-013] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:56:34 [FP-013] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 19:56:34 [FP-013] engine_0.induction: ##   0:00:00  Trying induction in step 5..
+SBY 19:56:34 [FP-013] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 19:56:34 [FP-013] engine_0.induction: ##   0:00:00  Status: passed
+SBY 19:56:34 [FP-013] engine_0.induction: finished (returncode=0)
+SBY 19:56:34 [FP-013] engine_0.induction: Status returned by engine for induction: pass
+SBY 19:56:34 [FP-013] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:56:34 [FP-013] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 19:56:34 [FP-013] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:56:34 [FP-013] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 19:56:34 [FP-013] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:56:34 [FP-013] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 19:56:34 [FP-013] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:56:34 [FP-013] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 19:56:34 [FP-013] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 19:56:34 [FP-013] engine_0.basecase: finished (returncode=0)
+SBY 19:56:34 [FP-013] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:34 [FP-013] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:34 [FP-013] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:34 [FP-013] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:34 [FP-013] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:34 [FP-013] summary: engine_0 did not produce any traces
+SBY 19:56:34 [FP-013] summary: successful proof by k-induction.
+SBY 19:56:34 [FP-013] DONE (PASS, rc=0)
+
+== FP-014.sby: pass
+status: pass (exit 0)
+SBY 19:56:34 [FP-014] Removing directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-014'.
+SBY 19:56:34 [FP-014] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/../../S5_rtl/rtl/core/spi_engine.v' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-014/src/spi_engine.v'.
+SBY 19:56:34 [FP-014] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/gen_engine.ys' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-014/src/gen_engine.ys'.
+SBY 19:56:34 [FP-014] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/formal_engine_env.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-014/src/formal_engine_env.sv'.
+SBY 19:56:34 [FP-014] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/fp_014.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-014/src/fp_014.sv'.
+SBY 19:56:34 [FP-014] engine_0: smtbmc
+SBY 19:56:34 [FP-014] base: starting process "cd FP-014/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:56:34 [FP-014] base: finished (returncode=0)
+SBY 19:56:34 [FP-014] prep: starting process "cd FP-014/model; yosys -ql design_prep.log design_prep.ys"
+SBY 19:56:34 [FP-014] prep: finished (returncode=0)
+SBY 19:56:34 [FP-014] smt2: starting process "cd FP-014/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:56:34 [FP-014] smt2: finished (returncode=0)
+SBY 19:56:34 [FP-014] engine_0.basecase: starting process "cd FP-014; yosys-smtbmc --presat --unroll --noprogress -t 12  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:56:34 [FP-014] engine_0.induction: starting process "cd FP-014; yosys-smtbmc --presat --unroll -i --noprogress -t 12  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 19:56:34 [FP-014] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 19:56:34 [FP-014] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 19:56:34 [FP-014] engine_0.induction: ##   0:00:00  Trying induction in step 12..
+SBY 19:56:34 [FP-014] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:56:34 [FP-014] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 19:56:34 [FP-014] engine_0.induction: ##   0:00:00  Trying induction in step 11..
+SBY 19:56:34 [FP-014] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:56:34 [FP-014] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 19:56:34 [FP-014] engine_0.induction: ##   0:00:00  Trying induction in step 10..
+SBY 19:56:34 [FP-014] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 19:56:34 [FP-014] engine_0.induction: ##   0:00:00  Status: passed
+SBY 19:56:34 [FP-014] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:56:34 [FP-014] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 19:56:34 [FP-014] engine_0.induction: finished (returncode=0)
+SBY 19:56:34 [FP-014] engine_0.induction: Status returned by engine for induction: pass
+SBY 19:56:34 [FP-014] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:56:34 [FP-014] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 19:56:35 [FP-014] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:56:35 [FP-014] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 19:56:35 [FP-014] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:56:35 [FP-014] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 19:56:35 [FP-014] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 19:56:35 [FP-014] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 19:56:35 [FP-014] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 19:56:35 [FP-014] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 19:56:35 [FP-014] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 19:56:35 [FP-014] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 19:56:35 [FP-014] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY 19:56:35 [FP-014] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY 19:56:35 [FP-014] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY 19:56:35 [FP-014] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY 19:56:35 [FP-014] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY 19:56:35 [FP-014] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY 19:56:35 [FP-014] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 19:56:35 [FP-014] engine_0.basecase: finished (returncode=0)
+SBY 19:56:35 [FP-014] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:35 [FP-014] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:35 [FP-014] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:35 [FP-014] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:35 [FP-014] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:35 [FP-014] summary: engine_0 did not produce any traces
+SBY 19:56:35 [FP-014] summary: successful proof by k-induction.
+SBY 19:56:35 [FP-014] DONE (PASS, rc=0)
+
+== FP-015.sby: pass
+status: pass (exit 0)
+/FP-015'.
+SBY 19:56:35 [FP-015] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/../../S5_rtl/rtl/core/spi_engine.v' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-015/src/spi_engine.v'.
+SBY 19:56:35 [FP-015] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/gen_engine.ys' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-015/src/gen_engine.ys'.
+SBY 19:56:35 [FP-015] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/formal_engine_env.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-015/src/formal_engine_env.sv'.
+SBY 19:56:35 [FP-015] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/fp_015.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-015/src/fp_015.sv'.
+SBY 19:56:35 [FP-015] engine_0: smtbmc
+SBY 19:56:35 [FP-015] base: starting process "cd FP-015/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:56:35 [FP-015] base: finished (returncode=0)
+SBY 19:56:35 [FP-015] prep: starting process "cd FP-015/model; yosys -ql design_prep.log design_prep.ys"
+SBY 19:56:35 [FP-015] prep: finished (returncode=0)
+SBY 19:56:35 [FP-015] smt2: starting process "cd FP-015/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:56:35 [FP-015] smt2: finished (returncode=0)
+SBY 19:56:35 [FP-015] engine_0: starting process "cd FP-015; yosys-smtbmc --presat --unroll --noprogress -t 24  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Solver: yices
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 12..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 13..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 13..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 14..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 14..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 15..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 15..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 16..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 16..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 17..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 17..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 18..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 18..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 19..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 19..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 20..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 20..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 21..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 21..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 22..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 22..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assumptions in step 23..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Checking assertions in step 23..
+SBY 19:56:35 [FP-015] engine_0: ##   0:00:00  Status: passed
+SBY 19:56:35 [FP-015] engine_0: finished (returncode=0)
+SBY 19:56:35 [FP-015] engine_0: Status returned by engine: pass
+SBY 19:56:35 [FP-015] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:35 [FP-015] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:35 [FP-015] summary: engine_0 (smtbmc) returned pass
+SBY 19:56:35 [FP-015] summary: engine_0 did not produce any traces
+SBY 19:56:35 [FP-015] DONE (PASS, rc=0)
+
+== FP-016.sby: pass
+status: pass (exit 0)
+SBY 19:56:35 [FP-016] Removing directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-016'.
+SBY 19:56:35 [FP-016] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/../../S5_rtl/rtl/core/spi_apb_regs.v' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-016/src/spi_apb_regs.v'.
+SBY 19:56:35 [FP-016] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/gen_apb.ys' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-016/src/gen_apb.ys'.
+SBY 19:56:35 [FP-016] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/formal_apb_env.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-016/src/formal_apb_env.sv'.
+SBY 19:56:35 [FP-016] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/fp_016.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-016/src/fp_016.sv'.
+SBY 19:56:35 [FP-016] engine_0: smtbmc
+SBY 19:56:35 [FP-016] base: starting process "cd FP-016/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:56:35 [FP-016] base: finished (returncode=0)
+SBY 19:56:35 [FP-016] prep: starting process "cd FP-016/model; yosys -ql design_prep.log design_prep.ys"
+SBY 19:56:35 [FP-016] prep: finished (returncode=0)
+SBY 19:56:35 [FP-016] smt2: starting process "cd FP-016/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:56:35 [FP-016] smt2: finished (returncode=0)
+SBY 19:56:35 [FP-016] engine_0.basecase: starting process "cd FP-016; yosys-smtbmc --presat --unroll --noprogress -t 6  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:56:35 [FP-016] engine_0.induction: starting process "cd FP-016; yosys-smtbmc --presat --unroll -i --noprogress -t 6  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 19:56:35 [FP-016] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 19:56:35 [FP-016] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 19:56:36 [FP-016] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:56:36 [FP-016] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 19:56:36 [FP-016] engine_0.induction: ##   0:00:00  Trying induction in step 6..
+SBY 19:56:36 [FP-016] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:56:36 [FP-016] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 19:56:36 [FP-016] engine_0.induction: ##   0:00:00  Trying induction in step 5..
+SBY 19:56:36 [FP-016] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 19:56:36 [FP-016] engine_0.induction: ##   0:00:00  Status: passed
+SBY 19:56:36 [FP-016] engine_0.induction: finished (returncode=0)
+SBY 19:56:36 [FP-016] engine_0.induction: Status returned by engine for induction: pass
+SBY 19:56:36 [FP-016] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:56:36 [FP-016] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 19:56:36 [FP-016] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:56:36 [FP-016] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 19:56:36 [FP-016] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:56:36 [FP-016] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 19:56:36 [FP-016] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:56:36 [FP-016] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 19:56:36 [FP-016] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 19:56:36 [FP-016] engine_0.basecase: finished (returncode=0)
+SBY 19:56:36 [FP-016] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:36 [FP-016] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:36 [FP-016] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:36 [FP-016] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:36 [FP-016] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:36 [FP-016] summary: engine_0 did not produce any traces
+SBY 19:56:36 [FP-016] summary: successful proof by k-induction.
+SBY 19:56:36 [FP-016] DONE (PASS, rc=0)
+
+== FP-017.sby: pass
+status: pass (exit 0)
+SBY 19:56:36 [FP-017] Removing directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-017'.
+SBY 19:56:36 [FP-017] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/../../S5_rtl/rtl/core/spi_master_top.v' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-017/src/spi_master_top.v'.
+SBY 19:56:36 [FP-017] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/../../S5_rtl/rtl/core/spi_apb_regs.v' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-017/src/spi_apb_regs.v'.
+SBY 19:56:36 [FP-017] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/../../S5_rtl/rtl/core/spi_fifo.v' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-017/src/spi_fifo.v'.
+SBY 19:56:36 [FP-017] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/../../S5_rtl/rtl/core/spi_engine.v' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-017/src/spi_engine.v'.
+SBY 19:56:36 [FP-017] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/../../S5_rtl/rtl/core/spi_reset_sync.v' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-017/src/spi_reset_sync.v'.
+SBY 19:56:36 [FP-017] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/gen_top.ys' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-017/src/gen_top.ys'.
+SBY 19:56:36 [FP-017] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/formal_top_env.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-017/src/formal_top_env.sv'.
+SBY 19:56:36 [FP-017] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/fp_017.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-017/src/fp_017.sv'.
+SBY 19:56:36 [FP-017] engine_0: smtbmc
+SBY 19:56:36 [FP-017] base: starting process "cd FP-017/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:56:36 [FP-017] base: Warning: Replacing memory \mem with list of registers. See spi_fifo.v:60
+SBY 19:56:36 [FP-017] base: finished (returncode=0)
+SBY 19:56:36 [FP-017] prep: starting process "cd FP-017/model; yosys -ql design_prep.log design_prep.ys"
+SBY 19:56:36 [FP-017] prep: finished (returncode=0)
+SBY 19:56:36 [FP-017] smt2: starting process "cd FP-017/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:56:36 [FP-017] smt2: finished (returncode=0)
+SBY 19:56:36 [FP-017] engine_0.basecase: starting process "cd FP-017; yosys-smtbmc --presat --unroll --noprogress -t 8  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:56:36 [FP-017] engine_0.induction: starting process "cd FP-017; yosys-smtbmc --presat --unroll -i --noprogress -t 8  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 19:56:36 [FP-017] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 19:56:36 [FP-017] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 19:56:36 [FP-017] engine_0.induction: ##   0:00:00  Trying induction in step 8..
+SBY 19:56:36 [FP-017] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:56:36 [FP-017] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 19:56:36 [FP-017] engine_0.induction: ##   0:00:00  Trying induction in step 7..
+SBY 19:56:36 [FP-017] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:56:36 [FP-017] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 19:56:36 [FP-017] engine_0.induction: ##   0:00:00  Trying induction in step 6..
+SBY 19:56:36 [FP-017] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 19:56:36 [FP-017] engine_0.induction: ##   0:00:00  Status: passed
+SBY 19:56:36 [FP-017] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:56:36 [FP-017] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 19:56:36 [FP-017] engine_0.induction: finished (returncode=0)
+SBY 19:56:36 [FP-017] engine_0.induction: Status returned by engine for induction: pass
+SBY 19:56:36 [FP-017] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:56:36 [FP-017] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 19:56:36 [FP-017] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:56:36 [FP-017] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 19:56:36 [FP-017] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:56:36 [FP-017] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 19:56:36 [FP-017] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 19:56:36 [FP-017] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 19:56:36 [FP-017] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 19:56:36 [FP-017] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 19:56:36 [FP-017] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 19:56:36 [FP-017] engine_0.basecase: finished (returncode=0)
+SBY 19:56:36 [FP-017] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:36 [FP-017] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:36 [FP-017] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:36 [FP-017] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:36 [FP-017] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:36 [FP-017] summary: engine_0 did not produce any traces
+SBY 19:56:36 [FP-017] summary: successful proof by k-induction.
+SBY 19:56:36 [FP-017] DONE (PASS, rc=0)
+
+== FP-018.sby: pass
+status: pass (exit 0)
+SBY 19:56:36 [FP-018] Removing directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-018'.
+SBY 19:56:36 [FP-018] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/../../S5_rtl/rtl/core/spi_fifo.v' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-018/src/spi_fifo.v'.
+SBY 19:56:36 [FP-018] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/gen_fifo.ys' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-018/src/gen_fifo.ys'.
+SBY 19:56:36 [FP-018] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/formal_fifo_env.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-018/src/formal_fifo_env.sv'.
+SBY 19:56:36 [FP-018] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/fp_018.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-018/src/fp_018.sv'.
+SBY 19:56:36 [FP-018] engine_0: smtbmc
+SBY 19:56:36 [FP-018] base: starting process "cd FP-018/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:56:36 [FP-018] base: Warning: Replacing memory \mem with list of registers. See spi_fifo.v:60
+SBY 19:56:36 [FP-018] base: finished (returncode=0)
+SBY 19:56:36 [FP-018] prep: starting process "cd FP-018/model; yosys -ql design_prep.log design_prep.ys"
+SBY 19:56:36 [FP-018] prep: finished (returncode=0)
+SBY 19:56:36 [FP-018] smt2: starting process "cd FP-018/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:56:36 [FP-018] smt2: finished (returncode=0)
+SBY 19:56:36 [FP-018] engine_0.basecase: starting process "cd FP-018; yosys-smtbmc --presat --unroll --noprogress -t 8  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:56:36 [FP-018] engine_0.induction: starting process "cd FP-018; yosys-smtbmc --presat --unroll -i --noprogress -t 8  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 19:56:37 [FP-018] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 19:56:37 [FP-018] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 19:56:37 [FP-018] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:56:37 [FP-018] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 19:56:37 [FP-018] engine_0.induction: ##   0:00:00  Trying induction in step 8..
+SBY 19:56:37 [FP-018] engine_0.induction: ##   0:00:00  Trying induction in step 7..
+SBY 19:56:37 [FP-018] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:56:37 [FP-018] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 19:56:37 [FP-018] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:56:37 [FP-018] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 19:56:37 [FP-018] engine_0.induction: ##   0:00:00  Trying induction in step 6..
+SBY 19:56:37 [FP-018] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 19:56:37 [FP-018] engine_0.induction: ##   0:00:00  Status: passed
+SBY 19:56:37 [FP-018] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:56:37 [FP-018] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 19:56:37 [FP-018] engine_0.induction: finished (returncode=0)
+SBY 19:56:37 [FP-018] engine_0.induction: Status returned by engine for induction: pass
+SBY 19:56:37 [FP-018] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:56:37 [FP-018] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 19:56:37 [FP-018] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:56:37 [FP-018] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 19:56:37 [FP-018] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 19:56:37 [FP-018] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 19:56:37 [FP-018] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 19:56:37 [FP-018] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 19:56:37 [FP-018] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 19:56:37 [FP-018] engine_0.basecase: finished (returncode=0)
+SBY 19:56:37 [FP-018] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 19:56:37 [FP-018] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:37 [FP-018] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:37 [FP-018] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 19:56:37 [FP-018] summary: engine_0 (smtbmc) returned pass for induction
+SBY 19:56:37 [FP-018] summary: engine_0 did not produce any traces
+SBY 19:56:37 [FP-018] summary: successful proof by k-induction.
+SBY 19:56:37 [FP-018] DONE (PASS, rc=0)
+
+== FP-019_div0.sby: pass
+status: pass (exit 0)
+SBY 19:56:37 [FP-019_div0] Removing directory '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-019_div0'.
+SBY 19:56:37 [FP-019_div0] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/../../S5_rtl/rtl/core/spi_engine.v' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-019_div0/src/spi_engine.v'.
+SBY 19:56:37 [FP-019_div0] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/gen_engine.ys' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-019_div0/src/gen_engine.ys'.
+SBY 19:56:37 [FP-019_div0] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/formal_engine_env.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-019_div0/src/formal_engine_env.sv'.
+SBY 19:56:37 [FP-019_div0] Copy '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/fp_019.sv' to '/data/opencode/rtl-agent/flow/tasks/SPI_MASTER_VLG/S6_tb/formal/FP-019_div0/src/fp_019.sv'.
+SBY 19:56:37 [FP-019_div0] engine_0: smtbmc
+SBY 19:56:37 [FP-019_div0] base: starting process "cd FP-019_div0/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 19:56:37 [FP-019_div0] base: finished (returncode=0)
+SBY 19:56:37 [FP-019_div0] prep: starting process "cd FP-019_div0/model; yosys -ql design_prep.log design_prep.ys"
+SBY 19:56:37 [FP-019_div0] prep: finished (returncode=0)
+SBY 19:56:37 [FP-019_div0] smt2: starting process "cd FP-019_div0/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 19:56:37 [FP-019_div0] smt2: finished (returncode=0)
+SBY 19:56:37 [FP-019_div0] engine_0: starting process "cd FP-019_div0; yosys-smtbmc --presat --unroll --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Solver: yices
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 12..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 13..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 13..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 14..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 14..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 15..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 15..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 16..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 16..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 17..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 17..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 18..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 18..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assumptions in step 19..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Checking assertions in step 19..
+SBY 19:56:37 [FP-019_div0] engine_0: ##   0:00:00  Status: passed
+SBY 19:56:37 [FP-019_div0] engine_0: finished (returncode=0)
+SBY 19:56:37 [FP-019_div0] engine_0: Status returned by engine: pass
+SBY 19:56:37 [FP-019_div0] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:37 [FP-019_div0] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:37 [FP-019_div0] summary: engine_0 (smtbmc) returned pass
+SBY 19:56:37 [FP-019_div0] summary: engine_0 did not produce any traces
+SBY 19:56:37 [FP-019_div0] DONE (PASS, rc=0)
+
+== FP-019_div1.sby: pass
+status: pass (exit 0)
+  0:00:00  Checking assertions in step 7..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 12..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 13..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 13..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 14..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 14..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 15..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 15..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 16..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 16..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 17..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 17..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 18..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 18..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 19..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 19..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 20..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 20..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 21..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 21..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 22..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 22..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 23..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 23..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 24..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 24..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 25..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 25..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 26..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 26..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 27..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 27..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 28..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 28..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 29..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 29..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 30..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 30..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 31..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 31..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 32..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 32..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 33..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 33..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 34..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 34..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 35..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 35..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 36..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 36..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 37..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 37..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 38..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 38..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assumptions in step 39..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Checking assertions in step 39..
+SBY 19:56:38 [FP-019_div1] engine_0: ##   0:00:00  Status: passed
+SBY 19:56:38 [FP-019_div1] engine_0: finished (returncode=0)
+SBY 19:56:38 [FP-019_div1] engine_0: Status returned by engine: pass
+SBY 19:56:38 [FP-019_div1] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:38 [FP-019_div1] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 19:56:38 [FP-019_div1] summary: engine_0 (smtbmc) returned pass
+SBY 19:56:38 [FP-019_div1] summary: engine_0 did not produce any traces
+SBY 19:56:38 [FP-019_div1] DONE (PASS, rc=0)
+
