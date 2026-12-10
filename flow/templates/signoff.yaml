@@ -1,0 +1,40 @@
+# 签核契约模板。复制到 S4_vplan/signoff.yaml。
+block: TASK_ID
+version: 1
+status: ready_for_review
+gate: G3
+owner: verif-planner
+
+approval:
+  policy: "G3 和 ACCEPT 只能由人批准；agent 只能置 ready_for_review。"
+  g3_command: "python -m rtlctl gate TASK_ID G3 --by <reviewer>"
+  accept_command: "python -m rtlctl gate TASK_ID ACCEPT --by <reviewer>"
+  review_inputs: [vplan.yaml, coverage.yaml, formal.yaml, signoff.yaml]
+
+hard_gates:
+  - id: HG-001
+    name: "回归失败"
+    criterion: "0 failures、0 timeout、0 unwaived skip"
+    evidence: []
+    owner: tb-engineer
+    must_pass: true
+
+regression:
+  seed_files:
+    smoke: "smoke seeds"
+    full: "full seeds"
+  tiers:
+    smoke:
+      content: "定向核心 + 10 seeds"
+      budget: "< 2 分钟"
+    full:
+      content: "全部场景 + 100+ seeds + formal + lint + synth"
+      budget: "夜间/里程碑"
+
+coverage_closure:
+  functional: "所有 functional bin 命中或有 waiver"
+  cross: "所有 cross bin 命中或有 waiver"
+  waivers: []
+
+residual_risks: []
+signoff_checklist: []

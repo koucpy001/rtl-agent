@@ -1,0 +1,26 @@
+# 形式验证模板。复制到 S4_vplan/formal.yaml。
+block: TASK_ID
+version: 1
+status: ready_for_review
+source_vplan: vplan.yaml
+source_microarch: ../S3_microarch/microarch.md
+source_fsm: ../S3_microarch/fsm.md
+
+toolchain:
+  tools: "OSS CAD Suite: Yosys + SymbiYosys (sby)"
+  budget: "一次一个 proof；单属性超时 10 分钟；不与 4 个仿真 worker 并行。"
+
+harness:
+  top: formal_TASK_top
+  files: []
+
+properties:
+  - id: FP-001
+    property: "用一句话写出可被推翻的不变量。"
+    kind: safety            # safety | liveness | cover
+    mode: prove             # prove | bmc | cover
+    depth: 20
+    assumptions: []
+    must_pass: true
+
+waivers: []

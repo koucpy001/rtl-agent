@@ -1,0 +1,4 @@
+# Failure record template. Copy to S7_debug/failures.yaml.
+# schema: id, category (spec|rtl|tb|tool|env), severity, status,
+#         repro, root_cause, patch, owner
+failures: []

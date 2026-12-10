@@ -1,0 +1,36 @@
+# 覆盖模型模板。复制到 S4_vplan/coverage.yaml。
+block: TASK_ID
+version: 1
+status: ready_for_review
+source_vplan: vplan.yaml
+source_spec: ../S1_spec/spec.md
+source_regmap: ../S1_spec/regmap.yaml
+
+policy:
+  functional_priority: "功能和交叉覆盖决定闭合；代码覆盖只是辅助信号。"
+  waiver_policy: "每个 waiver 都要有人批准、理由和复核点。"
+
+functional_coverpoints:
+  - id: VC-001
+    feature: VF-001
+    description: "这个覆盖点验证什么交互。"
+    bins: []
+    target: "定义的 bin 100% 命中"
+    must_close: true
+
+cross_coverpoints:
+  - id: CX-001
+    features: [VF-001]
+    requirements: [F-001]
+    description: "两个条件的交叉。"
+    hypothesis: "为什么这个交叉可能出 bug。"
+    bins: 2
+    target: "2 of 2"
+    must_close: true
+
+code_coverage:
+  line: ">= 95%"
+  toggle: ">= 85%"
+  branch: "只报告，不设硬门禁"
+
+waivers: []

@@ -1,0 +1,26 @@
+# Formal plan template. Copy to S4_vplan/formal.yaml.
+block: TASK_ID
+version: 1
+status: ready_for_review
+source_vplan: vplan.yaml
+source_microarch: ../S3_microarch/microarch.md
+source_fsm: ../S3_microarch/fsm.md
+
+toolchain:
+  tools: "OSS CAD Suite: Yosys + SymbiYosys (sby)"
+  budget: "One proof at a time; 10-minute timeout per property; no parallel formal with 4 simulation workers."
+
+harness:
+  top: formal_TASK_top
+  files: []
+
+properties:
+  - id: FP-001
+    property: "One falsifiable invariant."
+    kind: safety            # safety | liveness | cover
+    mode: prove             # prove | bmc | cover
+    depth: 20
+    assumptions: []
+    must_pass: true
+
+waivers: []

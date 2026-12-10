@@ -1,0 +1,40 @@
+# Signoff contract template. Copy to S4_vplan/signoff.yaml.
+block: TASK_ID
+version: 1
+status: ready_for_review
+gate: G3
+owner: verif-planner
+
+approval:
+  policy: "G3 and ACCEPT are human-only; the agent only sets ready_for_review."
+  g3_command: "python -m rtlctl gate TASK_ID G3 --by <reviewer>"
+  accept_command: "python -m rtlctl gate TASK_ID ACCEPT --by <reviewer>"
+  review_inputs: [vplan.yaml, coverage.yaml, formal.yaml, signoff.yaml]
+
+hard_gates:
+  - id: HG-001
+    name: "Regression failures"
+    criterion: "0 failures, 0 timeouts, 0 unwaived skips"
+    evidence: []
+    owner: tb-engineer
+    must_pass: true
+
+regression:
+  seed_files:
+    smoke: "smoke seeds"
+    full: "full seeds"
+  tiers:
+    smoke:
+      content: "Directed core + 10 seeds"
+      budget: "< 2 minutes"
+    full:
+      content: "All scenarios + 100+ seeds + formal + lint + synth"
+      budget: "nightly or milestone"
+
+coverage_closure:
+  functional: "All functional bins hit or waived"
+  cross: "All cross bins hit or waived"
+  waivers: []
+
+residual_risks: []
+signoff_checklist: []

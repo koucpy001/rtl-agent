@@ -1,0 +1,36 @@
+# Coverage model template. Copy to S4_vplan/coverage.yaml.
+block: TASK_ID
+version: 1
+status: ready_for_review
+source_vplan: vplan.yaml
+source_spec: ../S1_spec/spec.md
+source_regmap: ../S1_spec/regmap.yaml
+
+policy:
+  functional_priority: "Functional and cross coverage decide closure; code coverage is supporting evidence."
+  waiver_policy: "Every waiver needs a human owner, rationale, and review point."
+
+functional_coverpoints:
+  - id: VC-001
+    feature: VF-001
+    description: "Which interaction this coverpoint verifies."
+    bins: []
+    target: "100% of defined bins"
+    must_close: true
+
+cross_coverpoints:
+  - id: CX-001
+    features: [VF-001]
+    requirements: [F-001]
+    description: "The cross of two conditions."
+    hypothesis: "Why this cross can expose a bug."
+    bins: 2
+    target: "2 of 2"
+    must_close: true
+
+code_coverage:
+  line: ">= 95%"
+  toggle: ">= 85%"
+  branch: "report only"
+
+waivers: []
