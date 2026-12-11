@@ -3,9 +3,9 @@ stage: S6_tb
 owner: tb-engineer
 status: in_progress
 gate: null
-version: 3
+version: 4
 created_at: '2026-12-10T12:49:52+00:00'
-updated_at: '2026-12-11T11:16:59+00:00'
+updated_at: '2026-12-11T12:00:34+00:00'
 inputs:
 - path: ../task.yaml
   sha256: f45d1165a559fa947a31a4b338eff88fb54db36d91de15d1777404386b024719
@@ -62,37 +62,36 @@ outputs:
     directed + random tests, bound SVA checker).
 - path: tb/axi_lite_driver.py
   sha256: f8d8b5f658c830e21fe629077c0773dde4826b55ae8ef697d02bae63b5dc1cc4
-  description: Cycle-accurate AXI4-Lite driver; AW/W/AR offers, skews, B/R
-    backpressure, reset injection, per-cycle records including IRQ synchronizer
-    observation points.
+  description: Cycle-accurate AXI4-Lite driver; AW/W/AR offers, skews, B/R backpressure,
+    reset injection, per-cycle records including IRQ synchronizer observation points.
 - path: tb/scoreboard.py
   sha256: e1a8b5d4c0f4a8438aa75e243065f3988ebc1763fd1dc5e62d6d40498402642d
-  description: Expected B/R queue, T+1/T+2 timing, payload stability, response
-    counts, orphan detection, reset-abort accounting.
+  description: Expected B/R queue, T+1/T+2 timing, payload stability, response counts,
+    orphan detection, reset-abort accounting.
 - path: tb/coverage_model.py
   sha256: 3949e1e151e66c59d76c0e34d761a69bc6d2460a61839ae3e74aa3cf43f4f635
-  description: Functional/cross bin tables from coverage.yaml, event sampling,
-    per-process JSON snapshots for full-tier merging.
+  description: Functional/cross bin tables from coverage.yaml, event sampling, per-process
+    JSON snapshots for full-tier merging.
 - path: tb/tb_env.py
   sha256: 7a52e02d846879424c9a4279a1459a33b1622ff9b9003fed7f3b768944b09cd2
-  description: Clock/reset sequencing, S1 model adapter, per-edge read/write/IRQ
-    call order, per-cycle IRQ status/armed/arm_count/model checks, state checks.
+  description: Clock/reset sequencing, S1 model adapter, per-edge read/write/IRQ call
+    order, per-cycle IRQ status/armed/arm_count/model checks, state checks.
 - path: tb/test_axi_lite_regfile.py
   sha256: 6e72160e483d9c57fa9d7725a2626c1f342828a5854e86f9097c6cd28bd8efc8
-  description: 40 directed tests covering VS-001..VS-010, 012..014, 017..033,
-    035..039, 041..045.
+  description: 40 directed tests covering VS-001..VS-010, 012..014, 017..033, 035..039,
+    041..045.
 - path: tb/test_axi_lite_random.py
   sha256: 52df0980a19f0a293ff1c611358527a22560c26dbd17a4a9639380e7544a56f0
-  description: Five random/stress tests (VS-011/015/016/034/040), seeded local
-    RNG, per-test timeouts, public AXI stimulus.
+  description: Five random/stress tests (VS-011/015/016/034/040), seeded local RNG,
+    per-test timeouts, public AXI stimulus.
 - path: tb/axi_lite_regfile_checker.sv
   sha256: c6687da9b4b133496c89c5288537fb17a4bc253474def4a55b5adbe76112bf21
   description: Bound SVA checker; protocol, 2-cycle pipeline, pulse, busy, reset,
     IRQ/arming properties with reset-aware disable policy.
 - path: sim/Makefile
   sha256: 74a90962eb4d5df2d08fa44d836e636c09c083f35b4824c45328a7ff0a19439e
-  description: Verilator + cocotb smoke/full/coverage targets, full-seed loop,
-    failure artifacts, WAVES support.
+  description: Verilator + cocotb smoke/full/coverage targets, full-seed loop, failure
+    artifacts, WAVES support.
 - path: sim/seeds_smoke.txt
   sha256: 183dd1658c202775fbc4daeca60fb64b1fa1f04569b505c36082a1f2795842d1
   description: Fixed smoke seed list (1..10); smoke uses the first seed.
@@ -125,6 +124,55 @@ outputs:
 - path: run_harness.py
   sha256: 5625eabbb666d943c43c5e23a72ae5fd882128fde1295d34145af76dfa2d68bc
   description: Sandbox-safe toolchain wrapper for the sim Makefile.
+- path: formal
+  description: 'S6 Phase 3 formal harness: probe scripts, generated env/props, 30
+    FP-xxx.sby configs, run_formal.py, reviews and per-proof logs.'
+- path: formal/formal_axi_lite_regfile_top.sv
+  sha256: d6404a5f853b413a81b59127411d2cf2a1c20542f1258c159209fd7ac4f32fb1
+  description: 'Generated formal env wrapper: real flattened DUT, 78 observation points,
+    reset/boot and AXI stability assumptions, spec-derived reference functions.'
+- path: formal/gen_top.ys
+  sha256: 5f672d427963cd8042d5a6ebff01f334d97547885f0bc3a87cf8ec66a0e3acaf
+  description: 'SymbiYosys probe script: flatten axi_lite_regfile, promote the formal.yaml
+    observation points, write formal_dut.json.'
+- path: formal/gen_formal_harness.py
+  sha256: 1b564a0cabf71cf512503cd13a88a678134888720e48d3425da6ce93c604aa2a
+  description: Generator for the formal env port list/instance and the spec-derived
+    reference functions.
+- path: formal/gen_props.py
+  sha256: 89adc4b225b63e5074b7f19351bf520a89c8d011a05a36efe2cc77fa17d0c64d
+  description: Generator for the 30 immediate-assertion property modules; keeps observation
+    connections in sync with the probe JSON.
+- path: formal/gen_sby.py
+  sha256: b0504d18e15e7c5a4cb6c1437399a804dd2cbb891aad3793ec59a07c68dad531
+  description: Generator for the 30 FP-xxx.sby configs with the exact formal.yaml
+    mode/depth and smtbmc engine.
+- path: formal/run_formal.py
+  sha256: 3401a3459976063b379a5a46b9bef5fa429fdd1d88590e2ffe9d5d89b6229f91
+  description: 120 s per-proof timeout runner, pilot/all selection, per-proof logs
+    and formal_summary.log.
+- path: formal/axi_lite_regfile_props.sv
+  sha256: b21922d1787e137aa5abc5235b14c52ff68ef848c173cd9ed89cc0a6c5545f33
+  description: Generated 30 property modules (immediate assertions, history registers,
+    independent outstanding monitor, auxiliary induction invariants).
+- path: formal/axi_lite_regfile_cover.sv
+  sha256: f91b5e5ddd00390570ea7c6f19842e368ea1c26aebc97f067dc178eb4876ed07
+  description: Consolidated plan cover checklist; active cover statements are in the
+    per-FP property modules.
+- path: formal/verify_formal_plan.py
+  sha256: a385b566d8deb2e8bdbd9900f16d2d98cd5771e544bbdc18148b72838a602510
+  description: Checks every .sby mode/depth/engine against S4_vplan/formal.yaml.
+- path: formal/README.md
+  sha256: 66f7b2bdf600eca280084a5e0b516c4ed04c0d9f87c6dfd5e4b6a15f11b43629
+  description: Formal flow, commands, reset/assumption policy, bring-up fixes and
+    residual risks.
+- path: formal/reference_functions_review.md
+  sha256: d3005d9af9ee6f57936a7c49cdc2a4b97350103f07d73f5119e95664ae0bddca
+  description: FP-026/016/017 reference-function independence review.
+- path: formal/monitor_independence_review.md
+  sha256: bd6185913004720f2915efde58c71a5157c6ba38e02b6771da2d4939590f078a
+  description: Fire-to-handshake monitor, history monitors, auxiliary invariants and
+    assumption independence review.
 assumptions:
 - id: S6-A1
   text: The S1 model (model.py) is the transaction oracle.  Per-edge call order is
@@ -137,10 +185,10 @@ assumptions:
     T+1, and READY in T+3 after an immediate handshake.'
   status: accepted
 - id: S6-A3
-  text: 'irq_src_i is driven as a full-cycle level; the asynchronous phase is
-    quantized to aclk samples.  Sub-cycle pulses are outside the level-sensitive
-    guarantee and are not counted as misses.  VS-034 randomizes per-bit levels and
-    durations of 1..6 cycles; VS-035/VS-036 cover the latency edges.'
+  text: irq_src_i is driven as a full-cycle level; the asynchronous phase is quantized
+    to aclk samples.  Sub-cycle pulses are outside the level-sensitive guarantee and
+    are not counted as misses.  VS-034 randomizes per-bit levels and durations of
+    1..6 cycles; VS-035/VS-036 cover the latency edges.
   status: accepted
 - id: S6-A4
   text: 'The SVA checker is bound via `bind axi_lite_regfile` and requires Verilator
@@ -158,59 +206,62 @@ assumptions:
     the TB never edits or wraps away model behavior.
   status: accepted
 - id: S6-A7
-  text: 'Full tier is serial: the harness has no 4-worker pool.  121 simulator
-    runs (directed + 120 seeds) took 170.6 s wall time, well inside the 25-minute
-    simulation budget; memory pressure is low because only one simulator runs at a
-    time.'
+  text: 'Full tier is serial: the harness has no 4-worker pool.  121 simulator runs
+    (directed + 120 seeds) took 170.6 s wall time, well inside the 25-minute simulation
+    budget; memory pressure is low because only one simulator runs at a time.'
   status: accepted
 - id: S6-A8
-  text: 'Functional/cross coverage for the full tier is merged from 121 per-process
+  text: Functional/cross coverage for the full tier is merged from 121 per-process
     JSON snapshots (one directed run + 120 seed runs), because separate simulator
-    processes do not share the Python coverage state.'
+    processes do not share the Python coverage state.
   status: accepted
 - id: S6-A9
-  text: 'DUT code coverage excludes the bound SVA checker (TB code).  The two
-    uncovered line points are exhaustive-case `default` branches in reg_block.sv
-    (read mux, write case); they are safety defaults for `unique case`, not
-    functional holes.  Line 96.43% meets the >=95% target.'
+  text: DUT code coverage excludes the bound SVA checker (TB code).  The two uncovered
+    line points are exhaustive-case `default` branches in reg_block.sv (read mux,
+    write case); they are safety defaults for `unique case`, not functional holes.  Line
+    96.43% meets the >=95% target.
   status: accepted
 - id: S6-A10
   text: Random tests drive public AXI pins only.  VS-034 additionally observes the
-    vplan-mandated ff1/ff2 synchronizer state (VH-IRQ-01); the environment's
-    per-cycle IRQ status/armed/arm_count checks are monitors, not stimulus.
+    vplan-mandated ff1/ff2 synchronizer state (VH-IRQ-01); the environment's per-cycle
+    IRQ status/armed/arm_count checks are monitors, not stimulus.
   status: accepted
 open_questions:
 - id: S6-OQ1
-  question: 'VC-029 `sync_latency_2_samples` is unreachable with the approved
-    2FF + second-stage edge detect (raw high to IRQ_STATUS set is 3 edges, per
-    F-051 and the S1 model).  A proposed, unapproved waiver is recorded in
-    coverage_waivers_proposed.md; G3/ACCEPT human approval is required.  Do not
-    mark it waived in S6.'
+  question: VC-029 `sync_latency_2_samples` is unreachable with the approved 2FF +
+    second-stage edge detect (raw high to IRQ_STATUS set is 3 edges, per F-051 and
+    the S1 model).  A proposed, unapproved waiver is recorded in coverage_waivers_proposed.md;
+    G3/ACCEPT human approval is required.  Do not mark it waived in S6.
   status: open
 - id: S6-OQ2
-  question: 'Phase 3 formal only: implement the 30 formal properties, the
-    reference functions review, and the monitor independence review.  The random/
-    stress scenarios, 120-seed full tier, functional/cross coverage and code
-    coverage are implemented in Phase 2 and pass.'
-  status: open
+  question: 'Phase 3 formal only: implement the 30 formal properties, the reference
+    functions review, and the monitor independence review.  The random/ stress scenarios,
+    120-seed full tier, functional/cross coverage and code coverage are implemented
+    in Phase 2 and pass.'
+  status: resolved
+  resolution: All 30 formal properties pass (formal_summary.log, 30/30 PASS, 0 timeout;
+    total wall 22.3 s). Pilot passed 8/8. reference_functions_review.md and monitor_independence_review.md
+    are complete; FP-003 cutpoint, FP-020/021 current-ff2 rules, FP-023 reset-release
+    guard and the strengthened properties are documented. S6-OQ1 (VC-029 waiver) remains
+    open.
 evidence:
 - path: sim/results/smoke.log
-  note: Directed smoke run, seed 1; 40 tests, all PASS, 72 assertion checks, 0
-    failures, ~3 s cached / 16 s clean-build wall time.
+  note: Directed smoke run, seed 1; 40 tests, all PASS, 72 assertion checks, 0 failures,
+    ~3 s cached / 16 s clean-build wall time.
 - path: sim/results/smoke.xml
 - path: sim/results/smoke_summary.log
 - path: sim/results/full.log
-  note: Full-tier simulation log (directed + 120 seeds); 640 tests, 0 failures,
-    170.6 s serial wall time.
+  note: Full-tier simulation log (directed + 120 seeds); 640 tests, 0 failures, 170.6
+    s serial wall time.
 - path: sim/results/full_directed.xml
 - path: sim/results/full_directed.log
 - path: sim/results/full_seeds.log
 - path: sim/results/full_summary.log
-  note: 'Aggregate full-tier index: 640 tests, 640 passed, 0 failed, 0 timeouts,
-    0 skipped; per-VS random scenarios 120/120 each.'
+  note: 'Aggregate full-tier index: 640 tests, 640 passed, 0 failed, 0 timeouts, 0
+    skipped; per-VS random scenarios 120/120 each.'
 - path: sim/results/regression_counts.yaml
-  note: 'tier=full, directed_tests=40, random_seeds=120, tests=640, passed=640,
-    failed=0, verdict=PASS, seed range 1001..1120.'
+  note: tier=full, directed_tests=40, random_seeds=120, tests=640, passed=640, failed=0,
+    verdict=PASS, seed range 1001..1120.
 - path: sim/results/assertions.log
   note: 72 elaborated checks, 0 assertion failures in the full tier.
 - path: sim/results/coverage_functional.txt
@@ -219,16 +270,16 @@ evidence:
 - path: sim/results/coverage_cross.txt
   note: Full-tier merged cross coverage 102/102 bins.
 - path: sim/results/coverage_summary.log
-  note: '121 runs merged, 349395 sampled cycles, 38 reset cycles.'
+  note: 121 runs merged, 349395 sampled cycles, 38 reset cycles.
 - path: sim/results/coverage_line_toggle.txt
   note: Raw Verilator line/toggle report from the full tier.
 - path: sim/results/coverage_code_summary.txt
-  note: 'DUT-only line 96.43% (54/56) PASS >=95%; toggle 100.00% (1702/1702)
-    PASS >=85%; uncovered lines listed.'
+  note: DUT-only line 96.43% (54/56) PASS >=95%; toggle 100.00% (1702/1702) PASS >=85%;
+    uncovered lines listed.
 - path: sim/results/coverage/coverage.dat
 - path: sim/results/coverage/annotated/reg_block.sv
-  note: Annotated source; the two uncovered points are exhaustive-case default
-    branches at reg_block.sv lines 119 and 193.
+  note: Annotated source; the two uncovered points are exhaustive-case default branches
+    at reg_block.sv lines 119 and 193.
 - path: sim/results/coverage/seeds.log
 - path: sim/results/coverage/directed.log
 - path: sim/results/VS-001.log
@@ -281,4 +332,25 @@ evidence:
 - path: sim/results/VS-043.log
 - path: sim/results/VS-044.log
 - path: sim/results/VS-045.log
+- path: formal/formal_summary.log
+  note: 'Authoritative aggregate index: 30/30 PASS, per-FP mode/depth/status/time,
+    total wall 22.3 s, sby/yosys versions.'
+- path: formal/plan_match.log
+  note: All 30 .sby mode/depth/engine values match S4_vplan/formal.yaml.
+- path: formal/FP-001.log
+  note: Representative reset-window proof log (prove, depth 12, smtbmc, PASS).
+- path: formal/FP-016.log
+  note: Representative bmc proof log (FP-016, depth 12, smtbmc, PASS).
+- path: formal/FP-020.log
+  note: Strengthened per-bit IRQ arming proof (prove, depth 16, PASS).
+- path: formal/FP-023.log
+  note: reset_sync async-assert/two-edge-release proof (prove, depth 8, PASS).
+- path: formal/FP-026.log
+  note: Independent reference-function response/data proof (prove, depth 8, PASS).
+- path: formal/reference_functions_review.md
+  note: Reference-function independence review for FP-026/016/017.
+- path: formal/monitor_independence_review.md
+  note: Monitor and assumption independence review.
+- path: formal/README.md
+  note: Formal flow, reproduction commands, bring-up fixes and residual risks.
 blockers: []

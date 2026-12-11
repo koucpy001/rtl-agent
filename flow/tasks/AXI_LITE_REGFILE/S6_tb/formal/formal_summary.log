@@ -1,0 +1,41 @@
+# AXI_LITE_REGFILE formal summary (aggregate index)
+# Per-FP logs are authoritative; this file is only an index.
+# sby: SBY v0.71-7-gb21f778
+# yosys: Yosys 0.71+218 (git sha1 6291ebf7e, Release, Clang /usr/bin/clang++ 21.1.8)
+# timeout per proof: 120s; formal tier budget: 3600s
+# total wall time: 22.3s
+
+id       mode    depth  status   seconds
+FP-001   prove      12  PASS       0.77
+FP-002   prove       6  PASS       0.62
+FP-003   prove       6  PASS       0.62
+FP-004   prove      12  PASS       0.77
+FP-005   prove      12  PASS       0.77
+FP-006   prove      12  PASS       0.77
+FP-007   prove      12  PASS       0.82
+FP-008   prove      12  PASS       0.77
+FP-009   prove      16  PASS       0.92
+FP-010   prove       8  PASS       0.72
+FP-011   prove       8  PASS       0.72
+FP-012   prove       8  PASS       0.62
+FP-013   prove       6  PASS       0.62
+FP-014   prove      12  PASS       0.82
+FP-015   prove      10  PASS       0.72
+FP-016   bmc        12  PASS       0.77
+FP-017   bmc        12  PASS       0.72
+FP-018   prove      12  PASS       0.97
+FP-019   prove      12  PASS       0.82
+FP-020   prove      16  PASS       0.92
+FP-021   prove      12  PASS       0.77
+FP-022   prove       8  PASS       0.72
+FP-023   prove       8  PASS       0.67
+FP-024   prove       8  PASS       0.67
+FP-025   prove       8  PASS       0.72
+FP-026   prove       8  PASS       0.67
+FP-027   prove       6  PASS       0.62
+FP-028   prove      12  PASS       0.92
+FP-029   bmc        12  PASS       0.77
+FP-030   prove       8  PASS       0.62
+
+TOTAL: 30 runs, 30 PASS, 0 FAIL, 0 TIMEOUT, 0 ERROR; wall 22.3s
+VERDICT: PASS

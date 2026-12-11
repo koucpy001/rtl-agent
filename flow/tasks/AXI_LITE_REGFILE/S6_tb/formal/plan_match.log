@@ -1,0 +1,2 @@
+checked 30 properties against /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S4_vplan/formal.yaml
+all mode/depth/engine values match the plan
