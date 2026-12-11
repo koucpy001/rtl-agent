@@ -35,13 +35,16 @@ gates:
     review_sha256: cd2a3c33c2b5b812db3ab140630063c864192381e1de481c0d0f60cdc67103e1
     review_exception: null
   G3:
-    status: pending
-    approved_by: null
-    approved_at: null
-    note: null
-    manifest_sha256: null
-    review_report: null
-    review_sha256: null
+    status: approved
+    approved_by: AXI_LITE G3 reviewer
+    approved_at: '2026-12-11T09:45:54+00:00'
+    note: 'Accept S4 vplan: 57 F, 31 VF, 45 VS, 35 VC/154 bins, 12 CX/102 bins, 30
+      FP, 16 HG; per-item evidence index; 2-cycle/read-after-write/reset/IRQ/error
+      coverage; formal budget 120s per proof, 60min formal tier'
+    manifest_sha256: 0a362c18f615d90d8b099af1036a878b04538bc3caa1e911a25211f78575d95d
+    review_report: flow/tasks/AXI_LITE_REGFILE/reviews/G3-review.md
+    review_sha256: 385f5464e9738c7c34ebcefb80ef9ed630d254d79fd045e9238fc4b2d483e65d
+    review_exception: null
   ACCEPT:
     status: pending
     approved_by: null

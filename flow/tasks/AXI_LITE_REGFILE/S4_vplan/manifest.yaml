@@ -1,11 +1,11 @@
 task: AXI_LITE_REGFILE
 stage: S4_vplan
 owner: verif-planner
-status: ready_for_review
+status: approved
 gate: G3
-version: 6
+version: 7
 created_at: '2026-12-10T12:49:52+00:00'
-updated_at: '2026-12-11T05:07:43+00:00'
+updated_at: '2026-12-11T09:45:54+00:00'
 inputs:
 - path: ../S0_intake/task_brief.md
   sha256: ec92b34e8fe3bb61c869b027310a8fa363a54be4c2d2f0b04e9f41bc4e18f8fd
@@ -109,3 +109,5 @@ evidence:
     bins, CX=12/102 bins, FP=30, HG=16, GQ=28, VS evidence=45, FP evidence=30, VF
     evidence links=96.'
 blockers: []
+approved_by: AXI_LITE G3 reviewer
+approved_at: '2026-12-11T09:45:54+00:00'
