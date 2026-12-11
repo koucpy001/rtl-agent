@@ -1,12 +1,14 @@
-test_area_order_and_overhead (perf_model.PerfModelTest.test_area_order_and_overhead) ... ok
-test_aw_w_skew_is_master_limited (perf_model.PerfModelTest.test_aw_w_skew_is_master_limited) ... ok
-test_backpressure_matches_hand_calculation (perf_model.PerfModelTest.test_backpressure_matches_hand_calculation) ... ok
-test_combined_throughput (perf_model.PerfModelTest.test_combined_throughput) ... ok
-test_read_throughput (perf_model.PerfModelTest.test_read_throughput) ... ok
-test_score_condition (perf_model.PerfModelTest.test_score_condition) ... ok
-test_write_throughput (perf_model.PerfModelTest.test_write_throughput) ... ok
+test_area_order_and_overhead (__main__.PerfModelTest.test_area_order_and_overhead) ... ok
+test_aw_w_skew_is_master_limited (__main__.PerfModelTest.test_aw_w_skew_is_master_limited) ... ok
+test_backpressure_matches_hand_calculation (__main__.PerfModelTest.test_backpressure_matches_hand_calculation) ... ok
+test_combined_throughput (__main__.PerfModelTest.test_combined_throughput) ... ok
+test_read_throughput (__main__.PerfModelTest.test_read_throughput) ... ok
+test_score_condition (__main__.PerfModelTest.test_score_condition) ... ok
+test_timing_constants (__main__.PerfModelTest.test_timing_constants) ... ok
+test_write_throughput (__main__.PerfModelTest.test_write_throughput) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.032s
+Ran 8 tests in 0.043s
 
 OK
+PASS

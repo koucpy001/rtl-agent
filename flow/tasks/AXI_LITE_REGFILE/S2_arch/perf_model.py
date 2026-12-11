@@ -5,9 +5,10 @@ Scope
 -----
 This is a spreadsheet-grade architecture model, not RTL. It estimates:
 
-* AXI4-Lite write/read channel throughput and latency under a compliant
-  single-outstanding master.
-* The required AW/W capture buffer depth (1 entry each).
+* AXI4-Lite write/read channel throughput and latency under the frozen
+  two-cycle response contract and a compliant single-outstanding master.
+* The required AW/W capture buffer depth (1 entry each) and the fixed
+  two-stage response pipelines.
 * First-order FF/LUT4 resource estimates for architecture options A/B/C.
 * A weighted option score and the conditions under which A or C would win.
 
@@ -15,14 +16,14 @@ Units and assumptions
 ---------------------
 * Time is measured in aclk cycles; throughput in transactions/cycle.
 * One write and one read may be outstanding concurrently; no bursts or IDs.
-* Response latency is fixed at one cycle; no wait states.
+* Write response latency is fixed at two cycles: T side effect, BVALID T+2.
+* Read address is captured at T, data is sampled at T+1, RVALID is T+2.
+* Every channel takes about 3 cycles per transaction with 1 outstanding:
+  a response handshake at T+2 and the next request accepted at T+3.
 * reg_block always accepts a request (wr_ready = rd_ready = 1).
 * Area estimates are pre-synthesis, 4-input-LUT equivalent, and have roughly
   +/-20% uncertainty. Module boundaries may be flattened by synthesis.
 * There is no clock-frequency target (S1 assumption A13).
-
-The model is intentionally small enough to review by hand. It does not model
-gate delays, metastability, or RTL coding style.
 """
 
 from __future__ import annotations
@@ -31,6 +32,12 @@ from collections import deque
 from dataclasses import dataclass
 import random
 import unittest
+
+
+WRITE_LATENCY = 2
+READ_LATENCY = 2
+TXN_CYCLES = 3
+AGGREGATE_THROUGHPUT = 2.0 / 3.0
 
 
 @dataclass(frozen=True)
@@ -50,7 +57,8 @@ class Option:
     risk_score: int
 
 
-# Baseline point estimates.  Scores are 1..5, higher is better.
+# Baseline point estimates after the 2-cycle pipeline revision.
+# Scores are 1..5, higher is better.
 # - verif_score: ease of block-level formal + debug
 # - cdc_score:   CDC structural reviewability
 # - area_score:  area efficiency (A is the baseline)
@@ -58,11 +66,11 @@ class Option:
 # - risk_score:  integration risk (higher means lower risk)
 OPTIONS: dict[str, Option] = {
     "A": Option(
-        label="A monolithic axi_lite_regfile",
-        ff=181,
-        lut4=300,
+        label="A monolithic axi_lite_regfile with two-stage pipelines",
+        ff=199,
+        lut4=320,
         comb_levels=4,
-        formal_props=34,
+        formal_props=38,
         verif_effort=1.15,
         verif_score=2,
         cdc_score=2,
@@ -72,10 +80,10 @@ OPTIONS: dict[str, Option] = {
     ),
     "B": Option(
         label="B axi_lite_slave + reg_block + sync2_ff + reset_sync",
-        ff=183,
-        lut4=320,
+        ff=201,
+        lut4=340,
         comb_levels=4,
-        formal_props=39,
+        formal_props=43,
         verif_effort=1.00,
         verif_score=5,
         cdc_score=5,
@@ -85,10 +93,10 @@ OPTIONS: dict[str, Option] = {
     ),
     "C": Option(
         label="C fine-grained decoder/response/IRQ/register split",
-        ff=193,
-        lut4=360,
+        ff=211,
+        lut4=380,
         comb_levels=5,
-        formal_props=52,
+        formal_props=56,
         verif_effort=1.35,
         verif_score=3,
         cdc_score=4,
@@ -140,11 +148,16 @@ class ReadResult:
 def simulate_write_channel(
     n_writes: int, bready_prob: float = 1.0, seed: int = 1
 ) -> WriteResult:
-    """Cycle-level write-channel model with independent AW/W and B backpressure.
+    """Cycle-level write channel with the fixed two-stage B response pipeline.
 
-    The master keeps AW and W requests available as soon as the slave is ready.
-    This models a compliant single-outstanding master that cannot start the next
-    write transaction until the current B response is accepted.
+    Timeline for one transaction:
+      T:    AW/W later handshake, register side effect, wr_resp.
+      T+1:  bresp_d1_q/bvalid_d1_q hold the first response stage.
+      T+2:  bresp_q/bvalid_q present BVALID; B handshake if BREADY.
+      T+3:  the channel is free for the next request (bready=1 case).
+
+    A single wr_busy flag covers T through the B handshake so that the next
+    AW/W request cannot be accepted before T+3.
     """
 
     if not 0.0 <= bready_prob <= 1.0:
@@ -160,6 +173,8 @@ def simulate_write_channel(
     w_pending = False
     aw_pending_id: int | None = None
     w_pending_id: int | None = None
+    wr_busy = False
+    bvalid_d1 = False
     bvalid = False
     b_later: int | None = None
 
@@ -171,8 +186,8 @@ def simulate_write_channel(
     guard = 20 * n_writes + 100
 
     while completed < n_writes and cycles < guard:
-        awready = (not aw_pending) and (not bvalid)
-        wready = (not w_pending) and (not bvalid)
+        awready = (not aw_pending) and (not wr_busy)
+        wready = (not w_pending) and (not wr_busy)
         awvalid = bool(aw_queue)
         wvalid = bool(w_queue)
         aw_hs = awvalid and awready
@@ -233,7 +248,9 @@ def simulate_write_channel(
             w_pending_next = False
             aw_pending_id_next = None
             w_pending_id_next = None
-            bvalid_next = True
+            wr_busy_next = True
+            bvalid_d1_next = True
+            bvalid_next = False
             b_later_next = later
         else:
             aw_pending_next = aw_pending or aw_hs
@@ -244,17 +261,24 @@ def simulate_write_channel(
                 aw_pending_id_next = aw_id
             if w_hs:
                 w_pending_id_next = w_id
-            if bvalid and not bready:
-                bvalid_next = True
+
+            wr_busy_next = wr_busy and not b_hs
+            bvalid_d1_next = False
+            bvalid_next = bvalid_d1 or (bvalid and not bready)
+
+            if bvalid_d1:
+                b_later_next = b_later
+            elif bvalid and not bready:
                 b_later_next = b_later
             else:
-                bvalid_next = False
                 b_later_next = None
 
         aw_pending = aw_pending_next
         w_pending = w_pending_next
         aw_pending_id = aw_pending_id_next
         w_pending_id = w_pending_id_next
+        wr_busy = wr_busy_next
+        bvalid_d1 = bvalid_d1_next
         bvalid = bvalid_next
         b_later = b_later_next
 
@@ -279,13 +303,26 @@ def simulate_write_channel(
 def simulate_read_channel(
     n_reads: int, rready_prob: float = 1.0, seed: int = 1
 ) -> ReadResult:
-    """Cycle-level read-channel model with AR/R and R backpressure."""
+    """Cycle-level read channel with the fixed two-stage R response pipeline.
+
+    Timeline for one transaction:
+      T:    AR handshake; capture araddr_q.
+      T+1:  reg_block read data from araddr_q is the combinational rdata_s1
+            stage-1 sample; the explicit output flop rdata_q captures it.
+      T+2:  rdata_q/rresp_q/rvalid_q present RVALID; R handshake if RREADY.
+      T+3:  the channel is free for the next AR (rready=1 case).
+
+    A single rd_busy flag covers T through the R handshake so that the next
+    AR cannot be accepted before T+3.
+    """
 
     if not 0.0 <= rready_prob <= 1.0:
         raise ValueError("rready_prob must be in [0, 1]")
 
     rng = random.Random(seed)
     ar_queue = deque(range(n_reads))
+    rd_busy = False
+    rvalid_s1 = False
     rvalid = False
     ar_cycle: int | None = None
 
@@ -295,7 +332,7 @@ def simulate_read_channel(
     guard = 20 * n_reads + 100
 
     while completed < n_reads and cycles < guard:
-        arready = not rvalid
+        arready = not rd_busy
         arvalid = bool(ar_queue)
         ar_hs = arvalid and arready
         rready = rng.random() < rready_prob
@@ -312,12 +349,16 @@ def simulate_read_channel(
             latencies.append(cycles - ar_cycle)
 
         if ar_hs:
-            rvalid_next = True
-        elif rvalid and not rready:
-            rvalid_next = True
-        else:
+            rd_busy_next = True
+            rvalid_s1_next = True
             rvalid_next = False
+        else:
+            rd_busy_next = rd_busy and not r_hs
+            rvalid_s1_next = False
+            rvalid_next = rvalid_s1 or (rvalid and not rready)
 
+        rd_busy = rd_busy_next
+        rvalid_s1 = rvalid_s1_next
         rvalid = rvalid_next
         cycles += 1
 
@@ -334,26 +375,32 @@ def simulate_read_channel(
 
 
 def write_skew_throughput(skew_cycles: int) -> float:
-    """Master-limited write throughput with fixed AW-to-W skew.
+    """Master-limited write throughput with a fixed AW-to-W skew.
 
-    The master starts the next write only after the previous B response.  The
-    slave still has a one-cycle response and a 0.5 writes/cycle service rate
-    when both AW and W are continuously available.
+    The master starts the next write only after the previous B response.
+    With a two-cycle response and a next request accepted at T+3, a fixed
+    AW-to-W skew s gives a side-effect spacing of s+3:
+    throughput = 1 / (s + 3).
     """
 
     if skew_cycles < 0:
         raise ValueError("skew_cycles must be >= 0")
-    return 1.0 / (skew_cycles + 2)
+    return 1.0 / (skew_cycles + 3)
 
 
 def expected_backpressure_throughput(ready_prob: float) -> float:
-    """Steady-state per-channel throughput under geometric READY backpressure."""
+    """Steady-state per-channel throughput under geometric READY backpressure.
+
+    A channel takes 3 cycles when READY is always high. With READY probability
+    p, the expected additional wait at the response cycle is (1-p)/p, so the
+    throughput is p / (1 + 2p).
+    """
 
     if not 0.0 <= ready_prob <= 1.0:
         raise ValueError("ready_prob must be in [0, 1]")
     if ready_prob == 0.0:
         return 0.0
-    return ready_prob / (1.0 + ready_prob)
+    return ready_prob / (1.0 + 2.0 * ready_prob)
 
 
 def weighted_score(option: Option, weights: dict[str, float]) -> float:
@@ -377,28 +424,34 @@ def area_overhead(option_key: str, baseline_key: str = "A") -> float:
 
 
 class PerfModelTest(unittest.TestCase):
+    def test_timing_constants(self) -> None:
+        self.assertEqual(WRITE_LATENCY, 2)
+        self.assertEqual(READ_LATENCY, 2)
+        self.assertEqual(TXN_CYCLES, 3)
+        self.assertAlmostEqual(AGGREGATE_THROUGHPUT, 2.0 / 3.0, places=6)
+
     def test_write_throughput(self) -> None:
         result = simulate_write_channel(1000, bready_prob=1.0, seed=1)
         self.assertEqual(result.completed, 1000)
-        self.assertAlmostEqual(result.throughput, 0.5, delta=0.01)
-        self.assertEqual(result.latency_min, 1)
-        self.assertEqual(result.latency_max, 1)
+        self.assertAlmostEqual(result.throughput, 1.0 / 3.0, delta=0.01)
+        self.assertEqual(result.latency_min, 2)
+        self.assertEqual(result.latency_max, 2)
         self.assertLessEqual(result.max_aw_pending, 1)
         self.assertLessEqual(result.max_w_pending, 1)
 
     def test_read_throughput(self) -> None:
         result = simulate_read_channel(1000, rready_prob=1.0, seed=1)
         self.assertEqual(result.completed, 1000)
-        self.assertAlmostEqual(result.throughput, 0.5, delta=0.01)
-        self.assertEqual(result.latency_min, 1)
-        self.assertEqual(result.latency_max, 1)
+        self.assertAlmostEqual(result.throughput, 1.0 / 3.0, delta=0.01)
+        self.assertEqual(result.latency_min, 2)
+        self.assertEqual(result.latency_max, 2)
 
     def test_combined_throughput(self) -> None:
         write = simulate_write_channel(1000, bready_prob=1.0, seed=1)
         read = simulate_read_channel(1000, rready_prob=1.0, seed=2)
         total_cycles = max(write.cycles, read.cycles)
         aggregate = (write.completed + read.completed) / total_cycles
-        self.assertAlmostEqual(aggregate, 1.0, delta=0.02)
+        self.assertAlmostEqual(aggregate, 2.0 / 3.0, delta=0.02)
 
     def test_backpressure_matches_hand_calculation(self) -> None:
         for prob in (0.2, 0.5, 0.8):
@@ -409,9 +462,9 @@ class PerfModelTest(unittest.TestCase):
             self.assertAlmostEqual(read.throughput, expected, delta=0.02)
 
     def test_aw_w_skew_is_master_limited(self) -> None:
-        self.assertAlmostEqual(write_skew_throughput(0), 0.5, places=6)
-        self.assertAlmostEqual(write_skew_throughput(1), 1.0 / 3.0, places=6)
-        self.assertAlmostEqual(write_skew_throughput(4), 1.0 / 6.0, places=6)
+        self.assertAlmostEqual(write_skew_throughput(0), 1.0 / 3.0, places=6)
+        self.assertAlmostEqual(write_skew_throughput(1), 1.0 / 4.0, places=6)
+        self.assertAlmostEqual(write_skew_throughput(4), 1.0 / 7.0, places=6)
 
     def test_area_order_and_overhead(self) -> None:
         self.assertLess(OPTIONS["A"].ff, OPTIONS["B"].ff)

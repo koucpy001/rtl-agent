@@ -1,13 +1,15 @@
 task: AXI_LITE_REGFILE
 gates:
   G1:
-    status: pending
-    approved_by: null
-    approved_at: null
-    note: reopened for 2-cycle timing change
-    manifest_sha256: null
-    review_report: null
-    review_sha256: null
+    status: approved
+    approved_by: AXI_LITE G1 reviewer
+    approved_at: '2026-12-11T02:15:47+00:00'
+    note: Re-approve G1 for fixed 2-cycle read/write responses, read-after-write at
+      the AR edge, T/T+1/T+2 timing, and ~3 cycles/transaction; all other G1 decisions
+      unchanged
+    manifest_sha256: 780e7ed40654fcd237ee467a22b83bb1b10e545a1652c86622dc934efbd0e67a
+    review_report: flow/tasks/AXI_LITE_REGFILE/reviews/G1-review.md
+    review_sha256: 10717d32ce8ca5807a3757c328051c9df633e0d77f71139533b20e24b5c5cc68
     review_exception: null
     previous_approvals:
     - approved_by: AXI_LITE G1 reviewer
