@@ -1,0 +1,10 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1113" />
+    <testcase name="test_vs_011_random_traffic" classname="test_axi_lite_random" file="/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S6_tb/tb/test_axi_lite_random.py" lineno="291" time="0.07578253746032715" sim_time_ns="2381.0" ratio_time="31418.847663242672" />
+    <testcase name="test_vs_015_concurrent" classname="test_axi_lite_random" file="/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S6_tb/tb/test_axi_lite_random.py" lineno="328" time="0.03485703468322754" sim_time_ns="991.0" ratio_time="28430.4160983851" />
+    <testcase name="test_vs_016_throughput" classname="test_axi_lite_random" file="/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S6_tb/tb/test_axi_lite_random.py" lineno="362" time="0.7689342498779297" sim_time_ns="21111.0" ratio_time="27454.88317544891" />
+    <testcase name="test_vs_034_random_irq" classname="test_axi_lite_random" file="/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S6_tb/tb/test_axi_lite_random.py" lineno="451" time="0.08864307403564453" sim_time_ns="2171.0" ratio_time="24491.479155235666" />
+    <testcase name="test_vs_040_mixed_traffic" classname="test_axi_lite_random" file="/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S6_tb/tb/test_axi_lite_random.py" lineno="492" time="0.10233521461486816" sim_time_ns="2521.0" ratio_time="24634.726271768886" />
+  </testsuite>
+</testsuites>

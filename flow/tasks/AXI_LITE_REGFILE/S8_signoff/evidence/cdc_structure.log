@@ -1,0 +1,13 @@
+AXI_LITE_REGFILE S8 CDC/RDC structure check (VF-002)
+============================================================
+PASS VF-002 single clock domain: always_ff posedge clocks: ['aclk', 'clk_i']; top-level aclk ports: 1
+PASS VF-002 top is wiring-only: no always_ff/always_comb/always_latch in top
+PASS VF-002 exactly the four approved instances: {'reset_sync u_reset_sync': True, 'sync2_ff u_irq_sync': True, 'axi_lite_slave u_axi_slave': True, 'reg_block u_reg_block': True}
+PASS VF-002 irq_src_i fanout only to u_irq_sync.d_i: input  logic [3:0]           irq_src_i,; .d_i   (irq_src_i),
+PASS VF-002 aresetn fanout only to u_reset_sync.arst_ni: input  logic                 aresetn,; .arst_ni(aresetn),
+PASS VF-002 rst_n driven only by u_reset_sync: u_reset_sync.rst_ni is the only driver
+PASS VF-002 sync2_ff 2FF chain with no inter-stage logic: reset+data assignments=['ff1_q', 'ff2_q', 'ff1_q', 'ff2_q']; q_o=True; attrs=2
+PASS VF-002 reset_sync 2FF async-assert/sync-release: q1_q <= 1; q2_q <= q1_q; rst_ni = q2_q; exactly two ASYNC_REG flops
+PASS VF-002 exactly two 2FF CDC paths (4 ASYNC_REG flops): ASYNC_REG attributes: 4
+
+RESULT: PASS

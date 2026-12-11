@@ -1,0 +1,3 @@
+copied 30 sby configs and harness files from /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S6_tb/formal to /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal
+relocated [files] RTL paths from ../../S5_rtl to ../../../S5_rtl
+mode/depth/engine match S4_vplan/formal.yaml

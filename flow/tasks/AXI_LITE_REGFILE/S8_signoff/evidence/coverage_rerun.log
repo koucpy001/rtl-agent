@@ -1,0 +1,146 @@
+make[1]: Entering directory '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/coverage_sim'
+PASS coverage seed 1001
+PASS coverage seed 1002
+PASS coverage seed 1003
+PASS coverage seed 1004
+PASS coverage seed 1005
+PASS coverage seed 1006
+PASS coverage seed 1007
+PASS coverage seed 1008
+PASS coverage seed 1009
+PASS coverage seed 1010
+PASS coverage seed 1011
+PASS coverage seed 1012
+PASS coverage seed 1013
+PASS coverage seed 1014
+PASS coverage seed 1015
+PASS coverage seed 1016
+PASS coverage seed 1017
+PASS coverage seed 1018
+PASS coverage seed 1019
+PASS coverage seed 1020
+PASS coverage seed 1021
+PASS coverage seed 1022
+PASS coverage seed 1023
+PASS coverage seed 1024
+PASS coverage seed 1025
+PASS coverage seed 1026
+PASS coverage seed 1027
+PASS coverage seed 1028
+PASS coverage seed 1029
+PASS coverage seed 1030
+PASS coverage seed 1031
+PASS coverage seed 1032
+PASS coverage seed 1033
+PASS coverage seed 1034
+PASS coverage seed 1035
+PASS coverage seed 1036
+PASS coverage seed 1037
+PASS coverage seed 1038
+PASS coverage seed 1039
+PASS coverage seed 1040
+PASS coverage seed 1041
+PASS coverage seed 1042
+PASS coverage seed 1043
+PASS coverage seed 1044
+PASS coverage seed 1045
+PASS coverage seed 1046
+PASS coverage seed 1047
+PASS coverage seed 1048
+PASS coverage seed 1049
+PASS coverage seed 1050
+PASS coverage seed 1051
+PASS coverage seed 1052
+PASS coverage seed 1053
+PASS coverage seed 1054
+PASS coverage seed 1055
+PASS coverage seed 1056
+PASS coverage seed 1057
+PASS coverage seed 1058
+PASS coverage seed 1059
+PASS coverage seed 1060
+PASS coverage seed 1061
+PASS coverage seed 1062
+PASS coverage seed 1063
+PASS coverage seed 1064
+PASS coverage seed 1065
+PASS coverage seed 1066
+PASS coverage seed 1067
+PASS coverage seed 1068
+PASS coverage seed 1069
+PASS coverage seed 1070
+PASS coverage seed 1071
+PASS coverage seed 1072
+PASS coverage seed 1073
+PASS coverage seed 1074
+PASS coverage seed 1075
+PASS coverage seed 1076
+PASS coverage seed 1077
+PASS coverage seed 1078
+PASS coverage seed 1079
+PASS coverage seed 1080
+PASS coverage seed 1081
+PASS coverage seed 1082
+PASS coverage seed 1083
+PASS coverage seed 1084
+PASS coverage seed 1085
+PASS coverage seed 1086
+PASS coverage seed 1087
+PASS coverage seed 1088
+PASS coverage seed 1089
+PASS coverage seed 1090
+PASS coverage seed 1091
+PASS coverage seed 1092
+PASS coverage seed 1093
+PASS coverage seed 1094
+PASS coverage seed 1095
+PASS coverage seed 1096
+PASS coverage seed 1097
+PASS coverage seed 1098
+PASS coverage seed 1099
+PASS coverage seed 1100
+PASS coverage seed 1101
+PASS coverage seed 1102
+PASS coverage seed 1103
+PASS coverage seed 1104
+PASS coverage seed 1105
+PASS coverage seed 1106
+PASS coverage seed 1107
+PASS coverage seed 1108
+PASS coverage seed 1109
+PASS coverage seed 1110
+PASS coverage seed 1111
+PASS coverage seed 1112
+PASS coverage seed 1113
+PASS coverage seed 1114
+PASS coverage seed 1115
+PASS coverage seed 1116
+PASS coverage seed 1117
+PASS coverage seed 1118
+PASS coverage seed 1119
+PASS coverage seed 1120
+COVERAGE SEEDS: PASS (120 seeds)
+# AXI_LITE_REGFILE Verilator line/toggle coverage (DUT only)
+# raw report: /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/sim_cov/coverage_line_toggle.txt
+# The bound SVA checker is TB code and is excluded from the DUT totals.
+# per-unit totals are summed from the Design Unit Coverage Summary
+
+line: 96.43% (54/56) target >= 95% PASS
+toggle: 100.00% (1702/1702) target >= 85% PASS
+
+## DUT units
+axi_lite_regfile: toggle 100.0% (448/448)
+axi_lite_slave: line 100.0% (17/17), toggle 100.0% (726/726)
+reg_block: line 93.9% (31/33), toggle 100.0% (482/482)
+reset_sync: line 100.0% (3/3), toggle 100.0% (10/10)
+sync2_ff__W4: line 100.0% (3/3), toggle 100.0% (36/36)
+
+## Overall Verilator summary (includes the bound checker)
+line: 96.43% (54/56)
+toggle: 100.00% (2360/2360)
+
+## Uncovered lines (annotated)
+reg_block.sv:119: default: rd_data_mux = {DATA_W{1'b0}};
+reg_block.sv:193: default: begin
+COVERAGE: DONE (see /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/sim_cov/coverage_line_toggle.txt)
+make[1]: Leaving directory '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/coverage_sim'

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-11T20:46:27" hostname="VM-0-9-ubuntu" package="FP-020" id="0" name="default" tests="22" errors="0" failures="0" time="1" skipped="2">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+</testcase>
+<testcase classname="default" name="Property COVER in fp_020 at axi_lite_regfile_props.sv:1501.5-1501.34" time="0" type="COVER" location="axi_lite_regfile_props.sv:1501.5-1501.34" id="_witness_.check_axi_lite_regfile_props_sv_1501_cover_8">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property COVER in fp_020 at axi_lite_regfile_props.sv:1502.5-1502.42" time="0" type="COVER" location="axi_lite_regfile_props.sv:1502.5-1502.42" id="_witness_.check_axi_lite_regfile_props_sv_1502_cover_10">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1509.11-1509.47" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1509.11-1509.47" id="_witness_.check_axi_lite_regfile_props_sv_1509_assert_17">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1509.11-1509.47" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1509.11-1509.47" id="_witness_.check_axi_lite_regfile_props_sv_1509_assert_42">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1509.11-1509.47" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1509.11-1509.47" id="_witness_.check_axi_lite_regfile_props_sv_1509_assert_67">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1509.11-1509.47" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1509.11-1509.47" id="_witness_.check_axi_lite_regfile_props_sv_1509_assert_92">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1511.11-1511.32" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1511.11-1511.32" id="_witness_.check_axi_lite_regfile_props_sv_1511_assert_24">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1511.11-1511.32" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1511.11-1511.32" id="_witness_.check_axi_lite_regfile_props_sv_1511_assert_49">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1511.11-1511.32" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1511.11-1511.32" id="_witness_.check_axi_lite_regfile_props_sv_1511_assert_74">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1511.11-1511.32" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1511.11-1511.32" id="_witness_.check_axi_lite_regfile_props_sv_1511_assert_99">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1513.11-1513.33" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1513.11-1513.33" id="_witness_.check_axi_lite_regfile_props_sv_1513_assert_104">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1513.11-1513.33" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1513.11-1513.33" id="_witness_.check_axi_lite_regfile_props_sv_1513_assert_29">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1513.11-1513.33" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1513.11-1513.33" id="_witness_.check_axi_lite_regfile_props_sv_1513_assert_54">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1513.11-1513.33" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1513.11-1513.33" id="_witness_.check_axi_lite_regfile_props_sv_1513_assert_79">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1515.11-1515.32" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1515.11-1515.32" id="_witness_.check_axi_lite_regfile_props_sv_1515_assert_108">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1515.11-1515.32" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1515.11-1515.32" id="_witness_.check_axi_lite_regfile_props_sv_1515_assert_33">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1515.11-1515.32" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1515.11-1515.32" id="_witness_.check_axi_lite_regfile_props_sv_1515_assert_58">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1515.11-1515.32" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1515.11-1515.32" id="_witness_.check_axi_lite_regfile_props_sv_1515_assert_83">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1517.11-1517.36" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1517.11-1517.36" id="_witness_.check_axi_lite_regfile_props_sv_1517_assert_111">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1517.11-1517.36" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1517.11-1517.36" id="_witness_.check_axi_lite_regfile_props_sv_1517_assert_36">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1517.11-1517.36" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1517.11-1517.36" id="_witness_.check_axi_lite_regfile_props_sv_1517_assert_61">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_020 at axi_lite_regfile_props.sv:1517.11-1517.36" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1517.11-1517.36" id="_witness_.check_axi_lite_regfile_props_sv_1517_assert_86">
+</testcase>
+<system-out>SBY 20:46:26 [FP-020] Removing directory '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-020'.
+SBY 20:46:26 [FP-020] Copy '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/../../../S5_rtl/rtl/core/sync2_ff.sv' to '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-020/src/sync2_ff.sv'.
+SBY 20:46:26 [FP-020] Copy '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/../../../S5_rtl/rtl/core/reset_sync.sv' to '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-020/src/reset_sync.sv'.
+SBY 20:46:26 [FP-020] Copy '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/../../../S5_rtl/rtl/core/axi_lite_slave.sv' to '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-020/src/axi_lite_slave.sv'.
+SBY 20:46:26 [FP-020] Copy '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/../../../S5_rtl/rtl/core/reg_block.sv' to '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-020/src/reg_block.sv'.
+SBY 20:46:26 [FP-020] Copy '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/../../../S5_rtl/rtl/core/axi_lite_regfile.sv' to '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-020/src/axi_lite_regfile.sv'.
+SBY 20:46:26 [FP-020] Copy '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/gen_top.ys' to '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-020/src/gen_top.ys'.
+SBY 20:46:26 [FP-020] Copy '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/formal_axi_lite_regfile_top.sv' to '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-020/src/formal_axi_lite_regfile_top.sv'.
+SBY 20:46:26 [FP-020] Copy '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/axi_lite_regfile_props.sv' to '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-020/src/axi_lite_regfile_props.sv'.
+SBY 20:46:26 [FP-020] Copy '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/axi_lite_regfile_cover.sv' to '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-020/src/axi_lite_regfile_cover.sv'.
+SBY 20:46:26 [FP-020] engine_0: smtbmc
+SBY 20:46:26 [FP-020] base: starting process &quot;cd FP-020/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 20:46:26 [FP-020] base: finished (returncode=0)
+SBY 20:46:26 [FP-020] prep: starting process &quot;cd FP-020/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 20:46:26 [FP-020] prep: finished (returncode=0)
+SBY 20:46:26 [FP-020] smt2: starting process &quot;cd FP-020/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 20:46:26 [FP-020] smt2: finished (returncode=0)
+SBY 20:46:26 [FP-020] engine_0.basecase: starting process &quot;cd FP-020; yosys-smtbmc --presat --unroll --noprogress -t 16  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 20:46:26 [FP-020] engine_0.induction: starting process &quot;cd FP-020; yosys-smtbmc --presat --unroll -i --noprogress -t 16  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2&quot;
+SBY 20:46:26 [FP-020] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 20:46:26 [FP-020] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 20:46:26 [FP-020] engine_0.induction: ##   0:00:00  Trying induction in step 16..
+SBY 20:46:26 [FP-020] engine_0.induction: ##   0:00:00  Trying induction in step 15..
+SBY 20:46:26 [FP-020] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 20:46:26 [FP-020] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 20:46:26 [FP-020] engine_0.induction: ##   0:00:00  Trying induction in step 14..
+SBY 20:46:26 [FP-020] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 20:46:26 [FP-020] engine_0.induction: ##   0:00:00  Status: passed
+SBY 20:46:26 [FP-020] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 20:46:26 [FP-020] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 20:46:26 [FP-020] engine_0.induction: finished (returncode=0)
+SBY 20:46:26 [FP-020] engine_0.induction: Status returned by engine for induction: pass
+SBY 20:46:26 [FP-020] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 20:46:26 [FP-020] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 20:46:26 [FP-020] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 20:46:26 [FP-020] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 20:46:26 [FP-020] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 20:46:26 [FP-020] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 20:46:26 [FP-020] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 20:46:26 [FP-020] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 20:46:26 [FP-020] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 20:46:26 [FP-020] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Checking assumptions in step 14..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Checking assertions in step 14..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Checking assumptions in step 15..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Checking assertions in step 15..
+SBY 20:46:27 [FP-020] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 20:46:27 [FP-020] engine_0.basecase: finished (returncode=0)
+SBY 20:46:27 [FP-020] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 20:46:27 [FP-020] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 20:46:27 [FP-020] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 20:46:27 [FP-020] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 20:46:27 [FP-020] summary: engine_0 (smtbmc) returned pass for induction
+SBY 20:46:27 [FP-020] summary: engine_0 did not produce any traces
+SBY 20:46:27 [FP-020] summary: successful proof by k-induction.
+SBY 20:46:27 [FP-020] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

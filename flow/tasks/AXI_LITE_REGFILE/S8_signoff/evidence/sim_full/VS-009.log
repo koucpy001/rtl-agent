@@ -1,0 +1,9 @@
+AXI_LITE_REGFILE S6 scenario VS-009
+kind: directed
+runs: 1
+passed: 1
+failed: 0
+seed: 1
+reproduce: python3 flow/tasks/AXI_LITE_REGFILE/S6_tb/run_harness.py sim COCOTB_TEST_FILTER=test_vs_009_ready_states COCOTB_RANDOM_SEED=1
+
+PASS seed=   1 test_vs_009_ready_states (0.009s)

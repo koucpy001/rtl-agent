@@ -1,0 +1,8 @@
+AXI_LITE_REGFILE S6 scenario VS-041
+test: test_vs_041_reset_pipeline_states
+status: PASS
+seed: 1
+sim_time_s: 0.031
+classname: test_axi_lite_regfile
+simulation_log: /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/sim_smoke/smoke.log
+reproduce: make -C flow/tasks/AXI_LITE_REGFILE/S6_tb/sim run SEED=1 TEST=test_vs_041_reset_pipeline_states

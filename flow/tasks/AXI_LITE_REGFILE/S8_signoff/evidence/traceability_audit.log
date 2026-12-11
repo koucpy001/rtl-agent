@@ -1,0 +1,120 @@
+===== per-item evidence =====
+VS-001: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-001.log
+VS-002: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-002.log
+VS-003: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-003.log
+VS-004: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-004.log
+VS-005: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-005.log
+VS-006: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-006.log
+VS-007: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-007.log
+VS-008: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-008.log
+VS-009: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-009.log
+VS-010: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-010.log
+VS-011: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-011.log
+VS-012: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-012.log
+VS-013: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-013.log
+VS-014: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-014.log
+VS-015: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-015.log
+VS-016: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-016.log
+VS-017: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-017.log
+VS-018: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-018.log
+VS-019: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-019.log
+VS-020: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-020.log
+VS-021: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-021.log
+VS-022: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-022.log
+VS-023: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-023.log
+VS-024: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-024.log
+VS-025: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-025.log
+VS-026: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-026.log
+VS-027: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-027.log
+VS-028: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-028.log
+VS-029: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-029.log
+VS-030: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-030.log
+VS-031: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-031.log
+VS-032: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-032.log
+VS-033: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-033.log
+VS-034: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-034.log
+VS-035: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-035.log
+VS-036: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-036.log
+VS-037: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-037.log
+VS-038: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-038.log
+VS-039: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-039.log
+VS-040: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-040.log
+VS-041: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-041.log
+VS-042: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-042.log
+VS-043: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-043.log
+VS-044: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-044.log
+VS-045: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-045.log
+FP-001: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-001.log
+FP-002: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-002.log
+FP-003: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-003.log
+FP-004: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-004.log
+FP-005: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-005.log
+FP-006: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-006.log
+FP-007: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-007.log
+FP-008: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-008.log
+FP-009: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-009.log
+FP-010: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-010.log
+FP-011: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-011.log
+FP-012: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-012.log
+FP-013: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-013.log
+FP-014: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-014.log
+FP-015: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-015.log
+FP-016: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-016.log
+FP-017: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-017.log
+FP-018: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-018.log
+FP-019: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-019.log
+FP-020: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-020.log
+FP-021: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-021.log
+FP-022: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-022.log
+FP-023: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-023.log
+FP-024: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-024.log
+FP-025: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-025.log
+FP-026: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-026.log
+FP-027: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-027.log
+FP-028: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-028.log
+FP-029: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-029.log
+FP-030: OK flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-030.log
+
+===== VF evidence paths =====
+VF-001: 3 paths, missing=1
+  GAP flow/tasks/AXI_LITE_REGFILE/S6_tb/evidence/interface_check.log
+VF-002: 3 paths, missing=1
+  GAP flow/tasks/AXI_LITE_REGFILE/S6_tb/evidence/cdc_structure.log
+VF-003: 5 paths, missing=0
+VF-004: 1 paths, missing=0
+VF-005: 4 paths, missing=0
+VF-006: 3 paths, missing=0
+VF-007: 4 paths, missing=0
+VF-008: 4 paths, missing=0
+VF-009: 5 paths, missing=0
+VF-010: 4 paths, missing=0
+VF-011: 4 paths, missing=0
+VF-012: 9 paths, missing=0
+VF-013: 6 paths, missing=0
+VF-014: 3 paths, missing=0
+VF-015: 5 paths, missing=0
+VF-016: 3 paths, missing=0
+VF-017: 1 paths, missing=0
+VF-018: 2 paths, missing=0
+VF-019: 2 paths, missing=0
+VF-020: 1 paths, missing=0
+VF-021: 1 paths, missing=0
+VF-022: 2 paths, missing=0
+VF-023: 4 paths, missing=0
+VF-024: 2 paths, missing=0
+VF-025: 2 paths, missing=0
+VF-026: 2 paths, missing=0
+VF-027: 3 paths, missing=0
+VF-028: 2 paths, missing=0
+VF-029: 2 paths, missing=0
+VF-030: 2 paths, missing=0
+VF-031: 2 paths, missing=0
+
+===== F-001..F-057 -> VF/VS/FP/evidence =====
+requirements mapped: 57/57
+VFs: 31 (must_pass=31)
+VS logs: 45; FP logs: 30
+VF evidence paths checked: 96
+gaps: 2; hard failures: 0
+GAP: VF-001 evidence: missing evidence path flow/tasks/AXI_LITE_REGFILE/S6_tb/evidence/interface_check.log
+GAP: VF-002 evidence: missing evidence path flow/tasks/AXI_LITE_REGFILE/S6_tb/evidence/cdc_structure.log

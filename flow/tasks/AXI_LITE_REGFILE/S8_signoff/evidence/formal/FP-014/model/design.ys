@@ -1,0 +1,11 @@
+# running in FP-014/src/
+script gen_top.ys
+design -reset
+read_json formal_dut.json
+read -formal -sv formal_axi_lite_regfile_top.sv axi_lite_regfile_props.sv axi_lite_regfile_cover.sv
+prep -top fp_014
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

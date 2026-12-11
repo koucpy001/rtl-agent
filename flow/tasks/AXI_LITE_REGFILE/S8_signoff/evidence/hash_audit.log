@@ -1,0 +1,44 @@
+===== S0-S7 manifest input/output hash audit =====
+S0_intake: inputs 0/0 match (0 dir/no-hash); outputs 1/1 match (0 dir/no-hash); status=approved
+S1_spec: inputs 2/2 match (0 dir/no-hash); outputs 4/4 match (0 dir/no-hash); status=approved
+S2_arch: inputs 5/5 match (0 dir/no-hash); outputs 2/2 match (0 dir/no-hash); status=approved
+S3_microarch: inputs 6/6 match (0 dir/no-hash); outputs 4/4 match (0 dir/no-hash); status=approved
+S4_vplan: inputs 19/19 match (0 dir/no-hash); outputs 4/4 match (0 dir/no-hash); status=approved
+S5_rtl: inputs 19/19 match (0 dir/no-hash); outputs 5/5 match (1 dir/no-hash); status=ready_for_review
+S6_tb: inputs 23/23 match (0 dir/no-hash); outputs 29/29 match (2 dir/no-hash); status=ready_for_review
+S7_debug: inputs 25/25 match (0 dir/no-hash); outputs 3/3 match (1 dir/no-hash); status=ready_for_review
+
+===== gate history audit =====
+G1: status=approved approved_by=AXI_LITE G1 reviewer approved_at=2026-12-11T02:15:47+00:00
+  manifest sha: recorded=780e7ed40654fcd237ee467a22b83bb1b10e545a1652c86622dc934efbd0e67a current=780e7ed40654fcd237ee467a22b83bb1b10e545a1652c86622dc934efbd0e67a
+  review   sha: recorded=10717d32ce8ca5807a3757c328051c9df633e0d77f71139533b20e24b5c5cc68 current=10717d32ce8ca5807a3757c328051c9df633e0d77f71139533b20e24b5c5cc68
+G2: status=approved approved_by=AXI_LITE G2 reviewer approved_at=2026-12-11T04:10:47+00:00
+  manifest sha: recorded=81e8bfb7b44559266be6eff59736e9b8ca0a5fd3b972d7d2172bc76e2658b25d current=81e8bfb7b44559266be6eff59736e9b8ca0a5fd3b972d7d2172bc76e2658b25d
+  review   sha: recorded=cd2a3c33c2b5b812db3ab140630063c864192381e1de481c0d0f60cdc67103e1 current=cd2a3c33c2b5b812db3ab140630063c864192381e1de481c0d0f60cdc67103e1
+G3: status=approved approved_by=AXI_LITE G3 reviewer approved_at=2026-12-11T09:45:54+00:00
+  manifest sha: recorded=0a362c18f615d90d8b099af1036a878b04538bc3caa1e911a25211f78575d95d current=0a362c18f615d90d8b099af1036a878b04538bc3caa1e911a25211f78575d95d
+  review   sha: recorded=385f5464e9738c7c34ebcefb80ef9ed630d254d79fd045e9238fc4b2d483e65d current=385f5464e9738c7c34ebcefb80ef9ed630d254d79fd045e9238fc4b2d483e65d
+ACCEPT: status=pending approved_by=None approved_at=None
+  ACCEPT pending: human-only approval still required.
+
+===== S6/S7 incident re-check (S7-recorded hashes) =====
+  ../S6_tb/manifest.yaml: MATCH
+  ../S6_tb/coverage_waivers_proposed.md: MATCH
+  ../S6_tb/formal/formal_summary.log: MATCH
+  ../S6_tb/sim/results/full.log: MATCH
+  ../S6_tb/sim/results/full_summary.log: MATCH
+  ../S6_tb/sim/results/regression_counts.yaml: MATCH
+  ../S6_tb/sim/results/assertions.log: MATCH
+  ../S6_tb/sim/results/coverage_functional.txt: MATCH
+  ../S6_tb/sim/results/coverage_cross.txt: MATCH
+  ../S6_tb/sim/results/coverage_summary.log: MATCH
+  ../S6_tb/sim/results/coverage_code_summary.txt: MATCH
+  ../S6_tb/sim/results/coverage_line_toggle.txt: MATCH
+
+===== S6 manifest hash vs S7 input =====
+  current=6a3363e72e0c6c9576eff0c13961f7385e873d5fa754b287cb2698a3e79386c2 S7-recorded=6a3363e72e0c6c9576eff0c13961f7385e873d5fa754b287cb2698a3e79386c2
+
+===== summary =====
+hash rows: 164; non-matching: 0
+failures: 0
+wrote /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/hash_audit.json

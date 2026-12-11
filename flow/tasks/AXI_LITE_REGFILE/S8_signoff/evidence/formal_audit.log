@@ -1,0 +1,34 @@
+id      mode   depth  result  seconds  log
+FP-001  prove     12  PASS      1.07  FP-001.log
+FP-002  prove      6  PASS      0.77  FP-002.log
+FP-003  prove      6  PASS      0.72  FP-003.log
+FP-004  prove     12  PASS      0.92  FP-004.log
+FP-005  prove     12  PASS      0.87  FP-005.log
+FP-006  prove     12  PASS      0.82  FP-006.log
+FP-007  prove     12  PASS      0.92  FP-007.log
+FP-008  prove     12  PASS      0.92  FP-008.log
+FP-009  prove     16  PASS      1.17  FP-009.log
+FP-010  prove      8  PASS      0.83  FP-010.log
+FP-011  prove      8  PASS      0.77  FP-011.log
+FP-012  prove      8  PASS      0.72  FP-012.log
+FP-013  prove      6  PASS      0.72  FP-013.log
+FP-014  prove     12  PASS      0.92  FP-014.log
+FP-015  prove     10  PASS      0.87  FP-015.log
+FP-016  bmc       12  PASS      0.87  FP-016.log
+FP-017  bmc       12  PASS      0.92  FP-017.log
+FP-018  prove     12  PASS      0.98  FP-018.log
+FP-019  prove     12  PASS      0.94  FP-019.log
+FP-020  prove     16  PASS      1.17  FP-020.log
+FP-021  prove     12  PASS      0.82  FP-021.log
+FP-022  prove      8  PASS      0.82  FP-022.log
+FP-023  prove      8  PASS      0.77  FP-023.log
+FP-024  prove      8  PASS      0.78  FP-024.log
+FP-025  prove      8  PASS      0.72  FP-025.log
+FP-026  prove      8  PASS      0.82  FP-026.log
+FP-027  prove      6  PASS      0.72  FP-027.log
+FP-028  prove     12  PASS      0.98  FP-028.log
+FP-029  bmc       12  PASS      0.87  FP-029.log
+FP-030  prove      8  PASS      0.72  FP-030.log
+
+TOTAL: 30 runs, 30 PASS, 0 FAIL, 0 TIMEOUT, 0 ERROR; wall 25.9s
+failures: 0

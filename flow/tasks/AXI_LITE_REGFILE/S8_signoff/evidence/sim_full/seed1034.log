@@ -1,0 +1,49 @@
+rm -f /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/sim_full/seed1034.xml
+rm -f /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/sim_full/seed1034.xml
+COCOTB_TEST_MODULES=test_axi_lite_random COCOTB_TESTCASE=  COCOTB_TOPLEVEL=axi_lite_regfile TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=1034      \
+         /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/sim_build_full/Vtop  --timing -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.12.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.12.12 interpreter at /data/opencode/rtl-agent/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1034
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_axi_lite_random.test_vs_011_random_traffic (1/5)
+                                                            VS-011: constrained-random legal AXI traffic with response counters.
+RANDOM_SEED=1034 VS-011
+VS-011 PASS seed=1034 writes=20 reads=20 B=20 R=28
+  2401.00ns INFO     cocotb.regression                  test_axi_lite_random.test_vs_011_random_traffic passed
+  2401.00ns INFO     cocotb.regression                  running test_axi_lite_random.test_vs_015_concurrent (2/5)
+                                                            VS-015: concurrent 1W+1R with random arrival, addresses and B/R order.
+RANDOM_SEED=1034 VS-015
+VS-015 PASS seed=1034 pairs=12 B_first=7 R_first=5
+  3462.00ns INFO     cocotb.regression                  test_axi_lite_random.test_vs_015_concurrent passed
+  3462.00ns INFO     cocotb.regression                  running test_axi_lite_random.test_vs_016_throughput (3/5)
+                                                            VS-016: 300 writes, 300 reads and 300 concurrent cycles at 1/3, 1/3, 2/3.
+RANDOM_SEED=1034 VS-016
+VS-016 PASS seed=1034 write=0.3333 read=0.3333 aggregate=0.6667
+ 24573.00ns INFO     cocotb.regression                  test_axi_lite_random.test_vs_016_throughput passed
+ 24573.00ns INFO     cocotb.regression                  running test_axi_lite_random.test_vs_034_random_irq (4/5)
+                                                            VS-034: random irq_src_i phase/duration; 2FF edge detect while armed.
+RANDOM_SEED=1034 VS-034
+VS-034 PASS seed=1034 set_events=[10, 11, 12, 11]
+ 26744.00ns INFO     cocotb.regression                  test_axi_lite_random.test_vs_034_random_irq passed
+ 26744.00ns INFO     cocotb.regression                  running test_axi_lite_random.test_vs_040_mixed_traffic (5/5)
+                                                            VS-040: mixed mapped/RO/error/W1C/IRQ random traffic vs model.py.
+RANDOM_SEED=1034 VS-040
+VS-040 PASS seed=1034 writes=15 reads=25 errors=13 B=15 R=33
+ 29075.00ns INFO     cocotb.regression                  test_axi_lite_random.test_vs_040_mixed_traffic passed
+ 29075.00ns INFO     cocotb.regression                  *********************************************************************************************************
+                                                        ** TEST                                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************************
+                                                        ** test_axi_lite_random.test_vs_011_random_traffic   PASS        2401.00           0.06      43042.10  **
+                                                        ** test_axi_lite_random.test_vs_015_concurrent       PASS        1061.00           0.03      35892.53  **
+                                                        ** test_axi_lite_random.test_vs_016_throughput       PASS       21111.00           0.57      36746.02  **
+                                                        ** test_axi_lite_random.test_vs_034_random_irq       PASS        2171.00           0.05      45527.35  **
+                                                        ** test_axi_lite_random.test_vs_040_mixed_traffic    PASS        2331.00           0.06      37309.95  **
+                                                        *********************************************************************************************************
+                                                        ** TESTS=5 PASS=5 FAIL=0 SKIP=0                                 29075.00           0.77      37665.73  **
+                                                        *********************************************************************************************************
+- (null):0: Verilog $finish

@@ -1,0 +1,29 @@
+AXI_LITE_REGFILE S8 interface structure check (VF-001)
+============================================================
+PORT aclk       input  [1]
+PORT aresetn    input  [1]
+PORT awaddr     input  [ADDR_W]
+PORT awprot     input  [3]
+PORT awvalid    input  [1]
+PORT awready    output [1]
+PORT wdata      input  [DATA_W]
+PORT wstrb      input  [STRB_W]
+PORT wvalid     input  [1]
+PORT wready     output [1]
+PORT bresp      output [2]
+PORT bvalid     output [1]
+PORT bready     input  [1]
+PORT araddr     input  [ADDR_W]
+PORT arprot     input  [3]
+PORT arvalid    input  [1]
+PORT arready    output [1]
+PORT rdata      output [DATA_W]
+PORT rresp      output [2]
+PORT rvalid     output [1]
+PORT rready     input  [1]
+PORT irq_src_i  input  [4]
+PORT irq_o      output [1]
+
+RESULT: PASS (23 expected, 23 found)
+PASS VF-001 23-port set/direction/width: 23/23 ports match
+PASS VF-001 no AXI4 ID/burst/QoS/Region ports: none found

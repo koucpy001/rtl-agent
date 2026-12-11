@@ -1,0 +1,24 @@
+[options]
+mode prove
+depth 12
+
+[engines]
+smtbmc
+
+[script]
+script gen_top.ys
+design -reset
+read_json formal_dut.json
+read -formal -sv formal_axi_lite_regfile_top.sv axi_lite_regfile_props.sv axi_lite_regfile_cover.sv
+prep -top fp_018
+
+[files]
+../../../S5_rtl/rtl/core/sync2_ff.sv
+../../../S5_rtl/rtl/core/reset_sync.sv
+../../../S5_rtl/rtl/core/axi_lite_slave.sv
+../../../S5_rtl/rtl/core/reg_block.sv
+../../../S5_rtl/rtl/core/axi_lite_regfile.sv
+gen_top.ys
+formal_axi_lite_regfile_top.sv
+axi_lite_regfile_props.sv
+axi_lite_regfile_cover.sv

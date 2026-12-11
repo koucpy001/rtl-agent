@@ -1,0 +1,22 @@
+# AXI_LITE_REGFILE Verilator line/toggle coverage (DUT only)
+# raw report: /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/sim_cov/coverage_line_toggle.txt
+# The bound SVA checker is TB code and is excluded from the DUT totals.
+# per-unit totals are summed from the Design Unit Coverage Summary
+
+line: 96.43% (54/56) target >= 95% PASS
+toggle: 100.00% (1702/1702) target >= 85% PASS
+
+## DUT units
+axi_lite_regfile: toggle 100.0% (448/448)
+axi_lite_slave: line 100.0% (17/17), toggle 100.0% (726/726)
+reg_block: line 93.9% (31/33), toggle 100.0% (482/482)
+reset_sync: line 100.0% (3/3), toggle 100.0% (10/10)
+sync2_ff__W4: line 100.0% (3/3), toggle 100.0% (36/36)
+
+## Overall Verilator summary (includes the bound checker)
+line: 96.43% (54/56)
+toggle: 100.00% (2360/2360)
+
+## Uncovered lines (annotated)
+reg_block.sv:119: default: rd_data_mux = {DATA_W{1'b0}};
+reg_block.sv:193: default: begin

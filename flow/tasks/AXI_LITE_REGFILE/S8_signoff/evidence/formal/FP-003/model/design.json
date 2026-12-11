@@ -1,0 +1,4682 @@
+{
+  "$schema": "https://raw.githubusercontent.com/YosysHQ/yosys/main/misc/jny.schema.json",
+  "generator": "Yosys 0.71+218 (git sha1 6291ebf7e, Release, Clang /usr/bin/clang++ 21.1.8)",
+  "version": "0.0.1",
+  "invocation": "write_jny -no-connections ../model/design.json ",
+  "features": ["attributes", "properties"],
+  "modules": [
+      {
+        "name": "axi_lite_regfile",
+        "cell_sorts": [
+          {
+            "type": "$scopeinfo",
+            "ports": [
+
+            ],
+            "cells": [
+                {
+                  "name": "u_axi_slave",
+                  "attributes": {
+                    "cell_module_not_derived": "00000000000000000000000000000001",
+                    "cell_src": "axi_lite_regfile.sv:75.5-108.4",
+                    "module": "$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\\axi_lite_slave",
+                    "module_dynports": "00000000000000000000000000000001",
+                    "module_hdlname": "axi_lite_slave",
+                    "module_src": "axi_lite_slave.sv:21.1-204.10"
+                  },
+                  "parameters": {
+                    "TYPE": "module"
+                  }
+                },
+                {
+                  "name": "u_irq_sync",
+                  "attributes": {
+                    "cell_module_not_derived": "00000000000000000000000000000001",
+                    "cell_src": "axi_lite_regfile.sv:64.5-69.4",
+                    "module": "$paramod\\sync2_ff\\WIDTH=s32'00000000000000000000000000000100",
+                    "module_dynports": "00000000000000000000000000000001",
+                    "module_hdlname": "sync2_ff",
+                    "module_src": "sync2_ff.sv:7.1-31.10"
+                  },
+                  "parameters": {
+                    "TYPE": "module"
+                  }
+                },
+                {
+                  "name": "u_reg_block",
+                  "attributes": {
+                    "cell_module_not_derived": "00000000000000000000000000000001",
+                    "cell_src": "axi_lite_regfile.sv:114.5-130.4",
+                    "module": "$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\\reg_block",
+                    "module_dynports": "00000000000000000000000000000001",
+                    "module_hdlname": "reg_block",
+                    "module_src": "reg_block.sv:11.1-200.10"
+                  },
+                  "parameters": {
+                    "TYPE": "module"
+                  }
+                },
+                {
+                  "name": "u_reset_sync",
+                  "attributes": {
+                    "cell_module_not_derived": "00000000000000000000000000000001",
+                    "cell_src": "axi_lite_regfile.sv:54.14-58.4",
+                    "module": "reset_sync",
+                    "module_hdlname": "reset_sync",
+                    "module_src": "reset_sync.sv:8.1-29.10"
+                  },
+                  "parameters": {
+                    "TYPE": "module"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$and",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:103$and$102",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:103.20-103.42"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:103$and$104",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:103.20-103.55"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:104$and$106",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:104.20-104.41"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:104$and$108",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:104.20-104.55"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:105$and$110",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:105.20-105.39"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:107$and$111",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:107.18-107.35"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:108$and$112",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:108.18-108.34"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:109$and$113",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:109.18-109.35"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:110$and$114",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:110.18-110.35"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:111$and$115",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:111.18-111.35"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:118$and$118",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:118.21-118.40"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:118$and$119",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:118.21-118.52"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:118$and$121",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:118.21-118.65"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:118$and$122",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:118.21-118.76"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:158$and$130",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:158.23-158.57"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:159$and$133",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:159.23-159.57"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:161$and$135",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:161.11-161.28"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:165$and$137",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:165.11-165.27"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:175$and$139",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:175.34-175.51"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:182$and$142",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:182.31-182.48"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:104$and$30",
+                  "attributes": {
+                    "src": "reg_block.sv:104.31-104.58"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:170$and$66",
+                  "attributes": {
+                    "src": "reg_block.sv:170.24-170.49"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:78$and$13",
+                  "attributes": {
+                    "src": "reg_block.sv:78.22-78.41"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:78$and$14",
+                  "attributes": {
+                    "src": "reg_block.sv:78.22-78.53"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:78$and$16",
+                  "attributes": {
+                    "src": "reg_block.sv:78.22-78.62"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:98$and$24",
+                  "attributes": {
+                    "src": "reg_block.sv:98.23-98.42"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:98$and$25",
+                  "attributes": {
+                    "src": "reg_block.sv:98.23-98.52"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$adff",
+            "ports": [
+                {
+                  "name": "ARST",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "CLK",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "D",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Q",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$flatten\\u_axi_slave.$procdff$441",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:136.3-202.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procdff$446",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:136.3-202.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procdff$451",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:136.3-202.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procdff$456",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:136.3-202.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "000000000000",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procdff$461",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:136.3-202.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "00000000000000000000000000000000",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procdff$466",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:136.3-202.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0000",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procdff$471",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:136.3-202.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "00",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procdff$476",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:136.3-202.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procdff$481",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:136.3-202.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "00",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procdff$486",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:136.3-202.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procdff$491",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:136.3-202.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procdff$496",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:136.3-202.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "000000000000",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procdff$501",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:136.3-202.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procdff$506",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:136.3-202.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "00000000000000000000000000000000",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procdff$511",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:136.3-202.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "00",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procdff$516",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:136.3-202.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_irq_sync.$procdff$431",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "sync2_ff.sv:19.3-27.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0000",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_irq_sync.$procdff$436",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "sync2_ff.sv:19.3-27.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0000",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procdff$521",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:145.3-198.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "00000000000000000000000000000000",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procdff$526",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:145.3-198.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "00000000000000000000000000000000",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procdff$531",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:145.3-198.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procdff$536",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:145.3-198.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0000",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procdff$541",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:145.3-198.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0000",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procdff$546",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:145.3-198.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0000",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procdff$551",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:145.3-198.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0000",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procdff$556",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:145.3-198.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "00",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reset_sync.$procdff$421",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "reset_sync.sv:17.3-25.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reset_sync.$procdff$426",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "reset_sync.sv:17.3-25.6"
+                  },
+                  "parameters": {
+                    "ARST_POLARITY": "00000000000000000000000000000000",
+                    "ARST_VALUE": "0",
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$reduce_or",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:104$reduce_or$31",
+                  "attributes": {
+                    "src": "reg_block.sv:104.29-104.59"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$mux",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [12, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [12, 0]
+                },
+                {
+                  "name": "S",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [12, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:119$ternary$123",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:119.21-119.53"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:120$ternary$124",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:120.21-120.52"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:121$ternary$125",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:121.21-121.52"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procmux$148",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:198.20-198.24|axi_lite_slave.sv:198.16-200.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procmux$151",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:194.11-194.22|axi_lite_slave.sv:194.7-200.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procmux$154",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:194.11-194.22|axi_lite_slave.sv:194.7-200.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procmux$157",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:194.11-194.22|axi_lite_slave.sv:194.7-200.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procmux$159",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:178.11-178.16|axi_lite_slave.sv:178.7-180.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procmux$161",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:190.20-190.24|axi_lite_slave.sv:190.16-192.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procmux$164",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:187.11-187.22|axi_lite_slave.sv:187.7-192.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procmux$167",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "axi_lite_slave.sv:187.11-187.22|axi_lite_slave.sv:187.7-192.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procmux$169",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:171.11-171.19|axi_lite_slave.sv:171.7-173.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procmux$171",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:165.11-165.27|axi_lite_slave.sv:165.7-168.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procmux$173",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:165.11-165.27|axi_lite_slave.sv:165.7-168.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$procmux$175",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:161.11-161.28|axi_lite_slave.sv:161.7-163.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$358",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:162.11-162.29|reg_block.sv:162.7-166.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$361",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:162.11-162.29|reg_block.sv:162.7-166.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$366",
+                  "attributes": {
+                    "src": "reg_block.sv:187.17-187.27|reg_block.sv:187.13-189.16"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$368",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "parallel_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:185.14-185.14|reg_block.sv:176.16-195.16"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$370",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:175.11-175.16|reg_block.sv:175.7-196.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$377",
+                  "attributes": {
+                    "src": "reg_block.sv:179.17-179.27|reg_block.sv:179.13-181.16"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$379",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "parallel_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:177.71-177.71|reg_block.sv:176.16-195.16"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$381",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:175.11-175.16|reg_block.sv:175.7-196.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$385",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "parallel_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:190.14-190.14|reg_block.sv:176.16-195.16"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$387",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:175.11-175.16|reg_block.sv:175.7-196.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$395",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "parallel_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:176.30-176.30|reg_block.sv:176.16-195.16"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$397",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:175.11-175.16|reg_block.sv:175.7-196.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$409",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:89.18-89.23|reg_block.sv:89.14-91.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$415",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:87.9-87.19|reg_block.sv:87.5-91.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:122$ternary$34",
+                  "attributes": {
+                    "src": "reg_block.sv:122.20-122.60"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:132$ternary$92",
+                  "attributes": {
+                    "src": "reg_block.sv:132.26-132.69"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:132$ternary$93",
+                  "attributes": {
+                    "src": "reg_block.sv:132.26-132.69"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:132$ternary$94",
+                  "attributes": {
+                    "src": "reg_block.sv:132.26-132.69"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:132$ternary$95",
+                  "attributes": {
+                    "src": "reg_block.sv:132.26-132.69"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:132$ternary$96",
+                  "attributes": {
+                    "src": "reg_block.sv:132.26-132.69"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:132$ternary$97",
+                  "attributes": {
+                    "src": "reg_block.sv:132.26-132.69"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:132$ternary$98",
+                  "attributes": {
+                    "src": "reg_block.sv:132.26-132.69"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:132$ternary$99",
+                  "attributes": {
+                    "src": "reg_block.sv:132.26-132.69"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:94$ternary$22",
+                  "attributes": {
+                    "src": "reg_block.sv:94.20-94.45"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:99$ternary$29",
+                  "attributes": {
+                    "src": "reg_block.sv:99.23-100.44"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$or",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:158$or$128",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:158.24-158.44"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:159$or$131",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:159.24-159.43"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:175$or$140",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:175.22-175.52"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:182$or$143",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:182.22-182.49"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:165$or$64",
+                  "attributes": {
+                    "src": "reg_block.sv:165.20-165.41"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:170$or$67",
+                  "attributes": {
+                    "src": "reg_block.sv:170.23-170.63"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$eq",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [3, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [3, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$369_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "parallel_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:185.14-185.14|reg_block.sv:176.16-195.16"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$380_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "parallel_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:177.71-177.71|reg_block.sv:176.16-195.16"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$386_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "parallel_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:190.14-190.14|reg_block.sv:176.16-195.16"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$396_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "parallel_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:176.30-176.30|reg_block.sv:176.16-195.16"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$400_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "parallel_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:116.38-116.38|reg_block.sv:109.12-119.12"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$401_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "parallel_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:115.62-115.62|reg_block.sv:109.12-119.12"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$402_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "parallel_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:114.62-114.62|reg_block.sv:109.12-119.12"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$403_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "parallel_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:113.70-113.70|reg_block.sv:109.12-119.12"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$404_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "parallel_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:112.63-112.63|reg_block.sv:109.12-119.12"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$405_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "parallel_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:111.37-111.37|reg_block.sv:109.12-119.12"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$406_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "parallel_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:110.36-110.36|reg_block.sv:109.12-119.12"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:76$eq$9",
+                  "attributes": {
+                    "src": "reg_block.sv:76.44-76.59"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:77$eq$11",
+                  "attributes": {
+                    "src": "reg_block.sv:77.23-77.38"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:99$eq$26",
+                  "attributes": {
+                    "src": "reg_block.sv:99.34-99.49"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$pmux",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [32, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [256, 0]
+                },
+                {
+                  "name": "S",
+                  "direction": "io",
+                  "range": [8, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [32, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$399",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "parallel_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:116.38-116.38|reg_block.sv:109.12-119.12"
+                  },
+                  "parameters": {
+                    "S_WIDTH": "00000000000000000000000000001000",
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$add",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [2, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:163$add$62",
+                  "attributes": {
+                    "src": "reg_block.sv:163.24-163.42"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000010"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$logic_and",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:104$logic_and$32",
+                  "attributes": {
+                    "src": "reg_block.sv:104.18-104.60"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:74$logic_and$7",
+                  "attributes": {
+                    "src": "reg_block.sv:74.22-75.45"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:81$logic_and$19",
+                  "attributes": {
+                    "src": "reg_block.sv:81.22-82.45"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:99$logic_and$27",
+                  "attributes": {
+                    "src": "reg_block.sv:99.24-99.50"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:99$logic_and$28",
+                  "attributes": {
+                    "src": "reg_block.sv:99.24-99.64"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$logic_not",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [3, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$flatten\\u_reg_block.$procmux$407_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "parallel_case": "00000000000000000000000000000001",
+                    "src": "reg_block.sv:109.26-109.26|reg_block.sv:109.12-119.12"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:74$eq$5",
+                  "attributes": {
+                    "src": "reg_block.sv:74.23-74.62"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000111",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:75$eq$6",
+                  "attributes": {
+                    "src": "reg_block.sv:75.23-75.44"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:76$eq$8",
+                  "attributes": {
+                    "src": "reg_block.sv:76.23-76.38"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:81$eq$17",
+                  "attributes": {
+                    "src": "reg_block.sv:81.23-81.62"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000111",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:82$eq$18",
+                  "attributes": {
+                    "src": "reg_block.sv:82.23-82.44"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$lt",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:162$lt$61",
+                  "attributes": {
+                    "src": "reg_block.sv:162.11-162.29"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$not",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:103$not$101",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:103.29-103.42"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:104$not$105",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:104.29-104.41"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:105$not$109",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:105.29-105.39"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:118$not$120",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:118.55-118.65"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:165$not$136",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:165.18-165.27"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:175$not$138",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:175.46-175.51"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_axi_slave.$axi_lite_slave.sv:182$not$141",
+                  "attributes": {
+                    "src": "axi_lite_slave.sv:182.43-182.48"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:165$not$63",
+                  "attributes": {
+                    "src": "reg_block.sv:165.30-165.41"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:170$not$65",
+                  "attributes": {
+                    "src": "reg_block.sv:170.39-170.49"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:78$not$15",
+                  "attributes": {
+                    "src": "reg_block.sv:78.56-78.62"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:98$not$23",
+                  "attributes": {
+                    "src": "reg_block.sv:98.36-98.42"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$logic_or",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:76$logic_or$10",
+                  "attributes": {
+                    "src": "reg_block.sv:76.22-76.60"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$flatten\\u_reg_block.$reg_block.sv:76$logic_or$12",
+                  "attributes": {
+                    "src": "reg_block.sv:76.22-77.39"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          }
+        ],
+        "attributes": {
+            "dynports": "00000000000000000000000000000001",
+            "hdlname": "axi_lite_regfile",
+            "src": "axi_lite_regfile.sv:7.1-132.10"
+        }
+      },
+      {
+        "name": "formal_axi_lite_regfile_top",
+        "cell_sorts": [
+          {
+            "type": "axi_lite_regfile",
+            "ports": [
+                {
+                  "name": "aclk",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "ar_hs_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "araddr",
+                  "direction": "io",
+                  "range": [12, 0]
+                },
+                {
+                  "name": "araddr_q_o",
+                  "direction": "",
+                  "range": [12, 0]
+                },
+                {
+                  "name": "aresetn",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "arm_count_q_o",
+                  "direction": "",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "armed_q_o",
+                  "direction": "",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "arprot",
+                  "direction": "io",
+                  "range": [3, 0]
+                },
+                {
+                  "name": "arready",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "arvalid",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "aw_hs_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "aw_pending_q_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "aw_present_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "awaddr",
+                  "direction": "io",
+                  "range": [12, 0]
+                },
+                {
+                  "name": "awaddr_q_o",
+                  "direction": "",
+                  "range": [12, 0]
+                },
+                {
+                  "name": "awprot",
+                  "direction": "io",
+                  "range": [3, 0]
+                },
+                {
+                  "name": "awready",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "awvalid",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "b_hs_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "bready",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "bresp",
+                  "direction": "",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "bresp_d1_q_o",
+                  "direction": "",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "bresp_q_o",
+                  "direction": "",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "bvalid",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "bvalid_d1_q_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "bvalid_q_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "ctrl_enable_q_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "irq_clear_o",
+                  "direction": "",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "irq_enable_q_o",
+                  "direction": "",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "irq_ff1_o",
+                  "direction": "",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "irq_ff2_o",
+                  "direction": "",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "irq_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "irq_rising_o",
+                  "direction": "",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "irq_src_i",
+                  "direction": "io",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "irq_status_q_o",
+                  "direction": "",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "r_hs_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "rd_addr_o",
+                  "direction": "",
+                  "range": [12, 0]
+                },
+                {
+                  "name": "rd_busy_q_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "rd_data_o",
+                  "direction": "",
+                  "range": [32, 0]
+                },
+                {
+                  "name": "rd_mapped_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "rd_ready_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "rd_resp_o",
+                  "direction": "",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "rd_valid_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "rd_word_o",
+                  "direction": "",
+                  "range": [3, 0]
+                },
+                {
+                  "name": "rdata",
+                  "direction": "",
+                  "range": [32, 0]
+                },
+                {
+                  "name": "rdata_q_o",
+                  "direction": "",
+                  "range": [32, 0]
+                },
+                {
+                  "name": "reg_ff2_q_o",
+                  "direction": "",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "rready",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "rresp",
+                  "direction": "",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "rresp_q_o",
+                  "direction": "",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "rst_n_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "rst_q1_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "rst_q2_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "rvalid",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "rvalid_q_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "rvalid_s1_q_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "scratch2_q_o",
+                  "direction": "",
+                  "range": [32, 0]
+                },
+                {
+                  "name": "scratch_q_o",
+                  "direction": "",
+                  "range": [32, 0]
+                },
+                {
+                  "name": "w_hs_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "w_pending_q_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "w_present_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "wdata",
+                  "direction": "io",
+                  "range": [32, 0]
+                },
+                {
+                  "name": "wdata_q_o",
+                  "direction": "",
+                  "range": [32, 0]
+                },
+                {
+                  "name": "wr_addr_o",
+                  "direction": "",
+                  "range": [12, 0]
+                },
+                {
+                  "name": "wr_busy_q_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "wr_data_o",
+                  "direction": "",
+                  "range": [32, 0]
+                },
+                {
+                  "name": "wr_mapped_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "wr_ok_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "wr_ready_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "wr_resp_o",
+                  "direction": "",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "wr_ro_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "wr_strb_o",
+                  "direction": "",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "wr_valid_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "wr_word_o",
+                  "direction": "",
+                  "range": [3, 0]
+                },
+                {
+                  "name": "wready",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "wstrb",
+                  "direction": "io",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "wstrb_q_o",
+                  "direction": "",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "wvalid",
+                  "direction": "io",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "u_dut",
+                  "attributes": {
+                    "module_not_derived": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:105.20-184.4"
+                  },
+                  "parameters": {
+
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$pmux",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [32, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [160, 0]
+                },
+                {
+                  "name": "S",
+                  "direction": "io",
+                  "range": [5, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [32, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$procmux$306",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:354.73-354.73|formal_axi_lite_regfile_top.sv:350.9-357.16"
+                  },
+                  "parameters": {
+                    "S_WIDTH": "00000000000000000000000000000101",
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                },
+                {
+                  "name": "$procmux$424",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:307.38-307.38|formal_axi_lite_regfile_top.sv:300.9-310.16"
+                  },
+                  "parameters": {
+                    "S_WIDTH": "00000000000000000000000000001000",
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$reduce_or",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:297$reduce_or$146",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:297.16-297.42"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$check",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "ARGS",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "EN",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "TRG",
+                  "direction": "io",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "_witness_.check_formal_axi_lite_regfile_top_sv_217_assume_68",
+                  "attributes": {
+                    "hdlname": "_witness_ check_formal_axi_lite_regfile_top_sv_217_assume_68",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:217.7-217.47"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assume",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111111",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_formal_axi_lite_regfile_top_sv_220_assume_76",
+                  "attributes": {
+                    "hdlname": "_witness_ check_formal_axi_lite_regfile_top_sv_220_assume_76",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:220.9-220.75"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assume",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111110",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_formal_axi_lite_regfile_top_sv_222_assume_83",
+                  "attributes": {
+                    "hdlname": "_witness_ check_formal_axi_lite_regfile_top_sv_222_assume_83",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:222.9-222.70"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assume",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111101",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_formal_axi_lite_regfile_top_sv_224_assume_90",
+                  "attributes": {
+                    "hdlname": "_witness_ check_formal_axi_lite_regfile_top_sv_224_assume_90",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:224.9-224.75"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assume",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111100",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_formal_axi_lite_regfile_top_sv_236_assume_97",
+                  "attributes": {
+                    "hdlname": "_witness_ check_formal_axi_lite_regfile_top_sv_236_assume_97",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:236.7-236.24"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assume",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111111",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$dff",
+            "ports": [
+                {
+                  "name": "CLK",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "D",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "Q",
+                  "direction": "",
+                  "range": [2, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$procdff$487",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:234.3-239.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$procdff$488",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:201.3-226.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$489",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:201.3-226.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$490",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:201.3-226.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$491",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:201.3-226.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$492",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:201.3-226.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$493",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:201.3-226.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$494",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:201.3-226.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procdff$495",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:201.3-226.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001100"
+                  }
+                },
+                {
+                  "name": "$procdff$496",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:201.3-226.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000001100"
+                  }
+                },
+                {
+                  "name": "$procdff$497",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:201.3-226.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000011"
+                  }
+                },
+                {
+                  "name": "$procdff$498",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:201.3-226.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000011"
+                  }
+                },
+                {
+                  "name": "$procdff$499",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:201.3-226.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                },
+                {
+                  "name": "$procdff$500",
+                  "attributes": {
+                    "always_ff": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:201.3-226.6"
+                  },
+                  "parameters": {
+                    "CLK_POLARITY": "1",
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$shl",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [3, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [8, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:248$shl$109",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:248.29-248.51"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000001000"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$logic_or",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:270$logic_or$126",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:270.16-270.44"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:270$logic_or$128",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:270.16-270.60"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$not",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:246$not$104",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:246.57-246.68"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:247$not$106",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:247.46-247.58"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:256$not$110",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:256.39-256.51"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:353$not$220",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:353.53-353.59"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$or",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:245$or$100",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:245.29-245.53"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:246$or$103",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:246.29-246.52"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:247$or$108",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:247.28-247.74"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:353$or$222",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:353.39-353.69"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$and",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:245$and$102",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:245.28-245.68"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:246$and$105",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:246.28-246.68"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:247$and$107",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:247.29-247.58"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:256$and$111",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:256.27-256.51"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:256$and$112",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:256.27-256.63"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:297$and$145",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:297.18-297.41"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:353$and$221",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:353.40-353.59"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000100"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$add",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [2, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:237$add$99",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:237.15-237.26"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000010"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$mux",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "S",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [2, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:279$ternary$157",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:279.19-279.41"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:324$ternary$215",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:324.28-324.71"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:324$ternary$216",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:324.28-324.71"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:324$ternary$217",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:324.28-324.71"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:324$ternary$218",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:324.28-324.71"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:324$ternary$224",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:324.28-324.71"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:324$ternary$225",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:324.28-324.71"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:324$ternary$226",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:324.28-324.71"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:324$ternary$227",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:324.28-324.71"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000001000"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:347$ternary$188",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:347.16-347.42"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:352$ternary$219",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:352.39-352.70"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:354$ternary$223",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:354.39-354.71"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000100"
+                  }
+                },
+                {
+                  "name": "$procmux$421",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:349.11-349.17|formal_axi_lite_regfile_top.sv:349.7-358.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                },
+                {
+                  "name": "$procmux$436",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:299.11-299.17|formal_axi_lite_regfile_top.sv:299.7-311.10"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000100000"
+                  }
+                },
+                {
+                  "name": "$procmux$439",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:270.16-270.60|formal_axi_lite_regfile_top.sv:270.12-271.27"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$procmux$445",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:268.11-268.18|formal_axi_lite_regfile_top.sv:268.7-271.27"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$procmux$447",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:235.9-235.21|formal_axi_lite_regfile_top.sv:235.5-238.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$449",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:235.9-235.21|formal_axi_lite_regfile_top.sv:235.5-238.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000010"
+                  }
+                },
+                {
+                  "name": "$procmux$451",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:223.11-223.34|formal_axi_lite_regfile_top.sv:223.7-224.76"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$453",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:218.18-218.28|formal_axi_lite_regfile_top.sv:218.14-225.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$456",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:216.9-216.17|formal_axi_lite_regfile_top.sv:216.5-225.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$458",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:221.11-221.32|formal_axi_lite_regfile_top.sv:221.7-222.71"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$460",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:218.18-218.28|formal_axi_lite_regfile_top.sv:218.14-225.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$463",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:216.9-216.17|formal_axi_lite_regfile_top.sv:216.5-225.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$465",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:219.11-219.34|formal_axi_lite_regfile_top.sv:219.7-220.76"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$467",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:218.18-218.28|formal_axi_lite_regfile_top.sv:218.14-225.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$470",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:216.9-216.17|formal_axi_lite_regfile_top.sv:216.5-225.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$473",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:216.9-216.17|formal_axi_lite_regfile_top.sv:216.5-225.8"
+                  },
+                  "parameters": {
+                    "WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$ne",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [2, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:235$ne$96",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:235.9-235.21"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$eq",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [12, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [12, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:220$eq$77",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:220.28-220.49"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000001100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000001100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:220$eq$79",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:220.53-220.74"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:222$eq$84",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:222.27-222.46"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000100000",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000100000",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:222$eq$86",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:222.50-222.69"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:224$eq$91",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:224.28-224.49"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000001100",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000001100",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:224$eq$93",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:224.53-224.74"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:270$eq$125",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:270.32-270.44"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:270$eq$127",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:270.48-270.60"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$307_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:354.73-354.73|formal_axi_lite_regfile_top.sv:350.9-357.16"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$308_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:353.71-353.71|formal_axi_lite_regfile_top.sv:350.9-357.16"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$309_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:352.72-352.72|formal_axi_lite_regfile_top.sv:350.9-357.16"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$310_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:351.66-351.66|formal_axi_lite_regfile_top.sv:350.9-357.16"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$311_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:350.20-350.20|formal_axi_lite_regfile_top.sv:350.9-357.16"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$425_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:307.38-307.38|formal_axi_lite_regfile_top.sv:300.9-310.16"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$426_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:306.49-306.49|formal_axi_lite_regfile_top.sv:300.9-310.16"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$427_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:305.49-305.49|formal_axi_lite_regfile_top.sv:300.9-310.16"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$428_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:304.55-304.55|formal_axi_lite_regfile_top.sv:300.9-310.16"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$429_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:303.50-303.50|formal_axi_lite_regfile_top.sv:300.9-310.16"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$430_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:302.37-302.37|formal_axi_lite_regfile_top.sv:300.9-310.16"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$431_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:301.43-301.43|formal_axi_lite_regfile_top.sv:300.9-310.16"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$logic_not",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:217$logic_not$69",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:217.15-217.23"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:217$logic_not$70",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:217.27-217.34"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:217$logic_not$72",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:217.38-217.46"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:219$logic_not$74",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:219.24-219.34"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:221$logic_not$81",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:221.23-221.32"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:223$logic_not$88",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:223.24-223.34"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:236$logic_not$98",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:236.15-236.23"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:270$eq$124",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:270.16-270.28"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:278$eq$154",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:278.17-278.35"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000111",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:278$eq$155",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:278.41-278.59"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:345$eq$185",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:345.17-345.35"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000111",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:345$eq$186",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:345.41-345.59"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000010",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$procmux$432_CMP0",
+                  "attributes": {
+                    "full_case": "00000000000000000000000000000001",
+                    "src": "formal_axi_lite_regfile_top.sv:300.20-300.20|formal_axi_lite_regfile_top.sv:300.9-310.16"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000011",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$logic_and",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:217$logic_and$71",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:217.15-217.34"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:217$logic_and$73",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:217.15-217.46"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:219$logic_and$75",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:219.11-219.34"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:220$logic_and$78",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:220.17-220.49"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:220$logic_and$80",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:220.17-220.74"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:221$logic_and$82",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:221.11-221.32"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:222$logic_and$85",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:222.17-222.46"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:222$logic_and$87",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:222.17-222.69"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:223$logic_and$89",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:223.11-223.34"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:224$logic_and$92",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:224.17-224.49"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:224$logic_and$94",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:224.17-224.74"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:278$logic_and$156",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:278.16-278.60"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$formal_axi_lite_regfile_top.sv:345$logic_and$187",
+                  "attributes": {
+                    "src": "formal_axi_lite_regfile_top.sv:345.16-345.60"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          }
+        ],
+        "attributes": {
+            "keep": "00000000000000000000000000000001",
+            "hdlname": "formal_axi_lite_regfile_top",
+            "src": "formal_axi_lite_regfile_top.sv:13.1-373.10"
+        }
+      },
+      {
+        "name": "fp_003",
+        "cell_sorts": [
+          {
+            "type": "formal_axi_lite_regfile_top",
+            "ports": [
+                {
+                  "name": "aclk",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "araddr",
+                  "direction": "io",
+                  "range": [12, 0]
+                },
+                {
+                  "name": "aresetn",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "arprot",
+                  "direction": "io",
+                  "range": [3, 0]
+                },
+                {
+                  "name": "arready",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "arvalid",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "aw_pending_q_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "awaddr",
+                  "direction": "io",
+                  "range": [12, 0]
+                },
+                {
+                  "name": "awprot",
+                  "direction": "io",
+                  "range": [3, 0]
+                },
+                {
+                  "name": "awready",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "awvalid",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "bready",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "irq_src_i",
+                  "direction": "io",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "rd_busy_q_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "rready",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "rst_n_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "state",
+                  "direction": "",
+                  "range": [74, 0]
+                },
+                {
+                  "name": "w_pending_q_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "wdata",
+                  "direction": "io",
+                  "range": [32, 0]
+                },
+                {
+                  "name": "wr_busy_q_o",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "wready",
+                  "direction": "",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "wstrb",
+                  "direction": "io",
+                  "range": [4, 0]
+                },
+                {
+                  "name": "wvalid",
+                  "direction": "io",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "u_env",
+                  "attributes": {
+                    "module_not_derived": "00000000000000000000000000000001",
+                    "src": "axi_lite_regfile_props.sv:196.31-220.4"
+                  },
+                  "parameters": {
+
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$check",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "ARGS",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "EN",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "TRG",
+                  "direction": "io",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "_witness_.check_axi_lite_regfile_props_sv_252_assume_21",
+                  "attributes": {
+                    "hdlname": "_witness_ check_axi_lite_regfile_props_sv_252_assume_21",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "axi_lite_regfile_props.sv:252.5-252.30"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assume",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111111",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_axi_lite_regfile_props_sv_253_assume_23",
+                  "attributes": {
+                    "hdlname": "_witness_ check_axi_lite_regfile_props_sv_253_assume_23",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "axi_lite_regfile_props.sv:253.5-253.44"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assume",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111110",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_axi_lite_regfile_props_sv_254_assume_25",
+                  "attributes": {
+                    "hdlname": "_witness_ check_axi_lite_regfile_props_sv_254_assume_25",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "axi_lite_regfile_props.sv:254.5-254.42"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assume",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111101",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_axi_lite_regfile_props_sv_255_assume_27",
+                  "attributes": {
+                    "hdlname": "_witness_ check_axi_lite_regfile_props_sv_255_assume_27",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "axi_lite_regfile_props.sv:255.5-255.38"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assume",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111100",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_axi_lite_regfile_props_sv_256_assume_29",
+                  "attributes": {
+                    "hdlname": "_witness_ check_axi_lite_regfile_props_sv_256_assume_29",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "axi_lite_regfile_props.sv:256.5-256.38"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assume",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111011",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_axi_lite_regfile_props_sv_257_assert_35",
+                  "attributes": {
+                    "hdlname": "_witness_ check_axi_lite_regfile_props_sv_257_assert_35",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "axi_lite_regfile_props.sv:257.5-257.66"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111010",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_axi_lite_regfile_props_sv_258_assert_41",
+                  "attributes": {
+                    "hdlname": "_witness_ check_axi_lite_regfile_props_sv_258_assert_41",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "axi_lite_regfile_props.sv:258.5-258.66"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111001",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_axi_lite_regfile_props_sv_259_assert_45",
+                  "attributes": {
+                    "hdlname": "_witness_ check_axi_lite_regfile_props_sv_259_assert_45",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "axi_lite_regfile_props.sv:259.5-259.52"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "assert",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111111000",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "_witness_.check_axi_lite_regfile_props_sv_260_cover_47",
+                  "attributes": {
+                    "hdlname": "_witness_ check_axi_lite_regfile_props_sv_260_cover_47",
+                    "keep": "00000000000000000000000000000001",
+                    "src": "axi_lite_regfile_props.sv:260.5-260.32"
+                  },
+                  "parameters": {
+                    "ARGS_WIDTH": "00000000000000000000000000000000",
+                    "FLAVOR": "cover",
+                    "FORMAT": true,
+                    "PRIORITY": "11111111111111111111111111110111",
+                    "TRG_ENABLE": "00000000000000000000000000000001",
+                    "TRG_POLARITY": "1",
+                    "TRG_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$logic_not",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$axi_lite_regfile_props.sv:260$logic_not$48",
+                  "attributes": {
+                    "src": "axi_lite_regfile_props.sv:260.23-260.31"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$logic_and",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "B",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$axi_lite_regfile_props.sv:260$logic_and$49",
+                  "attributes": {
+                    "src": "axi_lite_regfile_props.sv:260.12-260.31"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "B_SIGNED": "00000000000000000000000000000000",
+                    "B_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          },
+          {
+            "type": "$not",
+            "ports": [
+                {
+                  "name": "A",
+                  "direction": "io",
+                  "range": [0, 0]
+                },
+                {
+                  "name": "Y",
+                  "direction": "",
+                  "range": [0, 0]
+                }
+            ],
+            "cells": [
+                {
+                  "name": "$axi_lite_regfile_props.sv:252$eq$22",
+                  "attributes": {
+                    "src": "axi_lite_regfile_props.sv:252.13-252.29"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$axi_lite_regfile_props.sv:253$eq$24",
+                  "attributes": {
+                    "src": "axi_lite_regfile_props.sv:253.13-253.43"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$axi_lite_regfile_props.sv:254$eq$26",
+                  "attributes": {
+                    "src": "axi_lite_regfile_props.sv:254.13-254.41"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$axi_lite_regfile_props.sv:255$eq$28",
+                  "attributes": {
+                    "src": "axi_lite_regfile_props.sv:255.13-255.37"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$axi_lite_regfile_props.sv:256$eq$30",
+                  "attributes": {
+                    "src": "axi_lite_regfile_props.sv:256.13-256.37"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$axi_lite_regfile_props.sv:257$eq$36",
+                  "attributes": {
+                    "src": "axi_lite_regfile_props.sv:257.13-257.65"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$axi_lite_regfile_props.sv:258$eq$42",
+                  "attributes": {
+                    "src": "axi_lite_regfile_props.sv:258.13-258.65"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                },
+                {
+                  "name": "$axi_lite_regfile_props.sv:259$eq$46",
+                  "attributes": {
+                    "src": "axi_lite_regfile_props.sv:259.13-259.51"
+                  },
+                  "parameters": {
+                    "A_SIGNED": "00000000000000000000000000000000",
+                    "A_WIDTH": "00000000000000000000000000000001",
+                    "Y_WIDTH": "00000000000000000000000000000001"
+                  }
+                }
+            ]
+          }
+        ],
+        "attributes": {
+            "keep": "00000000000000000000000000000001",
+            "hdlname": "fp_003",
+            "top": "00000000000000000000000000000001",
+            "src": "axi_lite_regfile_props.sv:170.1-262.10"
+        }
+      }
+  ]
+}

@@ -1,0 +1,5 @@
+functional: 153/154 bins, 35 coverpoints; missing=['sync_latency_2_samples']
+cross: 102/102 bins, 12 coverpoints; missing=[]
+code line: 96.43% (54/56) PASS
+code toggle: 100.00% (1702/1702) PASS
+failures: 0

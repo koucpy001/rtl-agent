@@ -1,0 +1,8 @@
+tool         version                                          path
+verilator    Verilator 5.055 devel rev v5.054-573-g822dc1e5a (mod) /data/opencode/tools/oss-cad-suite/bin/verilator
+iverilog     Icarus Verilog version 12.0 (stable) ()          /usr/bin/iverilog
+yosys        Yosys 0.71+218 (git sha1 6291ebf7e, Release, Clang /usr/bin/clang++ 21.1.8) /data/opencode/tools/oss-cad-suite/bin/yosys
+sby          SBY v0.71-7-gb21f778                             /data/opencode/tools/oss-cad-suite/bin/sby
+python3      Python 3.12.3                                    /usr/bin/python3
+make         GNU Make 4.3                                     /usr/bin/make
+git          git version 2.43.0                               /usr/bin/git

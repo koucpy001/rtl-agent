@@ -1,0 +1,12 @@
+make: Entering directory '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S6_tb/sim'
+==================================================================
+AXI_LITE_REGFILE smoke: directed suite, seed 1
+Command: make -C /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S6_tb/sim smoke
+Verilator: Verilator 5.055 devel rev v5.054-573-g822dc1e5a (mod)
+==================================================================
+SMOKE SIM: PASS (seed 1)
+TOTAL: 40 tests, 40 passed, 0 failed
+assertions: 72 elaborated checks, 0 failures
+coverage: collected (coverage_summary.log present)
+SMOKE: PASS (directed suite; per-VS logs in /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/sim_smoke)
+make: Leaving directory '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S6_tb/sim'

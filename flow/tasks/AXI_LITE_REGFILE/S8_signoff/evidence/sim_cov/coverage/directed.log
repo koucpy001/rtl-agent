@@ -1,0 +1,247 @@
+rm -f /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/sim_cov/coverage/directed.xml
+"make" -f Makefile /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/sim_cov/coverage/directed.xml
+mkdir -p sim_build_cov
+/data/opencode/tools/oss-cad-suite/bin/verilator -cc --exe -Mdir sim_build_cov --top-module axi_lite_regfile --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/data/opencode/tools/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs -L/data/opencode/tools/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs -lcocotbvpi_verilator" --assert -Wno-DECLFILENAME --coverage-line --coverage-toggle --timing -Wno-fatal /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/sync2_ff.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reset_sync.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_regfile.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S6_tb/tb/axi_lite_regfile_checker.sv /data/opencode/tools/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/share/lib/verilator/verilator.cpp
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-573-g822dc1e5a (mod)
+- Verilator: Built from 0.192 MB sources in 8 modules, into 0.916 MB in 6 C++ files needing 0.000 MB
+- Verilator: Walltime 0.095 s (elab=0.005, cvt=0.061, bld=0.000); cpu 0.094 s on 1 threads; allocated 27.074 MB
+make -C sim_build_cov  -f Vtop.mk
+g++  -I.  -MMD -I/data/opencode/tools/oss-cad-suite/share/verilator/include -I/data/opencode/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable  -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"     -Os  -c -o verilator.o /data/opencode/tools/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/share/lib/verilator/verilator.cpp
+g++ -Os -I. -MMD -I/data/opencode/tools/oss-cad-suite/share/verilator/include -I/data/opencode/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"  -c -o verilated.o /data/opencode/tools/oss-cad-suite/share/verilator/include/verilated.cpp
+g++ -Os -I. -MMD -I/data/opencode/tools/oss-cad-suite/share/verilator/include -I/data/opencode/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"  -c -o verilated_dpi.o /data/opencode/tools/oss-cad-suite/share/verilator/include/verilated_dpi.cpp
+g++ -Os -I. -MMD -I/data/opencode/tools/oss-cad-suite/share/verilator/include -I/data/opencode/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"  -c -o verilated_vpi.o /data/opencode/tools/oss-cad-suite/share/verilator/include/verilated_vpi.cpp
+g++ -Os -I. -MMD -I/data/opencode/tools/oss-cad-suite/share/verilator/include -I/data/opencode/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"  -c -o verilated_cov.o /data/opencode/tools/oss-cad-suite/share/verilator/include/verilated_cov.cpp
+g++ -Os -I. -MMD -I/data/opencode/tools/oss-cad-suite/share/verilator/include -I/data/opencode/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"  -c -o verilated_covergroup.o /data/opencode/tools/oss-cad-suite/share/verilator/include/verilated_covergroup.cpp
+g++ -Os -I. -MMD -I/data/opencode/tools/oss-cad-suite/share/verilator/include -I/data/opencode/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"  -c -o verilated_threads.o /data/opencode/tools/oss-cad-suite/share/verilator/include/verilated_threads.cpp
+python3 /data/opencode/tools/oss-cad-suite/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vtop.cpp Vtop___024root__0.cpp Vtop__Dpi.cpp Vtop___024root__Slow.cpp Vtop___024root__0__Slow.cpp Vtop__Syms__Slow.cpp > Vtop__ALL.cpp
+g++ -Os -I. -MMD -I/data/opencode/tools/oss-cad-suite/share/verilator/include -I/data/opencode/tools/oss-cad-suite/share/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TIMING=0 -DVM_DPI=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-int-in-bool-context -Wno-shadow -Wno-sign-compare -Wno-subobject-linkage -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable -DVM_PREFIX_INCLUDE="<Vtop.h>" -DVM_PREFIX=Vtop -DVM_PREFIX_INCLUDE_DPI="<Vtop__Dpi.h>"  -c -o Vtop__ALL.o Vtop__ALL.cpp
+g++    -rdynamic verilator.o verilated.o verilated_dpi.o verilated_vpi.o verilated_cov.o verilated_covergroup.o verilated_threads.o Vtop__ALL.a   -Wl,-rpath,/data/opencode/tools/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs -L/data/opencode/tools/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs -lcocotbvpi_verilator  -pthread -lpthread -latomic -ldl   -o Vtop
+rm Vtop__ALL.verilator_deplist.tmp
+rm -f /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/sim_cov/coverage/directed.xml
+COCOTB_TEST_MODULES=test_axi_lite_regfile COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=axi_lite_regfile TOPLEVEL_LANG=verilog \
+         sim_build_cov/Vtop +verilator+coverage+file+/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/sim_cov/coverage/directed.dat --timing -Wno-fatal   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:216  in gpi_load_users                  Running entry func 'initialize' from loaded library '/data/opencode/tools/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb/libs/libcocotb.so'
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:96   in initialize                      Using Python 3.11.6 interpreter at /data/opencode/tools/oss-cad-suite/bin/tabbypy3
+     0.00ns INFO     cocotb                             Running on Verilator version 5.055 devel
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 1
+     0.00ns INFO     cocotb                             Initialized cocotb v2.1.0.dev0+41564633 from /data/opencode/tools/oss-cad-suite/lib/python3.11/site-packages/cocotb-2.1.0.dev0+41564633-py3.11-linux-x64.egg/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_005_reset_values (1/40)
+                                                            VS-005: after internal reset release all eight registers read their frozen values.
+   591.00ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_005_reset_values passed
+   591.00ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_012_write_same_edge_timing (2/40)
+                                                            VS-012: same-cycle AW+W at T, side effect T, no BVALID T+1, BVALID T+2, READY T+3.
+VS-012: same-cycle write timing and B-stall release match
+   822.00ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_012_write_same_edge_timing passed
+   822.00ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_001_interface_contract (3/40)
+                                                            VS-001: top-level port set, directions, widths and parameters match G1 F-001.
+VS-001: 23/23 ports match F-001; 0 forbidden AXI ports
+   933.00ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_001_interface_contract passed
+   933.00ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_002_cdc_structure (4/40)
+                                                            VS-002: structural CDC/RDC scan (one clock, two 2FF paths, no other CDC).
+VS-002 check PASS: one clock aclk only (ports=['aclk'] edges=[('sync2_ff.sv', 'clk_i'), ('reset_sync.sv', 'clk_i'), ('axi_lite_slave.sv', 'aclk'), ('reg_block.sv', 'aclk')])
+VS-002 check PASS: irq_src_i only to u_irq_sync.d_i (occurrences=2)
+VS-002 check PASS: aresetn only to u_reset_sync.arst_ni (occurrences=2)
+VS-002 check PASS: rst_n only from u_reset_sync (no assign rst_n)
+VS-002 check PASS: exactly one 2FF data sync and one reset sync (counts=1/1)
+VS-002 check PASS: no comb logic between 2FF stages (stage assignments only)
+VS-002 check PASS: no other CDC/async FIFO (no async FIFO tokens)
+VS-002: 7/7 CDC/RDC checks PASS
+  1044.00ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_002_cdc_structure passed
+  1044.00ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_003_async_reset_assert (5/40)
+                                                            VS-003: aresetn asserts internal rst_n asynchronously with aclk stopped.
+VS-003: asynchronous reset snapshot {'awready': 0, 'wready': 0, 'arready': 0, 'bvalid': 0, 'bresp': 0, 'rvalid': 0, 'rdata': 0, 'rresp': 0, 'irq_o': 0, 'rst_n': 0, 'bvalid_d1_q': 0, 'rvalid_s1_q': 0, 'wr_busy_q': 0, 'rd_busy_q': 0, 'aw_pending_q': 0, 'w_pending_q': 0, 'ctrl_enable_q': 0, 'irq_status_q': 0, 'irq_enable_q': 0, 'armed_q': 0, 'arm_count_q': 0, 'irq_rising': 0, 'irq_clear': 0, 'irq_sync': 0, 'irq_sync_ff1': 0, 'ff2_q': 0, 'rst_q1': 0, 'rst_q2': 0}
+  1155.00ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_003_async_reset_assert passed
+  1155.00ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_004_reset_release_edges (6/40)
+                                                            VS-004: the 2FF reset synchronizer releases rst_n on exactly the second edge.
+VS-004: release edges [{'edge': 1, 'q1': 1, 'q2': 0, 'rst_n': 0}, {'edge': 2, 'q1': 1, 'q2': 1, 'rst_n': 1}]; idle READY and first read OK
+  1306.01ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_004_reset_release_edges passed
+  1306.01ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_006_reset_during_write (7/40)
+                                                            VS-006: reset aborts a write at AW-only, W-only, T, T+1 and B-pending.
+VS-006 aw_only: no B, state cleared, retry OK
+VS-006 w_only: no B, state cleared, retry OK
+VS-006 fire_edge: no B, state cleared, retry OK
+VS-006 t_plus_1: no B, state cleared, retry OK
+VS-006 b_pending: no B, state cleared, retry OK
+  2227.01ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_006_reset_during_write passed
+  2227.01ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_007_reset_during_read (8/40)
+                                                            VS-007: reset aborts a read at AR T, the T+1 sample stage and R-pending.
+VS-007 ar_edge: no R, pipeline cleared, retry OK
+VS-007 sample_stage: no R, pipeline cleared, retry OK
+VS-007 r_pending: no R, pipeline cleared, retry OK
+  2678.01ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_007_reset_during_read passed
+  2678.01ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_008_prot_ignored (9/40)
+                                                            VS-008: all 8 awprot/arprot values give identical results to PROT=0.
+VS-008: 8/8 PROT values match the PROT=0 baseline (8x9 matrix)
+  5299.01ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_008_prot_ignored passed
+  5299.01ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_009_ready_states (10/40)
+                                                            VS-009: READY depends only on reset/pending/busy, never on VALID.
+VS-009: READY truth table 6/6 states match
+  5700.01ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_009_ready_states passed
+  5700.01ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_010_backpressure (11/40)
+                                                            VS-010: B/R VALID and payload stay stable for 1/2/8/32-cycle stalls.
+VS-010: 8/8 stall lengths stable with exactly one handshake each
+  7291.01ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_010_backpressure passed
+  7291.01ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_013_aw_first (12/40)
+                                                            VS-013: AW-first with 1/2/5/17-cycle skew; one write, no premature B.
+VS-013: 4/4 AW-first skews (1,2,5,17) correct
+  8062.01ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_013_aw_first passed
+  8062.01ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_014_w_first (13/40)
+                                                            VS-014: W-first with 1/2/5/17-cycle skew; captured data/strb are not lost.
+VS-014: 4/4 W-first skews correct; byte strobe preserved
+  8853.01ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_014_w_first passed
+  8853.01ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_017_read_timing (14/40)
+                                                            VS-017: AR at T, rd_valid T+1, RVALID/data T+2, ARREADY T+3.
+VS-017: 4/4 read timing tables (ID/STATUS/IRQ_STATUS/error) match
+  9284.01ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_017_read_timing passed
+  9284.01ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_018_pulse_alias (15/40)
+                                                            VS-018: bvalid_d1_q/rvalid_s1_q are 1-cycle pulses with no top alias.
+VS-018: 100 B pulses and 100 R pulses, all exactly 1 cycle
+ 15395.01ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_018_pulse_alias passed
+ 15395.01ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_019_raw_t_visible (16/40)
+                                                            VS-019: a write at T is visible to a read whose AR is at T (T+1 sample).
+VS-019: write at T visible to T read (SCRATCH and SCRATCH2)
+ 15626.01ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_019_raw_t_visible passed
+ 15626.01ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_020_raw_t1_preedge (17/40)
+                                                            VS-020: a write at T+1 is pre-edge for the read sampled at T+1.
+VS-020: T+1 write is pre-edge for the T read (SCRATCH and SCRATCH2)
+ 15907.02ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_020_raw_t1_preedge passed
+ 15907.02ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_021_raw_irq_ctrl (18/40)
+                                                            VS-021: T-visible and T+1-pre-edge for CTRL/STATUS, W1C, ENABLE, IRQ set.
+VS-021: 8/8 T-visible / T+1-pre-edge cases match
+ 17148.02ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_021_raw_irq_ctrl passed
+ 17148.02ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_022_mapped_offsets (19/40)
+                                                            VS-022: read and write all 8 mapped offsets with distinct patterns.
+VS-022: 24 mapped read/write/readback checks match
+ 17979.02ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_022_mapped_offsets passed
+ 17979.02ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_023_address_sweep (20/40)
+                                                            VS-023: only the 8 aligned offsets are mapped; no aliasing outside.
+VS-023: address sweep classified, 0 aliases
+ 19440.02ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_023_address_sweep passed
+ 19440.02ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_024_misaligned (21/40)
+                                                            VS-024: 4 representative offsets x 3 misalignments x read/write -> DECERR.
+VS-024: 24/24 misaligned accesses DECERR with no side effect
+ 26031.02ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_024_misaligned passed
+ 26031.02ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_025_unmapped (22/40)
+                                                            VS-025: unmapped aligned addresses return DECERR with no side effects.
+VS-025: 18 unmapped accesses DECERR with no side effect
+ 32442.02ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_025_unmapped passed
+ 32442.02ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_026_ro_writes (23/40)
+                                                            VS-026: ID/STATUS/VERSION writes return SLVERR, including zero strobe.
+VS-026: 9/9 RO writes SLVERR, constants and live STATUS unchanged
+ 33213.02ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_026_ro_writes passed
+ 33213.02ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_027_error_priority (24/40)
+                                                            VS-027: address decode error wins over the RO-write SLVERR.
+VS-027: 5/5 address-error-plus-RO writes return DECERR
+ 33954.02ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_027_error_priority passed
+ 33954.02ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_028_mapped_write_matrix (25/40)
+                                                            VS-028: mapped RW/W1C writes with full, partial and zero strobes.
+VS-028: mapped RW/W1C matrix matches byte/field rules
+ 34965.02ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_028_mapped_write_matrix passed
+ 34965.02ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_029_all_strobes (26/40)
+                                                            VS-029: all 16 wstrb combinations on SCRATCH and SCRATCH2 are byte-exact.
+VS-029: 32/32 strobe/register combinations byte-exact
+ 37056.03ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_029_all_strobes passed
+ 37056.03ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_030_subword_strobes (27/40)
+                                                            VS-030: CTRL/IRQ_ENABLE only change with wstrb[0]; reserved bits stay 0.
+VS-030: 10/10 CTRL/IRQ_ENABLE strobe cases match
+ 37767.03ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_030_subword_strobes passed
+ 37767.03ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_031_status_combinations (28/40)
+                                                            VS-031: STATUS = {30'b0, irq_o, CTRL.ENABLE} for all 4 combinations.
+VS-031: 4/4 STATUS ENABLE x irq_o combinations match
+ 38248.03ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_031_status_combinations passed
+ 38248.03ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_032_w1c_sticky (29/40)
+                                                            VS-032: IRQ_STATUS is sticky, read-clear-free, and W1C only clears.
+VS-032: sticky/read/W1C rules match, W1C never sets
+ 38759.03ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_032_w1c_sticky passed
+ 38759.03ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_033_set_wins (30/40)
+                                                            VS-033: same-edge synchronized set wins over a W1C clear on the same bit.
+VS-033: 4/4 same-bit set-wins plus different-bit clear match
+ 39580.03ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_033_set_wins passed
+ 39580.03ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_035_held_high_after_clear (31/40)
+                                                            VS-035: a source held high after W1C does not re-set until low then high.
+VS-035: 20 held-high cycles with no re-set; low/high set latency 3
+ 40111.03ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_035_held_high_after_clear passed
+ 40111.03ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_036_arming_high_through_reset (32/40)
+                                                            VS-036: per-bit arming; bit3 held high through reset stays unarmed.
+VS-036: third-edge arming and high-through-reset per-bit behaviour match
+ 40502.03ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_036_arming_high_through_reset passed
+ 40502.03ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_037_masked_status (33/40)
+                                                            VS-037: masking only hides irq_o; the status bit still sets and stays.
+VS-037: masked status sets, irq_o masked and re-enabled correctly
+ 40893.03ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_037_masked_status passed
+ 40893.03ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_038_enable_not_gating (34/40)
+                                                            VS-038: ENABLE=0/1 produce the same access/IRQ behaviour except STATUS[0].
+VS-038: ENABLE matrix differs only in STATUS[0]
+ 41924.03ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_038_enable_not_gating passed
+ 41924.03ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_039_error_snapshots (35/40)
+                                                            VS-039: DECERR/SLVERR reads and writes leave the full state unchanged.
+VS-039: 7/7 error/read accesses leave the full state identical
+ 44355.03ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_039_error_snapshots passed
+ 44355.03ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_041_reset_pipeline_states (36/40)
+                                                            VS-041: reset injected at every write/read pipeline state, plus 1W+1R.
+VS-041: 6/6 pipeline states plus concurrent reset abort correctly
+ 45486.04ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_041_reset_pipeline_states passed
+ 45486.04ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_042_reserved_bits (37/40)
+                                                            VS-042: reserved bits of CTRL/IRQ_STATUS/IRQ_ENABLE read 0 and ignore writes.
+VS-042: reserved bits read 0 and ignore writes in all three registers
+ 49447.04ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_042_reserved_bits passed
+ 49447.04ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_043_response_encodings (38/40)
+                                                            VS-043: only OKAY/SLVERR/DECERR appear; 2'b01 never appears.
+VS-043: B histogram {0: 1, 1: 0, 2: 1, 3: 2}, R histogram {0: 1, 1: 0, 2: 0, 3: 2}, no 2'b01
+ 49768.04ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_043_response_encodings passed
+ 49768.04ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_044_constants (39/40)
+                                                            VS-044: ID and VERSION are constants; writes return SLVERR and never change them.
+VS-044: ID/VERSION constants unchanged through writes and neighbours
+ 50239.04ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_044_constants passed
+ 50239.04ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_045_next_request_t3 (40/40)
+                                                            VS-045: after a stalled B/R, the next request is accepted one cycle after
+VS-045: 6/6 stalled transfers accept the next request one cycle after the handshake
+ 51080.04ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_045_next_request_t3 passed
+ 51080.04ns INFO     cocotb.regression                  *********************************************************************************************************************
+                                                        ** TEST                                                         STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************************************
+                                                        ** test_axi_lite_regfile.test_vs_005_reset_values                PASS         591.00           0.02      24848.47  **
+                                                        ** test_axi_lite_regfile.test_vs_012_write_same_edge_timing      PASS         231.00           0.01      22251.21  **
+                                                        ** test_axi_lite_regfile.test_vs_001_interface_contract          PASS         111.00           0.00      25864.87  **
+                                                        ** test_axi_lite_regfile.test_vs_002_cdc_structure               PASS         111.00           0.01      20856.90  **
+                                                        ** test_axi_lite_regfile.test_vs_003_async_reset_assert          PASS         111.00           0.00      27014.49  **
+                                                        ** test_axi_lite_regfile.test_vs_004_reset_release_edges         PASS         151.00           0.01      29812.65  **
+                                                        ** test_axi_lite_regfile.test_vs_006_reset_during_write          PASS         921.00           0.03      27550.02  **
+                                                        ** test_axi_lite_regfile.test_vs_007_reset_during_read           PASS         451.00           0.02      29158.09  **
+                                                        ** test_axi_lite_regfile.test_vs_008_prot_ignored                PASS        2621.00           0.08      33308.40  **
+                                                        ** test_axi_lite_regfile.test_vs_009_ready_states                PASS         401.00           0.01      33994.58  **
+                                                        ** test_axi_lite_regfile.test_vs_010_backpressure                PASS        1591.00           0.05      34127.24  **
+                                                        ** test_axi_lite_regfile.test_vs_013_aw_first                    PASS         771.00           0.02      34073.44  **
+                                                        ** test_axi_lite_regfile.test_vs_014_w_first                     PASS         791.00           0.02      34036.36  **
+                                                        ** test_axi_lite_regfile.test_vs_017_read_timing                 PASS         431.00           0.02      26167.73  **
+                                                        ** test_axi_lite_regfile.test_vs_018_pulse_alias                 PASS        6111.00           0.21      29533.27  **
+                                                        ** test_axi_lite_regfile.test_vs_019_raw_t_visible               PASS         231.00           0.01      32790.18  **
+                                                        ** test_axi_lite_regfile.test_vs_020_raw_t1_preedge              PASS         281.00           0.01      33236.50  **
+                                                        ** test_axi_lite_regfile.test_vs_021_raw_irq_ctrl                PASS        1241.00           0.04      35385.23  **
+                                                        ** test_axi_lite_regfile.test_vs_022_mapped_offsets              PASS         831.00           0.03      23873.55  **
+                                                        ** test_axi_lite_regfile.test_vs_023_address_sweep               PASS        1461.00           0.04      33116.15  **
+                                                        ** test_axi_lite_regfile.test_vs_024_misaligned                  PASS        6591.00           0.20      33153.35  **
+                                                        ** test_axi_lite_regfile.test_vs_025_unmapped                    PASS        6411.00           0.21      30942.61  **
+                                                        ** test_axi_lite_regfile.test_vs_026_ro_writes                   PASS         771.00           0.03      29883.73  **
+                                                        ** test_axi_lite_regfile.test_vs_027_error_priority              PASS         741.00           0.02      30024.43  **
+                                                        ** test_axi_lite_regfile.test_vs_028_mapped_write_matrix         PASS        1011.00           0.03      34003.23  **
+                                                        ** test_axi_lite_regfile.test_vs_029_all_strobes                 PASS        2091.00           0.06      32300.83  **
+                                                        ** test_axi_lite_regfile.test_vs_030_subword_strobes             PASS         711.00           0.02      29254.55  **
+                                                        ** test_axi_lite_regfile.test_vs_031_status_combinations         PASS         481.00           0.02      30206.93  **
+                                                        ** test_axi_lite_regfile.test_vs_032_w1c_sticky                  PASS         511.00           0.02      29559.76  **
+                                                        ** test_axi_lite_regfile.test_vs_033_set_wins                    PASS         821.00           0.03      30974.18  **
+                                                        ** test_axi_lite_regfile.test_vs_035_held_high_after_clear       PASS         531.00           0.02      27888.85  **
+                                                        ** test_axi_lite_regfile.test_vs_036_arming_high_through_reset   PASS         391.00           0.01      31585.32  **
+                                                        ** test_axi_lite_regfile.test_vs_037_masked_status               PASS         391.00           0.01      28892.60  **
+                                                        ** test_axi_lite_regfile.test_vs_038_enable_not_gating           PASS        1031.00           0.04      29071.70  **
+                                                        ** test_axi_lite_regfile.test_vs_039_error_snapshots             PASS        2431.00           0.07      32535.77  **
+                                                        ** test_axi_lite_regfile.test_vs_041_reset_pipeline_states       PASS        1131.00           0.04      31727.64  **
+                                                        ** test_axi_lite_regfile.test_vs_042_reserved_bits               PASS        3961.00           0.12      33261.94  **
+                                                        ** test_axi_lite_regfile.test_vs_043_response_encodings          PASS         321.00           0.01      32857.57  **
+                                                        ** test_axi_lite_regfile.test_vs_044_constants                   PASS         471.00           0.01      33973.36  **
+                                                        ** test_axi_lite_regfile.test_vs_045_next_request_t3             PASS         841.00           0.02      33871.80  **
+                                                        *********************************************************************************************************************
+                                                        ** TESTS=40 PASS=40 FAIL=0 SKIP=0                                           51080.04           1.70      30090.45  **
+                                                        *********************************************************************************************************************
+- (null):0: Verilog $finish

@@ -1,0 +1,66 @@
+make[1]: Entering directory '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal'
+PATH=/data/opencode/tools/oss-cad-suite/bin:$PATH python3 run_formal.py --all
+[run] FP-001 mode=prove depth=12 -> FP-001.log
+[PASS] FP-001 (1.1s) 
+[run] FP-002 mode=prove depth=6 -> FP-002.log
+[PASS] FP-002 (0.8s) 
+[run] FP-003 mode=prove depth=6 -> FP-003.log
+[PASS] FP-003 (0.7s) 
+[run] FP-004 mode=prove depth=12 -> FP-004.log
+[PASS] FP-004 (0.9s) 
+[run] FP-005 mode=prove depth=12 -> FP-005.log
+[PASS] FP-005 (0.9s) 
+[run] FP-006 mode=prove depth=12 -> FP-006.log
+[PASS] FP-006 (0.8s) 
+[run] FP-007 mode=prove depth=12 -> FP-007.log
+[PASS] FP-007 (0.9s) 
+[run] FP-008 mode=prove depth=12 -> FP-008.log
+[PASS] FP-008 (0.9s) 
+[run] FP-009 mode=prove depth=16 -> FP-009.log
+[PASS] FP-009 (1.2s) 
+[run] FP-010 mode=prove depth=8 -> FP-010.log
+[PASS] FP-010 (0.8s) 
+[run] FP-011 mode=prove depth=8 -> FP-011.log
+[PASS] FP-011 (0.8s) 
+[run] FP-012 mode=prove depth=8 -> FP-012.log
+[PASS] FP-012 (0.7s) 
+[run] FP-013 mode=prove depth=6 -> FP-013.log
+[PASS] FP-013 (0.7s) 
+[run] FP-014 mode=prove depth=12 -> FP-014.log
+[PASS] FP-014 (0.9s) 
+[run] FP-015 mode=prove depth=10 -> FP-015.log
+[PASS] FP-015 (0.9s) 
+[run] FP-016 mode=bmc depth=12 -> FP-016.log
+[PASS] FP-016 (0.9s) 
+[run] FP-017 mode=bmc depth=12 -> FP-017.log
+[PASS] FP-017 (0.9s) 
+[run] FP-018 mode=prove depth=12 -> FP-018.log
+[PASS] FP-018 (1.0s) 
+[run] FP-019 mode=prove depth=12 -> FP-019.log
+[PASS] FP-019 (0.9s) 
+[run] FP-020 mode=prove depth=16 -> FP-020.log
+[PASS] FP-020 (1.2s) 
+[run] FP-021 mode=prove depth=12 -> FP-021.log
+[PASS] FP-021 (0.8s) 
+[run] FP-022 mode=prove depth=8 -> FP-022.log
+[PASS] FP-022 (0.8s) 
+[run] FP-023 mode=prove depth=8 -> FP-023.log
+[PASS] FP-023 (0.8s) 
+[run] FP-024 mode=prove depth=8 -> FP-024.log
+[PASS] FP-024 (0.8s) 
+[run] FP-025 mode=prove depth=8 -> FP-025.log
+[PASS] FP-025 (0.7s) 
+[run] FP-026 mode=prove depth=8 -> FP-026.log
+[PASS] FP-026 (0.8s) 
+[run] FP-027 mode=prove depth=6 -> FP-027.log
+[PASS] FP-027 (0.7s) 
+[run] FP-028 mode=prove depth=12 -> FP-028.log
+[PASS] FP-028 (1.0s) 
+[run] FP-029 mode=bmc depth=12 -> FP-029.log
+[PASS] FP-029 (0.9s) 
+[run] FP-030 mode=prove depth=8 -> FP-030.log
+[PASS] FP-030 (0.7s) 
+
+TOTAL: 30 runs, 30 PASS, 0 FAIL, 0 TIMEOUT, 0 ERROR; wall 25.9s
+VERDICT: PASS
+make[1]: Leaving directory '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal'

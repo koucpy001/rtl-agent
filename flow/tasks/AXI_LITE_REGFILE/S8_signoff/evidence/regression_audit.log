@@ -1,0 +1,6 @@
+regression_counts.yaml: {'tier': 'full', 'directed_tests': 40, 'random_seeds': 120, 'random_tests_per_seed': 5, 'tests': 640, 'passed': 640, 'failed': 0, 'timeouts': 0, 'skipped': 0, 'waived': 0, 'seed_min': 1001, 'seed_max': 1120, 'verdict': 'PASS'}
+full_summary: directed PASS lines=40, seed PASS lines=120
+smoke: 40-test PASS lines=40
+assertions.log failures=0
+per-VS logs: 45/45 present
+failures: 0

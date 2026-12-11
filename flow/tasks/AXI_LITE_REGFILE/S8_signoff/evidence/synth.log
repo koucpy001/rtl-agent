@@ -1,0 +1,384 @@
+status: pass (exit 0)
+cuted ABC.
+Extracted 3 gates and 10 wires to a netlist network with 7 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: empty
+ABC: abc 43> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 49> echo YOSYS_ABC_END
+
+6.22.33.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+6.22.33.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+6.22.33.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+6.22.33.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+6.22.33.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+Removing global temp directory.
+
+6.23. Executing OPT pass (performing simple optimizations).
+
+6.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+Optimizing module axi_lite_regfile.
+
+6.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Computing hashes of 8 cells of `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 180 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 364 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 359 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+<suppressed ~15 debug messages>
+Finding identical cells in module `\axi_lite_regfile'.
+Computing hashes of 4 cells of `\axi_lite_regfile'.
+Finding duplicate cells in `\axi_lite_regfile'.
+Removed a total of 5 cells.
+
+6.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+Finding unused cells or wires in module \axi_lite_regfile..
+Removed 0 unused cells and 718 unused wires.
+<suppressed ~7 debug messages>
+
+6.23.5. Finished fast OPT passes.
+
+6.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `axi_lite_regfile'. Setting top module to axi_lite_regfile.
+
+6.24.1. Analyzing design hierarchy..
+Top module:  \axi_lite_regfile
+Used module:     $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block
+Used module:     $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave
+Used module:     $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100
+Used module:     \reset_sync
+
+6.24.2. Analyzing design hierarchy..
+Top module:  \axi_lite_regfile
+Used module:     $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block
+Used module:     $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave
+Used module:     $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100
+Used module:     \reset_sync
+Removed 0 unused modules.
+
+6.25. Printing statistics.
+
+=== $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        6 wires
+       18 wire bits
+        6 public wires
+       18 public wire bits
+        4 ports
+       10 port bits
+        8 cells
+        8   $_DFF_PN0_
+
+=== reset_sync ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        5 wires
+        5 wire bits
+        5 public wires
+        5 public wire bits
+        3 ports
+        3 port bits
+        2 cells
+        2   $_DFF_PN0_
+
+=== $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       73 wires
+      377 wire bits
+       56 public wires
+      360 public wire bits
+       32 ports
+      214 port bits
+      180 cells
+        5   $_ANDNOT_
+       11   $_AND_
+      100   $_DFFE_PN0P_
+        6   $_DFF_PN0_
+       48   $_MUX_
+        2   $_NAND_
+        2   $_NOT_
+        1   $_ORNOT_
+        5   $_OR_
+
+=== $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      256 wires
+      469 wire bits
+       30 public wires
+      235 public wire bits
+       15 ports
+      107 port bits
+      359 cells
+       18   $_ANDNOT_
+      133   $_AND_
+        2   $_DFFE_PN0N_
+       73   $_DFFE_PN0P_
+        8   $_DFF_PN0_
+       41   $_NAND_
+       23   $_NOR_
+       14   $_NOT_
+        4   $_ORNOT_
+       42   $_OR_
+        1   $_XOR_
+
+=== axi_lite_regfile ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       36 wires
+      224 wire bits
+       36 public wires
+      224 public wire bits
+       23 ports
+      119 port bits
+        4 submodules
+        1   $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave
+        1   $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block
+        1   $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100
+        1   reset_sync
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      549 axi_lite_regfile
+      180 $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave
+      359 $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block
+        8 $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100
+        2 reset_sync
+
+        +----------Count including submodules.
+        | 
+      376 wires
+     1093 wire bits
+      133 public wires
+      842 public wire bits
+       77 ports
+      453 port bits
+        - memories
+        - memory bits
+        - processes
+      549 cells
+       23   $_ANDNOT_
+      144   $_AND_
+        2   $_DFFE_PN0N_
+      173   $_DFFE_PN0P_
+       24   $_DFF_PN0_
+       48   $_MUX_
+       43   $_NAND_
+       23   $_NOR_
+       16   $_NOT_
+        5   $_ORNOT_
+       47   $_OR_
+        1   $_XOR_
+        4 submodules
+        1   $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave
+        1   $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block
+        1   $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100
+        1   reset_sync
+
+6.26. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100...
+Checking module reset_sync...
+Checking module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave...
+Checking module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block...
+Checking module axi_lite_regfile...
+Found and reported 0 problems.
+
+7. Printing statistics.
+
+=== $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        6 wires
+       18 wire bits
+        6 public wires
+       18 public wire bits
+        4 ports
+       10 port bits
+        8 cells
+        8   $_DFF_PN0_
+
+=== reset_sync ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        5 wires
+        5 wire bits
+        5 public wires
+        5 public wire bits
+        3 ports
+        3 port bits
+        2 cells
+        2   $_DFF_PN0_
+
+=== $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       73 wires
+      377 wire bits
+       56 public wires
+      360 public wire bits
+       32 ports
+      214 port bits
+      180 cells
+        5   $_ANDNOT_
+       11   $_AND_
+      100   $_DFFE_PN0P_
+        6   $_DFF_PN0_
+       48   $_MUX_
+        2   $_NAND_
+        2   $_NOT_
+        1   $_ORNOT_
+        5   $_OR_
+
+=== $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      256 wires
+      469 wire bits
+       30 public wires
+      235 public wire bits
+       15 ports
+      107 port bits
+      359 cells
+       18   $_ANDNOT_
+      133   $_AND_
+        2   $_DFFE_PN0N_
+       73   $_DFFE_PN0P_
+        8   $_DFF_PN0_
+       41   $_NAND_
+       23   $_NOR_
+       14   $_NOT_
+        4   $_ORNOT_
+       42   $_OR_
+        1   $_XOR_
+
+=== axi_lite_regfile ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       36 wires
+      224 wire bits
+       36 public wires
+      224 public wire bits
+       23 ports
+      119 port bits
+        4 submodules
+        1   $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave
+        1   $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block
+        1   $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100
+        1   reset_sync
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      549 axi_lite_regfile
+      180 $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave
+      359 $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block
+        8 $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100
+        2 reset_sync
+
+        +----------Count including submodules.
+        | 
+      376 wires
+     1093 wire bits
+      133 public wires
+      842 public wire bits
+       77 ports
+      453 port bits
+        - memories
+        - memory bits
+        - processes
+      549 cells
+       23   $_ANDNOT_
+      144   $_AND_
+        2   $_DFFE_PN0N_
+      173   $_DFFE_PN0P_
+       24   $_DFF_PN0_
+       48   $_MUX_
+       43   $_NAND_
+       23   $_NOR_
+       16   $_NOT_
+        5   $_ORNOT_
+       47   $_OR_
+        1   $_XOR_
+        4 submodules
+        1   $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave
+        1   $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block
+        1   $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100
+        1   reset_sync
+
+End of script. Logfile hash: 1d0963be51, time: 1.62s, user: 0.15s, system: 0.03s, MEM: 24.12 MB peak
+Yosys 0.71+218 (git sha1 6291ebf7e, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 66% 1x abc (0 sec), 6% 21x opt_clean (0 sec), ...
+

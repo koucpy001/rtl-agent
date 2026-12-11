@@ -1,0 +1,192 @@
+# AXI_LITE_REGFILE functional coverage
+# Source: S4_vplan/coverage.yaml
+VC-001: 0/8
+  [ ] reset_id (hits=0)
+  [ ] reset_scratch (hits=0)
+  [ ] reset_ctrl (hits=0)
+  [ ] reset_status (hits=0)
+  [ ] reset_irq_status (hits=0)
+  [ ] reset_irq_enable (hits=0)
+  [ ] reset_scratch2 (hits=0)
+  [ ] reset_version (hits=0)
+VC-002: 4/4
+  [x] reset_ready_zero (hits=5)
+  [x] reset_bvalid_rvalid_zero (hits=5)
+  [x] reset_bresp_rresp_rdata_zero (hits=5)
+  [x] reset_irq_o_zero (hits=5)
+VC-003: 3/3
+  [x] async_assert_without_aclk (hits=5)
+  [x] release_edge_1 (hits=5)
+  [x] release_edge_2_ready (hits=5)
+VC-004: 0/2
+  [ ] irq_2ff_path (hits=0)
+  [ ] reset_release_2ff_path (hits=0)
+VC-005: 0/16
+  [ ] awprot_0 (hits=0)
+  [ ] awprot_1 (hits=0)
+  [ ] awprot_2 (hits=0)
+  [ ] awprot_3 (hits=0)
+  [ ] awprot_4 (hits=0)
+  [ ] awprot_5 (hits=0)
+  [ ] awprot_6 (hits=0)
+  [ ] awprot_7 (hits=0)
+  [ ] arprot_0 (hits=0)
+  [ ] arprot_1 (hits=0)
+  [ ] arprot_2 (hits=0)
+  [ ] arprot_3 (hits=0)
+  [ ] arprot_4 (hits=0)
+  [ ] arprot_5 (hits=0)
+  [ ] arprot_6 (hits=0)
+  [ ] arprot_7 (hits=0)
+VC-006: 5/6
+  [x] ready_idle (hits=1106)
+  [x] ready_aw_pending (hits=27)
+  [x] ready_w_pending (hits=25)
+  [x] ready_write_busy (hits=941)
+  [x] ready_read_busy (hits=983)
+  [ ] ready_internal_reset (hits=0)
+VC-007: 4/4
+  [x] b_stall_1_cycle (hits=21)
+  [x] b_stall_multi_cycle (hits=7)
+  [x] r_stall_1_cycle (hits=37)
+  [x] r_stall_multi_cycle (hits=21)
+VC-008: 3/3
+  [x] exactly_one_b (hits=5)
+  [x] exactly_one_r (hits=5)
+  [x] zero_orphan_response (hits=5)
+VC-009: 3/3
+  [x] aw_w_same_cycle (hits=328)
+  [x] aw_first (hits=9)
+  [x] w_first (hits=11)
+VC-010: 3/4
+  [x] write_side_effect_at_t (hits=348)
+  [x] no_bvalid_at_t1 (hits=348)
+  [x] bvalid_at_t2 (hits=348)
+  [ ] ready_at_t3 (hits=0)
+VC-011: 3/4
+  [x] araddr_capture_at_t (hits=361)
+  [x] rd_valid_only_t1 (hits=834)
+  [x] rvalid_at_t2 (hits=361)
+  [ ] arready_at_t3 (hits=0)
+VC-012: 2/2
+  [x] bvalid_d1_pulse_1_cycle (hits=460)
+  [x] rvalid_s1_pulse_1_cycle (hits=473)
+VC-013: 3/3
+  [x] write_0333_per_cycle (hits=1)
+  [x] read_0333_per_cycle (hits=1)
+  [x] aggregate_0667 (hits=1)
+VC-014: 0/5
+  [ ] raw_t_scratch (hits=0)
+  [ ] raw_t_ctrl_status0 (hits=0)
+  [ ] raw_t_irq_status_w1c (hits=0)
+  [ ] raw_t_irq_enable_status1 (hits=0)
+  [ ] raw_t_sync_irq_set (hits=0)
+VC-015: 0/5
+  [ ] raw_t1_scratch (hits=0)
+  [ ] raw_t1_ctrl_status0 (hits=0)
+  [ ] raw_t1_irq_status_w1c (hits=0)
+  [ ] raw_t1_irq_enable_status1 (hits=0)
+  [ ] raw_t1_sync_irq_set (hits=0)
+VC-016: 8/8
+  [x] read_id (hits=305)
+  [x] read_scratch (hits=6)
+  [x] read_ctrl (hits=4)
+  [x] read_status (hits=8)
+  [x] read_irq_status (hits=19)
+  [x] read_irq_enable (hits=5)
+  [x] read_scratch2 (hits=3)
+  [x] read_version (hits=5)
+VC-017: 7/8
+  [x] write_id_slverr (hits=3)
+  [x] write_scratch_okay (hits=305)
+  [x] write_ctrl_okay (hits=3)
+  [x] write_status_slverr (hits=4)
+  [x] write_irq_status_okay (hits=8)
+  [x] write_irq_enable_okay (hits=9)
+  [x] write_scratch2_okay (hits=5)
+  [ ] write_version_slverr (hits=0)
+VC-018: 4/4
+  [x] misaligned_01 (hits=5)
+  [x] misaligned_10 (hits=2)
+  [x] misaligned_11 (hits=1)
+  [x] misaligned_upper_match (hits=8)
+VC-019: 1/4
+  [x] unmapped_0x020 (hits=3)
+  [ ] unmapped_0x0fc (hits=0)
+  [ ] unmapped_0xffc (hits=0)
+  [ ] unmapped_0xfff (hits=0)
+VC-020: 2/3
+  [x] ro_write_id (hits=3)
+  [x] ro_write_status (hits=4)
+  [ ] ro_write_version (hits=0)
+VC-021: 0/2
+  [ ] priority_unaligned_ro (hits=0)
+  [ ] priority_unmapped_ro (hits=0)
+VC-022: 3/3
+  [x] enc_okay (hits=1650)
+  [x] enc_slverr (hits=14)
+  [x] enc_decerr (hits=36)
+VC-023: 10/16
+  [x] strb_0000 (hits=2)
+  [x] strb_0001 (hits=3)
+  [x] strb_0010 (hits=1)
+  [x] strb_0011 (hits=3)
+  [ ] strb_0100 (hits=0)
+  [x] strb_0101 (hits=3)
+  [x] strb_0110 (hits=2)
+  [ ] strb_0111 (hits=0)
+  [x] strb_1000 (hits=1)
+  [ ] strb_1001 (hits=0)
+  [ ] strb_1010 (hits=0)
+  [ ] strb_1011 (hits=0)
+  [x] strb_1100 (hits=1)
+  [ ] strb_1101 (hits=0)
+  [x] strb_1110 (hits=1)
+  [x] strb_1111 (hits=320)
+VC-024: 2/2
+  [x] ctrl_enable_0 (hits=844)
+  [x] ctrl_enable_1 (hits=11)
+VC-025: 1/2
+  [x] irq_enable_lane0_write (hits=9)
+  [ ] irq_enable_upper_lane_noop (hits=0)
+VC-026: 2/4
+  [x] status_en0_irq0 (hits=6)
+  [ ] status_en1_irq0 (hits=0)
+  [x] status_en0_irq1 (hits=2)
+  [ ] status_en1_irq1 (hits=0)
+VC-027: 3/4
+  [x] irq_status_set (hits=2)
+  [x] irq_status_hold (hits=386)
+  [x] irq_status_read_no_clear (hits=19)
+  [ ] irq_status_w1c_zero (hits=0)
+VC-028: 1/2
+  [x] set_only (hits=141)
+  [ ] set_and_clear_same_bit (hits=0)
+VC-029: 1/3
+  [ ] sync_latency_2_samples (hits=0)
+  [ ] sync_latency_3_samples (hits=0)
+  [x] held_high_no_second_set (hits=141)
+VC-030: 0/2
+  [ ] held_high_no_reset_20_cycles (hits=0)
+  [ ] low_then_high_resets (hits=0)
+VC-031: 2/4
+  [x] arm_all_low (hits=2834)
+  [ ] arm_one_high_through_reset (hits=0)
+  [ ] arm_bit_later_when_low (hits=0)
+  [x] third_edge_timing (hits=2841)
+VC-032: 0/2
+  [ ] masked_status_sets (hits=0)
+  [ ] masked_irq_o_zero (hits=0)
+VC-033: 0/4
+  [ ] enable0_mapped_rw (hits=0)
+  [ ] enable0_w1c (hits=0)
+  [ ] enable0_irq_set (hits=0)
+  [ ] enable0_irq_clear (hits=0)
+VC-034: 0/3
+  [ ] snapshot_decerr_read (hits=0)
+  [ ] snapshot_decerr_write (hits=0)
+  [ ] snapshot_slverr_write (hits=0)
+VC-035: 2/2
+  [x] id_constant (hits=305)
+  [x] version_constant (hits=5)
+TOTAL: 82/154 bins hit

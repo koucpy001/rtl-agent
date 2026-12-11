@@ -1,0 +1,10 @@
+Coverage Summary:
+  line      :  96.4% (  54/  56)
+  toggle    : 100.0% (2360/2360)
+  branch    :   0.0% (   0/   0)
+  expr      :   0.0% (   0/   0)
+  fsm_state :   0.0% (   0/   0)
+  fsm_arc   :   0.0% (   0/   0)
+Annotation Summary:
+  lines with all attached points covered : 99.4%  (317/319)
+See lines with '%00' in /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/sim_cov/coverage/annotated

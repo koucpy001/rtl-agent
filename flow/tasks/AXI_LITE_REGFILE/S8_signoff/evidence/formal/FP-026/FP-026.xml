@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-11T20:46:32" hostname="VM-0-9-ubuntu" package="FP-026" id="0" name="default" tests="5" errors="0" failures="0" time="0" skipped="2">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_026 at axi_lite_regfile_props.sv:1892.7-1892.40" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1892.7-1892.40" id="_witness_.check_axi_lite_regfile_props_sv_1892_assert_7">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_026 at axi_lite_regfile_props.sv:1893.7-1893.40" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1893.7-1893.40" id="_witness_.check_axi_lite_regfile_props_sv_1893_assert_9">
+</testcase>
+<testcase classname="default" name="Property ASSERT in fp_026 at axi_lite_regfile_props.sv:1894.7-1894.40" time="0" type="ASSERT" location="axi_lite_regfile_props.sv:1894.7-1894.40" id="_witness_.check_axi_lite_regfile_props_sv_1894_assert_11">
+</testcase>
+<testcase classname="default" name="Property COVER in fp_026 at axi_lite_regfile_props.sv:1896.5-1896.29" time="0" type="COVER" location="axi_lite_regfile_props.sv:1896.5-1896.29" id="_witness_.check_axi_lite_regfile_props_sv_1896_cover_13">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property COVER in fp_026 at axi_lite_regfile_props.sv:1897.5-1897.29" time="0" type="COVER" location="axi_lite_regfile_props.sv:1897.5-1897.29" id="_witness_.check_axi_lite_regfile_props_sv_1897_cover_15">
+<skipped />
+</testcase>
+<system-out>SBY 20:46:31 [FP-026] Removing directory '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-026'.
+SBY 20:46:31 [FP-026] Copy '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/../../../S5_rtl/rtl/core/sync2_ff.sv' to '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-026/src/sync2_ff.sv'.
+SBY 20:46:31 [FP-026] Copy '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/../../../S5_rtl/rtl/core/reset_sync.sv' to '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-026/src/reset_sync.sv'.
+SBY 20:46:31 [FP-026] Copy '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/../../../S5_rtl/rtl/core/axi_lite_slave.sv' to '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-026/src/axi_lite_slave.sv'.
+SBY 20:46:31 [FP-026] Copy '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/../../../S5_rtl/rtl/core/reg_block.sv' to '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-026/src/reg_block.sv'.
+SBY 20:46:31 [FP-026] Copy '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/../../../S5_rtl/rtl/core/axi_lite_regfile.sv' to '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-026/src/axi_lite_regfile.sv'.
+SBY 20:46:31 [FP-026] Copy '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/gen_top.ys' to '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-026/src/gen_top.ys'.
+SBY 20:46:31 [FP-026] Copy '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/formal_axi_lite_regfile_top.sv' to '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-026/src/formal_axi_lite_regfile_top.sv'.
+SBY 20:46:31 [FP-026] Copy '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/axi_lite_regfile_props.sv' to '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-026/src/axi_lite_regfile_props.sv'.
+SBY 20:46:31 [FP-026] Copy '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/axi_lite_regfile_cover.sv' to '/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/formal/FP-026/src/axi_lite_regfile_cover.sv'.
+SBY 20:46:31 [FP-026] engine_0: smtbmc
+SBY 20:46:31 [FP-026] base: starting process &quot;cd FP-026/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 20:46:31 [FP-026] base: finished (returncode=0)
+SBY 20:46:31 [FP-026] prep: starting process &quot;cd FP-026/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 20:46:31 [FP-026] prep: finished (returncode=0)
+SBY 20:46:31 [FP-026] smt2: starting process &quot;cd FP-026/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 20:46:31 [FP-026] smt2: finished (returncode=0)
+SBY 20:46:31 [FP-026] engine_0.basecase: starting process &quot;cd FP-026; yosys-smtbmc --presat --unroll --noprogress -t 8  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 20:46:31 [FP-026] engine_0.induction: starting process &quot;cd FP-026; yosys-smtbmc --presat --unroll -i --noprogress -t 8  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2&quot;
+SBY 20:46:31 [FP-026] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 20:46:31 [FP-026] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 20:46:31 [FP-026] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 20:46:31 [FP-026] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 20:46:31 [FP-026] engine_0.induction: ##   0:00:00  Trying induction in step 8..
+SBY 20:46:31 [FP-026] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 20:46:31 [FP-026] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 20:46:31 [FP-026] engine_0.induction: ##   0:00:00  Trying induction in step 7..
+SBY 20:46:31 [FP-026] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 20:46:31 [FP-026] engine_0.induction: ##   0:00:00  Status: passed
+SBY 20:46:31 [FP-026] engine_0.induction: finished (returncode=0)
+SBY 20:46:31 [FP-026] engine_0.induction: Status returned by engine for induction: pass
+SBY 20:46:31 [FP-026] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 20:46:31 [FP-026] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 20:46:31 [FP-026] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 20:46:31 [FP-026] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 20:46:31 [FP-026] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 20:46:31 [FP-026] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 20:46:31 [FP-026] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 20:46:31 [FP-026] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 20:46:32 [FP-026] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 20:46:32 [FP-026] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 20:46:32 [FP-026] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 20:46:32 [FP-026] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 20:46:32 [FP-026] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 20:46:32 [FP-026] engine_0.basecase: finished (returncode=0)
+SBY 20:46:32 [FP-026] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 20:46:32 [FP-026] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 20:46:32 [FP-026] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 20:46:32 [FP-026] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 20:46:32 [FP-026] summary: engine_0 (smtbmc) returned pass for induction
+SBY 20:46:32 [FP-026] summary: engine_0 did not produce any traces
+SBY 20:46:32 [FP-026] summary: successful proof by k-induction.
+SBY 20:46:32 [FP-026] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

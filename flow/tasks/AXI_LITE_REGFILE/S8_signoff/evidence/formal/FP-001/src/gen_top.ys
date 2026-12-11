@@ -1,0 +1,76 @@
+# Formal DUT generation for AXI_LITE_REGFILE.
+#
+# Reads the real RTL (files copied into the sby work directory by [files]),
+# flattens the top, and promotes the observation points required by
+# formal.yaml to outputs.  The property wrappers instantiate the resulting
+# axi_lite_regfile netlist; no RTL logic is rewritten here.
+read -formal -sv \
+  sync2_ff.sv \
+  reset_sync.sv \
+  axi_lite_slave.sv \
+  reg_block.sv \
+  axi_lite_regfile.sv
+hierarchy -top axi_lite_regfile
+proc
+flatten
+cd axi_lite_regfile
+
+rename -output rst_n rst_n_o
+rename -output u_reset_sync.q1_q rst_q1_o
+rename -output u_reset_sync.q2_q rst_q2_o
+rename -output u_irq_sync.ff1_q irq_ff1_o
+rename -output u_irq_sync.ff2_q irq_ff2_o
+
+rename -output u_axi_slave.aw_pending_q aw_pending_q_o
+rename -output u_axi_slave.w_pending_q w_pending_q_o
+rename -output u_axi_slave.wr_busy_q wr_busy_q_o
+rename -output u_axi_slave.awaddr_q awaddr_q_o
+rename -output u_axi_slave.wdata_q wdata_q_o
+rename -output u_axi_slave.wstrb_q wstrb_q_o
+rename -output u_axi_slave.bresp_d1_q bresp_d1_q_o
+rename -output u_axi_slave.bvalid_d1_q bvalid_d1_q_o
+rename -output u_axi_slave.bresp_q bresp_q_o
+rename -output u_axi_slave.bvalid_q bvalid_q_o
+rename -output u_axi_slave.rd_busy_q rd_busy_q_o
+rename -output u_axi_slave.araddr_q araddr_q_o
+rename -output u_axi_slave.rvalid_s1_q rvalid_s1_q_o
+rename -output u_axi_slave.rdata_q rdata_q_o
+rename -output u_axi_slave.rresp_q rresp_q_o
+rename -output u_axi_slave.rvalid_q rvalid_q_o
+rename -output u_axi_slave.aw_hs aw_hs_o
+rename -output u_axi_slave.w_hs w_hs_o
+rename -output u_axi_slave.ar_hs ar_hs_o
+rename -output u_axi_slave.b_hs b_hs_o
+rename -output u_axi_slave.r_hs r_hs_o
+rename -output u_axi_slave.aw_present aw_present_o
+rename -output u_axi_slave.w_present w_present_o
+rename -output wr_valid wr_valid_o
+rename -output wr_addr wr_addr_o
+rename -output wr_data wr_data_o
+rename -output wr_strb wr_strb_o
+rename -output wr_ready wr_ready_o
+rename -output wr_resp wr_resp_o
+rename -output rd_valid rd_valid_o
+rename -output rd_addr rd_addr_o
+rename -output rd_ready rd_ready_o
+rename -output rd_data rd_data_o
+rename -output rd_resp rd_resp_o
+
+rename -output u_reg_block.scratch_q scratch_q_o
+rename -output u_reg_block.scratch2_q scratch2_q_o
+rename -output u_reg_block.ctrl_enable_q ctrl_enable_q_o
+rename -output u_reg_block.irq_status_q irq_status_q_o
+rename -output u_reg_block.irq_enable_q irq_enable_q_o
+rename -output u_reg_block.ff2_q reg_ff2_q_o
+rename -output u_reg_block.armed_q armed_q_o
+rename -output u_reg_block.arm_count_q arm_count_q_o
+rename -output u_reg_block.irq_rising irq_rising_o
+rename -output u_reg_block.irq_clear irq_clear_o
+rename -output u_reg_block.wr_word wr_word_o
+rename -output u_reg_block.wr_mapped wr_mapped_o
+rename -output u_reg_block.wr_ro wr_ro_o
+rename -output u_reg_block.wr_ok wr_ok_o
+rename -output u_reg_block.rd_word rd_word_o
+rename -output u_reg_block.rd_mapped rd_mapped_o
+
+write_json formal_dut.json

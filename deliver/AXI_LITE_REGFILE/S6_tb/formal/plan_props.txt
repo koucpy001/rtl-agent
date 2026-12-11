@@ -1,0 +1,504 @@
+==============================================================================
+FP-001: 内部复位期间 READY/B/R/载荷/irq_o 全为 0
+mode=prove depth=12 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (1'b0)
+  (!rst_n) |-> (awready == 0 && wready == 0 && arready == 0 &&
+                bvalid == 0 && rvalid == 0 && bresp == 0 && rresp == 0 &&
+                rdata == 0 && irq_o == 0));
+reset: 从 aresetn=0 开始；异步置位路径不需要 aclk。
+assumptions:
+  - 仅全局主机合规和 reset 序列；不假设 rst_n 何时释放。
+sby: mode prove, depth 12, engine smtbmc; reset aresetn low 3 cycles.
+cover:
+  - cover(!rst_n && awready == 0)
+
+==============================================================================
+FP-002: READY 逐通道方程精确成立
+mode=prove depth=6 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (awready == (~aw_pending_q && ~wr_busy_q)) &&
+  (wready  == (~w_pending_q  && ~wr_busy_q)) &&
+  (arready == (~rd_busy_q)));
+reset: 断言在 !rst_n 时 disable；复位后先证明空闲 READY=1。
+assumptions:
+  - 全局主机合规；不假设 pending/busy 的具体值。
+sby: mode prove, depth 6, smtbmc.
+cover:
+  - cover(awready && wready && arready)
+
+==============================================================================
+FP-003: READY 不组合依赖 VALID（cutpoint 证明）
+mode=prove depth=6 engine=smtbmc
+property:
+// 在相同 state/rst 下，仅改变 valid 不得改变 ready。
+// harness 用两个组合副本或 cutpoint 比较；等价写法：
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (awready == f_awready(rst_n, aw_pending_q, wr_busy_q)) &&
+  (wready  == f_wready (rst_n, w_pending_q,  wr_busy_q)) &&
+  (arready == f_arready(rst_n, rd_busy_q)));
+reset: disable iff !rst_n。
+assumptions:
+  - f_* 是只含 state 的参考函数；不引入 valid 参数。
+sby: mode prove, depth 6; 若工具不支持函数抽象，用 cutpoint 复制 state 后比较。
+cover:
+  - cover(awvalid && !awready)
+
+==============================================================================
+FP-004: T+1 周期没有 BVALID/RVALID
+mode=prove depth=12 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (wr_fire_t |-> ##1 !bvalid));
+// 读通道单独检查；不能用写 fire 去要求无关的 rvalid 为 0。
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (ar_hs |-> ##1 !rvalid));
+reset: disable iff !rst_n；复位后从 idle 开始。
+assumptions:
+  - wr_fire_t 只表示 T 周期握手，不假设响应何时发生。
+sby: mode prove, depth 12.
+cover:
+  - cover(wr_fire_t)
+  - cover(ar_hs)
+
+==============================================================================
+FP-005: 写响应恰好出现在 T+2 周期
+mode=prove depth=12 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (wr_fire_t |-> ##2 (bvalid && (bresp == wr_resp_at_t))));
+reset: disable iff !rst_n；复位清空 bvalid_d1_q/bvalid_q。
+assumptions:
+  - wr_resp_at_t 是 T 周期 reg_block 的组合响应采样。
+  - 不假设 bready 的值；BVALID 与握手无关。
+sby: mode prove, depth 12.
+cover:
+  - cover(bvalid && bready)
+
+==============================================================================
+FP-006: 读响应恰好出现在 T+2 周期
+mode=prove depth=12 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (ar_hs |-> ##2 rvalid));
+reset: disable iff !rst_n；复位清空 rvalid_s1_q/rvalid_q/rdata_q。
+assumptions:
+  - 不假设 rready；RVALID 与 rready 无关。
+sby: mode prove, depth 12.
+cover:
+  - cover(rvalid && rready)
+
+==============================================================================
+FP-007: BVALID/BRESP 在 BREADY 前稳定且 BVALID 不依赖 BREADY
+mode=prove depth=12 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (bvalid && !bready) |=> (bvalid && $stable(bresp)));
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (bvalid == bvalid_q));
+reset: disable iff !rst_n。
+assumptions:
+  - 不假设 bready 的值或持续时间。
+sby: mode prove, depth 12.
+cover:
+  - cover(bvalid && !bready)
+
+==============================================================================
+FP-008: RVALID/RDATA/RRESP 在 RREADY 前稳定且 RVALID 不依赖 RREADY
+mode=prove depth=12 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (rvalid && !rready) |=> (rvalid && $stable(rdata) && $stable(rresp)));
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (rvalid == rvalid_q));
+reset: disable iff !rst_n。
+assumptions:
+  - 不假设 rready 的值或持续时间。
+sby: mode prove, depth 12.
+cover:
+  - cover(rvalid && !rready)
+
+==============================================================================
+FP-009: 每个被接受事务恰好一个响应
+mode=prove depth=16 engine=smtbmc
+property:
+// b_count/r_count 为已完成的 B/R 握手计数；b_accepted_count/
+// r_accepted_count 为已接受请求计数。1 outstanding 下两者之差就是
+// outstanding 标志。
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (b_accepted_count == b_count + write_outstanding_q) &&
+  (r_accepted_count == r_count + read_outstanding_q));
+reset: disable iff !rst_n；计数器随复位清 0。
+assumptions:
+  - b_accepted_count/r_accepted_count 只统计 T 周期 fire，不假设响应时间。
+  - write_outstanding_q/read_outstanding_q 是 S6 harness 的独立 fire-to-handshake monitor：在请求 fire 沿置 1，在对应 B/R 握手沿清 0；不得由 b_count/ b_accepted_count 或 r_count/r_accepted_count 组合派生。
+sby: mode prove, depth 16.
+cover:
+  - cover(b_count == 1)
+  - cover(r_count == 1)
+
+==============================================================================
+FP-010: 没有请求时不产生 B/R
+mode=prove depth=8 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  bvalid |-> write_outstanding_q);
+assert property (@(posedge aclk) disable iff (!rst_n)
+  rvalid |-> read_outstanding_q);
+reset: disable iff !rst_n。
+assumptions:
+  - write_outstanding_q/read_outstanding_q 由 harness 从 accepted 事务和 handshake 维护，不在属性前提中假设 bvalid/rvalid。
+sby: mode prove, depth 8.
+cover:
+  - cover(!bvalid && !rvalid)
+
+==============================================================================
+FP-011: bvalid_d1_q 是 one-cycle pulse
+mode=prove depth=8 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  bvalid_d1_q |=> !bvalid_d1_q);
+reset: disable iff !rst_n；bvalid_d1_q 复位为 0。
+assumptions:
+  - 不假设 wr_valid 何时发生。
+sby: mode prove, depth 8.
+cover:
+  - cover(bvalid_d1_q)
+
+==============================================================================
+FP-012: rvalid_s1_q 是 one-cycle pulse
+mode=prove depth=8 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  rvalid_s1_q |=> !rvalid_s1_q);
+reset: disable iff !rst_n；rvalid_s1_q 复位为 0。
+assumptions:
+  - 不假设 ar_hs 何时发生。
+sby: mode prove, depth 8.
+cover:
+  - cover(rvalid_s1_q)
+
+==============================================================================
+FP-013: 顶层 B/R 只来自 output flop，stage-1 不 alias
+mode=prove depth=6 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (1'b0)
+  (bvalid == bvalid_q) && (rvalid == rvalid_q) &&
+  (bresp == bresp_q) && (rdata == rdata_q) && (rresp == rresp_q) &&
+  (rd_valid == rvalid_s1_q));
+reset: 不 disable；复位期间也检查输出来自 output flop。
+assumptions:
+  - 层次化比较；不假设任何输出值。
+sby: mode prove, depth 6.
+cover:
+  - cover(bvalid_d1_q && !bvalid)
+
+==============================================================================
+FP-014: busy 覆盖 T 到 B/R 握手，同通道无第二个请求，T+3 才可再接受
+mode=prove depth=12 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (wr_fire_t |-> ##1 (wr_busy_q && !awready && !wready)));
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (wr_fire_t |-> ##2 (wr_busy_q && !awready && !wready)));
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (b_hs |=> (!wr_busy_q && awready && wready)));
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (r_hs |=> (!rd_busy_q && arready)));
+reset: disable iff !rst_n。
+assumptions:
+  - wr_fire_t 是 T；不假设反压值；b_hs/r_hs 是响应握手。
+sby: mode prove, depth 12.
+cover:
+  - cover(wr_busy_q && !awready && !wready)
+  - cover(rd_busy_q && !arready)
+
+==============================================================================
+FP-015: AW/W 任意顺序正确配对，同沿只产生一个写 fire
+mode=prove depth=10 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  wr_valid == (rst_n && aw_present && w_present && !wr_busy_q && wr_ready));
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (aw_hs && w_hs && !wr_busy_q) |-> (wr_valid && !aw_pending_next &&
+                                     !w_pending_next));
+reset: disable iff !rst_n。
+assumptions:
+  - aw_present/w_present 由 harness 从 pending 与握手构造；不假设顺序。
+sby: mode prove, depth 10.
+cover:
+  - cover(aw_pending_q && !w_pending_q)
+  - cover(w_pending_q && !aw_pending_q)
+
+==============================================================================
+FP-016: T 的写副作用对 AR 在 T 的读的 T+1 采样可见
+mode=bmc depth=12 engine=smtbmc
+property:
+// 符号化 wr_addr/wr_data/wr_strb 与 araddr；若 T 写与 T 读同地址，
+// T+2 的 rdata 必须等于写后的新值。
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (wr_fire_t && ar_hs && (wr_addr == araddr) && wr_ok)
+    |-> ##2 (rdata == expected_new_value));
+reset: disable iff !rst_n。
+assumptions:
+  - expected_new_value 由 harness 按字节合并函数计算，不在前提中假设 rdata。
+  - wr_ok 是 mapped 且非 RO 的写。
+sby: mode bmc, depth 12; 32-bit 数据保持符号化以覆盖所有值。
+cover:
+  - cover(wr_fire_t && ar_hs && wr_addr == araddr)
+
+==============================================================================
+FP-017: T+1 的写与读采样同沿时返回 pre-edge 旧值
+mode=bmc depth=12 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (ar_hs && ##1 wr_fire_t && (prev_read_addr == wr_addr) && wr_ok)
+    |-> ##2 (rdata == old_value_before_t1_write));
+reset: disable iff !rst_n。
+assumptions:
+  - old_value_before_t1_write 是 T+1 沿前的状态快照。
+sby: mode bmc, depth 12.
+cover:
+  - cover(ar_hs ##1 wr_fire_t)
+
+==============================================================================
+FP-018: 同沿同 bit 的同步 set 优先于 W1C clear
+mode=prove depth=12 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (irq_rising[i] && irq_clear[i]) |=> irq_status_q[i]);
+reset: disable iff !rst_n。
+assumptions:
+  - irq_rising/irq_clear 是 bit 级内部信号；对所有 i=0..3 证明。
+sby: mode prove, depth 12.
+cover:
+  - cover(irq_rising[0] && irq_clear[0])
+
+==============================================================================
+FP-019: W1C 只能清除不能置位；读不清除；粘滞保持
+mode=prove depth=12 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (!irq_rising[i] && !(irq_status_q[i] && !irq_clear[i]))
+    |-> !irq_status_next[i]);
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (!wr_ok && !irq_rising) |=> $stable(irq_status_q));
+reset: disable iff !rst_n。
+assumptions:
+  - irq_status_next 是 next-state 表达式；不假设其值。
+sby: mode prove, depth 12.
+cover:
+  - cover(irq_clear != 0)
+
+==============================================================================
+FP-020: per-bit arming：第三个沿、current ff2、高穿复位只阻止该 bit、armed 后保持
+mode=prove depth=16 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (arm_count_q < 2) |=> (armed_q == $past(armed_q)));
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (arm_count_q == 2 && !ff2_q[i]) |=> armed_q[i]);
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (!armed_q[i] && ff2_q[i]) |=> !armed_q[i]);
+assert property (@(posedge aclk) disable iff (!rst_n)
+  armed_q[i] |=> armed_q[i]);
+assert property (@(posedge aclk) disable iff (!rst_n)
+  !armed_q[i] |-> !irq_rising[i]);
+reset: 从复位释放开始；arm_count_q/armed_q 复位为 0。
+assumptions:
+  - ff2_q 是 current 同步值；arm_count_q 是全局计数器。
+  - armed_q[i] 一旦置 1，在复位前保持 1；`armed_q[i] |=> armed_q[i]` 直接 证明该 stickiness，不依赖 VS-034/VS-036 的仿真观察。
+sby: mode prove, depth 16.
+cover:
+  - cover(arm_count_q == 2)
+  - cover(!armed_q[3] && ff2_q[3])
+
+==============================================================================
+FP-021: IRQ 2FF 边沿检测：ff2 延迟、ff2/ff2_q 0→1、raw/ff1 不直接置位
+mode=prove depth=12 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (dut.u_irq_sync.ff1_q == $past(irq_src_i)));
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (dut.u_irq_sync.ff2_q == $past(dut.u_irq_sync.ff1_q)));
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (ff2_q == $past(irq_sync_i)));
+assert property (@(posedge aclk) disable iff (!rst_n)
+  irq_rising == (irq_sync_i & ~ff2_q & armed_q));
+// raw/ff1 bypass is excluded by the 2FF chain and the equation above plus
+// the structural check VS-002; a raw edge can legitimately differ from the
+// synchronized value during 2FF latency.
+reset: disable iff !rst_n；两级同步器复位为 0。
+assumptions:
+  - irq_src_i 自由异步；ff1/ff2 是层次化同步器寄存器。
+sby: mode prove, depth 12.
+cover:
+  - cover(irq_sync_i && !ff2_q)
+
+==============================================================================
+FP-022: irq_o 组合公式；屏蔽只影响 irq_o，不阻止 status 置位
+mode=prove depth=8 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (1'b0)
+  irq_o == (rst_n && ((irq_status_q & irq_enable_q) != 0)));
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (irq_enable_q == 0) |-> (irq_rising == (irq_sync_i & ~ff2_q & armed_q)));
+reset: 第一条不 disable；复位期间 irq_o 必须为 0。
+assumptions:
+  - irq_status_q/irq_enable_q 是当前状态；不假设其值。
+sby: mode prove, depth 8.
+cover:
+  - cover(irq_o)
+  - cover(!irq_o && irq_status_q != 0)
+
+==============================================================================
+FP-023: reset_sync 异步置位、第一个释放沿 rst_n 仍为低、第二个沿释放
+mode=prove depth=8 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (1'b0)
+  (!arst_ni) |-> !rst_n);
+assert property (@(posedge aclk)
+  (!arst_ni) |=> (!rst_n && $past(!arst_ni)));
+// 释放：q1 在第一个沿后为 1，但 rst_n 必须仍为 0；q2/rst_n 在第二个沿
+// 后为 1。`##1 (!rst_n && q1_q)` 排除“一个沿就释放”的实现。
+assert property (@(posedge aclk) disable iff (!arst_ni)
+  ($rose(arst_ni)) |-> ##1 (!rst_n && q1_q));
+assert property (@(posedge aclk) disable iff (!arst_ni)
+  ($rose(arst_ni)) |-> ##2 rst_n);
+reset: 从 aresetn=0 开始；本属性不 disable 复位。
+assumptions:
+  - arst_ni 可在任意周期变化；不假设 aclk 在置位时翻转。
+sby: mode prove, depth 8; 允许 $rose 或等价的 $past 采样。
+cover:
+  - cover(!arst_ni)
+  - cover(rst_n)
+
+==============================================================================
+FP-024: 地址错误优先于 RO 写 SLVERR
+mode=prove depth=8 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (!wr_mapped) |-> (wr_resp == DECERR));
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (wr_mapped && wr_ro) |-> (wr_resp == SLVERR));
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (wr_mapped && !wr_ro) |-> (wr_resp == OKAY));
+reset: disable iff !rst_n。
+assumptions:
+  - wr_mapped/wr_ro 是解码内部信号；不假设地址。
+sby: mode prove, depth 8.
+cover:
+  - cover(!wr_mapped && wr_ro)
+
+==============================================================================
+FP-025: 8 个映射偏移 one-hot，未映射不返回 OKAY，无别名
+mode=prove depth=8 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  $onehot0(wr_decode_onehot));
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (wr_addr[11:5] != 0 || wr_addr[1:0] != 0) |-> !wr_mapped);
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (rd_addr[11:5] != 0 || rd_addr[1:0] != 0) |-> !rd_mapped);
+reset: disable iff !rst_n。
+assumptions:
+  - wr_decode_onehot 是 8 位 one-hot 解码向量。
+sby: mode prove, depth 8.
+cover:
+  - cover(wr_mapped)
+
+==============================================================================
+FP-026: awprot/arprot 不改变响应、数据或状态
+mode=prove depth=8 engine=smtbmc
+property:
+// harness 将 prot 输入接到两个自由 3-bit 输入；两次相同事务只改 prot，
+// 比较响应和数据。形式化为：prot 不在任何响应/状态方程的敏感列表。
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (wr_resp == f_wr_resp(wr_addr)) &&
+  (rd_data == f_rd_data(rd_addr, state)) &&
+  (rd_resp == f_rd_resp(rd_addr)));
+reset: disable iff !rst_n。
+assumptions:
+  - f_wr_resp/f_rd_data/f_rd_resp 是由 S1 spec §3/§4 和 regmap 独立编写的 reference functions，参数中不含 prot；它们不是 RTL decode 的复制。
+  - 这是敏感列表证明，不是假设结论；S6 必须产出 reference_functions_review.md 并由 reviewer 确认独立性。
+sby: mode prove, depth 8; 若函数抽象不支持，使用两个组合副本比较。
+cover:
+  - cover(awprot != 0)
+  - cover(arprot != 0)
+
+==============================================================================
+FP-027: B 不出现 2'b01；R 只出现 OKAY/DECERR，不出现 SLVERR 或 2'b01
+mode=prove depth=6 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (bresp != 2'b01) &&
+  (rresp == 2'b00 || rresp == 2'b11) &&
+  (rresp != 2'b01));
+reset: disable iff !rst_n；复位载荷为 0。
+assumptions:
+  - 无；所有拍检查。
+sby: mode prove, depth 6.
+cover:
+  - cover(bresp == 2'b10)
+  - cover(bresp == 2'b11)
+  - cover(rresp == 2'b11)
+
+==============================================================================
+FP-028: 复位清除 pending/busy/流水线，释放后无陈旧 B/R
+mode=prove depth=12 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (1'b0)
+  (!rst_n) |-> (!aw_pending_q && !w_pending_q && !wr_busy_q &&
+                 !bvalid_d1_q && !bvalid_q && !rd_busy_q &&
+                 !rvalid_s1_q && !rvalid_q && awaddr_q == 0 &&
+                 wdata_q == 0 && wstrb_q == 0 && bresp_d1_q == 0 &&
+                 bresp_q == 0 && araddr_q == 0 && rdata_q == 0 &&
+                 rresp_q == 0));
+assert property (@(posedge aclk) disable iff (!rst_n)
+  !bvalid || write_outstanding_q);
+reset: 本属性就是 reset story；不 disable 复位拍。
+assumptions:
+  - 复位可在任意周期置低；不假设事务阶段。
+sby: mode prove, depth 12.
+cover:
+  - cover(!rst_n && bvalid_q == 0)
+
+==============================================================================
+FP-029: STATUS 组合值在 T+1 采样，T 更新可见、T+1 pre-edge
+mode=bmc depth=12 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (ar_hs && araddr == STATUS_ADDR) |-> ##2
+    (rdata == {30'b0, irq_o_at_sample, ctrl_enable_at_sample}));
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (ar_hs && araddr == CTRL_ADDR &&
+   ##1 (wr_fire_t && wr_addr == CTRL_ADDR))
+    |-> ##2 (rdata[0] == $past(ctrl_enable_q, 2)));
+reset: disable iff !rst_n。
+assumptions:
+  - irq_o_at_sample/ctrl_enable_at_sample 是 T+1 采样沿的值快照。
+sby: mode bmc, depth 12.
+cover:
+  - cover(ar_hs && araddr == STATUS_ADDR)
+
+==============================================================================
+FP-030: 读和错误访问不改变寄存器/IRQ 状态
+mode=prove depth=8 engine=smtbmc
+property:
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (!wr_valid && !irq_rising) |=> $stable({scratch_q, scratch2_q,
+                                          ctrl_enable_q, irq_status_q,
+                                          irq_enable_q}));
+assert property (@(posedge aclk) disable iff (!rst_n)
+  (wr_valid && (!wr_mapped || wr_ro) && !irq_rising)
+    |=> $stable({scratch_q, scratch2_q, ctrl_enable_q, irq_status_q,
+                 irq_enable_q}));
+reset: disable iff !rst_n。
+assumptions:
+  - 不假设 wr_valid/wr_addr；覆盖任意读/错误访问。
+sby: mode prove, depth 8.
+cover:
+  - cover(wr_valid && !wr_mapped)
+  - cover(wr_valid && wr_ro)
+

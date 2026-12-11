@@ -1,0 +1,2741 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+218 (git sha1 6291ebf7e, Release, Clang /usr/bin/clang++ 21.1.8)
+
+-- Running command `read_verilog -sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/sync2_ff.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reset_sync.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_regfile.sv; synth -top axi_lite_regfile; dffunmap -ce-only; abc -lut 4; stat' --
+
+1. Executing Verilog-2005 frontend: /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/sync2_ff.sv
+Parsing SystemVerilog input from `/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/sync2_ff.sv' to AST representation.
+Generating RTLIL representation for module `\sync2_ff'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reset_sync.sv
+Parsing SystemVerilog input from `/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reset_sync.sv' to AST representation.
+Generating RTLIL representation for module `\reset_sync'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv
+Parsing SystemVerilog input from `/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv' to AST representation.
+Generating RTLIL representation for module `\axi_lite_slave'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv
+Parsing SystemVerilog input from `/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv' to AST representation.
+Generating RTLIL representation for module `\reg_block'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_regfile.sv
+Parsing SystemVerilog input from `/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_regfile.sv' to AST representation.
+Generating RTLIL representation for module `\axi_lite_regfile'.
+Successfully finished Verilog frontend.
+
+6. Executing SYNTH pass.
+
+6.1. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1.1. Analyzing design hierarchy..
+Top module:  \axi_lite_regfile
+Used module:     \reg_block
+Used module:     \axi_lite_slave
+Used module:     \sync2_ff
+Used module:     \reset_sync
+Parameter \ADDR_W = 12
+Parameter \DATA_W = 32
+Parameter \STRB_W = 4
+
+6.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\reg_block'.
+Parameter \ADDR_W = 12
+Parameter \DATA_W = 32
+Parameter \STRB_W = 4
+Generating RTLIL representation for module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Parameter \ADDR_W = 12
+Parameter \DATA_W = 32
+Parameter \STRB_W = 4
+
+6.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\axi_lite_slave'.
+Parameter \ADDR_W = 12
+Parameter \DATA_W = 32
+Parameter \STRB_W = 4
+Generating RTLIL representation for module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Parameter \WIDTH = 4
+
+6.1.4. Executing AST frontend in derive mode using pre-parsed AST for module `\sync2_ff'.
+Parameter \WIDTH = 4
+Generating RTLIL representation for module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+
+6.1.5. Analyzing design hierarchy..
+Top module:  \axi_lite_regfile
+Used module:     $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block
+Used module:     $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave
+Used module:     $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100
+Used module:     \reset_sync
+
+6.1.6. Analyzing design hierarchy..
+Top module:  \axi_lite_regfile
+Used module:     $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block
+Used module:     $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave
+Used module:     $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100
+Used module:     \reset_sync
+Removing unused module `\reg_block'.
+Removing unused module `\axi_lite_slave'.
+Removing unused module `\sync2_ff'.
+Removed 3 unused modules.
+
+6.2. Executing PROC pass (convert processes to netlists).
+
+6.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/sync2_ff.sv:19$proc$289 in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Marked 3 switch rules as full_case in process $/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271 in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+Marked 1 switch rules as full_case in process $/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reset_sync.sv:17$proc$3 in module reset_sync.
+Marked 3 switch rules as full_case in process $/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180 in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+Removed 1 dead cases from process $/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:107$proc$178 in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+Marked 2 switch rules as full_case in process $/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:85$proc$165 in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+Removed a total of 1 dead cases.
+
+6.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 12 redundant assignments.
+Promoted 14 assignments to connections.
+
+6.2.4. Executing PROC_INIT pass (extract init attributes).
+
+6.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_ni in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/sync2_ff.sv:19$proc$289'.
+Found async reset \rst_ni in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+Found async reset \arst_ni in `\reset_sync.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reset_sync.sv:17$proc$3'.
+Found async reset \rst_ni in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+
+6.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~16 debug messages>
+
+6.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/sync2_ff.sv:19$proc$289'.
+     1/2: $0\ff2_q[3:0]
+     2/2: $0\ff1_q[3:0]
+Creating decoders for process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+     1/16: $0\rd_busy_q[0:0]
+     2/16: $0\rvalid_s1_q[0:0]
+     3/16: $0\wr_busy_q[0:0]
+     4/16: $0\bvalid_d1_q[0:0]
+     5/16: $0\w_pending_q[0:0]
+     6/16: $0\aw_pending_q[0:0]
+     7/16: $0\rvalid_q[0:0]
+     8/16: $0\rresp_q[1:0]
+     9/16: $0\rdata_q[31:0]
+    10/16: $0\araddr_q[11:0]
+    11/16: $0\bvalid_q[0:0]
+    12/16: $0\bresp_q[1:0]
+    13/16: $0\bresp_d1_q[1:0]
+    14/16: $0\wstrb_q[3:0]
+    15/16: $0\wdata_q[31:0]
+    16/16: $0\awaddr_q[11:0]
+Creating decoders for process `\reset_sync.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reset_sync.sv:17$proc$3'.
+     1/2: $0\q2_q[0:0]
+     2/2: $0\q1_q[0:0]
+Creating decoders for process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+     1/50: $3\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.merged[31:0]$235 [31:24]
+     2/50: $3\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.merged[31:0]$235 [15:8]
+     3/50: $3\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.merged[31:0]$235 [7:0]
+     4/50: $3\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.merged[31:0]$229 [31:24]
+     5/50: $3\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.$fordecl_block$49.b[31:0]$230
+     6/50: $3\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.merged[31:0]$229 [15:8]
+     7/50: $3\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.merged[31:0]$229 [7:0]
+     8/50: $3\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.merged[31:0]$235 [23:16]
+     9/50: $3\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.$result[31:0]$225
+    10/50: $3\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.strb[3:0]$228
+    11/50: $3\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.new_v[31:0]$227
+    12/50: $3\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.old_v[31:0]$226
+    13/50: $3\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.$fordecl_block$49.b[31:0]$236
+    14/50: $3\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.merged[31:0]$229 [23:16]
+    15/50: $3\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.strb[3:0]$234
+    16/50: $3\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.new_v[31:0]$233
+    17/50: $3\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.old_v[31:0]$232
+    18/50: $3\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.$result[31:0]$231
+    19/50: $2\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.$fordecl_block$49.b[31:0]$224
+    20/50: $2\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.merged[31:0]$223
+    21/50: $2\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.strb[3:0]$222
+    22/50: $2\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.new_v[31:0]$221
+    23/50: $2\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.old_v[31:0]$220
+    24/50: $2\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.$result[31:0]$219
+    25/50: $2\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.$fordecl_block$49.b[31:0]$218
+    26/50: $2\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.merged[31:0]$217
+    27/50: $2\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.strb[3:0]$216
+    28/50: $2\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.new_v[31:0]$215
+    29/50: $2\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.old_v[31:0]$214
+    30/50: $2\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.$result[31:0]$213
+    31/50: $1\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.$fordecl_block$49.b[31:0]$205
+    32/50: $1\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.merged[31:0]$204
+    33/50: $1\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.strb[3:0]$203
+    34/50: $1\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.new_v[31:0]$202
+    35/50: $1\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.old_v[31:0]$201
+    36/50: $1\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.$result[31:0]$200
+    37/50: $1\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.$fordecl_block$49.b[31:0]$199
+    38/50: $1\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.merged[31:0]$198
+    39/50: $1\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.strb[3:0]$197
+    40/50: $1\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.new_v[31:0]$196
+    41/50: $1\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.old_v[31:0]$195
+    42/50: $1\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.$result[31:0]$194
+    43/50: $0\irq_status_q[3:0]
+    44/50: $0\ff2_q[3:0]
+    45/50: $0\arm_count_q[1:0]
+    46/50: $0\armed_q[3:0]
+    47/50: $0\irq_enable_q[3:0]
+    48/50: $0\ctrl_enable_q[0:0]
+    49/50: $0\scratch2_q[31:0]
+    50/50: $0\scratch_q[31:0]
+Creating decoders for process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:107$proc$178'.
+     1/1: $1\rd_data_mux[31:0]
+Creating decoders for process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:85$proc$165'.
+     1/2: $2\wr_resp[1:0]
+     2/2: $1\wr_resp[1:0]
+
+6.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\rd_data_mux' from process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:107$proc$178'.
+No latch inferred for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\wr_resp' from process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:85$proc$165'.
+
+6.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.\ff1_q' using process `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/sync2_ff.sv:19$proc$289'.
+  created $adff cell `$procdff$564' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.\ff2_q' using process `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/sync2_ff.sv:19$proc$289'.
+  created $adff cell `$procdff$569' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.\aw_pending_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+  created $adff cell `$procdff$574' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.\w_pending_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+  created $adff cell `$procdff$579' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.\wr_busy_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+  created $adff cell `$procdff$584' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.\awaddr_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+  created $adff cell `$procdff$589' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.\wdata_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+  created $adff cell `$procdff$594' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.\wstrb_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+  created $adff cell `$procdff$599' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.\bresp_d1_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+  created $adff cell `$procdff$604' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.\bvalid_d1_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+  created $adff cell `$procdff$609' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.\bresp_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+  created $adff cell `$procdff$614' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.\bvalid_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+  created $adff cell `$procdff$619' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.\rd_busy_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+  created $adff cell `$procdff$624' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.\araddr_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+  created $adff cell `$procdff$629' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.\rvalid_s1_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+  created $adff cell `$procdff$634' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.\rdata_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+  created $adff cell `$procdff$639' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.\rresp_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+  created $adff cell `$procdff$644' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.\rvalid_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+  created $adff cell `$procdff$649' with positive edge clock and positive level reset.
+Creating register for signal `\reset_sync.\q1_q' using process `\reset_sync.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reset_sync.sv:17$proc$3'.
+  created $adff cell `$procdff$654' with positive edge clock and positive level reset.
+Creating register for signal `\reset_sync.\q2_q' using process `\reset_sync.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reset_sync.sv:17$proc$3'.
+  created $adff cell `$procdff$659' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\ff2_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $adff cell `$procdff$664' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\scratch_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $adff cell `$procdff$669' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\scratch2_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $adff cell `$procdff$674' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\ctrl_enable_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $adff cell `$procdff$679' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\irq_status_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $adff cell `$procdff$684' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\irq_enable_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $adff cell `$procdff$689' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\armed_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $adff cell `$procdff$694' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\arm_count_q' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $adff cell `$procdff$699' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.$result' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $adff cell `$procdff$704' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.old_v' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $adff cell `$procdff$709' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.new_v' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $adff cell `$procdff$714' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.strb' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $adff cell `$procdff$719' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.merged' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $adff cell `$procdff$724' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:177$148.$fordecl_block$49.b' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $dff cell `$procdff$731' with positive edge clock.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.$result' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $adff cell `$procdff$736' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.old_v' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $adff cell `$procdff$741' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.new_v' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $adff cell `$procdff$746' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.strb' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $adff cell `$procdff$751' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.merged' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $adff cell `$procdff$756' with positive edge clock and positive level reset.
+Creating register for signal `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.\merge_bytes$func$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:191$149.$fordecl_block$49.b' using process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+  created $dff cell `$procdff$763' with positive edge clock.
+
+6.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/sync2_ff.sv:19$proc$289'.
+Found and cleaned up 8 empty switches in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+Removing empty process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:136$proc$271'.
+Removing empty process `reset_sync.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reset_sync.sv:17$proc$3'.
+Found and cleaned up 5 empty switches in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+Removing empty process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:145$proc$180'.
+Found and cleaned up 1 empty switch in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:107$proc$178'.
+Removing empty process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:107$proc$178'.
+Found and cleaned up 2 empty switches in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:85$proc$165'.
+Removing empty process `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:85$proc$165'.
+Cleaned up 16 empty switches.
+
+6.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+<suppressed ~4 debug messages>
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+<suppressed ~32 debug messages>
+Optimizing module reset_sync.
+<suppressed ~4 debug messages>
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+<suppressed ~48 debug messages>
+
+6.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+
+6.4. Executing CHECK pass (checking for obvious problems).
+Checking module axi_lite_regfile...
+Checking module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100...
+Checking module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave...
+Checking module reset_sync...
+Checking module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block...
+Found and reported 0 problems.
+
+6.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+Removed 126 unused cells and 326 unused wires.
+<suppressed ~139 debug messages>
+
+6.6. Executing OPT pass (performing simple optimizations).
+
+6.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+
+6.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_regfile'.
+Computing hashes of 4 cells of `\axi_lite_regfile'.
+Finding duplicate cells in `\axi_lite_regfile'.
+Finding identical cells in module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Computing hashes of 2 cells of `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 69 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 62 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+<suppressed ~21 debug messages>
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 78 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Removed a total of 7 cells.
+
+6.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi_lite_regfile..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$307: \bvalid_d1_q -> 1'1
+      Replacing known input bits on port B of cell $procmux$294: \rvalid_s1_q -> 1'1
+  Analyzing evaluation results.
+Running muxtree optimizer on module \reset_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$555.
+Removed 1 multiplexer ports.
+<suppressed ~65 debug messages>
+
+6.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi_lite_regfile.
+  Optimizing cells in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+  Optimizing cells in module \reset_sync.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+Performed a total of 0 changes.
+
+6.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_regfile'.
+Computing hashes of 4 cells of `\axi_lite_regfile'.
+Finding duplicate cells in `\axi_lite_regfile'.
+Finding identical cells in module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Computing hashes of 2 cells of `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 62 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 77 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Removed a total of 0 cells.
+
+6.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~2 debug messages>
+
+6.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+
+6.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi_lite_regfile..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \reset_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~64 debug messages>
+
+6.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi_lite_regfile.
+  Optimizing cells in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+  Optimizing cells in module \reset_sync.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+Performed a total of 0 changes.
+
+6.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_regfile'.
+Computing hashes of 4 cells of `\axi_lite_regfile'.
+Finding duplicate cells in `\axi_lite_regfile'.
+Finding identical cells in module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Computing hashes of 2 cells of `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 62 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 77 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Removed a total of 0 cells.
+
+6.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+
+6.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+
+6.6.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6.7. Executing FSM pass (extract and optimize FSM).
+
+6.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+6.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+6.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+
+6.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+6.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+6.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+6.8. Executing OPT pass (performing simple optimizations).
+
+6.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+
+6.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_regfile'.
+Computing hashes of 4 cells of `\axi_lite_regfile'.
+Finding duplicate cells in `\axi_lite_regfile'.
+Finding identical cells in module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Computing hashes of 2 cells of `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 62 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 77 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Removed a total of 0 cells.
+
+6.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi_lite_regfile..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \reset_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~64 debug messages>
+
+6.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi_lite_regfile.
+  Optimizing cells in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+  Optimizing cells in module \reset_sync.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+Performed a total of 0 changes.
+
+6.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_regfile'.
+Computing hashes of 4 cells of `\axi_lite_regfile'.
+Finding duplicate cells in `\axi_lite_regfile'.
+Finding identical cells in module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Computing hashes of 2 cells of `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 62 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 77 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Removed a total of 0 cells.
+
+6.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$629 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave (D = \araddr, Q = \araddr_q).
+Adding EN signal on $procdff$594 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave (D = \wdata, Q = \wdata_q).
+Adding EN signal on $procdff$614 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave (D = \bresp_d1_q, Q = \bresp_q).
+Adding EN signal on $procdff$644 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave (D = \rd_resp, Q = \rresp_q).
+Adding EN signal on $procdff$639 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave (D = \rd_data, Q = \rdata_q).
+Adding EN signal on $procdff$589 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave (D = \awaddr, Q = \awaddr_q).
+Adding EN signal on $procdff$599 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave (D = \wstrb, Q = \wstrb_q).
+Adding EN signal on $procdff$619 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave (D = $0\bvalid_q[0:0], Q = \bvalid_q).
+Adding EN signal on $procdff$649 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave (D = $0\rvalid_q[0:0], Q = \rvalid_q).
+Adding EN signal on $procdff$604 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave (D = \wr_resp, Q = \bresp_d1_q).
+Adding EN signal on $procdff$699 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block (D = $/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:163$add$207_Y, Q = \arm_count_q).
+Adding EN signal on $procdff$694 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block (D = 1'1, Q = \armed_q [0]).
+Adding EN signal on $procdff$694 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block (D = 1'1, Q = \armed_q [1]).
+Adding EN signal on $procdff$694 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block (D = 1'1, Q = \armed_q [2]).
+Adding EN signal on $procdff$694 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block (D = 1'1, Q = \armed_q [3]).
+Adding EN signal on $procdff$669 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block (D = \wr_data [7:0], Q = \scratch_q [7:0]).
+Adding EN signal on $procdff$669 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block (D = \wr_data [15:8], Q = \scratch_q [15:8]).
+Adding EN signal on $procdff$669 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block (D = \wr_data [23:16], Q = \scratch_q [23:16]).
+Adding EN signal on $procdff$669 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block (D = \wr_data [31:24], Q = \scratch_q [31:24]).
+Adding EN signal on $procdff$689 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block (D = \wr_data [3:0], Q = \irq_enable_q).
+Adding EN signal on $procdff$679 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block (D = \wr_data [0], Q = \ctrl_enable_q).
+Adding EN signal on $procdff$674 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block (D = \wr_data [7:0], Q = \scratch2_q [7:0]).
+Adding EN signal on $procdff$674 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block (D = \wr_data [15:8], Q = \scratch2_q [15:8]).
+Adding EN signal on $procdff$674 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block (D = \wr_data [23:16], Q = \scratch2_q [23:16]).
+Adding EN signal on $procdff$674 ($adff) from module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block (D = \wr_data [31:24], Q = \scratch2_q [31:24]).
+
+6.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+Removed 29 unused cells and 29 unused wires.
+<suppressed ~31 debug messages>
+
+6.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+<suppressed ~2 debug messages>
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+
+6.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi_lite_regfile..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \reset_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+6.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi_lite_regfile.
+  Optimizing cells in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+  Optimizing cells in module \reset_sync.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+Performed a total of 0 changes.
+
+6.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_regfile'.
+Computing hashes of 4 cells of `\axi_lite_regfile'.
+Finding duplicate cells in `\axi_lite_regfile'.
+Finding identical cells in module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Computing hashes of 2 cells of `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 56 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 83 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 80 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+6.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+6.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+
+6.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi_lite_regfile..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \reset_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+6.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi_lite_regfile.
+  Optimizing cells in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+  Optimizing cells in module \reset_sync.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+Performed a total of 0 changes.
+
+6.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_regfile'.
+Computing hashes of 4 cells of `\axi_lite_regfile'.
+Finding duplicate cells in `\axi_lite_regfile'.
+Finding identical cells in module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Computing hashes of 2 cells of `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 56 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 80 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Removed a total of 0 cells.
+
+6.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+
+6.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+
+6.8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+6.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 3) from port B of cell $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:76$eq$154 ($eq).
+Removed top 1 bits (of 2) from port B of cell $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:163$add$207 ($add).
+Removed top 1 bits (of 3) from port B of cell $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$procmux$523_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$procmux$539_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$procmux$547_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$procmux$548_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.$procmux$549_CMP0 ($eq).
+
+6.10. Executing PEEPOPT pass (run peephole optimizers).
+
+6.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+
+6.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module axi_lite_regfile:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module reset_sync:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block:
+  creating $macc model for $/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:163$add$207 ($add).
+  creating $alu model for $macc $/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:163$add$207.
+  creating $alu model for $/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:162$lt$206 ($lt): new $alu
+  creating $alu cell for $/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:162$lt$206: $auto$alumacc.cc:578:replace_alu$830
+  creating $alu cell for $/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:163$add$207: $auto$alumacc.cc:578:replace_alu$835
+  created 2 $alu and 0 $macc cells.
+
+6.13. Executing SHARE pass (SAT-based resource sharing).
+
+6.14. Executing OPT pass (performing simple optimizations).
+
+6.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+<suppressed ~2 debug messages>
+
+6.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_regfile'.
+Computing hashes of 4 cells of `\axi_lite_regfile'.
+Finding duplicate cells in `\axi_lite_regfile'.
+Finding identical cells in module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Computing hashes of 2 cells of `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 56 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 80 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Removed a total of 0 cells.
+
+6.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi_lite_regfile..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \reset_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+6.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi_lite_regfile.
+  Optimizing cells in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+  Optimizing cells in module \reset_sync.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+Performed a total of 0 changes.
+
+6.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_regfile'.
+Computing hashes of 4 cells of `\axi_lite_regfile'.
+Finding duplicate cells in `\axi_lite_regfile'.
+Finding identical cells in module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Computing hashes of 2 cells of `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 56 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 80 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Removed a total of 0 cells.
+
+6.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+Removed 1 unused cells and 3 unused wires.
+<suppressed ~2 debug messages>
+
+6.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+
+6.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi_lite_regfile..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \reset_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+6.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi_lite_regfile.
+  Optimizing cells in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+  Optimizing cells in module \reset_sync.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+Performed a total of 0 changes.
+
+6.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_regfile'.
+Computing hashes of 4 cells of `\axi_lite_regfile'.
+Finding duplicate cells in `\axi_lite_regfile'.
+Finding identical cells in module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Computing hashes of 2 cells of `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 56 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 79 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Removed a total of 0 cells.
+
+6.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+
+6.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+
+6.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6.15. Executing MEMORY pass.
+
+6.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+6.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+6.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+6.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+6.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+
+6.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+6.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+6.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+
+6.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+
+6.17. Executing OPT pass (performing simple optimizations).
+
+6.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+<suppressed ~6 debug messages>
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+<suppressed ~2 debug messages>
+
+6.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_regfile'.
+Computing hashes of 4 cells of `\axi_lite_regfile'.
+Finding duplicate cells in `\axi_lite_regfile'.
+Finding identical cells in module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Computing hashes of 2 cells of `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 52 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 80 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Removed a total of 0 cells.
+
+6.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+Removed 2 unused cells and 6 unused wires.
+<suppressed ~4 debug messages>
+
+6.17.5. Finished fast OPT passes.
+
+6.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6.19. Executing OPT pass (performing simple optimizations).
+
+6.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+
+6.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_regfile'.
+Computing hashes of 4 cells of `\axi_lite_regfile'.
+Finding duplicate cells in `\axi_lite_regfile'.
+Finding identical cells in module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Computing hashes of 2 cells of `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 52 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 78 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Removed a total of 0 cells.
+
+6.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi_lite_regfile..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \reset_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+6.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi_lite_regfile.
+  Optimizing cells in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+  Optimizing cells in module \reset_sync.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+    Consolidated identical input bits for $mux cell $procmux$552:
+      Old ports: A=2'00, B=2'10, Y=$2\wr_resp[1:0]
+      New ports: A=1'0, B=1'1, Y=$2\wr_resp[1:0] [1]
+      New connections: $2\wr_resp[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv:94$ternary$167:
+      Old ports: A=2'11, B=2'00, Y=\rd_resp
+      New ports: A=1'1, B=1'0, Y=\rd_resp [0]
+      New connections: \rd_resp [1] = \rd_resp [0]
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+Performed a total of 2 changes.
+
+6.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_regfile'.
+Computing hashes of 4 cells of `\axi_lite_regfile'.
+Finding duplicate cells in `\axi_lite_regfile'.
+Finding identical cells in module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Computing hashes of 2 cells of `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 52 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 78 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Removed a total of 0 cells.
+
+6.19.6. Executing OPT_SHARE pass.
+
+6.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+
+6.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+<suppressed ~2 debug messages>
+
+6.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi_lite_regfile..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \reset_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~13 debug messages>
+
+6.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi_lite_regfile.
+  Optimizing cells in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+  Optimizing cells in module \reset_sync.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+Performed a total of 0 changes.
+
+6.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_regfile'.
+Computing hashes of 4 cells of `\axi_lite_regfile'.
+Finding duplicate cells in `\axi_lite_regfile'.
+Finding identical cells in module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Computing hashes of 2 cells of `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 52 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 77 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Removed a total of 0 cells.
+
+6.19.14. Executing OPT_SHARE pass.
+
+6.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+6.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+
+6.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi_lite_regfile..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \reset_sync..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~13 debug messages>
+
+6.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi_lite_regfile.
+  Optimizing cells in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+  Optimizing cells in module \reset_sync.
+  Optimizing cells in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+Performed a total of 0 changes.
+
+6.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_regfile'.
+Computing hashes of 4 cells of `\axi_lite_regfile'.
+Finding duplicate cells in `\axi_lite_regfile'.
+Finding identical cells in module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Computing hashes of 2 cells of `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 52 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 77 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Removed a total of 0 cells.
+
+6.19.22. Executing OPT_SHARE pass.
+
+6.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+
+6.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+
+6.19.26. Finished fast OPT passes. (There is nothing left to do.)
+
+6.20. Executing TECHMAP pass (map to technology primitives).
+
+6.20.1. Executing Verilog-2005 frontend: /data/opencode/tools/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/data/opencode/tools/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+6.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using extmapper simplemap for cells of type $reduce_bool.
+No more expansions possible.
+<suppressed ~467 debug messages>
+
+6.21. Executing OPT pass (performing simple optimizations).
+
+6.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+<suppressed ~367 debug messages>
+
+6.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_regfile'.
+Computing hashes of 4 cells of `\axi_lite_regfile'.
+Finding duplicate cells in `\axi_lite_regfile'.
+Finding identical cells in module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Computing hashes of 8 cells of `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 187 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 442 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 415 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 409 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+<suppressed ~99 debug messages>
+Removed a total of 33 cells.
+
+6.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+Removed 2 unused cells and 373 unused wires.
+<suppressed ~4 debug messages>
+
+6.21.5. Finished fast OPT passes.
+
+6.22. Executing ABC pass (technology mapping using ABC).
+
+6.22.1. Summary of detected clock domains:
+  5 cells in clk=\aclk, en=$auto$simple.cc:230:make_patterns_logic$782, arst=!\rst_ni, srst={ }
+  5 cells in clk=\aclk, en=$auto$simple.cc:230:make_patterns_logic$787, arst=!\rst_ni, srst={ }
+  5 cells in clk=\aclk, en=$auto$simple.cc:230:make_patterns_logic$792, arst=!\rst_ni, srst={ }
+  3 cells in clk=\aclk, en=$auto$simple.cc:230:make_patterns_logic$797, arst=!\rst_ni, srst={ }
+  18 cells in clk=\aclk, en=$auto$simple.cc:230:make_patterns_logic$815, arst=!\rst_ni, srst={ }
+  6 cells in clk=\aclk, en=!\arm_count_q [1], arst=!\rst_ni, srst={ }
+  30 cells in clk=\aclk, en=$auto$simple.cc:230:make_patterns_logic$800, arst=!\rst_ni, srst={ }
+  25 cells in clk=\aclk, en=$auto$simple.cc:230:make_patterns_logic$803, arst=!\rst_ni, srst={ }
+  63 cells in clk=\aclk, en=$auto$simple.cc:230:make_patterns_logic$806, arst=!\rst_ni, srst={ }
+  23 cells in clk=\aclk, en=$auto$simple.cc:230:make_patterns_logic$809, arst=!\rst_ni, srst={ }
+  22 cells in clk=\aclk, en=$auto$simple.cc:230:make_patterns_logic$812, arst=!\rst_ni, srst={ }
+  30 cells in clk=\aclk, en=$auto$simple.cc:230:make_patterns_logic$818, arst=!\rst_ni, srst={ }
+  38 cells in clk=\aclk, en=$auto$simple.cc:230:make_patterns_logic$821, arst=!\rst_ni, srst={ }
+  37 cells in clk=\aclk, en=$auto$simple.cc:230:make_patterns_logic$824, arst=!\rst_ni, srst={ }
+  52 cells in clk=\aclk, en=$auto$simple.cc:230:make_patterns_logic$827, arst=!\rst_ni, srst={ }
+  45 cells in clk=\aclk, en={ }, arst=!\rst_ni, srst={ }
+
+6.22.2. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by $auto$simple.cc:230:make_patterns_logic$782, asynchronously reset by !\rst_ni
+
+6.22.3. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by $auto$simple.cc:230:make_patterns_logic$787, asynchronously reset by !\rst_ni
+
+6.22.4. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by $auto$simple.cc:230:make_patterns_logic$792, asynchronously reset by !\rst_ni
+
+6.22.5. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by $auto$simple.cc:230:make_patterns_logic$797, asynchronously reset by !\rst_ni
+
+6.22.6. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by $auto$simple.cc:230:make_patterns_logic$815, asynchronously reset by !\rst_ni
+
+6.22.7. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by !\arm_count_q [1], asynchronously reset by !\rst_ni
+
+6.22.8. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by $auto$simple.cc:230:make_patterns_logic$800, asynchronously reset by !\rst_ni
+
+6.22.8.1. Executed ABC.
+Extracted 4 gates and 8 wires to a netlist network with 4 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Dec  8 2026 10:58:35)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+6.22.8.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:        internal signals:        2
+ABC RESULTS:           input signals:        4
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+6.22.9. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by $auto$simple.cc:230:make_patterns_logic$803, asynchronously reset by !\rst_ni
+
+6.22.9.1. Executed ABC.
+Extracted 4 gates and 8 wires to a netlist network with 4 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Dec  8 2026 10:58:35)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+6.22.9.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:        internal signals:        2
+ABC RESULTS:           input signals:        4
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+6.22.9.1. Executed ABC.
+Extracted 4 gates and 8 wires to a netlist network with 4 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Dec  8 2026 10:58:35)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 07> echo YOSYS_ABC_END
+
+6.22.9.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:        internal signals:        2
+ABC RESULTS:           input signals:        4
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+6.22.10. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by $auto$simple.cc:230:make_patterns_logic$806, asynchronously reset by !\rst_ni
+
+6.22.11. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by $auto$simple.cc:230:make_patterns_logic$809, asynchronously reset by !\rst_ni
+
+6.22.11.1. Executed ABC.
+Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 07> empty
+ABC: abc 07> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 13> echo YOSYS_ABC_END
+
+6.22.11.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        3
+ABC RESULTS:          output signals:        1
+Removing temp directory.
+
+6.22.12. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by $auto$simple.cc:230:make_patterns_logic$812, asynchronously reset by !\rst_ni
+
+6.22.13. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by $auto$simple.cc:230:make_patterns_logic$818, asynchronously reset by !\rst_ni
+
+6.22.13.1. Executed ABC.
+Extracted 17 gates and 28 wires to a netlist network with 11 inputs and 8 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 07> empty
+ABC: abc 07> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 13> echo YOSYS_ABC_END
+
+6.22.13.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        9
+ABC RESULTS:           input signals:       11
+ABC RESULTS:          output signals:        8
+Removing temp directory.
+
+6.22.13.1. Executed ABC.
+Extracted 4 gates and 7 wires to a netlist network with 3 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 07> empty
+ABC: abc 07> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 13> echo YOSYS_ABC_END
+
+6.22.13.2. Re-integrating ABC results.
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:               XOR cells:        1
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        3
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+6.22.14. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by $auto$simple.cc:230:make_patterns_logic$821, asynchronously reset by !\rst_ni
+
+6.22.14.1. Executed ABC.
+Extracted 22 gates and 44 wires to a netlist network with 20 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 13> empty
+ABC: abc 13> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 19> echo YOSYS_ABC_END
+
+6.22.14.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        9
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:              NAND cells:        8
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:       15
+ABC RESULTS:           input signals:       20
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+6.22.14.1. Executed ABC.
+Extracted 17 gates and 35 wires to a netlist network with 17 inputs and 13 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 13> empty
+ABC: abc 13> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 19> echo YOSYS_ABC_END
+
+6.22.14.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       12
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        5
+ABC RESULTS:           input signals:       17
+ABC RESULTS:          output signals:       13
+Removing temp directory.
+
+6.22.15. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by $auto$simple.cc:230:make_patterns_logic$824, asynchronously reset by !\rst_ni
+
+6.22.16. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by $auto$simple.cc:230:make_patterns_logic$827, asynchronously reset by !\rst_ni
+
+6.22.17. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, asynchronously reset by !\rst_ni
+
+6.22.18. Summary of detected clock domains:
+  2 cells in clk=\aclk, en=$auto$simple.cc:213:make_patterns_logic$772, arst=!\rst_ni, srst={ }
+  3 cells in clk=\aclk, en=$auto$simple.cc:213:make_patterns_logic$775, arst=!\rst_ni, srst={ }
+  77 cells in clk=\aclk, en={ }, arst=!\rst_ni, srst={ }
+  14 cells in clk=\aclk, en=\ar_hs, arst=!\rst_ni, srst={ }
+  2 cells in clk=\aclk, en=\bvalid_d1_q, arst=!\rst_ni, srst={ }
+  34 cells in clk=\aclk, en=\rvalid_s1_q, arst=!\rst_ni, srst={ }
+  14 cells in clk=\aclk, en=$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:161$and$280_Y, arst=!\rst_ni, srst={ }
+  39 cells in clk=\aclk, en=$/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:165$and$282_Y, arst=!\rst_ni, srst={ }
+  2 cells in clk=\aclk, en=\wr_valid, arst=!\rst_ni, srst={ }
+
+6.22.19. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by $auto$simple.cc:213:make_patterns_logic$772, asynchronously reset by !\rst_ni
+
+6.22.20. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by $auto$simple.cc:213:make_patterns_logic$775, asynchronously reset by !\rst_ni
+
+6.22.20.1. Executed ABC.
+Extracted 55 gates and 99 wires to a netlist network with 42 inputs and 18 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 13> empty
+ABC: abc 13> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 19> echo YOSYS_ABC_END
+
+6.22.20.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       23
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:       10
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        3
+ABC RESULTS:        internal signals:       39
+ABC RESULTS:           input signals:       42
+ABC RESULTS:          output signals:       18
+Removing temp directory.
+
+6.22.20.1. Executed ABC.
+Extracted 15 gates and 32 wires to a netlist network with 16 inputs and 13 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 19> empty
+ABC: abc 19> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 25> echo YOSYS_ABC_END
+
+6.22.20.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       11
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       16
+ABC RESULTS:          output signals:       13
+Removing temp directory.
+
+6.22.20.1. Executed ABC.
+Extracted 18 gates and 33 wires to a netlist network with 15 inputs and 8 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 19> empty
+ABC: abc 19> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 25> echo YOSYS_ABC_END
+
+6.22.20.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:              NAND cells:        5
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:        internal signals:       10
+ABC RESULTS:           input signals:       15
+ABC RESULTS:          output signals:        8
+Removing temp directory.
+
+6.22.20.1. Executed ABC.
+Extracted 22 gates and 44 wires to a netlist network with 20 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 25> empty
+ABC: abc 25> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 31> echo YOSYS_ABC_END
+
+6.22.20.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       12
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:                OR cells:        6
+ABC RESULTS:        internal signals:       15
+ABC RESULTS:           input signals:       20
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+6.22.21. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, asynchronously reset by !\rst_ni
+
+6.22.21.1. Executed ABC.
+Extracted 30 gates and 52 wires to a netlist network with 20 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 25> empty
+ABC: abc 25> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 31> echo YOSYS_ABC_END
+
+6.22.21.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       14
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        6
+ABC RESULTS:                OR cells:        4
+ABC RESULTS:        internal signals:       23
+ABC RESULTS:           input signals:       20
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+6.22.21.1. Executed ABC.
+Extracted 29 gates and 51 wires to a netlist network with 20 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 31> empty
+ABC: abc 31> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 37> echo YOSYS_ABC_END
+
+6.22.21.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       12
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        8
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        3
+ABC RESULTS:        internal signals:       21
+ABC RESULTS:           input signals:       20
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+6.22.22. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by \ar_hs, asynchronously reset by !\rst_ni
+
+6.22.23. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by \bvalid_d1_q, asynchronously reset by !\rst_ni
+
+6.22.24. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by \rvalid_s1_q, asynchronously reset by !\rst_ni
+
+6.22.24.1. Executed ABC.
+Extracted 44 gates and 74 wires to a netlist network with 28 inputs and 17 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 19> empty
+ABC: abc 19> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 25> echo YOSYS_ABC_END
+
+6.22.24.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       17
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        9
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:       29
+ABC RESULTS:           input signals:       28
+ABC RESULTS:          output signals:       17
+Removing temp directory.
+
+6.22.25. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by $/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:161$and$280_Y, asynchronously reset by !\rst_ni
+
+6.22.26. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by $/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv:165$and$282_Y, asynchronously reset by !\rst_ni
+
+6.22.27. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, enabled by \wr_valid, asynchronously reset by !\rst_ni
+
+6.22.28. Summary of detected clock domains:
+  8 cells in clk=\clk_i, en={ }, arst=!\rst_ni, srst={ }
+
+6.22.29. Extracting gate netlist of module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk_i, asynchronously reset by !\rst_ni
+
+6.22.30. Summary of detected clock domains:
+  4 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+6.22.31. Extracting gate netlist of module `\axi_lite_regfile' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+6.22.32. Summary of detected clock domains:
+  2 cells in clk=\clk_i, en={ }, arst=!\arst_ni, srst={ }
+
+6.22.32.1. Executed ABC.
+Extracted 37 gates and 66 wires to a netlist network with 28 inputs and 15 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 31> empty
+ABC: abc 31> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 37> echo YOSYS_ABC_END
+
+6.22.32.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        9
+ABC RESULTS:              NAND cells:        5
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        5
+ABC RESULTS:                OR cells:       10
+ABC RESULTS:        internal signals:       23
+ABC RESULTS:           input signals:       28
+ABC RESULTS:          output signals:       15
+Removing temp directory.
+
+6.22.32.1. Executed ABC.
+Extracted 1 gates and 3 wires to a netlist network with 2 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 37> empty
+ABC: abc 37> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 43> echo YOSYS_ABC_END
+
+6.22.32.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        2
+ABC RESULTS:          output signals:        1
+Removing temp directory.
+
+6.22.32.1. Executed ABC.
+Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: empty
+ABC: abc 43> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 49> echo YOSYS_ABC_END
+
+6.22.32.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        3
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+6.22.33. Extracting gate netlist of module `\reset_sync' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk_i, asynchronously reset by !\arst_ni
+
+6.22.33.1. Executed ABC.
+Extracted 71 gates and 173 wires to a netlist network with 102 inputs and 57 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 25> empty
+ABC: abc 25> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 31> echo YOSYS_ABC_END
+
+6.22.33.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        5
+ABC RESULTS:            ANDNOT cells:        5
+ABC RESULTS:               MUX cells:       45
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        4
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:       14
+ABC RESULTS:           input signals:      102
+ABC RESULTS:          output signals:       57
+Removing temp directory.
+
+6.22.33.1. Executed ABC.
+Extracted 2 gates and 5 wires to a netlist network with 3 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 49> empty
+ABC: abc 49> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 55> echo YOSYS_ABC_END
+
+6.22.33.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        3
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+6.22.33.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+6.22.33.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+6.22.33.1. Executed ABC.
+Extracted 2 gates and 7 wires to a netlist network with 5 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 55> empty
+ABC: abc 55> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 61> echo YOSYS_ABC_END
+
+6.22.33.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        5
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+6.22.33.1. Executed ABC.
+Extracted 3 gates and 10 wires to a netlist network with 7 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: abc 37> empty
+ABC: abc 37> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 43> echo YOSYS_ABC_END
+
+6.22.33.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+6.22.33.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+6.22.33.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+6.22.33.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+6.22.33.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+Removing global temp directory.
+
+6.23. Executing OPT pass (performing simple optimizations).
+
+6.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_regfile.
+Optimizing module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave.
+Optimizing module reset_sync.
+Optimizing module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block.
+
+6.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_regfile'.
+Computing hashes of 4 cells of `\axi_lite_regfile'.
+Finding duplicate cells in `\axi_lite_regfile'.
+Finding identical cells in module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Computing hashes of 8 cells of `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding duplicate cells in `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Computing hashes of 180 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave'.
+Finding identical cells in module `\reset_sync'.
+Computing hashes of 2 cells of `\reset_sync'.
+Finding duplicate cells in `\reset_sync'.
+Finding identical cells in module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 364 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Computing hashes of 358 cells of `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+Finding duplicate cells in `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+6.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_regfile..
+Finding unused cells or wires in module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave..
+Finding unused cells or wires in module \reset_sync..
+Finding unused cells or wires in module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block..
+Removed 0 unused cells and 720 unused wires.
+<suppressed ~7 debug messages>
+
+6.23.5. Finished fast OPT passes.
+
+6.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `axi_lite_regfile'. Setting top module to axi_lite_regfile.
+
+6.24.1. Analyzing design hierarchy..
+Top module:  \axi_lite_regfile
+Used module:     $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block
+Used module:     $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave
+Used module:     $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100
+Used module:     \reset_sync
+
+6.24.2. Analyzing design hierarchy..
+Top module:  \axi_lite_regfile
+Used module:     $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block
+Used module:     $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave
+Used module:     $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100
+Used module:     \reset_sync
+Removed 0 unused modules.
+
+6.25. Printing statistics.
+
+=== axi_lite_regfile ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       36 wires
+      224 wire bits
+       36 public wires
+      224 public wire bits
+       23 ports
+      119 port bits
+        4 submodules
+        1   $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave
+        1   $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block
+        1   $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100
+        1   reset_sync
+
+=== $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        6 wires
+       18 wire bits
+        6 public wires
+       18 public wire bits
+        4 ports
+       10 port bits
+        8 cells
+        8   $_DFF_PN0_
+
+=== $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       73 wires
+      377 wire bits
+       56 public wires
+      360 public wire bits
+       32 ports
+      214 port bits
+      180 cells
+        5   $_ANDNOT_
+       11   $_AND_
+      100   $_DFFE_PN0P_
+        6   $_DFF_PN0_
+       48   $_MUX_
+        2   $_NAND_
+        2   $_NOT_
+        1   $_ORNOT_
+        5   $_OR_
+
+=== reset_sync ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        5 wires
+        5 wire bits
+        5 public wires
+        5 public wire bits
+        3 ports
+        3 port bits
+        2 cells
+        2   $_DFF_PN0_
+
+=== $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      255 wires
+      468 wire bits
+       30 public wires
+      235 public wire bits
+       15 ports
+      107 port bits
+      358 cells
+       20   $_ANDNOT_
+      131   $_AND_
+        2   $_DFFE_PN0N_
+       73   $_DFFE_PN0P_
+        8   $_DFF_PN0_
+       43   $_NAND_
+       21   $_NOR_
+       14   $_NOT_
+        3   $_ORNOT_
+       42   $_OR_
+        1   $_XOR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      548 axi_lite_regfile
+      180 $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave
+      358 $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block
+        8 $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100
+        2 reset_sync
+
+        +----------Count including submodules.
+        | 
+      375 wires
+     1092 wire bits
+      133 public wires
+      842 public wire bits
+       77 ports
+      453 port bits
+        - memories
+        - memory bits
+        - processes
+      548 cells
+       25   $_ANDNOT_
+      142   $_AND_
+        2   $_DFFE_PN0N_
+      173   $_DFFE_PN0P_
+       24   $_DFF_PN0_
+       48   $_MUX_
+       45   $_NAND_
+       21   $_NOR_
+       16   $_NOT_
+        4   $_ORNOT_
+       47   $_OR_
+        1   $_XOR_
+        4 submodules
+        1   $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave
+        1   $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block
+        1   $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100
+        1   reset_sync
+
+6.26. Executing CHECK pass (checking for obvious problems).
+Checking module axi_lite_regfile...
+Checking module $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100...
+Checking module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave...
+Checking module reset_sync...
+Checking module $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block...
+Found and reported 0 problems.
+
+7. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+8. Executing ABC pass (technology mapping using ABC).
+
+8.1. Summary of detected clock domains:
+  433 cells in clk=\aclk, en={ }, arst=!\rst_ni, srst={ }
+
+8.2. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, asynchronously reset by !\rst_ni
+
+8.3. Summary of detected clock domains:
+  280 cells in clk=\aclk, en={ }, arst=!\rst_ni, srst={ }
+
+8.4. Extracting gate netlist of module `$paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \aclk, asynchronously reset by !\rst_ni
+
+8.5. Summary of detected clock domains:
+  8 cells in clk=\clk_i, en={ }, arst=!\rst_ni, srst={ }
+
+8.6. Extracting gate netlist of module `$paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk_i, asynchronously reset by !\rst_ni
+
+8.7. Summary of detected clock domains:
+  4 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+8.8. Extracting gate netlist of module `\axi_lite_regfile' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+8.9. Summary of detected clock domains:
+  2 cells in clk=\clk_i, en={ }, arst=!\arst_ni, srst={ }
+
+8.10. Extracting gate netlist of module `\reset_sync' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk_i, asynchronously reset by !\arst_ni
+
+8.10.1. Executed ABC.
+Extracted 350 gates and 500 wires to a netlist network with 149 inputs and 115 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Dec  8 2026 10:58:35)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lut <abc-temp-dir>/lutdefs.txt 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + dch -f 
+ABC: + if 
+ABC: + mfs2 
+ABC: + lutpack -S 1 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 08> echo YOSYS_ABC_END
+
+8.10.2. Re-integrating ABC results.
+ABC RESULTS:              $lut cells:      183
+ABC RESULTS:        internal signals:      236
+ABC RESULTS:           input signals:      149
+ABC RESULTS:          output signals:      115
+Removing temp directory.
+
+8.10.1. Executed ABC.
+Extracted 174 gates and 383 wires to a netlist network with 209 inputs and 157 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled Dec  8 2026 10:58:35)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lut <abc-temp-dir>/lutdefs.txt 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + dch -f 
+ABC: + if 
+ABC: + mfs2 
+ABC: + lutpack -S 1 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+ABC: abc 08> echo YOSYS_ABC_END
+
+8.10.2. Re-integrating ABC results.
+ABC RESULTS:              $lut cells:      163
+ABC RESULTS:        internal signals:       17
+ABC RESULTS:           input signals:      209
+ABC RESULTS:          output signals:      157
+Removing temp directory.
+
+8.10.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+8.10.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+8.10.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+Removing global temp directory.
+
+9. Printing statistics.
+
+=== axi_lite_regfile ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       36 wires
+      224 wire bits
+       36 public wires
+      224 public wire bits
+       23 ports
+      119 port bits
+        4 submodules
+        1   $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave
+        1   $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block
+        1   $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100
+        1   reset_sync
+
+=== $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        6 wires
+       18 wire bits
+        6 public wires
+       18 public wire bits
+        4 ports
+       10 port bits
+        8 cells
+        8   $_DFF_PN0_
+
+=== $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      545 wires
+      849 wire bits
+       56 public wires
+      360 public wire bits
+       32 ports
+      214 port bits
+      269 cells
+      106   $_DFF_PN0_
+      163   $lut
+
+=== reset_sync ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        5 wires
+        5 wire bits
+        5 public wires
+        5 public wire bits
+        3 ports
+        3 port bits
+        2 cells
+        2   $_DFF_PN0_
+
+=== $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      662 wires
+      875 wire bits
+       30 public wires
+      235 public wire bits
+       15 ports
+      107 port bits
+      266 cells
+       83   $_DFF_PN0_
+      183   $lut
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      545 axi_lite_regfile
+      269 $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave
+      266 $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block
+        8 $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100
+        2 reset_sync
+
+        +----------Count including submodules.
+        | 
+     1254 wires
+     1971 wire bits
+      133 public wires
+      842 public wire bits
+       77 ports
+      453 port bits
+        - memories
+        - memory bits
+        - processes
+      545 cells
+      199   $_DFF_PN0_
+      346   $lut
+        4 submodules
+        1   $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\axi_lite_slave
+        1   $paramod$b9abedeef76aa181921af40a7b18166514b5f29a\reg_block
+        1   $paramod\sync2_ff\WIDTH=s32'00000000000000000000000000000100
+        1   reset_sync
+
+End of script. Logfile hash: f96d8b45a6, time: 0.42s, user: 0.20s, system: 0.02s, MEM: 24.25 MB peak
+Yosys 0.71+218 (git sha1 6291ebf7e, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 74% 2x abc (0 sec), 5% 21x opt_clean (0 sec), ...

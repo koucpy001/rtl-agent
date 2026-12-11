@@ -1,0 +1,219 @@
+# AXI_LITE_REGFILE full regression summary (aggregate index)
+# results dir: /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/sim_full
+# directed: /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/sim_full/full_directed.xml (seed 1)
+# random seeds: 1001..1120 (120 seeds)
+# Per-VS logs are authoritative; this file is only an index.
+
+## Directed suite
+PASS VS-005       test_vs_005_reset_values (0.014s)
+PASS VS-012       test_vs_012_write_same_edge_timing (0.006s)
+PASS VS-001       test_vs_001_interface_contract (0.004s)
+PASS VS-002       test_vs_002_cdc_structure (0.004s)
+PASS VS-003       test_vs_003_async_reset_assert (0.003s)
+PASS VS-004       test_vs_004_reset_release_edges (0.004s)
+PASS VS-006       test_vs_006_reset_during_write (0.025s)
+PASS VS-007       test_vs_007_reset_during_read (0.010s)
+PASS VS-008       test_vs_008_prot_ignored (0.056s)
+PASS VS-009       test_vs_009_ready_states (0.009s)
+PASS VS-010       test_vs_010_backpressure (0.036s)
+PASS VS-013       test_vs_013_aw_first (0.017s)
+PASS VS-014       test_vs_014_w_first (0.017s)
+PASS VS-017       test_vs_017_read_timing (0.010s)
+PASS VS-018       test_vs_018_pulse_alias (0.140s)
+PASS VS-019       test_vs_019_raw_t_visible (0.006s)
+PASS VS-020       test_vs_020_raw_t1_preedge (0.007s)
+PASS VS-021       test_vs_021_raw_irq_ctrl (0.035s)
+PASS VS-022       test_vs_022_mapped_offsets (0.020s)
+PASS VS-023       test_vs_023_address_sweep (0.038s)
+PASS VS-024       test_vs_024_misaligned (0.168s)
+PASS VS-025       test_vs_025_unmapped (0.157s)
+PASS VS-026       test_vs_026_ro_writes (0.018s)
+PASS VS-027       test_vs_027_error_priority (0.018s)
+PASS VS-028       test_vs_028_mapped_write_matrix (0.027s)
+PASS VS-029       test_vs_029_all_strobes (0.047s)
+PASS VS-030       test_vs_030_subword_strobes (0.019s)
+PASS VS-031       test_vs_031_status_combinations (0.012s)
+PASS VS-032       test_vs_032_w1c_sticky (0.015s)
+PASS VS-033       test_vs_033_set_wins (0.020s)
+PASS VS-035       test_vs_035_held_high_after_clear (0.012s)
+PASS VS-036       test_vs_036_arming_high_through_reset (0.009s)
+PASS VS-037       test_vs_037_masked_status (0.009s)
+PASS VS-038       test_vs_038_enable_not_gating (0.025s)
+PASS VS-039       test_vs_039_error_snapshots (0.060s)
+PASS VS-041       test_vs_041_reset_pipeline_states (0.027s)
+PASS VS-042       test_vs_042_reserved_bits (0.108s)
+PASS VS-043       test_vs_043_response_encodings (0.008s)
+PASS VS-044       test_vs_044_constants (0.012s)
+PASS VS-045       test_vs_045_next_request_t3 (0.026s)
+
+## Random/stress seeds
+PASS seed 1001 (5 tests, 0.684s)
+PASS seed 1002 (5 tests, 0.666s)
+PASS seed 1003 (5 tests, 0.698s)
+PASS seed 1004 (5 tests, 0.777s)
+PASS seed 1005 (5 tests, 0.702s)
+PASS seed 1006 (5 tests, 0.823s)
+PASS seed 1007 (5 tests, 0.776s)
+PASS seed 1008 (5 tests, 0.667s)
+PASS seed 1009 (5 tests, 0.749s)
+PASS seed 1010 (5 tests, 0.683s)
+PASS seed 1011 (5 tests, 0.767s)
+PASS seed 1012 (5 tests, 0.795s)
+PASS seed 1013 (5 tests, 0.790s)
+PASS seed 1014 (5 tests, 0.771s)
+PASS seed 1015 (5 tests, 0.660s)
+PASS seed 1016 (5 tests, 0.794s)
+PASS seed 1017 (5 tests, 0.759s)
+PASS seed 1018 (5 tests, 0.745s)
+PASS seed 1019 (5 tests, 0.842s)
+PASS seed 1020 (5 tests, 0.739s)
+PASS seed 1021 (5 tests, 0.780s)
+PASS seed 1022 (5 tests, 0.701s)
+PASS seed 1023 (5 tests, 0.705s)
+PASS seed 1024 (5 tests, 0.860s)
+PASS seed 1025 (5 tests, 0.726s)
+PASS seed 1026 (5 tests, 0.772s)
+PASS seed 1027 (5 tests, 0.676s)
+PASS seed 1028 (5 tests, 0.721s)
+PASS seed 1029 (5 tests, 0.726s)
+PASS seed 1030 (5 tests, 0.843s)
+PASS seed 1031 (5 tests, 0.690s)
+PASS seed 1032 (5 tests, 0.746s)
+PASS seed 1033 (5 tests, 0.718s)
+PASS seed 1034 (5 tests, 0.771s)
+PASS seed 1035 (5 tests, 0.730s)
+PASS seed 1036 (5 tests, 0.713s)
+PASS seed 1037 (5 tests, 0.706s)
+PASS seed 1038 (5 tests, 0.881s)
+PASS seed 1039 (5 tests, 0.718s)
+PASS seed 1040 (5 tests, 0.882s)
+PASS seed 1041 (5 tests, 0.822s)
+PASS seed 1042 (5 tests, 0.820s)
+PASS seed 1043 (5 tests, 0.716s)
+PASS seed 1044 (5 tests, 0.697s)
+PASS seed 1045 (5 tests, 0.710s)
+PASS seed 1046 (5 tests, 0.667s)
+PASS seed 1047 (5 tests, 0.777s)
+PASS seed 1048 (5 tests, 0.708s)
+PASS seed 1049 (5 tests, 0.744s)
+PASS seed 1050 (5 tests, 0.721s)
+PASS seed 1051 (5 tests, 0.695s)
+PASS seed 1052 (5 tests, 0.705s)
+PASS seed 1053 (5 tests, 0.726s)
+PASS seed 1054 (5 tests, 0.776s)
+PASS seed 1055 (5 tests, 0.789s)
+PASS seed 1056 (5 tests, 0.683s)
+PASS seed 1057 (5 tests, 0.698s)
+PASS seed 1058 (5 tests, 0.679s)
+PASS seed 1059 (5 tests, 0.722s)
+PASS seed 1060 (5 tests, 0.751s)
+PASS seed 1061 (5 tests, 0.754s)
+PASS seed 1062 (5 tests, 0.743s)
+PASS seed 1063 (5 tests, 0.860s)
+PASS seed 1064 (5 tests, 0.798s)
+PASS seed 1065 (5 tests, 0.718s)
+PASS seed 1066 (5 tests, 0.834s)
+PASS seed 1067 (5 tests, 0.766s)
+PASS seed 1068 (5 tests, 0.688s)
+PASS seed 1069 (5 tests, 0.768s)
+PASS seed 1070 (5 tests, 0.692s)
+PASS seed 1071 (5 tests, 0.753s)
+PASS seed 1072 (5 tests, 0.779s)
+PASS seed 1073 (5 tests, 0.703s)
+PASS seed 1074 (5 tests, 0.805s)
+PASS seed 1075 (5 tests, 0.751s)
+PASS seed 1076 (5 tests, 0.714s)
+PASS seed 1077 (5 tests, 0.751s)
+PASS seed 1078 (5 tests, 0.747s)
+PASS seed 1079 (5 tests, 0.738s)
+PASS seed 1080 (5 tests, 0.784s)
+PASS seed 1081 (5 tests, 0.720s)
+PASS seed 1082 (5 tests, 0.865s)
+PASS seed 1083 (5 tests, 0.766s)
+PASS seed 1084 (5 tests, 0.734s)
+PASS seed 1085 (5 tests, 0.695s)
+PASS seed 1086 (5 tests, 0.828s)
+PASS seed 1087 (5 tests, 0.769s)
+PASS seed 1088 (5 tests, 0.720s)
+PASS seed 1089 (5 tests, 0.717s)
+PASS seed 1090 (5 tests, 0.758s)
+PASS seed 1091 (5 tests, 0.715s)
+PASS seed 1092 (5 tests, 0.661s)
+PASS seed 1093 (5 tests, 0.691s)
+PASS seed 1094 (5 tests, 0.755s)
+PASS seed 1095 (5 tests, 0.688s)
+PASS seed 1096 (5 tests, 0.692s)
+PASS seed 1097 (5 tests, 0.738s)
+PASS seed 1098 (5 tests, 0.721s)
+PASS seed 1099 (5 tests, 0.703s)
+PASS seed 1100 (5 tests, 0.840s)
+PASS seed 1101 (5 tests, 0.701s)
+PASS seed 1102 (5 tests, 0.760s)
+PASS seed 1103 (5 tests, 0.946s)
+PASS seed 1104 (5 tests, 0.716s)
+PASS seed 1105 (5 tests, 0.702s)
+PASS seed 1106 (5 tests, 0.705s)
+PASS seed 1107 (5 tests, 0.767s)
+PASS seed 1108 (5 tests, 0.838s)
+PASS seed 1109 (5 tests, 0.870s)
+PASS seed 1110 (5 tests, 0.678s)
+PASS seed 1111 (5 tests, 0.699s)
+PASS seed 1112 (5 tests, 0.730s)
+PASS seed 1113 (5 tests, 0.817s)
+PASS seed 1114 (5 tests, 0.859s)
+PASS seed 1115 (5 tests, 0.748s)
+PASS seed 1116 (5 tests, 0.715s)
+PASS seed 1117 (5 tests, 0.754s)
+PASS seed 1118 (5 tests, 0.836s)
+PASS seed 1119 (5 tests, 0.804s)
+PASS seed 1120 (5 tests, 0.882s)
+
+## Per-VS counts
+VS-001: 1/1 PASS, 0 FAIL
+VS-002: 1/1 PASS, 0 FAIL
+VS-003: 1/1 PASS, 0 FAIL
+VS-004: 1/1 PASS, 0 FAIL
+VS-005: 1/1 PASS, 0 FAIL
+VS-006: 1/1 PASS, 0 FAIL
+VS-007: 1/1 PASS, 0 FAIL
+VS-008: 1/1 PASS, 0 FAIL
+VS-009: 1/1 PASS, 0 FAIL
+VS-010: 1/1 PASS, 0 FAIL
+VS-011: 120/120 PASS, 0 FAIL
+VS-012: 1/1 PASS, 0 FAIL
+VS-013: 1/1 PASS, 0 FAIL
+VS-014: 1/1 PASS, 0 FAIL
+VS-015: 120/120 PASS, 0 FAIL
+VS-016: 120/120 PASS, 0 FAIL
+VS-017: 1/1 PASS, 0 FAIL
+VS-018: 1/1 PASS, 0 FAIL
+VS-019: 1/1 PASS, 0 FAIL
+VS-020: 1/1 PASS, 0 FAIL
+VS-021: 1/1 PASS, 0 FAIL
+VS-022: 1/1 PASS, 0 FAIL
+VS-023: 1/1 PASS, 0 FAIL
+VS-024: 1/1 PASS, 0 FAIL
+VS-025: 1/1 PASS, 0 FAIL
+VS-026: 1/1 PASS, 0 FAIL
+VS-027: 1/1 PASS, 0 FAIL
+VS-028: 1/1 PASS, 0 FAIL
+VS-029: 1/1 PASS, 0 FAIL
+VS-030: 1/1 PASS, 0 FAIL
+VS-031: 1/1 PASS, 0 FAIL
+VS-032: 1/1 PASS, 0 FAIL
+VS-033: 1/1 PASS, 0 FAIL
+VS-034: 120/120 PASS, 0 FAIL
+VS-035: 1/1 PASS, 0 FAIL
+VS-036: 1/1 PASS, 0 FAIL
+VS-037: 1/1 PASS, 0 FAIL
+VS-038: 1/1 PASS, 0 FAIL
+VS-039: 1/1 PASS, 0 FAIL
+VS-040: 120/120 PASS, 0 FAIL
+VS-041: 1/1 PASS, 0 FAIL
+VS-042: 1/1 PASS, 0 FAIL
+VS-043: 1/1 PASS, 0 FAIL
+VS-044: 1/1 PASS, 0 FAIL
+VS-045: 1/1 PASS, 0 FAIL
+
+TOTAL: 640 tests, 640 passed, 0 failed, 0 timeouts, 0 skipped
+VERDICT: PASS

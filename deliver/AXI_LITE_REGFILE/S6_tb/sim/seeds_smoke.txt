@@ -1,0 +1,14 @@
+# AXI_LITE_REGFILE smoke seeds.
+# Phase 1 smoke runs the directed suite once with the first seed; the full list
+# is reserved for the Phase 2 seeded random tier and is kept stable from day
+# one so results stay comparable.
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10

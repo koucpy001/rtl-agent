@@ -1,15 +1,196 @@
 task: AXI_LITE_REGFILE
 stage: S8_signoff
 owner: signoff-auditor
-status: draft
+status: ready_for_review
 gate: ACCEPT
-version: 1
+version: 2
 created_at: '2026-12-10T12:49:52+00:00'
-updated_at: '2026-12-10T12:49:52+00:00'
-inputs: []
-context: []
-outputs: []
-assumptions: []
+updated_at: '2026-12-11T15:00:38+00:00'
+inputs:
+- path: ../task.yaml
+  sha256: f45d1165a559fa947a31a4b338eff88fb54db36d91de15d1777404386b024719
+- path: ../gates.yaml
+  sha256: e52e8be6b78605bd7cd1c848cb8b41568d01cb1b8d5f120a9f2b542db4f572ac
+- path: ../S0_intake/manifest.yaml
+  sha256: e13ccd2fa1747783b5d32a4877ce6e922f407a924660fca9b4382226801830e4
+- path: ../S0_intake/task_brief.md
+  sha256: ec92b34e8fe3bb61c869b027310a8fa363a54be4c2d2f0b04e9f41bc4e18f8fd
+- path: ../S1_spec/manifest.yaml
+  sha256: 780e7ed40654fcd237ee467a22b83bb1b10e545a1652c86622dc934efbd0e67a
+- path: ../S1_spec/spec.md
+  sha256: 2138cf589c05a3954b931e6324c68352659e68bd0bdd4d532b9bc0e3e843d4bf
+- path: ../S1_spec/regmap.yaml
+  sha256: e472b32db6d13bb2b7e26fd35307a65509d8dcee892a0888cdae02e1c851e27e
+- path: ../S1_spec/model.py
+  sha256: 5701f3f30456a8de934ea576efdddbd3ca83dd506ab2a89ac13d766f6cb9b6d0
+- path: ../S1_spec/open_questions.md
+  sha256: 98a3cc906c4d732be95d9ef80088a3bdad3dfdd0e4d10853582449d7083ba2cf
+- path: ../S2_arch/manifest.yaml
+  sha256: 2d5251751a8695046d9b05f5c9e9950bf0ea6c5bca8d66ea428d2fa95bb030a7
+- path: ../S2_arch/architecture.md
+  sha256: 625ea6a930d6e2d190df133cdb7bced5a7991118a5aed1bb980f7dee05f32ce0
+- path: ../S2_arch/decision.md
+  sha256: eb22a317f1e0f3a0abc0535c2d2516e18fd65cdbc2fdba15ad05e02876efbe56
+- path: ../S3_microarch/manifest.yaml
+  sha256: 81e8bfb7b44559266be6eff59736e9b8ca0a5fd3b972d7d2172bc76e2658b25d
+- path: ../S3_microarch/microarch.md
+  sha256: 41911c85b8e8b3e0cb96bfdb6a23bbd0bd616c399e387c360a41355d507b33e2
+- path: ../S3_microarch/fsm.md
+  sha256: fbe54af7de5fc605bc74fb20de6a64ba444cc40182b608254495b550d7814be8
+- path: ../S3_microarch/timing.md
+  sha256: 7401c9c3db11859611658879b0f123bb4601e4ee05fa49861e40f22af8e919d0
+- path: ../S3_microarch/coding_plan.md
+  sha256: 33c22ddacf450fff08dd1ecbeabd4b6542bc948e922a25feb8e5da71ab368da3
+- path: ../S4_vplan/manifest.yaml
+  sha256: 0a362c18f615d90d8b099af1036a878b04538bc3caa1e911a25211f78575d95d
+- path: ../S4_vplan/vplan.yaml
+  sha256: 91911192b39ddc3ee0f4f28223d07bb3f3855f19650aa3d6acc1ef01a57f8a8b
+- path: ../S4_vplan/coverage.yaml
+  sha256: ce3ba5ecfe707ad2ec800bc2bca6257e73c857f8a955e73b51db0af9733271f6
+- path: ../S4_vplan/formal.yaml
+  sha256: c16c1858e93ba2bc1f8cbcbf8a201a41e944f7a7f95c12bf484b36f6302e858d
+- path: ../S4_vplan/signoff.yaml
+  sha256: 7d47443ae1df49a8d5035101d6a48ef09badbacf0de594aa88371e133e0bbced
+- path: ../S5_rtl/manifest.yaml
+  sha256: ac2b3ac116ec3ae0abd86559a2235854a512983273cfadc2dccb2d3306ccf933
+- path: ../S5_rtl/rtl/core/sync2_ff.sv
+  sha256: 0ba66f80a3554821dfa63ae218912fd71ee05bf8450b72d6a23c4586f3f849aa
+- path: ../S5_rtl/rtl/core/reset_sync.sv
+  sha256: c413f124c65ea77bbadb897993d1ad18718632276dce4698d9c6b8f7672c8a66
+- path: ../S5_rtl/rtl/core/axi_lite_slave.sv
+  sha256: 2ac543791ff64acdac81004062e971f61ad474df6f8b0e0df0378fb8a36104eb
+- path: ../S5_rtl/rtl/core/reg_block.sv
+  sha256: 92b42ac5249f0f1664ba775751b6b75feb3b3c13f8d8ace8543b2845eea3f972
+- path: ../S5_rtl/rtl/core/axi_lite_regfile.sv
+  sha256: 13d54c5653dc01f2f3a8fc1be5964dd149c8cc998bc65b55ef844eb133bdc948
+- path: ../S6_tb/manifest.yaml
+  sha256: 6a3363e72e0c6c9576eff0c13961f7385e873d5fa754b287cb2698a3e79386c2
+- path: ../S6_tb/coverage_waivers_proposed.md
+  sha256: 1322dcfe1e85dd6dc606f7ab3913110c6fa3376cc8335d4c4b5388354dedc953
+- path: ../S6_tb/formal/formal_summary.log
+  sha256: 9740c3356faead4e6956aa316c6e37fa4a1520d6ffeab06bed01908bf838f53d
+- path: ../S6_tb/sim/results/full_summary.log
+  sha256: 4dd53888ba9f95ba0101b3c6bdb0b9d4e6ff9f7a9f90a9e1effc83720c2ebfd0
+- path: ../S6_tb/sim/results/regression_counts.yaml
+  sha256: 4c0ab3ca8c798f8f2a9eba1ec9b8982eeb86703e3ccadaf110a1a6c006871fc6
+- path: ../S6_tb/sim/results/assertions.log
+  sha256: ae5f9561fe163062bfd28910cc70c2f17976fdc6334e70115cfdb06e04d69cbd
+- path: ../S6_tb/sim/results/coverage_functional.txt
+  sha256: e8ec24161b4082bfaa1c43a2a3711de85c176a030117bed72fb1d7306faa8720
+- path: ../S6_tb/sim/results/coverage_cross.txt
+  sha256: b20d15c8515b79090efda978d9428266624c95959cf1c557000b9e6c45bf8fd8
+- path: ../S6_tb/sim/results/coverage_summary.log
+  sha256: eca8b5378e4522acdabc17d4953b32c02b7c0ac8e940748be5f6f50e57865723
+- path: ../S6_tb/sim/results/coverage_code_summary.txt
+  sha256: ada512c881498136d0fed224a2ef5d567b48346dcd4a4aabceeeb6fb080b9bf7
+- path: ../S7_debug/manifest.yaml
+  sha256: 468b7972e7dbe50c4332c8082744e66600236f24d9bab494f2c8cee91faedad8
+- path: ../S7_debug/triage.md
+  sha256: ea1299eae271b13ab0a42208202162d10b68be91f92fc76af0ff7e2eeb393474
+- path: ../S7_debug/failures.yaml
+  sha256: 10ff669f6bbf5d42150358e2e4c2d7004674626bfdf96dec824a037acf232fc8
+- path: ../reviews/G1-review.md
+  sha256: 10717d32ce8ca5807a3757c328051c9df633e0d77f71139533b20e24b5c5cc68
+- path: ../reviews/G2-review.md
+  sha256: cd2a3c33c2b5b812db3ab140630063c864192381e1de481c0d0f60cdc67103e1
+- path: ../reviews/G3-review.md
+  sha256: 385f5464e9738c7c34ebcefb80ef9ed630d254d79fd045e9238fc4b2d483e65d
+context:
+- ../task.yaml
+- ../gates.yaml
+- ../reviews/G1-review.md
+- ../reviews/G2-review.md
+- ../reviews/G3-review.md
+outputs:
+- path: signoff.md
+  sha256: d3a57ea318605ff31b49c33ae69f577fa29e2b79363ad64307ba77f8e9c4aee4
+- path: evidence.md
+  sha256: b28a6187d95a5159fea037e14cc646e77394cadb487b8e04d19123ada68137c7
+- path: tool_report.md
+  sha256: dbe8fc589c1e74ab8742b49fa31a36fb95530e6d8ab24e261b9eb641ffd43d8c
+assumptions:
+- id: S8-A1
+  text: S8 re-ran lint, synthesis, LUT4, smoke, full, formal, model, structure and
+    code coverage into S8-owned paths; S6/S7 evidence was not edited.
+  status: accepted
+- id: S8-A2
+  text: The VC-029 sync_latency_2_samples waiver is proposed, not approved; ACCEPT
+    must record the human waiver decision.
+  status: accepted
+- id: S8-A3
+  text: VF-001/VF-002 reference two S6 auxiliary logs that are absent; S8 regenerated
+    equivalent interface/CDC structure logs under S8 evidence.
+  status: accepted
+- id: S8-A4
+  text: Formal FP-016/FP-017/FP-029 are bounded bmc depth 12; no unbounded claim is
+    made.
+  status: accepted
+- id: S8-A5
+  text: The delivery view is byte-identical to the approved S1/S5/S6 sources and is
+    verified by SHA256SUMS.
+  status: accepted
 open_questions: []
-evidence: []
+evidence:
+- path: evidence/lint.log
+  note: S8 Verilator lint, exit 0, 0 errors/warnings
+- path: evidence/synth.log
+  note: S8 Yosys synth, check 0 problems, 199 FF
+- path: evidence/synth_lut4.log
+  note: 'S8 dffunmap+abc -lut 4: 346 LUT4/199 DFF'
+- path: evidence/interface_check.log
+  note: S8 VF-001 equivalent 23/23 port check
+- path: evidence/cdc_structure.log
+  note: S8 VF-002 equivalent 7/7 CDC/RDC check
+- path: evidence/hash_audit.log
+  note: 164 manifest hashes, 0 mismatch
+- path: evidence/hash_audit.json
+  note: machine-readable hash audit
+- path: evidence/traceability_audit.log
+  note: 57/57 F, 31 VF, 45 VS, 30 FP; 2 auxiliary gaps
+- path: evidence/traceability_table.md
+  note: generated F->VF/VS/FP table
+- path: evidence/model_selftest.log
+  note: S1 model self-test PASS
+- path: evidence/sim_smoke/smoke.log
+  note: S8 smoke 40/40 PASS
+- path: evidence/sim_smoke/smoke_summary.log
+  note: S8 smoke aggregate index
+- path: evidence/sim_full/full.log
+  note: S8 full 640/640 PASS
+- path: evidence/sim_full/full_summary.log
+  note: S8 full aggregate index
+- path: evidence/sim_full/regression_counts.yaml
+  note: 'S8 full counts: 0 fail/timeout/skip'
+- path: evidence/sim_full/assertions.log
+  note: 'S8 full assertions: 72 checks, 0 failures'
+- path: evidence/sim_full/coverage_functional.txt
+  note: S8 functional 153/154
+- path: evidence/sim_full/coverage_cross.txt
+  note: S8 cross 102/102
+- path: evidence/sim_full/coverage_summary.log
+  note: S8 full 121 runs merged
+- path: evidence/sim_cov/coverage_code_summary.txt
+  note: S8 code coverage 96.43% line/100% toggle
+- path: evidence/sim_cov/coverage_line_toggle.txt
+  note: S8 raw Verilator coverage
+- path: evidence/coverage_rerun.log
+  note: S8 independent coverage target, 121 runs PASS
+- path: evidence/formal/formal_summary.log
+  note: S8 formal 30/30 PASS, 25.9 s
+- path: evidence/formal_rerun.log
+  note: S8 formal per-proof run log
+- path: evidence/formal_audit.log
+  note: S8 per-FP formal audit, 0 failures
+- path: evidence/coverage_audit.log
+  note: S8 coverage audit, 0 failures
+- path: evidence/regression_audit.log
+  note: S8 regression audit, 0 failures
+- path: evidence/delivery_build.log
+  note: 135 source-identical files copied
+- path: evidence/delivery_check.log
+  note: 'sha256sum -c: 136 entries OK'
+- path: evidence/git_status_s6_s7.log
+  note: S6/S7 git status clean after S8 reruns
+- path: evidence/toolcheck.log
+  note: tool versions
 blockers: []

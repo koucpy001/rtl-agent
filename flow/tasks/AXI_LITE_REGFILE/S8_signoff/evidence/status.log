@@ -1,0 +1,12 @@
+task AXI_LITE_REGFILE
+stage          owner              status             gate     q  b  updated
+S0_intake      rtl-orchestrator   approved           -        0  0  2026-12-11T01:33:37+00:00
+S1_spec        spec-modeler       approved           G1       0  0  2026-12-11T02:15:47+00:00
+S2_arch        arch-explorer      approved           -        0  0  2026-12-11T02:48:23+00:00
+S3_microarch   microarchitect     approved           G2       0  0  2026-12-11T04:10:47+00:00
+S4_vplan       verif-planner      approved           G3       0  0  2026-12-11T09:45:54+00:00
+S5_rtl         rtl-designer       ready_for_review   -        0  0  2026-12-11T10:00:14+00:00
+S6_tb          tb-engineer        ready_for_review   -        1  0  2026-12-11T12:04:26+00:00
+S7_debug       debug-engineer     ready_for_review   -        0  0  2026-12-11T12:32:03+00:00
+S8_signoff     signoff-auditor    ready_for_review   ACCEPT   0  0  2026-12-11T15:00:38+00:00
+gates: G1=approved, G2=approved, G3=approved, ACCEPT=pending
