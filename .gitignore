@@ -30,6 +30,11 @@ obj_dir/
 # sby work directories (regenerated; not evidence)
 flow/tasks/*/S6_tb/formal/*/
 
+# Per-seed coverage snapshots are regenerated; merged reports and the final
+# coverage.dat remain the evidence.
+flow/tasks/*/S6_tb/sim/results/coverage/seed[0-9]*
+flow/tasks/*/S6_tb/sim/results/covjson/
+
 # Playwright MCP temporary downloads
 .playwright-mcp/
 

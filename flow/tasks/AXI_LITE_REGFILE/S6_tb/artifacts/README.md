@@ -56,9 +56,27 @@ The Phase 1 directed smoke suite passes with seed 1:
 - clean-build wall time about 16 s (budget: under 2 minutes);
 - functional coverage 150/154, cross coverage 102/102 from the directed suite.
 
-`sim/results/` contains the aggregate smoke log, the per-VS logs, the assertion
-summary, the coverage reports and `regression_counts.yaml`.  The per-VS logs are
-derived from the actual `results.xml` of the run, not hand-written.
+## Phase 2 full tier
+
+`make full` runs the directed suite plus the five random/stress scenarios
+(VS-011/015/016/034/040) over seeds 1001..1120.  The last full run produced:
+
+- 640 test executions (40 directed + 120 x 5 random), all PASS;
+- 0 failures, 0 timeouts, 0 skipped, 0 waived;
+- 72 elaborated SVA checks, 0 assertion failures;
+- serial wall time 170.6 s (budget: about 25 min; no 4-worker pool was needed);
+- functional coverage 153/154, cross coverage 102/102;
+- Verilator DUT line coverage 96.43% (54/56), toggle 100.00% (1702/1702);
+  the only uncovered lines are exhaustive-case `default` branches in
+  `reg_block.sv` (reported in `sim/results/coverage_code_summary.txt`);
+- VC-029 `sync_latency_2_samples` remains open as a proposed, unapproved
+  unreachable-bin waiver in `coverage_waivers_proposed.md` (S6-OQ1).
+
+`sim/results/` contains the full log, per-seed logs, per-VS logs, the aggregate
+summary, `regression_counts.yaml`, merged functional/cross coverage and the
+line/toggle report.  `sim/results/coverage/` contains the merged Verilator data
+and the annotated source.  The per-VS logs are derived from the actual XML
+results of the runs, not hand-written.
 
 ## Tool versions
 

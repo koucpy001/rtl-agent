@@ -9,6 +9,7 @@ unhit bins are left open for the Phase 2 random/stress scenarios.
 
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 from typing import Dict, List, Optional
@@ -532,6 +533,24 @@ class Coverage:
             "Full 154 functional + 102 cross closure is Phase 2 (random/stress).",
         ]
         (results_dir / "coverage_summary.log").write_text("\n".join(summary) + "\n", encoding="utf-8")
+
+        json_path = os.environ.get("S6_COVERAGE_JSON")
+        if json_path:
+            target = Path(json_path)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(
+                json.dumps(
+                    {
+                        "functional": self.hits["functional"],
+                        "cross": self.hits["cross"],
+                        "cycles": self.cycles,
+                        "reset_cycles": self.reset_cycles,
+                    },
+                    indent=2,
+                    sort_keys=True,
+                ),
+                encoding="utf-8",
+            )
 
 
 COVERAGE = Coverage()

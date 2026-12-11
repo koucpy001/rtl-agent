@@ -1,0 +1,42 @@
+Coverage Summary:
+  line      :  96.4% (  54/  56)
+  toggle    : 100.0% (2360/2360)
+  branch    :   0.0% (   0/   0)
+  expr      :   0.0% (   0/   0)
+  fsm_state :   0.0% (   0/   0)
+  fsm_arc   :   0.0% (   0/   0)
+Hierarchy Coverage Summary:
+  axi_lite_regfile
+    line      :  96.4% (  54/  56)
+    toggle    : 100.0% (2360/2360)
+  axi_lite_regfile.u_axi_lite_regfile_checker
+    toggle    : 100.0% (658/658)
+  axi_lite_regfile.u_axi_slave
+    line      : 100.0% ( 17/ 17)
+    toggle    : 100.0% (726/726)
+  axi_lite_regfile.u_irq_sync
+    line      : 100.0% ( 3/ 3)
+    toggle    : 100.0% (36/36)
+  axi_lite_regfile.u_reg_block
+    line      :  93.9% ( 31/ 33)
+    toggle    : 100.0% (482/482)
+  axi_lite_regfile.u_reset_sync
+    line      : 100.0% ( 3/ 3)
+    toggle    : 100.0% (10/10)
+Design Unit Coverage Summary:
+  axi_lite_regfile
+    toggle    : 100.0% (448/448)
+  axi_lite_regfile_checker
+    toggle    : 100.0% (658/658)
+  axi_lite_slave
+    line      : 100.0% ( 17/ 17)
+    toggle    : 100.0% (726/726)
+  reg_block
+    line      :  93.9% ( 31/ 33)
+    toggle    : 100.0% (482/482)
+  reset_sync
+    line      : 100.0% ( 3/ 3)
+    toggle    : 100.0% (10/10)
+  sync2_ff__W4
+    line      : 100.0% ( 3/ 3)
+    toggle    : 100.0% (36/36)

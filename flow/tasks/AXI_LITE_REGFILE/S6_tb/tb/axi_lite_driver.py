@@ -88,6 +88,9 @@ class CycleRecord:
     arm_count_q: int
     irq_rising: int
     irq_clear: int
+    irq_sync: int
+    irq_sync_ff1: int
+    ff2_q: int
 
     # Handshakes at the rising edge that closes this cycle.
     aw_hs: bool = False
@@ -172,6 +175,9 @@ class AxiLiteDriver:
             "arm_count_q": dut.u_reg_block.arm_count_q,
             "irq_rising": dut.u_reg_block.irq_rising,
             "irq_clear": dut.u_reg_block.irq_clear,
+            "irq_sync": dut.irq_sync,
+            "irq_sync_ff1": dut.u_irq_sync.ff1_q,
+            "ff2_q": dut.u_reg_block.ff2_q,
             "rst_q1": dut.u_reset_sync.q1_q,
             "rst_q2": dut.u_reset_sync.q2_q,
         }
@@ -420,6 +426,9 @@ class AxiLiteDriver:
             arm_count_q=int(s["arm_count_q"].value),
             irq_rising=int(s["irq_rising"].value),
             irq_clear=int(s["irq_clear"].value),
+            irq_sync=int(s["irq_sync"].value),
+            irq_sync_ff1=int(s["irq_sync_ff1"].value),
+            ff2_q=int(s["ff2_q"].value),
         )
         rec.aw_hs = bool(rec.awvalid and rec.awready)
         rec.w_hs = bool(rec.wvalid and rec.wready)

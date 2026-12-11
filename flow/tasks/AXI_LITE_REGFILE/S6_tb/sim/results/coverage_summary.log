@@ -1,5 +1,7 @@
-# AXI_LITE_REGFILE coverage summary (Phase 1 directed suite)
-functional: 150/154
+# AXI_LITE_REGFILE coverage summary (full tier)
+runs merged: 121
+functional: 153/154
 cross: 102/102
-sampled cycles: 4634
-Full 154 functional + 102 cross closure is Phase 2 (random/stress).
+sampled cycles: 349395
+reset cycles: 38
+Sources: full_directed.xml plus seed1001..seed1120 runs.

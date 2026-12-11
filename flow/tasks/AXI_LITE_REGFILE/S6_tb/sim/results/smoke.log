@@ -1,5 +1,5 @@
 ==================================================================
-AXI_LITE_REGFILE Phase 1 smoke: directed suite, seed 1
+AXI_LITE_REGFILE smoke: directed suite, seed 1
 Command: make -C /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S6_tb/sim smoke
 Verilator: Verilator 5.055 devel rev v5.054-573-g822dc1e5a (mod)
 ==================================================================
@@ -42,7 +42,7 @@ VS-002: 7/7 CDC/RDC checks PASS
   1044.00ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_002_cdc_structure passed
   1044.00ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_003_async_reset_assert (5/40)
                                                             VS-003: aresetn asserts internal rst_n asynchronously with aclk stopped.
-VS-003: asynchronous reset snapshot {'awready': 0, 'wready': 0, 'arready': 0, 'bvalid': 0, 'bresp': 0, 'rvalid': 0, 'rdata': 0, 'rresp': 0, 'irq_o': 0, 'rst_n': 0, 'bvalid_d1_q': 0, 'rvalid_s1_q': 0, 'wr_busy_q': 0, 'rd_busy_q': 0, 'aw_pending_q': 0, 'w_pending_q': 0, 'ctrl_enable_q': 0, 'irq_status_q': 0, 'irq_enable_q': 0, 'armed_q': 0, 'arm_count_q': 0, 'irq_rising': 0, 'irq_clear': 0, 'rst_q1': 0, 'rst_q2': 0}
+VS-003: asynchronous reset snapshot {'awready': 0, 'wready': 0, 'arready': 0, 'bvalid': 0, 'bresp': 0, 'rvalid': 0, 'rdata': 0, 'rresp': 0, 'irq_o': 0, 'rst_n': 0, 'bvalid_d1_q': 0, 'rvalid_s1_q': 0, 'wr_busy_q': 0, 'rd_busy_q': 0, 'aw_pending_q': 0, 'w_pending_q': 0, 'ctrl_enable_q': 0, 'irq_status_q': 0, 'irq_enable_q': 0, 'armed_q': 0, 'arm_count_q': 0, 'irq_rising': 0, 'irq_clear': 0, 'irq_sync': 0, 'irq_sync_ff1': 0, 'ff2_q': 0, 'rst_q1': 0, 'rst_q2': 0}
   1155.00ns INFO     cocotb.regression                  test_axi_lite_regfile.test_vs_003_async_reset_assert passed
   1155.00ns INFO     cocotb.regression                  running test_axi_lite_regfile.test_vs_004_reset_release_edges (6/40)
                                                             VS-004: the 2FF reset synchronizer releases rst_n on exactly the second edge.
@@ -193,48 +193,48 @@ VS-045: 6/6 stalled transfers accept the next request one cycle after the handsh
  51080.04ns INFO     cocotb.regression                  *********************************************************************************************************************
                                                         ** TEST                                                         STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         *********************************************************************************************************************
-                                                        ** test_axi_lite_regfile.test_vs_005_reset_values                PASS         591.00           0.01      44300.97  **
-                                                        ** test_axi_lite_regfile.test_vs_012_write_same_edge_timing      PASS         231.00           0.00      47157.31  **
-                                                        ** test_axi_lite_regfile.test_vs_001_interface_contract          PASS         111.00           0.00      34983.85  **
-                                                        ** test_axi_lite_regfile.test_vs_002_cdc_structure               PASS         111.00           0.00      30684.71  **
-                                                        ** test_axi_lite_regfile.test_vs_003_async_reset_assert          PASS         111.00           0.00      40631.30  **
-                                                        ** test_axi_lite_regfile.test_vs_004_reset_release_edges         PASS         151.00           0.00      46032.86  **
-                                                        ** test_axi_lite_regfile.test_vs_006_reset_during_write          PASS         921.00           0.02      51103.03  **
-                                                        ** test_axi_lite_regfile.test_vs_007_reset_during_read           PASS         451.00           0.01      50923.07  **
-                                                        ** test_axi_lite_regfile.test_vs_008_prot_ignored                PASS        2621.00           0.05      50894.13  **
-                                                        ** test_axi_lite_regfile.test_vs_009_ready_states                PASS         401.00           0.01      47900.01  **
-                                                        ** test_axi_lite_regfile.test_vs_010_backpressure                PASS        1591.00           0.03      49443.27  **
-                                                        ** test_axi_lite_regfile.test_vs_013_aw_first                    PASS         771.00           0.02      49870.90  **
-                                                        ** test_axi_lite_regfile.test_vs_014_w_first                     PASS         791.00           0.02      50095.54  **
-                                                        ** test_axi_lite_regfile.test_vs_017_read_timing                 PASS         431.00           0.01      46123.62  **
-                                                        ** test_axi_lite_regfile.test_vs_018_pulse_alias                 PASS        6111.00           0.12      49226.50  **
-                                                        ** test_axi_lite_regfile.test_vs_019_raw_t_visible               PASS         231.00           0.01      45690.80  **
-                                                        ** test_axi_lite_regfile.test_vs_020_raw_t1_preedge              PASS         281.00           0.01      46127.28  **
-                                                        ** test_axi_lite_regfile.test_vs_021_raw_irq_ctrl                PASS        1241.00           0.02      51459.17  **
-                                                        ** test_axi_lite_regfile.test_vs_022_mapped_offsets              PASS         831.00           0.02      48323.61  **
-                                                        ** test_axi_lite_regfile.test_vs_023_address_sweep               PASS        1461.00           0.03      49325.86  **
-                                                        ** test_axi_lite_regfile.test_vs_024_misaligned                  PASS        6591.00           0.13      49923.62  **
-                                                        ** test_axi_lite_regfile.test_vs_025_unmapped                    PASS        6411.00           0.13      49818.02  **
-                                                        ** test_axi_lite_regfile.test_vs_026_ro_writes                   PASS         771.00           0.02      48305.97  **
-                                                        ** test_axi_lite_regfile.test_vs_027_error_priority              PASS         741.00           0.02      48859.82  **
-                                                        ** test_axi_lite_regfile.test_vs_028_mapped_write_matrix         PASS        1011.00           0.02      44808.05  **
-                                                        ** test_axi_lite_regfile.test_vs_029_all_strobes                 PASS        2091.00           0.04      49181.81  **
-                                                        ** test_axi_lite_regfile.test_vs_030_subword_strobes             PASS         711.00           0.01      48486.21  **
-                                                        ** test_axi_lite_regfile.test_vs_031_status_combinations         PASS         481.00           0.01      48681.99  **
-                                                        ** test_axi_lite_regfile.test_vs_032_w1c_sticky                  PASS         511.00           0.01      46365.59  **
-                                                        ** test_axi_lite_regfile.test_vs_033_set_wins                    PASS         821.00           0.02      51301.02  **
-                                                        ** test_axi_lite_regfile.test_vs_035_held_high_after_clear       PASS         531.00           0.01      49759.37  **
-                                                        ** test_axi_lite_regfile.test_vs_036_arming_high_through_reset   PASS         391.00           0.01      48465.21  **
-                                                        ** test_axi_lite_regfile.test_vs_037_masked_status               PASS         391.00           0.01      48195.93  **
-                                                        ** test_axi_lite_regfile.test_vs_038_enable_not_gating           PASS        1031.00           0.02      48933.36  **
-                                                        ** test_axi_lite_regfile.test_vs_039_error_snapshots             PASS        2431.00           0.05      49635.46  **
-                                                        ** test_axi_lite_regfile.test_vs_041_reset_pipeline_states       PASS        1131.00           0.02      50496.31  **
-                                                        ** test_axi_lite_regfile.test_vs_042_reserved_bits               PASS        3961.00           0.08      50130.72  **
-                                                        ** test_axi_lite_regfile.test_vs_043_response_encodings          PASS         321.00           0.01      46533.16  **
-                                                        ** test_axi_lite_regfile.test_vs_044_constants                   PASS         471.00           0.01      48076.76  **
-                                                        ** test_axi_lite_regfile.test_vs_045_next_request_t3             PASS         841.00           0.02      49864.76  **
+                                                        ** test_axi_lite_regfile.test_vs_005_reset_values                PASS         591.00           0.01      41917.15  **
+                                                        ** test_axi_lite_regfile.test_vs_012_write_same_edge_timing      PASS         231.00           0.01      43925.25  **
+                                                        ** test_axi_lite_regfile.test_vs_001_interface_contract          PASS         111.00           0.00      34432.06  **
+                                                        ** test_axi_lite_regfile.test_vs_002_cdc_structure               PASS         111.00           0.00      30061.50  **
+                                                        ** test_axi_lite_regfile.test_vs_003_async_reset_assert          PASS         111.00           0.00      42079.11  **
+                                                        ** test_axi_lite_regfile.test_vs_004_reset_release_edges         PASS         151.00           0.00      42687.09  **
+                                                        ** test_axi_lite_regfile.test_vs_006_reset_during_write          PASS         921.00           0.02      45915.63  **
+                                                        ** test_axi_lite_regfile.test_vs_007_reset_during_read           PASS         451.00           0.01      47320.45  **
+                                                        ** test_axi_lite_regfile.test_vs_008_prot_ignored                PASS        2621.00           0.06      47046.35  **
+                                                        ** test_axi_lite_regfile.test_vs_009_ready_states                PASS         401.00           0.01      46945.48  **
+                                                        ** test_axi_lite_regfile.test_vs_010_backpressure                PASS        1591.00           0.04      45326.47  **
+                                                        ** test_axi_lite_regfile.test_vs_013_aw_first                    PASS         771.00           0.02      46440.49  **
+                                                        ** test_axi_lite_regfile.test_vs_014_w_first                     PASS         791.00           0.02      46245.47  **
+                                                        ** test_axi_lite_regfile.test_vs_017_read_timing                 PASS         431.00           0.01      45037.01  **
+                                                        ** test_axi_lite_regfile.test_vs_018_pulse_alias                 PASS        6111.00           0.13      45555.33  **
+                                                        ** test_axi_lite_regfile.test_vs_019_raw_t_visible               PASS         231.00           0.01      42860.08  **
+                                                        ** test_axi_lite_regfile.test_vs_020_raw_t1_preedge              PASS         281.00           0.01      44437.37  **
+                                                        ** test_axi_lite_regfile.test_vs_021_raw_irq_ctrl                PASS        1241.00           0.03      48562.91  **
+                                                        ** test_axi_lite_regfile.test_vs_022_mapped_offsets              PASS         831.00           0.02      45394.61  **
+                                                        ** test_axi_lite_regfile.test_vs_023_address_sweep               PASS        1461.00           0.03      45981.44  **
+                                                        ** test_axi_lite_regfile.test_vs_024_misaligned                  PASS        6591.00           0.14      46184.99  **
+                                                        ** test_axi_lite_regfile.test_vs_025_unmapped                    PASS        6411.00           0.14      46126.37  **
+                                                        ** test_axi_lite_regfile.test_vs_026_ro_writes                   PASS         771.00           0.02      45620.04  **
+                                                        ** test_axi_lite_regfile.test_vs_027_error_priority              PASS         741.00           0.02      45980.92  **
+                                                        ** test_axi_lite_regfile.test_vs_028_mapped_write_matrix         PASS        1011.00           0.02      46601.06  **
+                                                        ** test_axi_lite_regfile.test_vs_029_all_strobes                 PASS        2091.00           0.05      45950.25  **
+                                                        ** test_axi_lite_regfile.test_vs_030_subword_strobes             PASS         711.00           0.02      45913.64  **
+                                                        ** test_axi_lite_regfile.test_vs_031_status_combinations         PASS         481.00           0.01      45367.27  **
+                                                        ** test_axi_lite_regfile.test_vs_032_w1c_sticky                  PASS         511.00           0.01      45407.89  **
+                                                        ** test_axi_lite_regfile.test_vs_033_set_wins                    PASS         821.00           0.02      48602.23  **
+                                                        ** test_axi_lite_regfile.test_vs_035_held_high_after_clear       PASS         531.00           0.01      46568.15  **
+                                                        ** test_axi_lite_regfile.test_vs_036_arming_high_through_reset   PASS         391.00           0.01      46466.27  **
+                                                        ** test_axi_lite_regfile.test_vs_037_masked_status               PASS         391.00           0.01      44330.27  **
+                                                        ** test_axi_lite_regfile.test_vs_038_enable_not_gating           PASS        1031.00           0.02      45143.14  **
+                                                        ** test_axi_lite_regfile.test_vs_039_error_snapshots             PASS        2431.00           0.05      46183.87  **
+                                                        ** test_axi_lite_regfile.test_vs_041_reset_pipeline_states       PASS        1131.00           0.02      47484.46  **
+                                                        ** test_axi_lite_regfile.test_vs_042_reserved_bits               PASS        3961.00           0.09      46214.66  **
+                                                        ** test_axi_lite_regfile.test_vs_043_response_encodings          PASS         321.00           0.01      44310.91  **
+                                                        ** test_axi_lite_regfile.test_vs_044_constants                   PASS         471.00           0.01      45129.61  **
+                                                        ** test_axi_lite_regfile.test_vs_045_next_request_t3             PASS         841.00           0.02      46261.84  **
                                                         *********************************************************************************************************************
-                                                        ** TESTS=40 PASS=40 FAIL=0 SKIP=0                                           51080.04           1.05      48650.01  **
+                                                        ** TESTS=40 PASS=40 FAIL=0 SKIP=0                                           51080.04           1.12      45478.49  **
                                                         *********************************************************************************************************************
 - (null):0: Verilog $finish
 SMOKE SIM: PASS (seed 1)

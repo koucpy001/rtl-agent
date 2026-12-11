@@ -1,4 +1,4 @@
-# AXI_LITE_REGFILE assertion summary
+# AXI_LITE_REGFILE assertion summary (full tier)
 # checker: /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S6_tb/tb/axi_lite_regfile_checker.sv
 assertion_statements: 51
 elaborated_checks: 72 (generate blocks expand per IRQ bit)

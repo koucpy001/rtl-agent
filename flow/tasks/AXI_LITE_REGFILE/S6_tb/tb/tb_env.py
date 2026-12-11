@@ -79,6 +79,9 @@ class TbEnv:
         self._w_capture: Optional[tuple[int, int]] = None
         self._read_sample: Optional[tuple[int, int, int]] = None
         self._expected_irq_o: Optional[int] = None
+        self._expected_irq_status: Optional[int] = None
+        self._expected_armed: Optional[int] = None
+        self._expected_arm_count: Optional[int] = None
         self.reset_count = 0
 
     # ------------------------------------------------------------------
@@ -147,6 +150,9 @@ class TbEnv:
                 self.cov.hit("VC-003", "release_edge_2_ready")
         self.model.reset()
         self._expected_irq_o = 0
+        self._expected_irq_status = 0
+        self._expected_armed = 0
+        self._expected_arm_count = 0
         self._active = True
         self.reset_count += 1
 
@@ -156,6 +162,9 @@ class TbEnv:
         self._w_capture = None
         self._read_sample = None
         self._expected_irq_o = 0
+        self._expected_irq_status = 0
+        self._expected_armed = 0
+        self._expected_arm_count = 0
 
     # ------------------------------------------------------------------
     # Per-edge model synchronisation and checking
@@ -176,6 +185,28 @@ class TbEnv:
                 f"irq_o mismatch in cycle {rec.cycle}: expected {self._expected_irq_o}, "
                 f"got {rec.irq_o}; model irq_status=0x{self.model.irq_status:x} "
                 f"irq_enable=0x{self.model.irq_enable:x}"
+            )
+        if self._expected_irq_status is not None and rec.irq_status_q != self._expected_irq_status:
+            raise AssertionError(
+                f"IRQ_STATUS mismatch in cycle {rec.cycle}: expected "
+                f"0x{self._expected_irq_status:x}, got 0x{rec.irq_status_q:x}"
+            )
+        if self._expected_armed is not None and rec.armed_q != self._expected_armed:
+            raise AssertionError(
+                f"IRQ armed mismatch in cycle {rec.cycle}: expected "
+                f"0x{self._expected_armed:x}, got 0x{rec.armed_q:x}"
+            )
+        if self._expected_arm_count is not None and rec.arm_count_q != self._expected_arm_count:
+            raise AssertionError(
+                f"arm_count mismatch in cycle {rec.cycle}: expected "
+                f"{self._expected_arm_count}, got {rec.arm_count_q}"
+            )
+        expected_rising = rec.irq_sync & ~rec.ff2_q & rec.armed_q & 0xF
+        if rec.irq_rising != expected_rising:
+            raise AssertionError(
+                f"irq_rising mismatch in cycle {rec.cycle}: expected 0x{expected_rising:x} "
+                f"(irq_sync=0x{rec.irq_sync:x} ff2_q=0x{rec.ff2_q:x} "
+                f"armed=0x{rec.armed_q:x}), got 0x{rec.irq_rising:x}"
             )
 
         # 1. Read data sample scheduled at this edge (AR at cycle-1).
@@ -206,6 +237,11 @@ class TbEnv:
         # 4. One IRQ input sample per aclk edge (write-before-sample => set-wins).
         self.model.sample_irq_src(rec.irq_src)
         self._expected_irq_o = self.model.irq_o()
+        self._expected_irq_status = self.model.irq_status
+        self._expected_armed = sum(
+            1 << bit for bit, armed in enumerate(self.model.armed) if armed
+        )
+        self._expected_arm_count = self.model.arm_count
 
         # 5. Scoreboard + coverage for this cycle.
         self.scoreboard.check_cycle(rec)
