@@ -1,16 +1,26 @@
 task: AXI_LITE_REGFILE
 gates:
   G1:
-    status: approved
-    approved_by: AXI_LITE G1 reviewer
-    approved_at: '2026-12-10T16:25:13+00:00'
-    note: Accept interface freeze; async irq_src_i 2FF with per-bit arming; internal
-      2FF reset synchronizer; ID/VERSION constants; DECERR/SLVERR policy; W1C set-wins;
-      1W+1R outstanding; fixed 1-cycle response
-    manifest_sha256: e05f177436f9ae7d8b0abea845782152a7359a988660ab8cb3b8dc8a57acd06d
-    review_report: flow/tasks/AXI_LITE_REGFILE/reviews/G1-review.md
-    review_sha256: 0342b03cc85ebcbaf08427095cba4e31e094b686edf31cb5ae41be0f5f8dfb87
+    status: pending
+    approved_by: null
+    approved_at: null
+    note: reopened for 2-cycle timing change
+    manifest_sha256: null
+    review_report: null
+    review_sha256: null
     review_exception: null
+    previous_approvals:
+    - approved_by: AXI_LITE G1 reviewer
+      approved_at: '2026-12-10T16:25:13+00:00'
+      note: Accept interface freeze; async irq_src_i 2FF with per-bit arming; internal
+        2FF reset synchronizer; ID/VERSION constants; DECERR/SLVERR policy; W1C set-wins;
+        1W+1R outstanding; fixed 1-cycle response
+      manifest_sha256: e05f177436f9ae7d8b0abea845782152a7359a988660ab8cb3b8dc8a57acd06d
+      review_report: flow/tasks/AXI_LITE_REGFILE/reviews/G1-review.md
+      review_sha256: 0342b03cc85ebcbaf08427095cba4e31e094b686edf31cb5ae41be0f5f8dfb87
+      review_exception: null
+      reopened_at: '2026-12-11T01:33:21+00:00'
+      reopen_reason: 2-cycle read/write response and read-after-write timing change
   G2:
     status: pending
     approved_by: null

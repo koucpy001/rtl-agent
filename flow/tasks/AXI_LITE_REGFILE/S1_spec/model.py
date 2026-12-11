@@ -24,15 +24,21 @@ Modeled exactly:
   * IRQ_ENABLE masking and the combinational irq_o equation.
 
 Not modeled:
-  * AXI handshake timing, READY/VALID cycles, response latency, or backpressure;
+  * AXI handshake timing, READY/VALID cycles, response latency, or backpressure.
+    The fixed 2-cycle response is documented by WRITE_LATENCY=2 and
+    READ_LATENCY=2 and modeled by the TB, not by this transaction model;
   * metastability and the analog timing of the asynchronous input relative to
     aclk; the model uses ideal discrete samples;
   * the internal 2FF reset synchronizer's analog release window; reset()
     represents the post-release architectural state;
-  * same-edge arbitration unless the caller uses the documented call order:
-      - call write() before sample_irq_src() for synchronized set-wins;
-      - call read() before write() or sample_irq_src() for read-before-write
-        and read-before-event;
+  * same-edge ordering is transaction-level and caller-ordered:
+      - write() then read() models read-after-write at the AR edge (a T write
+        is visible to a T read whose data is sampled at T+1);
+      - read() then write() models a T read followed by a T+1 write (the read
+        returns the pre-edge old value);
+      - write() then sample_irq_src() models synchronized set-wins;
+      - sample_irq_src() then read() models a T set visible to the read;
+        read() then sample_irq_src() models a T+1 set not visible to the read;
   * X propagation and asynchronous reset timing.
 
 Public API
@@ -46,7 +52,8 @@ Public API
     read_reg(name) / write_reg(name, data, strb=0xF)
 
 sample_irq_src() must be called at most once per aclk cycle. Response encoding:
-OKAY=0, SLVERR=2, DECERR=3.
+OKAY=0, SLVERR=2, DECERR=3. Timing constants: WRITE_LATENCY=2, READ_LATENCY=2;
+the TB models the T/T+1/T+2 response pipeline.
 
 Run the self-test:
     python3 flow/tasks/AXI_LITE_REGFILE/S1_spec/model.py
@@ -71,6 +78,11 @@ ADDR_MASK = 0xFFF
 DATA_MASK = 0xFFFF_FFFF
 STRB_MASK = 0xF
 IRQ_MASK = 0xF
+
+# Fixed AXI response timing contract. The TB models the T/T+1/T+2 pipeline;
+# the transaction-level model does not model cycles or handshake timing.
+WRITE_LATENCY = 2
+READ_LATENCY = 2
 
 REG_ID = 0x000
 REG_SCRATCH = 0x004
@@ -156,7 +168,12 @@ class RegFileModel:
     # ------------------------------------------------------------------
 
     def read(self, addr: int) -> Tuple[int, int]:
-        """Return (data, resp) for a read transaction at byte address addr."""
+        """Return (data, resp) for a read transaction at byte address addr.
+
+        Call order models same-edge visibility: write() then read() is
+        read-after-write at the AR edge (T write visible to T read); read()
+        then write() is a T read followed by a T+1 write (pre-edge old value).
+        """
         addr &= ADDR_MASK
         if not _is_mapped(addr):
             return 0, DECERR
@@ -184,8 +201,11 @@ class RegFileModel:
     def write(self, addr: int, data: int, strb: int = 0xF) -> int:
         """Apply a write transaction immediately and return the response code.
 
-        For a same-edge W1C clear and synchronized IRQ set, call write() first
-        and sample_irq_src() second; the synchronized set then wins.
+        Same-edge ordering is caller-ordered: write() then read() models
+        read-after-write at the AR edge; read() then write() models a T read
+        followed by a T+1 write (pre-edge old value). For a same-edge W1C
+        clear and synchronized IRQ set, call write() first and sample_irq_src()
+        second; the synchronized set then wins.
         """
         addr &= ADDR_MASK
         data &= DATA_MASK
@@ -402,6 +422,32 @@ def selftest() -> None:
     _check(model.read_reg("SCRATCH") == (0x1234_5678, OKAY), "read_reg")
     _check(model.write_reg("IRQ_ENABLE", 0x3) == OKAY, "write_reg IRQ")
     _check(model.read_reg("IRQ_ENABLE") == (0x3, OKAY), "read_reg IRQ")
+
+    # Same-edge ordering: read-after-write at the AR edge (T); T+1 write is pre-edge.
+    model.reset()
+    _check(model.write(REG_SCRATCH, 0x1111_1111) == OKAY, "same-edge setup")
+    # At T, write then read: the read sees the T write (read-after-write).
+    _check(model.write(REG_SCRATCH, 0x2222_2222) == OKAY, "same-edge T write")
+    _check(model.read(REG_SCRATCH) == (0x2222_2222, OKAY), "same-edge read-after-write")
+    # A T read followed by a T+1 write returns the pre-edge old value.
+    _check(model.read(REG_SCRATCH) == (0x2222_2222, OKAY), "T read before T+1 write")
+    _check(model.write(REG_SCRATCH, 0x3333_3333) == OKAY, "T+1 write")
+    _check(model.read(REG_SCRATCH) == (0x3333_3333, OKAY), "after T+1 write")
+    # STATUS/CTRL: T write visible to STATUS read; T+1 write is pre-edge.
+    model.reset()
+    _check(model.write(REG_CTRL, 1, 0x1) == OKAY, "same-edge CTRL T write")
+    _check(model.read(REG_STATUS) == (1, OKAY), "same-edge STATUS read-after-write")
+    _check(model.read(REG_STATUS) == (1, OKAY), "STATUS T read before T+1 write")
+    _check(model.write(REG_CTRL, 0, 0x1) == OKAY, "T+1 CTRL write")
+    _check(model.read(REG_STATUS) == (0, OKAY), "STATUS after T+1 write")
+    # IRQ_STATUS: a set at T is visible to the read; W1C at T+1 is pre-edge.
+    model.reset()
+    _arm(model)
+    _sample_until_rising(model, 0b0001)
+    _check(model.read(REG_IRQ_STATUS) == (0b0001, OKAY), "IRQ set at T visible")
+    _check(model.read(REG_IRQ_STATUS) == (0b0001, OKAY), "IRQ T read before T+1 clear")
+    _check(model.write(REG_IRQ_STATUS, 0x1, 0x1) == OKAY, "IRQ T+1 clear")
+    _check(model.read(REG_IRQ_STATUS) == (0, OKAY), "IRQ after T+1 clear")
 
     # IRQ: low at reset, then high sets after 2FF latency + edge detect.
     model.reset()

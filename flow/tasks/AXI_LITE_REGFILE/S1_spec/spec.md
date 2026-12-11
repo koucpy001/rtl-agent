@@ -37,6 +37,7 @@ synchronizer 在 `aclk` 上同步释放内部 `rst_n`。`irq_src_i[3:0]` 是唯�
   使能掩码、W1C 清除、组合 `irq_o`。
 - 内部 2FF reset synchronizer：`aresetn` 异步置位、内部 `rst_n` 同步释放。
 - 字节选通、非对齐/未映射地址错误响应、RO 写 `SLVERR`。
+- 固定 2-cycle 读写响应；read-after-write at the AR edge；每通道约 3 cycles/事务。
 - 复位值、通道稳定性、无组合 VALID/READY 依赖。
 - 单 `aclk` 时钟域；除 `irq_src_i` 和复位释放两条 2FF 路径外无 CDC。
 
@@ -108,16 +109,17 @@ synchronizer 在 `aclk` 上同步释放内部 `rst_n`。`irq_src_i[3:0]` 是唯�
    事务的 AW 和 W 都握手后置位。
 5. `bvalid` 不得组合依赖 `bready`。`bvalid` 一旦为 1，应保持到 `bready` 握手，
    期间 `bresp` 稳定。
-6. AR 握手后，`rvalid` 在最晚下一个 `aclk` 周期置位。`rvalid` 不得组合依赖
-   `rready`。`rvalid` 一旦为 1，应保持到 `rready` 握手，期间 `rdata`、`rresp`
-   稳定。
+6. AR 握手沿为 T；读数据在 T+1 采样，`rvalid` 在 T+2 周期置位。`rvalid` 不得
+   组合依赖 `rready`。`rvalid` 一旦为 1，应保持到 `rready` 握手，期间 `rdata`、
+   `rresp` 稳定。
 7. 每个被接受的写事务只产生一个 B 响应；每个被接受的读事务只产生一个 R 响应。
    B 和 R 之间没有顺序保证。
-8. 写事务的寄存器副作用在 AW 与 W 中较晚的握手沿发生。`bvalid` 在该沿之后的
-   第一个 `aclk` 周期为 1。读数据在 AR 握手沿采样，`rvalid` 在该沿之后的第一个
-   `aclk` 周期为 1。模块不增加额外等待状态。
-9. 若读和写在同一 `aclk` 沿完成握手并访问同一地址，读数据反映该沿之前的寄存器
-   值（read-before-write）。同沿 W1C 清除或同步后的 IRQ 置位不改变该读返回值。
+8. 写事务的寄存器副作用在 AW 与 W 中较晚的握手沿 T 发生；`bvalid` 在 T+2 周期
+   为 1。读数据在 AR 沿 T 之后的 T+1 采样；`rvalid` 在 T+2 周期为 1。模块不增加
+   额外等待状态。
+9. 同沿读写采用 read-after-write at the AR edge：T 的写副作用、W1C 清除或同步
+   IRQ 置位对 AR 在 T、数据在 T+1 采样的读可见；T+1 的写副作用、W1C 清除或同步
+   IRQ 置位与读数据采样同沿发生，读返回 pre-edge 旧值。
 10. `aresetn` 异步置低内部 `rst_n`；内部 `rst_n` 经 2FF reset synchronizer 在
     `aclk` 上同步释放。内部复位期间 `bvalid=0`、`rvalid=0`、READY=0、响应载荷
     为 0、`irq_o=0`；复位中止任何未完成事务，不产生响应。主机在内部复位释放后
@@ -256,13 +258,16 @@ synchronizer 在 `aclk` 上同步释放内部 `rst_n`。`irq_src_i[3:0]` 是唯�
 - **F-016**：AW 和 W 可以任意顺序到达，间隔任意多个 `aclk` 周期；模块应将同一次
   写事务的 AW 与 W 配对。AR 与写事务相互独立，读写可以同时处于未完成状态。B 和
   R 之间没有顺序保证。
-- **F-017**：写事务的寄存器副作用应在 AW 与 W 中较晚的握手沿发生；`bvalid` 应在
-  该沿之后的第一个 `aclk` 周期为 1。读数据应在 AR 握手沿采样，`rvalid` 应在该沿
-  之后的第一个 `aclk` 周期为 1。模块不得增加额外等待状态。写事务使用 AW 握手沿
-  采样的地址和 W 握手沿采样的数据与字节选通。
-- **F-018**：读数据应反映 AR 握手沿之前的寄存器状态。若读和写在同一 `aclk` 沿
-  完成握手并访问同一地址，读数据应反映该沿之前的寄存器值（read-before-write）；
-  同沿的写副作用、W1C 清除或同步后的 IRQ 置位都不得改变该读返回值。
+- **F-017**：定义握手沿 T。写事务的寄存器副作用应在 AW 与 W 中较晚的握手沿
+  T 发生；`bvalid` 应在 T+2 周期为 1，`bresp` 在 `bvalid=1` 期间保持稳定，直到
+  `bready`。读事务的 AR 握手沿为 T；读数据应在 T+1 采样，`rvalid` 应在 T+2
+  周期为 1，`rdata`/`rresp` 在 `rvalid=1` 期间保持稳定，直到 `rready`。模块不得
+  增加额外等待状态。写事务使用 AW 握手沿采样的地址和 W 握手沿采样的数据与字节
+  选通。
+- **F-018**：同沿读写采用 read-after-write at the AR edge。写副作用在 T 发生时，
+  对 AR 在 T、数据在 T+1 采样的读可见；写副作用在 T+1 发生时，对该读不可见：
+  T+1 是读数据采样沿，读返回 pre-edge 旧值。W1C 清除或 IRQ 置位在 T 时对该读
+  可见；在 T+1 时不可见。
 - **F-019**：`bresp` 仅在 `bvalid=1` 时有效；`rresp` 和 `rdata` 仅在 `rvalid=1`
   时有效。`bvalid=0` 或 `rvalid=0` 时，对应载荷不构成有效响应。
 
@@ -327,9 +332,11 @@ synchronizer 在 `aclk` 上同步释放内部 `rst_n`。`irq_src_i[3:0]` 是唯�
   `|(IRQ_STATUS[3:0] & IRQ_ENABLE[3:0])`；`irq_o` 不得是寄存器输出，不得有
   毛刺过滤或额外同步。
 - **F-044**：`irq_o` 应在更新 `IRQ_STATUS` 或 `IRQ_ENABLE` 的 `aclk` 沿之后
-  立即反映新值；TB 在该沿之后采样组合 `irq_o`。同一 `aclk` 沿的 `STATUS` 读使用
-  read-before-write，返回沿之前的 `irq_o` 值。复位期间和复位后未使能时应为 0。
-  被 `IRQ_ENABLE` 屏蔽的 `IRQ_STATUS` 位不得使 `irq_o=1`。
+  立即反映新值；TB 在该沿之后采样组合 `irq_o`。读事务的 AR 沿为 T，`STATUS`
+  数据在 T+1 采样，`rvalid` 在 T+2；因此在 T 更新的 `IRQ_STATUS`/`IRQ_ENABLE`
+  对 `STATUS` 读可见（read-after-write at the AR edge），在 T+1 更新的值对该读
+  不可见（T+1 为 pre-edge 采样）。复位期间和复位后未使能时应为 0。被
+  `IRQ_ENABLE` 屏蔽的 `IRQ_STATUS` 位不得使 `irq_o=1`。
 - **F-045**：`irq_src_i` 是异步、level-sensitive、高有效输入，没有最小脉宽要求；
   每个 bit 应经过 `ff1 -> ff2` 两级 `aclk` 同步器，`ff2` 与 `ff2_q` 比较产生
   同步后的 0→1 边沿。同步器不得被旁路。
@@ -370,6 +377,18 @@ synchronizer 在 `aclk` 上同步释放内部 `rst_n`。`irq_src_i[3:0]` 是唯�
 - **F-054**：`IRQ_ENABLE[i]=0` 不得阻止 `IRQ_STATUS[i]` 置位；使能位只屏蔽
   `irq_o`。`IRQ_STATUS` 的 sticky 行为、W1C 清除和读取均与使能位无关。
 
+### 4.8 2-cycle 响应修订新增需求
+
+- **F-055**：读事务应使用固定 2-cycle 流水线：AR 握手沿 T 采样地址；读数据在
+  T+1 从寄存器状态采样；`rvalid` 在 T+2 置 1，`rdata`/`rresp` 保持稳定直到
+  `rready` 握手。模块不得提前或延后该流水线；内部复位应清除读流水线寄存器。
+- **F-056**：写事务应使用固定 2-cycle 响应流水线：AW 与 W 中较晚的握手沿 T 产生
+  寄存器副作用；`bvalid` 在 T+2 置 1，`bresp` 保持稳定直到 `bready` 握手。
+  模块不得提前或延后该流水线；内部复位应清除写响应流水线寄存器。
+- **F-057**：在 `bready=1`/`rready=1` 的背靠背情况下，每个通道约 3 个 `aclk`
+  周期完成一个事务（T 请求、T+2 响应握手、T+3 可接受下一请求）。模块应支持 1 个
+  写事务和 1 个读事务同时未完成，同通道最多 1 个；不得增加额外等待状态。
+
 ---
 
 ## 5. 时序与性能
@@ -378,14 +397,17 @@ synchronizer 在 `aclk` 上同步释放内部 `rst_n`。`irq_src_i[3:0]` 是唯�
 |---|---|---|
 | 时钟域 | 1 个：`aclk` | 除 `irq_src_i` 2FF 和复位释放 2FF 外无 CDC。 |
 | 时钟频率目标 | 不设硬目标 | S1 不声称 timing closure。 |
-| 写响应延迟 | 1 个 `aclk` 周期 | 从 AW/W 中较晚的握手沿到 `bvalid=1`。 |
-| 读响应延迟 | 1 个 `aclk` 周期 | 从 AR 握手沿到 `rvalid=1`。 |
-| 写吞吐 | 每 2 个 `aclk` 周期 1 次写 | `bready=1` 且背靠背请求。 |
-| 读吞吐 | 每 2 个 `aclk` 周期 1 次读 | `rready=1` 且背靠背请求。 |
-| 混合吞吐 | 峰值每 `aclk` 周期 1 次事务 | 读和写同时进行，各自每 2 周期一次。 |
-| 等待状态 | 0 | 固定 1 周期响应。 |
+| 写副作用 | T | AW/W 中较晚的握手沿。 |
+| 写响应延迟 | 2 个 `aclk` 周期 | T 到 `bvalid=1`（T+2）；`bresp` 稳定到 `bready`。 |
+| 读地址采样 | T | AR 握手沿采样地址。 |
+| 读数据采样 | T+1 | 从寄存器状态采样；T 的写副作用/W1C/IRQ 置位可见。 |
+| 读响应延迟 | 2 个 `aclk` 周期 | T 到 `rvalid=1`（T+2）；`rdata`/`rresp` 稳定到 `rready`。 |
+| 写吞吐 | 每 3 个 `aclk` 周期 1 次写 | `bready=1` 背靠背；T+3 接受下一写。 |
+| 读吞吐 | 每 3 个 `aclk` 周期 1 次读 | `rready=1` 背靠背；T+3 接受下一读。 |
+| 混合吞吐 | 1W+1R 并发；每通道约 3 周期/事务 | 读写通道独立；合计峰值约 2 事务/3 周期。 |
+| 等待状态 | 0 | 固定 2-cycle 流水线；无额外等待状态。 |
 | IRQ 同步延迟 | 2FF + 第二级边沿检测 | `ff2` 在输入高后 2 个 `aclk` 采样变高；已 armed 时 raw high 到 status set 约 2-3 个 `aclk` 周期；无最小脉宽要求。 |
-| `irq_o` 观察点 | 组合输出，更新沿后立即反映新值 | TB 在更新 `IRQ_STATUS`/`IRQ_ENABLE` 的 `aclk` 沿之后采样；同沿 `STATUS` 读返回 pre-edge 值。 |
+| `irq_o` 观察点 | 组合输出，更新沿后立即反映新值 | TB 在更新 `IRQ_STATUS`/`IRQ_ENABLE` 的 `aclk` 沿之后采样；`STATUS` 读在 T+1 采样，T 的更新可见，T+1 的更新为 pre-edge。 |
 | 内部复位释放 | 2 个 `aclk` 边沿 | 2FF reset synchronizer。 |
 | 复位恢复 | 内部复位期间 READY=0；释放后 READY=1 | `aresetn` 异步置位，内部 `rst_n` 同步释放。 |
 
@@ -444,8 +466,9 @@ synchronizer 在 `aclk` 上同步释放内部 `rst_n`。`irq_src_i[3:0]` 是唯�
   `armed[i]=1`。某 bit 在第三个沿仍为高则保持 unarmed，直到后续某个沿 current
   `ff2[i]` 为低。
 - **同沿同步置位与清除**：同步置位优先，状态位保持 1。该规则适用于同一 bit。
-- **同沿读与写或 IRQ 事件**：读数据反映该沿之前的寄存器值；写副作用、W1C 清除
-  和同步后的 IRQ 置位都不改变读返回值。
+- **同沿读与写或 IRQ 事件**：读事务 AR 沿为 T，数据在 T+1 采样。T 的写副作用、
+  W1C 清除或 IRQ 置位对读可见（read-after-write at the AR edge）；T+1 的写副作用、
+  W1C 清除或 IRQ 置位与读数据采样同沿发生，读返回 pre-edge 旧值。
 - **内部复位期间事务**：事务被中止，不产生响应；内部复位期间 READY=0；主机在
   内部 `rst_n` 释放后重试。已经发生的副作用被复位值覆盖。
 - **`bready=0` 或 `rready=0`**：对应 VALID 和载荷保持稳定；另一通道不受影响。
@@ -480,8 +503,8 @@ synchronizer 在 `aclk` 上同步释放内部 `rst_n`。`irq_src_i[3:0]` 是唯�
 | A6 | 只支持 AXI4-Lite；无突发、ID、QoS、Region。 | 确认（task 范围）。 |
 | A7 | 最多一个写事务和一个读事务同时未完成；读写通道独立。 | 确认（见 `D-08`）。 |
 | A8 | `CTRL.ENABLE` 只是状态位，不门控任何功能。 | 确认（见 `D-06`）。 |
-| A9 | 同沿读写采用 read-before-write；同沿同步 IRQ 置位优先于 W1C 清除。 | 确认（见 `D-04`、`D-11`）。 |
-| A10 | 响应延迟固定为 1 个 `aclk` 周期；无等待状态。 | 确认（见 `D-10`）。 |
+| A9 | 同沿读写采用 read-after-write at the AR edge：T 的写对 T+1 采样读可见，T+1 的写为 pre-edge 旧值；同沿同步 IRQ 置位优先于 W1C 清除。 | 确认（见 `D-04`、`D-11`）。 |
+| A10 | 响应延迟固定为 2 个 `aclk` 周期；每通道约 3 周期/事务；无额外等待状态。 | 确认（见 `D-10`、`D-27`、`D-28`）。 |
 | A11 | 内部复位期间 READY=0、BVALID/RVALID=0；内部 `rst_n` 释放后 READY=1。 | 确认（见 `D-09`、`D-22`）。 |
 | A12 | 某个 `irq_src_i` bit 在复位期间保持高只阻止该 bit armed；其他同步为低的 bit 正常 armed；该 bit 先低后高后才可置位。 | 确认（见 `D-18`、`D-23`）。 |
 | A13 | 不设时钟频率、面积、功耗硬目标；S1 不声称 timing closure。 | 确认（task 约束）。 |
@@ -525,8 +548,8 @@ G1 之后若需要改变接口信号、地址映射、寄存器字段、错误�
 | F-014 | AXI4-Lite 协议 | 响应计数：每个请求恰好一个 B/R。 |
 | F-015 | S1 决策 `D-08` | 同通道第二个请求在响应完成前不被接受；读写可并发。 |
 | F-016 | AXI4-Lite 协议 | AW/W 两种顺序测试；读写并发测试；B/R 无顺序检查。 |
-| F-017 | S1 决策 `D-10` | 测量请求握手到 VALID 的周期数；副作用时刻检查。 |
-| F-018 | S1 决策 `D-11` | 同沿读写同地址测试；读返回旧值。 |
+| F-017 | S1 决策 `D-10`、`D-27` | 检查写副作用 T、`bvalid` T+2、读地址 T、读数据 T+1、`rvalid` T+2。 |
+| F-018 | S1 决策 `D-11` | 同沿读写同地址测试；T 的写对 T+1 采样读可见，T+1 的写返回 pre-edge 旧值。 |
 | F-019 | AXI4-Lite 协议 | VALID 为 0 时载荷不参与检查；VALID 为 1 时载荷有效。 |
 | F-020 | 冻结寄存器映射 | 8 个偏移读写测试；地址别名扫描。 |
 | F-021 | 冻结错误策略 | 非对齐地址读写测试；`rdata=0`、无副作用。 |
@@ -552,7 +575,7 @@ G1 之后若需要改变接口信号、地址映射、寄存器字段、错误�
 | F-041 | 冻结中断语义、S1 决策 `D-21` | 对应 bit armed 后 2FF `ff2`/`ff2_q` 0→1 测试；粘滞保持。 |
 | F-042 | 冻结中断语义、S1 决策 `D-21` | 同步源保持高时清除；无反跳置位；先低后高再置位。 |
 | F-043 | 冻结中断语义 | 遍历状态/使能组合，检查 `irq_o` 等于 OR 表达式。 |
-| F-044 | S1 决策 `D-16`、`D-26` | 状态/使能更新沿后观察 `irq_o`；同沿 `STATUS` 读为 pre-edge；屏蔽状态仍置位。 |
+| F-044 | S1 决策 `D-16`、`D-26` | 状态/使能更新沿后观察 `irq_o`；`STATUS` 数据 T+1 采样、`rvalid` T+2；T 的更新可见，T+1 为 pre-edge；屏蔽状态仍置位。 |
 | F-045 | S1 决策 `D-05`、`D-21` | 2FF 同步 + `ff2`/`ff2_q` 边沿检测；无最小脉宽；不旁路同步器。 |
 | F-046 | AXI4-Lite 协议、禁止行为 | 负向断言：无提前/重复响应；阻塞时载荷稳定。 |
 | F-047 | 冻结契约、禁止行为 | 读/错误/非对齐/未映射访问前后状态快照比较。 |
@@ -563,6 +586,9 @@ G1 之后若需要改变接口信号、地址映射、寄存器字段、错误�
 | F-052 | `task.yaml:constraints.cdc`、S1 决策 `D-22` | reset 2FF 结构检查；内部复位 READY=0 窗口；释放后 READY=1。 |
 | F-053 | `task_brief.md` §7、S1 决策 `D-18`、`D-23` | 每 bit arming；当前 `ff2` 低才 armed；某 bit 高穿复位只阻止该 bit；其他低 bit 正常 armed；该 bit 先低后高才置位。 |
 | F-054 | `task_brief.md` §7、S1 决策 `D-26` | 屏蔽状态仍置位；仅 `irq_o` 被屏蔽。 |
+| F-055 | `task.yaml:constraints.timing`、S1 决策 `D-27` | 读流水线：AR T、数据 T+1、`rvalid` T+2；内部复位清流水线。 |
+| F-056 | `task.yaml:constraints.timing`、S1 决策 `D-27` | 写流水线：副作用 T、`bvalid` T+2；内部复位清流水线。 |
+| F-057 | `task.yaml:constraints.timing`、S1 决策 `D-28` | 每通道约 3 周期/事务；1W+1R 并发、同通道 1 outstanding。 |
 
 ---
 
@@ -573,9 +599,10 @@ G1 之后若需要改变接口信号、地址映射、寄存器字段、错误�
 
 ### 10.1 模型边界与 API
 
-模型是**寄存器事务级、IRQ pipeline cycle-aware**。寄存器读写立即生效；IRQ 输入
-通过 `sample_irq_src()` 一次建模一个 `aclk` 采样，包含 2FF 同步、第二级边沿检测
-和复位后 arming。模型建模：
+模型是**寄存器事务级、IRQ pipeline cycle-aware**。寄存器读写立即生效；2-cycle
+AXI 响应流水线由 TB 建模，模型用 `WRITE_LATENCY=2`、`READ_LATENCY=2` 记录契约。
+IRQ 输入通过 `sample_irq_src()` 一次建模一个 `aclk` 采样，包含 2FF 同步、第二级
+边沿检测和复位后 arming。模型建模：
 
 - 寄存器读写、访问规则和副作用。
 - 地址解码、`OKAY`/`SLVERR`/`DECERR` 响应。
@@ -592,6 +619,9 @@ TB 使用的 API：
 - `status() -> int`
 - `read_reg(name)` / `write_reg(name, data, strb=0xF)`
 
+定时常量：`WRITE_LATENCY=2`、`READ_LATENCY=2`；每通道约 3 周期/事务、1W+1R
+并发由时序契约和 TB 检查，不由事务模型产生周期级波形。
+
 `reset()` 将 `sync_ff1`、`sync_ff2`、`sync_q` 清 0，`arm_count=0`，
 `armed=[False, False, False, False]`。`sample_irq_src(raw)` 每个 `aclk` 周期只能
 调用一次。`sample_irq_src()` 的采样、移位、`ff2_q` 比较、全局 startup counter 和
@@ -604,13 +634,17 @@ next-state 值。RTL 应与该模型在同步边沿和事务边界上一致。
 
 模型不声称以下行为周期精确：
 
-- AXI 握手时序、READY/VALID 的周期级行为、响应延迟和通道波形。
+- AXI 握手时序、READY/VALID 的周期级行为、响应延迟和通道波形。固定 2-cycle
+  响应流水线由 `WRITE_LATENCY=2`、`READ_LATENCY=2` 记录；TB 建模 T/T+1/T+2。
 - 同一 `aclk` 沿的同步置位与 W1C 清除仲裁。模型按调用顺序应用操作；TB 若要建模
   “同步置位优先”，应在同一边沿先调用 `write()` 清除，再调用
   `sample_irq_src()`。
-- 同一 `aclk` 沿的读与写或 IRQ 事件顺序。TB 若要建模 read-before-write 或
-  read-before-event，应在同一边沿先调用 `read()`，再调用 `write()` 或
-  `sample_irq_src()`。
+- 同一 `aclk` 沿的读与写或 IRQ 事件顺序。模型按调用顺序建模 read-after-write：
+  * 同沿 T 的 write 对 T 的 read 可见：先 `write()`，再 `read()`；
+  * T 的 read 后接 T+1 的 write：先 `read()`，再 `write()`，读返回 pre-edge 旧值；
+  * T 的 W1C/IRQ 置位对读可见：先 `write()`/`sample_irq_src()`，再 `read()`；
+  * T+1 的 W1C/IRQ 置位对 T 读不可见：先 `read()`，再
+    `write()`/`sample_irq_src()`。
 - IRQ 2FF 的亚稳态、异步输入相对 `aclk` 的建立/保持和实际采样时刻；模型用理想
   离散采样表示。
 - 内部 2FF reset synchronizer 的模拟释放窗口；`reset()` 表示内部复位释放后的
@@ -633,8 +667,9 @@ python3 flow/tasks/AXI_LITE_REGFILE/S1_spec/model.py
 同步上升沿、清除后同步源保持高、使能掩码、`STATUS`、`irq_o`、地址错误和复位
 恢复；并覆盖复位期间高电平被忽略直到先低后高、低电平复位释放后按 2FF 延迟置位、
 高电平保持不重复触发、同沿同步置位优先（`write()` 后 `sample_irq_src()`）、
-屏蔽状态仍置位，以及 per-bit arming（bit3 高穿复位时 bits0-2 仍独立 armed 并
-响应脉冲，bit3 保持 blocked 直到先低后高）。通过时打印一行 `PASS` 并以状态 0
+屏蔽状态仍置位、同沿 read-after-write（先 `write()` 后 `read()`）与 T+1 pre-edge
+（先 `read()` 后 `write()`），以及 per-bit arming（bit3 高穿复位时 bits0-2 仍
+独立 armed 并响应脉冲，bit3 保持 blocked 直到先低后高）。通过时打印一行 `PASS` 并以状态 0
 退出；失败时打印 traceback 并以非零状态退出。运行输出同时写入
 `S1_spec/evidence/model_selftest.log`。
 

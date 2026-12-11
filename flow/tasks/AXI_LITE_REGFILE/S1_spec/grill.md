@@ -15,8 +15,9 @@
 
 - 地址解码、错误响应和优先级。
 - W1C、字节选通、同沿同步置位/清除。
-- AXI 通道稳定性、响应时机、one-outstanding。
-- 内部 2FF reset synchronizer、READY=0 窗口、复位期间事务中止。
+- AXI 通道稳定性、2-cycle 写/读响应、read-after-write T/T+1、约 3 cycles/事务、
+  1W+1R 并发和 one-outstanding。
+- 内部 2FF reset synchronizer、READY=0 窗口、pipeline reset、复位期间事务中止。
 - `irq_src_i` 的异步 level-sensitive 语义、2FF synchronizer、第二级边沿检测、
   复位后 arming 和高穿复位。
 - `irq_o` 的组合时序、屏蔽和 `STATUS[1]` 的关系。
@@ -35,12 +36,12 @@
 | GQ-S1-05 | 对 RO 寄存器写全零 `wstrb`，应该返回 `OKAY`（没有实际写）还是 `SLVERR`（仍然是写 RO）？ | 响应由地址和访问类型决定，不由 `wstrb` 决定；`spec.md` `F-023`、`D-14`。 | 全零 `wstrb` 写 RO 仍返回 `SLVERR`，无副作用。 | resolved | spec-modeler |
 | GQ-S1-06 | “READY 不依赖 VALID、BVALID/RVALID 不依赖 BREADY/RREADY、VALID 后载荷稳定”具体怎么落地？内部复位期间 READY 是什么？ | AXI4-Lite 握手规则；`spec.md` `F-010`、`F-011`、`F-012`、`F-046`、`F-052`。READY 由内部空闲/占用状态驱动；内部复位期间强制 0；B/R VALID 由响应状态驱动；载荷在 VALID 且未 READY 时保持。 | READY 和 B/R VALID 均为状态驱动；内部复位 READY=0；无组合 VALID/READY 依赖。 | resolved | spec-modeler |
 | GQ-S1-07 | 内部复位期间 READY、BVALID、RVALID、BRESP、RRESP、RDATA、`irq_o` 是什么值？事务中途复位怎么办？释放后要等几个周期？ | `spec.md` `F-003` 到 `F-007`、`F-052`、`D-09`、`D-12`、`D-22`。内部复位 READY=0，BVALID/RVALID=0，响应载荷=0，`irq_o=0`；2FF reset synchronizer 释放延迟 2 个 `aclk` 边沿；事务中止、无响应；释放后 READY=1。 | 内部复位 READY=0；2FF 同步释放；事务中止；释放后 READY=1。 | resolved | spec-modeler |
-| GQ-S1-08 | `irq_o` 是组合还是寄存器？它和 `STATUS[1]` 是同一时刻的值吗？被屏蔽时状态位还置位吗？观察点在哪？ | 冻结契约：`irq_o = |(IRQ_STATUS[3:0] & IRQ_ENABLE[3:0])`，组合。`spec.md` `F-043`、`F-044`、`F-054`、`D-16`、`D-26`。`STATUS[1]` 读当前 `irq_o`；屏蔽只影响 `irq_o`，`IRQ_STATUS` 仍置位；更新 `IRQ_STATUS`/`IRQ_ENABLE` 的 `aclk` 沿后组合 `irq_o` 立即反映新值，TB 在沿后采样，同沿 `STATUS` 读为 read-before-write 的 pre-edge 值。 | `irq_o` 组合、无过滤；`STATUS[1]` 是当前值；屏蔽状态仍置位；沿后观察。 | resolved | spec-modeler |
+| GQ-S1-08 | `irq_o` 是组合还是寄存器？它和 `STATUS[1]` 是同一时刻的值吗？被屏蔽时状态位还置位吗？观察点在哪？ | 冻结契约：`irq_o = |(IRQ_STATUS[3:0] & IRQ_ENABLE[3:0])`，组合。`spec.md` `F-043`、`F-044`、`F-054`、`D-16`、`D-26`。`STATUS[1]` 读 T+1 采样的 `irq_o`；屏蔽只影响 `irq_o`，`IRQ_STATUS` 仍置位；更新 `IRQ_STATUS`/`IRQ_ENABLE` 的 `aclk` 沿后组合 `irq_o` 立即反映新值，TB 在沿后采样；T 的更新对 `STATUS` 读可见，T+1 的更新为 pre-edge。 | `irq_o` 组合、无过滤；`STATUS[1]` 是 T+1 采样值；屏蔽状态仍置位；沿后观察。 | resolved | spec-modeler |
 | GQ-S1-09 | “one outstanding transaction”是一个总事务，还是一个写加一个读？读写能否同时未完成？ | `task.yaml` 明确“独立 AW/W/B 与 AR/R 通道，1 写 + 1 读可并发”；AXI4-Lite 读写通道独立。`spec.md` `F-015`、`F-016`、`D-08`。 | 最多一个写事务 + 一个读事务同时未完成；同通道不得有第二个；读写可并发。 | resolved | spec-modeler |
 | GQ-S1-10 | `irq_src_i` 是同步还是异步？level 还是 pulse？2FF 深度？复位释放时高电平算上升沿吗？ | `task.yaml:constraints.cdc`、`task_brief.md` §5/§7；`spec.md` `F-009`、`F-045`、`F-051`、`F-053`、`D-05`、`D-21`、`D-23`、`D-24`。异步 level-sensitive、高有效、无最小脉宽；2FF；某个 bit 高穿复位只阻止该 bit，其他低 bit 正常 armed；该 bit 先低后高才置位。 | 异步 level-sensitive；2FF；per-bit 高穿复位忽略；先低后高才置位。 | resolved | spec-modeler |
-| GQ-S1-11 | 同一 `aclk` 沿读和写访问同一地址，读返回旧值还是新值？同沿 W1C 清除或同步 IRQ 置位会影响读吗？ | `spec.md` `F-018`、`D-11`。读数据在握手沿采样沿前状态；采用 read-before-write 和 read-before-event，避免写透传和事件透传。 | 读返回沿前值；同沿写、W1C 清除或同步 IRQ 置位都不改变读值。 | resolved | spec-modeler |
+| GQ-S1-11 | 同一 `aclk` 沿读和写访问同一地址，读返回旧值还是新值？同沿 W1C 清除或同步 IRQ 置位会影响读吗？ | `spec.md` `F-018`、`D-11`。读 AR 沿为 T，数据在 T+1 采样；采用 read-after-write at the AR edge：T 的写/W1C/IRQ 置位对读可见；T+1 的写/W1C/IRQ 置位为 pre-edge 旧值。 | 读返回 T 的新值；T+1 的写为 pre-edge 旧值。 | resolved | spec-modeler |
 | GQ-S1-12 | `CTRL.ENABLE` 到底控制什么？会不会门控 AXI 访问、W1C 或 `irq_o`？ | 冻结寄存器映射只定义 `STATUS[0]=CTRL.enable`，没有定义其他门控；`spec.md` `F-040`、`D-06`。 | `CTRL.ENABLE` 只是状态位，不门控任何功能。 | resolved | spec-modeler |
-| GQ-S1-13 | 响应延迟是固定还是可变？写副作用和 BVALID 的精确时刻是什么？读数据在哪个沿采样？ | 简单寄存器文件无处理流水线；`spec.md` `F-017`、`D-10`。写副作用在 AW/W 较晚握手沿；`bvalid` 下一周期；读数据在 AR 沿采样；`rvalid` 下一周期；固定 1 周期。 | 固定 1 周期响应；无等待状态；副作用时刻明确。 | resolved | spec-modeler |
+| GQ-S1-13 | 响应延迟是固定还是可变？写副作用、BVALID、读数据和 RVALID 的精确时刻是什么？ | `task.yaml:constraints.timing`、`spec.md` `F-017`、`F-055`、`F-056`、`D-10`、`D-27`。写副作用 T、`bvalid` T+2；读地址 T、读数据 T+1、`rvalid` T+2；固定 2-cycle，约 3 cycles/事务。 | 固定 2-cycle 响应；无额外等待状态；T/T+1/T+2 明确。 | resolved | spec-modeler |
 | GQ-S1-14 | 保留位读什么、写什么？软件能否通过写保留位改变行为？保留地址是否返回 `OKAY`？ | `regmap.yaml` 的 `reserved` 和 `reserved_regions`；`spec.md` `F-020`、`F-031`、`F-033`、`F-034`、`F-049`。保留位读 0、写忽略；保留地址 `DECERR`。 | 保留位只读 0；保留地址 `DECERR`；无别名。 | resolved | spec-modeler |
 | GQ-S1-15 | W1C 写 0 会清除吗？读 `IRQ_STATUS` 会清除吗？W1C 能否把位从 0 置 1？ | 冻结 W1C 语义；`spec.md` `F-033`、`F-038`、`F-048`、`D-15`。写 0 保持；读不清除；写不能置位。 | W1C 只清除、不清除于读、不能置位。 | resolved | spec-modeler |
 | GQ-S1-16 | `DECERR`/`SLVERR` 是否会影响 `IRQ_STATUS`、`IRQ_ENABLE` 或 `irq_o`？ | 中断块只跟踪 2FF 同步后的 `irq_src_i` 0→1；`spec.md` `F-047`、`D-19`。错误响应不改变中断状态。 | 错误响应与中断完全隔离。 | resolved | spec-modeler |
@@ -56,6 +57,11 @@
 | GQ-S1-26 | 新 `ID`/`VERSION` 常量是否改变地址映射或访问属性？ | 只改变常量值：`ID=0x4158_494C`、`VERSION=0x0001_0000`；偏移、RO、写 `SLVERR` 不变；`spec.md` `F-004`、`F-028`、`F-029`、`D-25`。 | 常量值更新；映射/访问不变。 | resolved | spec-modeler |
 | GQ-S1-27 | 屏蔽状态仍置位的意义是什么？`IRQ_ENABLE=0` 到底屏蔽什么？ | `IRQ_ENABLE` 只屏蔽 `irq_o`；`IRQ_STATUS` 仍可置位供软件轮询；W1C/读/sticky 与使能无关；`spec.md` `F-044`、`F-054`、`D-26`。 | 只屏蔽 `irq_o`；状态仍置位。 | resolved | spec-modeler |
 | GQ-S1-28 | 怎么证明 per-bit arming？bit3 高穿复位时 bits0-2 还能工作吗？ | `model.py` 自检：bit3 保持高、bits0-2 为低时，`armed=[True, True, True, False]`；bits0-2 脉冲置位 `0b0111`；bit3 仍 blocked；bit3 回到低后 `armed[3]=True`，再拉高只置位 `0b1000`；`spec.md` `F-053`、`D-23`。 | per-bit 测试通过；一个高 bit 不阻塞其他 bit。 | resolved | spec-modeler |
+| GQ-S1-29 | 2-cycle latency 的精确阶段是什么？为什么固定 2 拍？ | `spec.md` `F-055`、`F-056`、`D-27`；`model.py` `WRITE_LATENCY=2`、`READ_LATENCY=2`。写：副作用 T、`bvalid` T+2；读：AR T、数据 T+1、`rvalid` T+2；无额外等待状态，TB 建模周期。 | 固定 2-cycle 流水线；写 T→T+2，读 T→T+1→T+2。 | resolved | spec-modeler |
+| GQ-S1-30 | 同沿读写为什么是 read-after-write？T/T+1 可见性怎么定义？ | `task.yaml:constraints.timing`、`task_brief.md` §5/§7；`spec.md` `F-018`、`D-11`。AR 在 T，数据在 T+1 采样；T 的写对读可见；T+1 的写与采样同沿发生，读返回 pre-edge 旧值。用户选定 read-after-write，不再使用 read-before-write。 | read-after-write at the AR edge；T 可见，T+1 pre-edge。 | resolved | spec-modeler |
+| GQ-S1-31 | Throughput 和 outstanding 是多少？为什么约 3 cycles/事务/通道？ | `spec.md` `F-015`、`F-057`、`D-28`。1W+1R 并发，同通道 1 outstanding；T+2 响应、T+3 接受下一请求；每通道约 3 周期，合计峰值约 2 事务/3 周期。 | 1W+1R 并发；每通道约 3 cycles/事务。 | resolved | spec-modeler |
+| GQ-S1-32 | Pipeline reset 怎么处理？内部复位时在途事务会怎样？ | `spec.md` `F-052`、`F-055`、`F-056`、`D-27`。内部复位清写响应/读数据流水线寄存器，READY=0、B/R=0；在途事务中止且无 B/R；释放后 READY=1，主机重试。 | 内部复位清流水线；在途事务无响应中止。 | resolved | spec-modeler |
+| GQ-S1-33 | 为什么不再用 read-before-write？W1C/IRQ set 在 T/T+1 的可见性如何？ | `task.yaml:constraints.timing`、`spec.md` `F-018`、`D-11`；`model.py` 自检。用户选定 read-after-write；T 的 W1C/IRQ set 对 T 读可见；T+1 的 W1C/IRQ set 为 pre-edge。模型用 `write()` 后再 `read()` 表示同沿可见，`read()` 后再 `write()` 表示 T+1 pre-edge。 | read-after-write；T 可见，T+1 pre-edge。 | resolved | spec-modeler |
 
 ## 3. 未决项
 
@@ -65,13 +71,15 @@
 ## 4. 因拷问而改变的决议
 
 - **需求：** 明确 `F-015` 的 one-outstanding 是“一个写 + 一个读”；明确 `F-018`
-  的同沿读写为 read-before-write/event；明确 `F-039` 的同沿同步置位优先；
-  新增 `F-051`（IRQ 2FF + 第二级边沿检测）、`F-052`（2FF reset synchronizer /
-  READY 窗口）、`F-053`（per-bit reset arming / 高穿复位只阻止该 bit）、
-  `F-054`（屏蔽状态仍置位）。
-- **接口/寄存器：** 端口、地址映射、字段和错误策略不变；`ID` 常量更新为
-  `0x4158_494C`，`VERSION` 保持 `0x0001_0000`；新增 `irq_src_i` 的 2FF/arming
-  语义和内部复位 READY=0 窗口。
+  的同沿读写为 read-after-write at the AR edge；明确 `F-039` 的同沿同步置位
+  优先；新增 `F-051`（IRQ 2FF + 第二级边沿检测）、`F-052`（2FF reset
+  synchronizer / READY 窗口）、`F-053`（per-bit reset arming / 高穿复位只阻止
+  该 bit）、`F-054`（屏蔽状态仍置位）、`F-055`（读流水线 AR T、数据 T+1、
+  RVALID T+2）、`F-056`（写流水线副作用 T、BVALID T+2）、`F-057`
+  （约 3 cycles/事务/通道、1W+1R 并发）。
+- **接口/寄存器：** 端口、地址映射、字段和错误策略不变；`ID` 常量保持
+  `0x4158_494C`，`VERSION` 保持 `0x0001_0000`；响应时序从 1-cycle 改为
+  2-cycle read-after-write。
 - **架构/微架构：** 明确两条 2FF 路径：`irq_src_i -> ff1 -> ff2` 和内部复位
   释放；`ff2` vs `ff2_q` 边沿检测；reset 后每 bit 独立 unarmed，`arm_count` 为
   全局 2 拍 startup counter；arming 在当前 `aclk` 沿评估当前 `ff2`，不使用
@@ -79,7 +87,8 @@
 - **验证计划：** 需要在 S4 覆盖：非对齐/未映射错误、RO 写、字节选通全组合、
   W1C 同沿同步置位、清除后同步源保持高、per-bit 高穿复位（一个 bit 高不阻塞
   其他 bit）、低电平 bit 独立 arming、2FF 延迟、高电平保持不重触发、屏蔽状态
-  仍置位、内部复位 READY=0 窗口、读写并发、B/R 背压稳定性、同沿读写、
+  仍置位、内部复位 READY=0 窗口、2-cycle 写/读流水线、read-after-write 的
+  T/T+1 可见性、约 3 cycles/事务/通道、1W+1R 并发、B/R 背压稳定性、同沿读写、
   `CTRL.ENABLE` 不门控。
 
 ## 5. 对 Gate 的影响
@@ -88,14 +97,14 @@ G1 审核必须检查：
 
 - `spec.md`、`regmap.yaml`、`model.py`、`open_questions.md` 之间的地址、访问、
   复位值、错误响应和 IRQ 同步/arming 语义一致。
-- `F-001` 到 `F-054` 每条都有来源和可观察行为，追踪表没有空项。
-- `regmap.yaml` 的保留位、保留地址、W1C、2FF synchronizer、reset synchronizer
-  和中断定义与 `spec.md` 一致。
+- `F-001` 到 `F-057` 每条都有来源和可观察行为，追踪表没有空项。
+- `regmap.yaml` 的保留位、保留地址、W1C、2FF synchronizer、reset synchronizer、
+  2-cycle write/read timing 和中断定义与 `spec.md` 一致。
 - `model.py` 自检通过，`evidence/model_selftest.log` 存在且为 PASS。
 - `open_questions` 和 `blockers` 为空；`grill.md` 存在。
 - 任何接口/寄存器变更都必须回到 G1；S2/S3 不得改变本契约。
 
-G2 需要确认微架构没有改变 G1 接口，并检查两条 2FF 路径、`ff2_q` 边沿检测、
-per-bit arming 和内部复位释放；G3 需要从 `F-001` 到 `F-054` 派生验证项，特别是
-2FF 同步、per-bit reset arming（bit3 高穿复位不阻塞 bits0-2）、READY 窗口、
-W1C 同沿和 one-outstanding 场景。
+G2 需要确认微架构没有改变 G1 接口，并检查 2-cycle 写/读流水线、两条 2FF 路径、
+`ff2_q` 边沿检测、per-bit arming 和内部复位释放；G3 需要从 `F-001` 到 `F-057`
+派生验证项，特别是 2-cycle 响应、read-after-write T/T+1、约 3 cycles/事务、
+1W+1R 并发、2FF 同步、per-bit reset arming 和 READY 窗口场景。

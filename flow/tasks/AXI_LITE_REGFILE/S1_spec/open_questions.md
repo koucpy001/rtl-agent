@@ -32,8 +32,8 @@ G1 之后若需要改变接口信号、地址映射、寄存器字段、错误�
 | `D-07` | `awprot`/`arprot` | 忽略；不做特权/安全检查；不因 PROT 产生错误 | `F-008` | resolved |
 | `D-08` | One outstanding 定义 | 最多一个写事务和一个读事务同时未完成；读写通道独立；同通道响应完成前不接受第二个请求 | `F-015`、`F-016` | resolved |
 | `D-09` | 内部复位 READY 窗口 | 内部复位期间 READY=0、BVALID/RVALID=0；内部 `rst_n` 2FF 同步释放后 READY=1 | `F-005`、`F-007`、`F-010`、`F-052` | resolved |
-| `D-10` | 响应延迟与副作用时刻 | 写副作用在 AW/W 较晚握手沿；`bvalid` 下一周期；读数据在 AR 沿采样，`rvalid` 下一周期；固定 1 周期、无等待状态；内部复位期间无响应 | `F-017` | resolved |
-| `D-11` | 同沿读写与 IRQ 事件顺序 | read-before-write；读返回该沿之前的寄存器值；同沿 W1C 清除或同步 IRQ 置位不改变读值 | `F-018` | resolved |
+| `D-10` | 2-cycle 响应延迟与副作用时刻 | 写副作用在 AW/W 较晚握手沿 T；`bvalid` T+2；读地址 T、读数据 T+1、`rvalid` T+2；固定 2 周期；内部复位期间无响应 | `F-017`、`F-055`、`F-056`、`F-057` | resolved |
+| `D-11` | read-after-write at the AR edge | T 的写对 AR 在 T、数据在 T+1 采样的读可见；T+1 的写为 pre-edge 旧值；W1C/IRQ 置位同理 | `F-018` | resolved |
 | `D-12` | 内部复位期间事务 | 2FF reset synchronizer；内部复位期间 READY=0；中止未完成事务；无 B/R；IRQ 同步器/每 bit arming 复位；主机重试 | `F-006`、`F-052` | resolved |
 | `D-13` | 保留位与保留地址 | 保留位读 0、写忽略、软件不能置 1；未映射/非对齐地址 `DECERR`；无别名 | `F-020`、`F-022`、`F-031`、`F-033`、`F-034`、`F-049` | resolved |
 | `D-14` | 全零 `wstrb` 写 | 映射 RW/W1C 返回 `OKAY` 且无状态变化；映射 RO 返回 `SLVERR` 且无状态变化 | `F-023`、`F-024`、`F-036` | resolved |
@@ -49,6 +49,8 @@ G1 之后若需要改变接口信号、地址映射、寄存器字段、错误�
 | `D-24` | Level-sensitive vs pulse | `irq_src_i` 是 level-sensitive 高有效；无最小脉宽；W1C 清除；不是 pulse 输入 | `F-045`、`F-053` | resolved |
 | `D-25` | 新常量 | `ID=0x4158_494C`；`VERSION=0x0001_0000` | `F-004`、`F-028`、`F-029` | resolved |
 | `D-26` | 屏蔽状态仍置位 | `IRQ_ENABLE=0` 不阻止 `IRQ_STATUS` 置位；只屏蔽 `irq_o` | `F-044`、`F-054` | resolved |
+| `D-27` | 2-cycle 流水线阶段 | 写：副作用 T、`bvalid` T+2；读：AR T、数据 T+1、`rvalid` T+2；内部复位清流水线寄存器 | `F-055`、`F-056` | resolved |
+| `D-28` | Throughput / outstanding | 1W+1R 并发；同通道 1 outstanding；约 3 cycles/事务/通道 | `F-015`、`F-057` | resolved |
 
 ---
 
@@ -207,42 +209,45 @@ G1 之后若需要改变接口信号、地址映射、寄存器字段、错误�
 **可观察行为：** 内部复位期间 `awready=wready=arready=0`、
 `bvalid=rvalid=0`；内部 `rst_n` 释放后 READY=1，空闲通道可接受请求。
 
-### D-10 响应延迟与副作用时刻
+### D-10 2-cycle 响应延迟与副作用时刻
 
 **决议：**
 
-- 写事务的寄存器副作用在 AW 与 W 中较晚的握手沿发生。
-- `bvalid` 在该沿之后的第一个 `aclk` 周期为 1；若 `bready=1`，该周期完成 B
-  握手。
-- 读数据在 AR 握手沿采样；`rvalid` 在该沿之后的第一个 `aclk` 周期为 1；若
-  `rready=1`，该周期完成 R 握手。
-- 固定 1 周期响应，不增加等待状态。
+- 写事务的寄存器副作用在 AW 与 W 中较晚的握手沿 T 发生。
+- `bvalid` 在 T+2 周期为 1；若 `bready=1`，该周期完成 B 握手；下一写请求不早于
+  T+3 接受。
+- 读地址在 AR 握手沿 T 采样；读数据在 T+1 采样；`rvalid` 在 T+2 周期为 1；若
+  `rready=1`，该周期完成 R 握手；下一读请求不早于 T+3 接受。
+- 固定 2-cycle 响应，约 3 cycles/事务/通道；不增加额外等待状态。
 - 写事务使用 AW 握手沿采样的地址和 W 握手沿采样的数据/字节选通。
 - 内部复位期间不产生 B/R 响应；内部复位释放后才接受并响应请求。
 
-**依据：** 简单寄存器文件，无内部处理流水线；固定延迟可测试；`spec.md`
-`F-017`、`F-052`；`D-22`。
+**依据：** `task.yaml:constraints.timing`、`task_brief.md` §5/§7；`spec.md`
+`F-017`、`F-052`、`F-055`、`F-056`、`F-057`；`D-22`、`D-27`、`D-28`。
 
-**可观察行为：** AW+W 同沿握手后，下一周期 `bvalid=1`；AR 握手后，下一周期
-`rvalid=1` 且 `rdata` 正确；内部复位期间无响应。
+**可观察行为：** AW+W 同沿握手 T 后，T+2 `bvalid=1`；AR 握手 T 后，T+1 采样
+读数据，T+2 `rvalid=1` 且 `rdata` 正确；每通道约 3 周期/事务；内部复位期间无响应。
 
-### D-11 同沿读写与 IRQ 事件顺序
+### D-11 read-after-write at the AR edge
 
 **决议：**
 
-- 读数据反映 AR 握手沿之前的寄存器状态。若同一 `aclk` 沿读和写都完成握手并访问
-  同一地址，读数据返回该沿之前的寄存器值（read-before-write）。
-- 同沿 W1C 清除不影响该读返回值；同沿 `CTRL` 写也不影响该次 `STATUS` 读；同沿
-  同步后的 IRQ 置位也不影响该次读。
-- `model.py` 不直接建模同沿并发。TB 若要复现 read-before-write 或
-  read-before-event，应在同一建模边沿先调用 `read()`，再调用 `write()` 或
-  `sample_irq_src()`。
+- 读事务的 AR 握手沿为 T，读数据在 T+1 采样。
+- 写副作用在 T 发生时，对 AR 在 T、数据在 T+1 采样的读可见（read-after-write at
+  the AR edge）。
+- 写副作用在 T+1 发生时，对该读不可见；T+1 是读数据采样沿，读返回 pre-edge
+  旧值。
+- W1C 清除或同步 IRQ 置位在 T 时对该读可见；在 T+1 时不可见。
+- `model.py` 不直接建模周期；TB 若要复现 read-after-write，应在同一建模边沿先
+  调用 `write()`，再调用 `read()`；若要建模 T 读后接 T+1 写，应先调用 `read()`，
+  再调用 `write()`。
 
-**依据：** 读数据路径在握手沿采样寄存器旧值，避免写透传和事件透传；确定性的
-同沿行为便于 scoreboard；`spec.md` `F-018`。
+**依据：** `task.yaml:constraints.timing`、`task_brief.md` §5/§7；`spec.md`
+`F-018`；`D-27`。
 
-**可观察行为：** 同沿读 `SCRATCH` 并写 `SCRATCH`，读返回旧值；下一次读返回
-新值。同沿读 `IRQ_STATUS` 和同步置位，读返回旧值。
+**可观察行为：** 同沿 T 先 `write(SCRATCH)` 再 `read(SCRATCH)` 返回 T 的新值；
+先 `read(SCRATCH)` 再执行 T+1 `write` 返回 pre-edge 旧值。`STATUS`/`IRQ_STATUS`
+同理：T 的更新可见，T+1 的更新为 pre-edge。
 
 ### D-12 内部复位期间事务
 
@@ -308,9 +313,11 @@ W1C 写 `0x1` 只清除 bit0，不能把 bit0 从 0 置 1。
 
 - `STATUS[1]` 是当前组合 `irq_o`，不是粘滞副本。
 - `irq_o = |(IRQ_STATUS[3:0] & IRQ_ENABLE[3:0])`。
-- `STATUS` 读在 AR 握手沿采样；`STATUS[1]` 反映该沿之前的 `irq_o`。
+- `STATUS` 数据在 AR 后 T+1 采样，`rvalid` 在 T+2；`STATUS[1]` 反映 T+1
+  采样的 `irq_o`。
 - 更新 `IRQ_STATUS` 或 `IRQ_ENABLE` 的 `aclk` 沿之后，组合 `irq_o` 在同一周期
-  反映新值；TB 在沿后采样。同沿 `STATUS` 读为 read-before-write，返回沿前值。
+  反映新值；TB 在沿后采样。T 的更新对 `STATUS` 读可见（read-after-write at the
+  AR edge）；T+1 的更新为 pre-edge 旧值。
 - `irq_o` 是组合输出，不是寄存器输出，不做毛刺过滤。
 
 **依据：** 冻结寄存器映射 `STATUS` bit1=`irq_o`；冻结中断公式；`spec.md`
@@ -470,12 +477,43 @@ bit3 保持 blocked；bit3 回到低后独立 armed，再拉高产生置位。�
 - `IRQ_ENABLE[i]=0` 不阻止 `IRQ_STATUS[i]` 置位；使能位只屏蔽 `irq_o`。
 - `IRQ_STATUS` 的 sticky 行为、W1C 清除和读取与使能位无关。
 - `IRQ_ENABLE` 更新后的 `irq_o` 观察点遵循 `D-16`：沿后立即反映新值，TB 在沿后
-  采样；同沿 `STATUS` 读返回沿前值。
+  采样；`STATUS` 数据在 T+1 采样，T 的更新可见，T+1 的更新为 pre-edge。
 
 **依据：** `task_brief.md` §7；`spec.md` `F-044`、`F-054`。
 
 **可观察行为：** 屏蔽时同步置位仍使 `IRQ_STATUS[i]=1`，`irq_o=0`；使能后
 `irq_o=1`；再次屏蔽后状态位仍为 1。
+
+### D-27 2-cycle 流水线阶段
+
+**决议：**
+
+- 写流水线：AW/W 中较晚握手沿 T → 寄存器副作用 T → `bvalid` T+2 → 若
+  `bready=1`，B 握手 T+2 → 下一写请求不早于 T+3。
+- 读流水线：AR 握手沿 T → 读数据采样 T+1 → `rvalid` T+2 → 若 `rready=1`，
+  R 握手 T+2 → 下一读请求不早于 T+3。
+- `bresp` 在 `bvalid=1` 期间稳定；`rdata`/`rresp` 在 `rvalid=1` 期间稳定。
+- 内部复位清除写响应/读数据流水线寄存器，不产生 B/R 响应。
+
+**依据：** `task.yaml:constraints.timing`、`task_brief.md` §5/§7；`spec.md`
+`F-055`、`F-056`；`D-10`。
+
+**可观察行为：** 写请求 T 后 T+2 才看到 `bvalid`；读请求 T 后 T+1 采样数据、
+T+2 才看到 `rvalid`；READY=1 时下一请求 T+3 可接受。
+
+### D-28 Throughput / outstanding
+
+**决议：**
+
+- 模块支持 1 个写事务和 1 个读事务同时未完成；同通道最多 1 个。
+- `bready=1`/`rready=1` 时，每通道约 3 个 `aclk` 周期完成一个事务；合计峰值约
+  2 个事务/3 个 `aclk` 周期。
+- 不增加额外等待状态；B 和 R 之间没有顺序保证。
+
+**依据：** `task.yaml:constraints.timing`、`task_brief.md` §7；`spec.md`
+`F-015`、`F-057`。
+
+**可观察行为：** 背靠背写/读在 T+2 完成响应、T+3 接受下一请求；读和写可并发。
 
 ---
 
@@ -489,4 +527,4 @@ bit3 保持 blocked；bit3 回到低后独立 armed，再拉高产生置位。�
 - 接口信号、地址映射、寄存器字段、错误响应策略或中断语义的变更必须回到 G1。
 - 微架构实现方式（状态机编码、寄存器实现、组合/时序划分）不属于 S1 契约，
   由 S2/S3 在 G1 冻结的接口内决定。
-- 验证计划必须从 `F-001` 到 `F-054` 派生，不得从 RTL 实现反向派生。
+- 验证计划必须从 `F-001` 到 `F-057` 派生，不得从 RTL 实现反向派生。

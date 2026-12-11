@@ -3,20 +3,22 @@ stage: S0_intake
 owner: rtl-orchestrator
 status: approved
 gate: null
-version: 4
+version: 6
 created_at: '2026-12-10T12:50:19+00:00'
-updated_at: '2026-12-10T14:56:16+00:00'
+updated_at: '2026-12-11T01:33:37+00:00'
 inputs: []
 context:
 - path: ../task.yaml
 - path: ../gates.yaml
 outputs:
 - path: task_brief.md
-  sha256: eda56927d183ebd1789f4b892a1394371adb691253dfd0ca644742b1407d9eed
+  sha256: ec92b34e8fe3bb61c869b027310a8fa363a54be4c2d2f0b04e9f41bc4e18f8fd
 assumptions:
 - 'Design language selected by the user in S0: zh-CN.'
 - User selected internal 2FF synchronization for irq_src_i and reset release after
   G1 grilling.
+- User selected fixed two-cycle read/write responses and read-after-write at the AR
+  edge after G2 grilling; G1 was reopened.
 - irq_src_i is level-sensitive; reset-time high is ignored until the input is seen
   low after reset.
 open_questions: []

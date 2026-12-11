@@ -2,8 +2,8 @@ id: AXI_LITE_REGFILE
 title: AXI4-Lite Register File
 type: greenfield
 brief: AXI4-Lite slave register file with RO/RW/W1C registers, byte strobes, DECERR/SLVERR
-  responses, a sticky 4-bit level-sensitive interrupt block, and internal 2FF synchronization
-  for irq_src_i and reset release.
+  responses, a sticky 4-bit level-sensitive interrupt block, internal 2FF synchronization,
+  and fixed two-cycle read/write responses.
 created_at: '2026-12-10T12:49:52+00:00'
 owner: rtl-orchestrator
 doc_language:
@@ -25,7 +25,9 @@ scope:
     enable mask, W1C clear, combinational irq_o
   - 'Internal 2FF reset synchronizer: asynchronous assert, synchronized release'
   - Byte strobes; misaligned/unmapped address DECERR; write-to-RO SLVERR
-  - Fixed one-cycle response, channel stability, no combinational VALID/READY dependency
+  - Fixed two-cycle read/write response; read-after-write at the AR edge; one outstanding
+    per channel
+  - No combinational VALID/READY dependency; BVALID/RVALID stable until READY
   out_of_scope:
   - AXI4 bursts, IDs, QoS, Region, multiple outstanding transactions
   - Multi-clock designs; CDC beyond the two documented 2FF synchronizers (irq_src_i
@@ -45,10 +47,14 @@ constraints:
   compute: 4 cores / 3 GB
   cdc: Single aclk domain; irq_src_i is the only asynchronous data input; aresetn
     is asynchronous reset. Both use documented 2FF synchronizers; no other CDC.
+  timing: Fixed two-cycle response; about 3 aclk cycles per transaction per channel
+    with 1 outstanding; 1W+1R concurrent.
 dod:
 - Every must-pass S4 requirement has regression, formal, coverage, or analysis evidence.
 - The 2FF irq_src_i synchronizer, reset arming, and 2FF reset synchronizer are verified
   in simulation and formal.
+- Two-cycle write/read response and read-after-write ordering are verified in simulation
+  and formal.
 - Fixed-seed full regression has 0 failures, 0 timeouts, and no unwaived skips.
 - Functional and cross coverage targets close; gaps have written waivers.
 - Lint has 0 errors; synthesis has no latch, multi-driver, or undriven logic.

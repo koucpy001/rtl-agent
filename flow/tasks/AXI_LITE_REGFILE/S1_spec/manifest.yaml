@@ -1,28 +1,28 @@
 task: AXI_LITE_REGFILE
 stage: S1_spec
 owner: spec-modeler
-status: approved
+status: ready_for_review
 gate: G1
-version: 16
+version: 20
 created_at: '2026-12-10T12:49:52+00:00'
-updated_at: '2026-12-10T16:25:13+00:00'
+updated_at: '2026-12-11T01:45:45+00:00'
 inputs:
 - path: ../S0_intake/task_brief.md
-  sha256: eda56927d183ebd1789f4b892a1394371adb691253dfd0ca644742b1407d9eed
+  sha256: ec92b34e8fe3bb61c869b027310a8fa363a54be4c2d2f0b04e9f41bc4e18f8fd
 - path: ../S0_intake/manifest.yaml
-  sha256: f7056ba7b4cd05ad76aed9d539bce4b6f22a23a5693dfa25ccc300a19898bd63
+  sha256: e13ccd2fa1747783b5d32a4877ce6e922f407a924660fca9b4382226801830e4
 context:
 - path: ../task.yaml
 - path: ../gates.yaml
 outputs:
 - path: spec.md
-  sha256: c0ab07d6f477aeba1746cf7fd588a175fa46f16d157fc5711200ccfcf9a15e76
+  sha256: 2138cf589c05a3954b931e6324c68352659e68bd0bdd4d532b9bc0e3e843d4bf
 - path: regmap.yaml
-  sha256: 9ec2f9142dcef8048eef18e578661f911204338684fb8b19d592b110f96b137d
+  sha256: e472b32db6d13bb2b7e26fd35307a65509d8dcee892a0888cdae02e1c851e27e
 - path: model.py
-  sha256: ec4890e0407a05f11194e72c711673b80cf9cf3003c7b3eb48146d47372fafc7
+  sha256: 5701f3f30456a8de934ea576efdddbd3ca83dd506ab2a89ac13d766f6cb9b6d0
 - path: open_questions.md
-  sha256: 0025b973a62c95386cc644c774b4d0652c8dce27c857cb0d25054ccc18d7064e
+  sha256: 98a3cc906c4d732be95d9ef80088a3bdad3dfdd0e4d10853582449d7083ba2cf
 assumptions:
 - 'A1: The AXI4-Lite master is compliant; VALID and payload stay stable until READY,
   VALID is low during internal reset, and BREADY/RREADY may be high at any time.'
@@ -38,9 +38,11 @@ assumptions:
   the channels are independent.'
 - 'A8: CTRL.ENABLE is a software-visible status flag only; it does not gate AXI access,
   register writes, W1C logic, or irq_o.'
-- 'A9: Same-edge read/write is read-before-write; a synchronized IRQ set wins over
-  a same-edge W1C clear.'
-- 'A10: The response latency is fixed at one aclk cycle with no wait states.'
+- 'A9: Same-edge read/write is read-after-write at the AR edge: a T write is visible
+  to a T read whose data is sampled at T+1; a T+1 write is pre-edge. A synchronized
+  IRQ set wins over a same-edge W1C clear.'
+- 'A10: The response latency is fixed at two aclk cycles; about 3 aclk cycles per
+  transaction per channel with 1 outstanding; no extra wait states.'
 - 'A11: During internal reset awready/wready/arready are 0 and bvalid/rvalid are 0;
   after internal reset release the idle channels drive READY=1.'
 - 'A12: A high irq_src_i bit held through reset only blocks that bit; other bits with
@@ -70,15 +72,14 @@ open_questions: []
 evidence:
 - kind: review
   path: grill.md
-  note: S1 G1-revision design grilling record with 28 questions covering level-sensitive
-    vs pulse input, 2FF depth, second-stage edge detection, per-bit arming, reset-time
-    high ignored for only the affected bit, global startup counter, 2FF reset synchronizer,
+  note: S1 G1-revision design grilling record with 33 questions covering 2-cycle write/read
+    latency, read-after-write T/T+1 visibility, throughput and outstanding, pipeline
+    reset, level-sensitive vs pulse input, 2FF depth, second-stage edge detection,
+    per-bit arming, reset-time high ignored, global startup counter, 2FF reset synchronizer,
     READY=0 window, same-edge synchronized W1C set-wins, masked status, new constants,
-    AXI stability, byte strobes, error priority, and one-outstanding. All 28 are resolved.
+    AXI stability, byte strobes, error priority, and one-outstanding. All 33 are resolved.
 - kind: model-selftest
   path: evidence/model_selftest.log
   note: Executed python3 flow/tasks/AXI_LITE_REGFILE/S1_spec/model.py; the model self-test
     printed PASS and exited with status 0. The log is the captured stdout/stderr.
 blockers: []
-approved_by: AXI_LITE G1 reviewer
-approved_at: '2026-12-10T16:25:13+00:00'

@@ -77,13 +77,23 @@ access_rules:
   error_effect: "DECERR and SLVERR do not modify IRQ_STATUS, IRQ_ENABLE, or irq_o."
 
 write_timing:
-  side_effect: "At the aclk edge of the later of the AW and W handshakes."
-  response: "bvalid is asserted in the first aclk cycle after that edge."
-  read_data_capture: "At the AR handshake edge; rvalid is asserted in the first aclk cycle after that edge."
-  same_edge_read_write: "read-before-write; the read returns the value before the same-edge write side effect."
-  same_edge_irq_set: "write() before sample_irq_src() models synchronized set-wins for the same aclk edge."
-  reset_window: "During internal reset READY=0 and no B/R response is produced; after internal reset release READY=1."
-  response_latency: "Fixed one aclk cycle; no extra wait states."
+  side_effect: "At the aclk edge T of the later of the AW and W handshakes."
+  response: "bvalid is asserted in cycle T+2 and remains stable until bready."
+  bresp: "Stable while bvalid=1."
+  throughput: "About 3 aclk cycles per write transaction per channel; next request accepted no earlier than T+3 with bready=1."
+  reset_window: "During internal reset READY=0, bvalid=0, and no B response is produced; after internal reset release READY=1."
+
+read_timing:
+  address: "AR handshake at edge T; the address is captured at T."
+  data_sample: "Read data is sampled at T+1."
+  response: "rvalid is asserted in cycle T+2 and remains stable until rready."
+  rdata_rresp: "Stable while rvalid=1."
+  throughput: "About 3 aclk cycles per read transaction per channel; next request accepted no earlier than T+3 with rready=1."
+  reset_window: "During internal reset READY=0, rvalid=0, and no R response is produced; after internal reset release READY=1."
+
+same_edge_read_write: "read-after-write at the AR edge: a write with side effect at T is visible to a read whose AR is at T and whose data is sampled at T+1. A write at T+1 is not visible to that read; T+1 is the data sample edge, so the read returns the pre-edge old value. A W1C clear or IRQ set at T is visible to that read; at T+1 it is not."
+same_edge_irq_set: "write() before sample_irq_src() models synchronized set-wins for the same aclk edge."
+response_latency: "Fixed 2 aclk cycles for both write and read; about 3 aclk cycles per transaction per channel; 1W+1R concurrent; no extra wait states."
 
 registers:
   - name: ID
@@ -152,7 +162,7 @@ registers:
         bits: "1"
         access: RO
         reset: "0"
-        description: "Current irq_o value, the combinational OR of IRQ_STATUS[3:0] and IRQ_ENABLE[3:0]."
+        description: "Current irq_o value: |(IRQ_STATUS[3:0] & IRQ_ENABLE[3:0]). Read data is sampled at T+1 with rvalid at T+2."
     side_effects:
       - "Writes return SLVERR and have no effect."
     reserved: "31:2"
@@ -279,7 +289,7 @@ interrupt:
     type: combinational
     polarity: active_high
     equation: "irq_o = |(IRQ_STATUS[3:0] & IRQ_ENABLE[3:0])"
-    observation: "After the aclk edge that updates IRQ_STATUS or IRQ_ENABLE, irq_o reflects the new value in the same cycle; the TB samples after the edge. A same-edge STATUS read is read-before-write and returns the pre-edge value."
+    observation: "After the aclk edge that updates IRQ_STATUS or IRQ_ENABLE, irq_o reflects the new value in the same cycle; the TB samples after the edge. STATUS read data is sampled at T+1 with rvalid at T+2: an update at T is visible, an update at T+1 is pre-edge."
     reset: 0
 
 notes:
@@ -290,6 +300,8 @@ notes:
   - "AXI error responses do not modify the interrupt block."
   - "CTRL.ENABLE is a status flag only; it does not gate register access or interrupt logic."
   - "The register file has one write transaction and one read transaction outstanding at most; the channels are independent."
+  - "Write side effect at T; bvalid at T+2; read address at T, data at T+1, rvalid at T+2; about 3 aclk cycles per transaction per channel; 1W+1R concurrent."
+  - "Same-edge read/write is read-after-write at the AR edge; a T+1 write is pre-edge for a T read."
   - "irq_src_i is the only asynchronous data input; it is level-sensitive and uses a 2FF synchronizer."
   - "aresetn asynchronously asserts internal rst_n; a 2FF reset synchronizer releases it synchronously."
   - "During internal reset READY=0; after internal reset release READY=1."
