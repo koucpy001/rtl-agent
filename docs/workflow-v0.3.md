@@ -1,6 +1,6 @@
 # Workflow v0.3 Backlog
 
-Status: proposed. Do not implement while v0.2 acceptance is still open.
+Status: proposed for the next round. v0.2 P0 acceptance is complete.
 
 ## 1. Interactive grilling integration ("grill me")
 
@@ -39,3 +39,19 @@ but the deterministic check only verifies that the file exists. The built-in
 - The AXI_LITE_REGFILE S1-S3 records (33, 18, and 24 questions) either remain
   valid under the new checks or have a documented migration.
 - v0.2 fixture evidence and approved gates are not rewritten.
+
+## 2. Carry-over from v0.2
+
+These are known boundaries, not v0.2 failures. They need a new scope decision.
+
+- **W-04 `rtlctl trace` / W-08 S0 task brief.** v0.2 P0 delivered the core flow,
+  package self-check, review enforcement, and AXI-Lite acceptance; trace and the
+  S0 brief template were explicitly deferred.
+- **S6 results-path safety.** The generated S6 Makefile defaults
+  `RESULTS_DIR`/`S6_RESULTS_DIR` to the stage evidence directory. A rerun must
+  redirect both explicitly; S7 hit this once and restored the files
+  byte-for-byte. The next round should default to a scratch path and refuse to
+  overwrite an existing evidence directory without an explicit override.
+- **Stage finalization.** S5/S6/S7 remain `ready_for_review` and are covered by
+  the ACCEPT gate. A future workflow could add an explicit post-ACCEPT stage
+  close-out without changing their hashed evidence.

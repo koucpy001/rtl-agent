@@ -200,3 +200,42 @@ context:       # 可变记录，只检查存在性
 4. `rtlctl trace` 对新任务零缺失；对历史任务给出可解释的映射。
 5. 新任务初始化必须询问设计语言，缺少语言直接失败。
 6. 一个与 SPI 无关的小任务能走完 S0-S8，不改工作流代码。
+
+## 10. v0.2 P0 验收结果（AXI-LITE_REGFILE）
+
+2026-12-11 完成独立于 SPI 的 AXI4-Lite 寄存器文件全流程验证，ACCEPT 已由人批准。
+
+| Gate | 批准时间 | 结果 |
+|---|---|---|
+| G1 | 2026-12-11T02:15:47+00:00 | spec/regmap/model 冻结 |
+| G2 | 2026-12-11T04:10:47+00:00 | 2-cycle 微架构冻结 |
+| G3 | 2026-12-11T09:45:54+00:00 | 57 F、31 VF、45 VS、30 FP 验证计划冻结 |
+| ACCEPT | 2026-12-11T15:53:47+00:00 | 签核与交付接受 |
+
+关键证据：
+
+- Full regression：640/640 PASS，0 failed / 0 timeout / 0 skip；
+- Formal：30/30 PASS；
+- Verilator lint：0 errors / 0 warnings；
+- Yosys：`check` 0 problems，199 FF / 346 LUT4（预算 201/340，±20% 内）；
+- Functional coverage：153/154；Cross：102/102；
+- Code coverage：line 96.43%，toggle 100%；
+- `deliver/AXI_LITE_REGFILE/SHA256SUMS`：136 条全部 OK；
+- `make test`：27/27 PASS；`scripts/verify_package.sh`：PASS。
+
+ACCEPT 时人明确接受了：
+
+- `VC-029 sync_latency_2_samples` waiver：2FF + 第二级边沿检测下 raw high 到
+  status set 最少 3 个 `aclk` 边沿，2-sample bin 在 F-051 下不可达；
+- S8 的 `interface_check.log` / `cdc_structure.log` 作为 VF-001/VF-002 的等价
+  结构证据；
+- 残余风险 R-001..R-010。
+
+已知边界：
+
+- W-04 `rtlctl trace` 与 W-08 S0 task brief 仍按 §0.2 延后；本任务用 S8 手工证据
+  索引完成 F/VF 追踪，不声称 `rtlctl trace` 已实现。
+- S6 Makefile 的默认 `S6_RESULTS_DIR`/`RESULTS_DIR` 指向 S6 证据目录；复跑必须
+  显式重定向（R-007，S7 已记录一次 byte-for-byte 恢复事故）。
+- S5/S6/S7 保持 `ready_for_review`，由 ACCEPT 作为覆盖它们的人工 gate（R-009）。
+- 无 STA/DFT/硅后、无 burst/multi-outstanding、FP-016/017/029 为 bounded BMC。
