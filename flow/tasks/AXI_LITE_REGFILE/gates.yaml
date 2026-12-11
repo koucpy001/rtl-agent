@@ -46,11 +46,17 @@ gates:
     review_sha256: 385f5464e9738c7c34ebcefb80ef9ed630d254d79fd045e9238fc4b2d483e65d
     review_exception: null
   ACCEPT:
-    status: pending
-    approved_by: null
-    approved_at: null
-    note: null
-    manifest_sha256: null
-    review_report: null
-    review_sha256: null
+    status: approved
+    approved_by: AXI_LITE reviewer
+    approved_at: '2026-12-11T15:53:47+00:00'
+    note: Approve VC-029 sync_latency_2_samples waiver (2FF + 2nd-stage edge detect,
+      3-edge minimum; functional 153/154); accept S8 interface_check/cdc_structure
+      as equivalent to the missing S6 auxiliary logs; accept residual risks R-001..R-010
+      (no STA/DFT/silicon, no bursts/multi-outstanding, bounded FP-016/017/029, transaction-level
+      model, S6_RESULTS_DIR rerun hazard, optional Icarus smoke timed out and is not
+      evidence).
+    manifest_sha256: 2eb6fb5126333acb3dec20d1e3c1b0970f0ac46f8d82527ea5e15b5bc1ae8a8a
+    review_report: flow/tasks/AXI_LITE_REGFILE/reviews/ACCEPT-review.md
+    review_sha256: ec4497fe9348a4cb186d4789c2a49c592afdbea43c2ba39c8db1b4d6a540b503
+    review_exception: null
 created_at: '2026-12-10T12:49:52+00:00'

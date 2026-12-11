@@ -1,11 +1,11 @@
 task: AXI_LITE_REGFILE
 stage: S8_signoff
 owner: signoff-auditor
-status: ready_for_review
+status: approved
 gate: ACCEPT
-version: 2
+version: 3
 created_at: '2026-12-10T12:49:52+00:00'
-updated_at: '2026-12-11T15:00:38+00:00'
+updated_at: '2026-12-11T15:53:47+00:00'
 inputs:
 - path: ../task.yaml
   sha256: f45d1165a559fa947a31a4b338eff88fb54db36d91de15d1777404386b024719
@@ -194,3 +194,5 @@ evidence:
 - path: evidence/toolcheck.log
   note: tool versions
 blockers: []
+approved_by: AXI_LITE reviewer
+approved_at: '2026-12-11T15:53:47+00:00'
