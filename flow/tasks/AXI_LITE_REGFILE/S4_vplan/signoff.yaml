@@ -97,11 +97,15 @@ hard_gates:
   - id: HG-006
     name: "Formal closure"
     criterion: "30 个 must-pass formal property 全部在记录的深度 prove/bmc PASS；
-      cover trace 命中；任何降级都有 G3/ACCEPT 人审的 residual risk。"
-    measurement: "sby pass/fail 逐属性；cover-only 不算 proof；超时不算 pass。"
+      单 proof <= 120 s，formal tier <= 60 分钟；cover trace 命中；任何降级都有
+      G3/ACCEPT 人审的 residual risk。"
+    measurement: "sby pass/fail 逐属性；cover-only 不算 proof；超时不算 pass；
+      formal_summary.log 只是聚合索引，per-item FP-xxx.log 才是权威证据。"
     evidence:
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/formal_summary.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-001.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/reference_functions_review.md"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/monitor_independence_review.md"
       - "flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence.md#formal"
     owner: tb-engineer
     must_pass: true
@@ -197,20 +201,21 @@ hard_gates:
     name: "PROT ignored and CTRL.ENABLE non-gating"
     criterion: "8 个 awprot/arprot 值不改变响应/数据/状态；CTRL.ENABLE=0/1 下 AXI
       访问、W1C、IRQ 置位/清除行为一致，只有 STATUS[0] 跟随 ENABLE。"
-    measurement: "VS-008/VS-038、FP-026 和 A-EN-01 断言；结构上 unused_prot 是 PROT
-      唯一消费者。"
+    measurement: "VS-008/VS-038、FP-026、reference_functions_review.md 和 A-EN-01
+      断言；结构上 unused_prot 是 PROT 唯一消费者。"
     evidence:
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-008.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-038.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-026.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/reference_functions_review.md"
     owner: tb-engineer
     must_pass: true
 
   - id: HG-015
     name: "Must-pass evidence, traceability, and waivers"
     criterion: "57/57 F 映射到 31 个 VF；每个 must-pass VF 有 evidence 路径；每个
-      must-pass 项有回归/formal/coverage/分析证据；任何 waiver 有人批准、理由、
-      impact 和 review point；无 must-pass 整体豁免。"
+      VS/FP 有 per-item log；每个 must-pass 项有回归/formal/coverage/分析证据；
+      任何 waiver 有人批准、理由、impact 和 review point；无 must-pass 整体豁免。"
     measurement: "从 vplan/coverage/signoff 生成 evidence index，与 S6/S8 产物逐项
       对照。"
     evidence:
@@ -248,16 +253,17 @@ regression:
     full:
       content: "全部 45 个场景 + seed 1001..1120 + 30 个 formal + lint + synth +
         coverage + model self-test。"
-      budget: "分阶段串行：仿真 <= 25 分钟、formal <= 90 分钟、lint/synth <= 10
-        分钟；总计 <= 2 小时 5 分钟。"
+      budget: "分阶段串行：仿真 <= 25 分钟、formal <= 60 分钟、lint/synth <= 10
+        分钟；总计 <= 1 小时 35 分钟。"
       parallelism: "仿真 4 workers；formal 1 个 proof 串行；lint/synth 单线程。"
   reproduction: "失败保存 seed、命令、日志、波形；复现命令形如
     make -C flow/tasks/AXI_LITE_REGFILE/S6_tb sim SEED=<seed> TEST=<VS-id>。"
   timeout: "超时按 failure；不得标 skip 或降低 seed 数。"
   budget_note: "4 cores / 3 GB 下仿真 4 workers 约 2.4 GB 峰值；formal 单进程约
-    1.5 GB。两者并行会超过 3 GB，因此 full tier 必须串行执行。30 个 proof 的
-    10 分钟 worst-case 为 300 分钟，超过预算；实际按 FP 深度 6..16 估算通常远低，
-    若单个 proof > 10 分钟按 formal.yaml downgrade_policy 处理并记录风险。"
+    1.5 GB。两者并行会超过 3 GB，因此 full tier 必须串行执行。30 个 proof 按
+    单 proof 120 s 计算 worst-case = 60 分钟，正好等于 formal tier 预算；单个
+    proof > 120 s 时按 formal.yaml downgrade_policy 处理并记录 residual risk，
+    不得静默删属性。"
 
 coverage_closure:
   functional: "154/154 functional bins 命中或有人批准的 waiver；未命中项列出闭合
@@ -273,10 +279,19 @@ coverage_closure:
 
 formal_closure:
   must_pass_properties: 30
+  per_proof_budget_s: 120
+  tier_budget_min: 60
   mode_policy: "prove 用于控制不变量；bmc 用于 32-bit 数据路径（FP-016/FP-017/
     FP-029）；cover 只做可达性，不算 proof。"
   depth_policy: "控制属性 depth 6..16；数据路径 bmc depth 12。深度只增不减来掩盖
     失败；不得为通过而降低深度。"
+  evidence_index: "每个 FP 的 per-item log 是 FP-xxx.log；formal_summary.log 只是
+    聚合索引，不能替代 per-item 证据。"
+  reference_functions: "FP-026 的 f_wr_resp/f_rd_data/f_rd_resp 必须由 S1 spec/
+    regmap 独立编写；S6 产出 reference_functions_review.md，确认不是 RTL decode
+    的复制。"
+  monitor_independence: "FP-009 的 write_outstanding_q/read_outstanding_q 必须是
+    独立 fire-to-handshake monitor；S6 产出 monitor_independence_review.md。"
   downgrade: "按 formal.yaml downgrade_policy；记录 residual risk 并由 G3/ACCEPT
     人审。"
   evidence: "每个 FP 一个 sby log；formal_summary.log 汇总 30/30。"
@@ -308,8 +323,9 @@ residual_risks:
     owner: signoff-auditor
     review_point: "ACCEPT"
   - id: R-006
-    text: "30 个 formal proof 的串行 worst-case 超过 4-core/3GB 的单次预算；若实际
-      超时，按 downgrade_policy 降级并记录，不得静默删属性。"
+    text: "30 个 formal proof 在单 proof 120 s、formal tier 60 分钟预算内；若单个
+      proof 超 120 s，按 downgrade_policy 降级并记录 residual risk，不得静默删
+      属性或放松 T+2/pulse/set-wins/arming。"
     owner: verif-planner
     review_point: "G3 / S8"
 

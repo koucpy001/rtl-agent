@@ -67,11 +67,27 @@ method_policy:
     不替代端到端 scoreboard，分析不替代可执行检查。"
   all_features_must_pass: true
   must_pass_rule: "31 个 VF 全部 must_pass；任何 must_pass 失败都阻断 G3/ACCEPT。"
-  evidence_rule: "每个 must_pass VF 至少有一个 planned evidence 路径；路径必须位于
-    flow/tasks/AXI_LITE_REGFILE/ 下，且由 S6/S8 生成。"
+  evidence_rule: "每个 VS-xxx 的权威证据是 S6_tb/sim/results/VS-xxx.log；每个
+    FP-xxx 的权威证据是 S6_tb/formal/FP-xxx.log；每个 VF 的 evidence 必须包含它
+    引用的全部 VS/FP per-item 路径。"
   waiver_rule: "S4 不预批 waiver；未闭合项保持 open，记录 owner 与 review point，
     由人在 G3/ACCEPT 决定。"
   no_reverse_derivation: "覆盖和场景从 F-001..F-057 派生，不从 RTL 结构反向派生。"
+
+evidence_policy:
+  per_item_authoritative: "每个 VS-xxx 的权威证据是
+    flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-xxx.log；每个 FP-xxx 的权威
+    证据是 flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-xxx.log。"
+  aggregate_indexes: "S6_tb/sim/results/full_summary.log 与
+    S6_tb/formal/formal_summary.log 只是聚合索引，不能替代任何 per-item 日志。"
+  vf_rule: "每个 VF 的 evidence 列表必须逐项包含其 scenarios 与
+    formal_properties 引用的全部 per-item 路径；允许多余的结构/断言证据，但不得
+    缺少引用项，也不得重复。"
+  path_rule: "VS/FP per-item 路径必须在 flow/tasks/AXI_LITE_REGFILE/ 下；S4 只列
+    planned path，S6/S8 生成并核对存在性。"
+  reference_functions: "FP-026 的 f_wr_resp/f_rd_data/f_rd_resp 必须由 S1 spec 和
+    regmap 独立编写，不能从 RTL decode 复制；证据是
+    S6_tb/formal/reference_functions_review.md。"
 
 timing_hook_map:
   VH-AXI-06:
@@ -146,6 +162,7 @@ features:
     scenarios: [VS-001]
     formal_properties: []
     evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-001.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/evidence/interface_check.log"
       - "flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/lint.log"
     notes: "端口检查同时核对 ADDR_W=12、DATA_W=32、STRB_W=4；参数覆盖不算接口变更。"
@@ -163,6 +180,7 @@ features:
     scenarios: [VS-002]
     formal_properties: []
     evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-002.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/evidence/cdc_structure.log"
       - "flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/lint.log"
     notes: "结构检查清单见 S3 architecture.md §9.5 与 coding_plan.md §4.3。"
@@ -235,7 +253,10 @@ features:
     formal_properties: [FP-026]
     evidence:
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-008.log"
-    notes: "结构上 awprot/arprot 只进 lint sink，不进入功能路径。"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-026.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/reference_functions_review.md"
+    notes: "结构上 awprot/arprot 只进 lint sink，不进入功能路径；FP-026 的
+      f_wr_resp/f_rd_data/f_rd_resp 独立性见 reference_functions_review.md。"
 
   - id: VF-007
     requirement: F-010
@@ -292,6 +313,7 @@ features:
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/assertions.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-009.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-010.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/monitor_independence_review.md"
     notes: "响应计数以 accepted request 与 handshake 计数为准。"
 
   - id: VF-010
@@ -308,6 +330,7 @@ features:
     scenarios: [VS-015, VS-016, VS-045]
     formal_properties: [FP-014]
     evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-015.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-016.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-045.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-014.log"
@@ -326,8 +349,10 @@ features:
     scenarios: [VS-012, VS-013, VS-014]
     formal_properties: [FP-015]
     evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-012.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-013.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-014.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-015.log"
     notes: "AW-first/W-first 分别扫描 1、2、5、17 拍 skew。"
 
   - id: VF-012
@@ -346,9 +371,12 @@ features:
     evidence:
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-012.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-017.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-018.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-004.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-005.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-006.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-011.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-012.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-013.log"
     notes: "关键反例语义：BVALID/RVALID 早到 T+1、晚到 T+3、pulse 保持或 alias。"
 
@@ -368,6 +396,7 @@ features:
     evidence:
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-019.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-020.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-021.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-016.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-017.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-029.log"
@@ -386,6 +415,7 @@ features:
     scenarios: [VS-022, VS-023]
     formal_properties: [FP-025]
     evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-022.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-023.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-025.log"
     notes: "扫描 0x01C/0x020/0x03C/0x0FC/0xFFC/0xFFF 与 addr[11:5]!=0 的别名样例。"
@@ -406,6 +436,7 @@ features:
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-024.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-025.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-024.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-025.log"
       - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-030.log"
     notes: "非对齐扫描 addr[1:0]=01/10/11 且高位命中映射寄存器；未映射扫描对齐地址。"
 
@@ -697,6 +728,8 @@ scenarios:
       STRB_W=4; no extra AXI port."
     pass_criteria: "Interface check log reports 23/23 ports and 0 mismatches; lint
       has no PINMISSING/PINCONNECT error."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-001.log"
     must_pass: true
 
   - id: VS-002
@@ -711,6 +744,8 @@ scenarios:
       no comb logic between stages; no asynchronous FIFO."
     pass_criteria: "7/7 S3 §9.5 checks PASS; any extra synchronizer or clock is a
       failure."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-002.log"
     must_pass: true
 
   - id: VS-003
@@ -723,6 +758,8 @@ scenarios:
       arready=0, bvalid/rvalid=0, bresp/rresp=0, rdata=0, irq_o=0."
     pass_criteria: "Waveform shows rst_n low before the first aclk edge after
       assertion; every output matches the reset table; 0 protocol responses."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-003.log"
     must_pass: true
 
   - id: VS-004
@@ -735,6 +772,8 @@ scenarios:
       arready=1 in the next cycle; bvalid/rvalid=0; no stale response."
     pass_criteria: "Cycle-accurate check: rst_n=0 after edge 1, rst_n=1 after edge 2,
       READY=1 one cycle after release; 0 unexpected B/R."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-004.log"
     must_pass: true
 
   - id: VS-005
@@ -746,6 +785,8 @@ scenarios:
     expected: "ID=0x4158_494C, VERSION=0x0001_0000, all other registers 0; all reads
       OKAY."
     pass_criteria: "8/8 read values and responses match model.py reset(); 0 mismatches."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-005.log"
     must_pass: true
 
   - id: VS-006
@@ -760,6 +801,8 @@ scenarios:
       write completes with exactly one B."
     pass_criteria: "5/5 injection points show 0 B responses before release, reset
       values after release, and a successful retry; no timeout."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-006.log"
     must_pass: true
 
   - id: VS-007
@@ -773,6 +816,8 @@ scenarios:
       value."
     pass_criteria: "3/3 injection points show 0 R responses before release and a
       correct retry; no timeout."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-007.log"
     must_pass: true
 
   - id: VS-008
@@ -786,6 +831,8 @@ scenarios:
       values; no SLVERR/DECERR caused by PROT."
     pass_criteria: "8x2x5 matrix matches PROT=0 baseline; 0 differences; state
       snapshot unchanged except the intended write."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-008.log"
     must_pass: true
 
   - id: VS-009
@@ -800,6 +847,8 @@ scenarios:
       VALID toggles; READY=0 during internal reset."
     pass_criteria: "Truth table matches 100%; assertion A-AXI-02/03 never fires;
       READY holds until handshake."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-009.log"
     must_pass: true
 
   - id: VS-010
@@ -813,6 +862,8 @@ scenarios:
       channel still makes progress; after READY rises exactly one handshake occurs."
     pass_criteria: "No payload change while stalled; exactly one B/R per request;
       0 deadlock/timeout; assertion A-AXI-04/05 never fires."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-010.log"
     must_pass: true
 
   - id: VS-011
@@ -826,6 +877,8 @@ scenarios:
       a request; payload ignored when VALID=0."
     pass_criteria: "Counters match accepted requests for all 120 seeds; 0 early,
       0 duplicate, 0 orphan responses; assertion A-AXI-06/07 never fires."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-011.log"
     must_pass: true
 
   - id: VS-012
@@ -838,6 +891,8 @@ scenarios:
       B handshake at T+2; READY=1 at T+3; no BVALID at T+3."
     pass_criteria: "Cycle-by-cycle table matches exactly; 0 off-by-one; assertion
       A-AXI-08 passes."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-012.log"
     must_pass: true
 
   - id: VS-013
@@ -850,6 +905,8 @@ scenarios:
       write fires at the W handshake T; BVALID at T+2; next write at T+3."
     pass_criteria: "4/4 skews produce exactly one write with the captured AW address;
       no premature B; 0 duplicate AW/W acceptance."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-013.log"
     must_pass: true
 
   - id: VS-014
@@ -862,6 +919,8 @@ scenarios:
       AW handshake T with captured W data/strb; BVALID at T+2."
     pass_criteria: "4/4 skews produce exactly one write with the captured W payload;
       0 lost bytes; no premature B."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-014.log"
     must_pass: true
 
   - id: VS-015
@@ -875,6 +934,8 @@ scenarios:
       exactly one B and one R; order is arbitrary and both orders occur."
     pass_criteria: "All 120 seeds complete with 0 deadlock; 2/2 B/R order bins hit;
       no second same-channel request accepted before its response."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-015.log"
     must_pass: true
 
   - id: VS-016
@@ -887,6 +948,8 @@ scenarios:
       each transaction completes in 3 cycles with no extra wait state."
     pass_criteria: "Measured counts within 300 transactions +/-1; no timeout; assertion
       A-AXI-11 passes."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-016.log"
     must_pass: true
 
   - id: VS-017
@@ -900,6 +963,8 @@ scenarios:
       rvalid=1 at T+2; R handshake at T+2; next AR at T+3."
     pass_criteria: "Cycle table matches exactly for 4/4 addresses; no RVALID at T+1
       or T+3; assertion A-AXI-09 passes."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-017.log"
     must_pass: true
 
   - id: VS-018
@@ -913,6 +978,8 @@ scenarios:
       no re-assertion at T+3; no alias from bvalid_d1_q/rvalid_s1_q to the top ports."
     pass_criteria: "Assertions A-AXI-12/13/14 pass for 100 requests; waveform shows
       1-cycle pulses and output-flop-only drives."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-018.log"
     must_pass: true
 
   - id: VS-019
@@ -925,6 +992,8 @@ scenarios:
       effect is visible to the T+1 data sample."
     pass_criteria: "Read data equals the T write data; 0 stale value; both B and R
       responses OKAY."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-019.log"
     must_pass: true
 
   - id: VS-020
@@ -937,6 +1006,8 @@ scenarios:
       to this read but is visible to the next read."
     pass_criteria: "Read data equals the pre-edge snapshot; next read returns the new
       value; 0 ordering violation."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-020.log"
     must_pass: true
 
   - id: VS-021
@@ -950,6 +1021,8 @@ scenarios:
       STATUS[1] follows irq_o; IRQ_STATUS clear/set follows the same rule."
     pass_criteria: "8/8 T/T+1 cases match the model with explicit call order; 0
       visibility mismatch."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-021.log"
     must_pass: true
 
   - id: VS-022
@@ -962,6 +1035,8 @@ scenarios:
       status; RW/W1C values follow the register semantics."
     pass_criteria: "8/8 offsets and 16/16 read-back checks match model.py; 0 SLVERR
       on mapped reads."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-022.log"
     must_pass: true
 
   - id: VS-023
@@ -975,6 +1050,8 @@ scenarios:
       returns DECERR with rdata=0; no access aliases to a mapped register."
     pass_criteria: "Address sweep 100% classified; 0 alias; 0 OKAY outside
       0x000..0x01C."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-023.log"
     must_pass: true
 
   - id: VS-024
@@ -988,6 +1065,8 @@ scenarios:
       change for writes."
     pass_criteria: "4 offsets x 3 alignments x 2 directions = 24/24 DECERR; state
       snapshot identical before/after."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-024.log"
     must_pass: true
 
   - id: VS-025
@@ -1000,6 +1079,8 @@ scenarios:
       IRQ_ENABLE or irq_o change on writes."
     pass_criteria: "6 addresses x 2 directions x 2 strobes = 24/24 DECERR; state
       snapshot identical."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-025.log"
     must_pass: true
 
   - id: VS-026
@@ -1012,6 +1093,8 @@ scenarios:
       constants; STATUS unchanged except live CTRL/irq_o."
     pass_criteria: "3 registers x 3 patterns = 9/9 SLVERR; 0 value change; state
       snapshot identical."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-026.log"
     must_pass: true
 
   - id: VS-027
@@ -1023,6 +1106,8 @@ scenarios:
       lookalike) and write them."
     expected: "DECERR for all, not SLVERR; no side effect."
     pass_criteria: "6/6 return DECERR; 0 SLVERR; state snapshot identical."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-027.log"
     must_pass: true
 
   - id: VS-028
@@ -1035,6 +1120,8 @@ scenarios:
       the field rules; zero strobe is OKAY with no change."
     pass_criteria: "All write responses OKAY; read-back matches model.py; 0 unexpected
       change on zero strobe."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-028.log"
     must_pass: true
 
   - id: VS-029
@@ -1046,6 +1133,8 @@ scenarios:
     expected: "Each selected byte updates to its unique value; unselected bytes
       keep the old value."
     pass_criteria: "2 registers x 16 strobes = 32/32 byte-exact; 0 lane swap."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-029.log"
     must_pass: true
 
   - id: VS-030
@@ -1060,6 +1149,8 @@ scenarios:
       responses OKAY."
     pass_criteria: "CTRL reads 0x0000_0001 after 0xFFFF_FFFF; IRQ_ENABLE reads
       0x0000_000F; 0 reserved-bit set; 0 upper-lane effect."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-030.log"
     must_pass: true
 
   - id: VS-031
@@ -1073,6 +1164,8 @@ scenarios:
       IRQ_ENABLE[3:0]); no registered or filtered irq_o."
     pass_criteria: "4/4 combinations match; 0 high-bit set; irq_o changes in the same
       cycle as the updating edge."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-031.log"
     must_pass: true
 
   - id: VS-032
@@ -1086,6 +1179,8 @@ scenarios:
       lanes and reserved bits ignored; W1C never sets a bit."
     pass_criteria: "All transitions match model.py; 0 spurious set; 0 read side
       effect."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-032.log"
     must_pass: true
 
   - id: VS-033
@@ -1099,6 +1194,8 @@ scenarios:
       clear only clears its own bit."
     pass_criteria: "4/4 same-bit races keep the bit at 1; 1/1 different-bit case
       matches; assertion set-wins never fails."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-033.log"
     must_pass: true
 
   - id: VS-034
@@ -1114,6 +1211,8 @@ scenarios:
     pass_criteria: "Every sampled rising level sets with 2-3 cycle latency; 0 direct
       raw/ff1 sets; 0 duplicate sets on a held high; sub-cycle pulses are outside
       the level-sensitive guarantee and are not counted as misses."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-034.log"
     must_pass: true
 
   - id: VS-035
@@ -1126,6 +1225,8 @@ scenarios:
       only after the synchronized input goes low and a new 0->1 occurs."
     pass_criteria: "0 re-set during 20 high cycles; exactly 1 set after low-then-high;
       latency matches 2FF + edge detect."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-035.log"
     must_pass: true
 
   - id: VS-036
@@ -1140,6 +1241,8 @@ scenarios:
       then arms and sets on a new 0->1."
     pass_criteria: "bits0-2 set normally; bit3 has 0 sets until low-then-high; arm
       timing matches the third-edge rule exactly."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-036.log"
     must_pass: true
 
   - id: VS-037
@@ -1152,6 +1255,8 @@ scenarios:
       irq_o=1; after masking again, status stays 1 and irq_o=0."
     pass_criteria: "Status and irq_o match the mask equation in all 3 phases; 0
       blocked sets."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-037.log"
     must_pass: true
 
   - id: VS-038
@@ -1164,6 +1269,8 @@ scenarios:
       only STATUS[0] differs."
     pass_criteria: "Matrix diff is exactly STATUS[0]; 0 access/IRQ difference; 0
       blocked W1C or set."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-038.log"
     must_pass: true
 
   - id: VS-039
@@ -1176,6 +1283,8 @@ scenarios:
     expected: "No state change for any read or error access; irq_o unchanged;
       responses are DECERR/SLVERR as specified."
     pass_criteria: "6/6 snapshots identical; 0 side effect; 0 IRQ change."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-039.log"
     must_pass: true
 
   - id: VS-040
@@ -1189,6 +1298,8 @@ scenarios:
       register state converges to the model after each transaction."
     pass_criteria: "120/120 seeds match; 0 scoreboard mismatch; model self-test PASS;
       failures reproduce with the recorded seed."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-040.log"
     must_pass: true
 
   - id: VS-041
@@ -1201,6 +1312,8 @@ scenarios:
       after release the DUT is idle and both channels retry successfully."
     pass_criteria: "6/6 states plus concurrent case: 0 responses during reset, 0 stale
       response after release, retry succeeds."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-041.log"
     must_pass: true
 
   - id: VS-042
@@ -1213,6 +1326,8 @@ scenarios:
       intended lane-0 write; responses OKAY."
     pass_criteria: "0 reserved bit set; implemented bits match the intended write;
       3/3 registers."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-042.log"
     must_pass: true
 
   - id: VS-043
@@ -1225,6 +1340,8 @@ scenarios:
       SLVERR."
     pass_criteria: "0 occurrence of 2'b01 across all responses; encoding histogram
       matches the expected set."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-043.log"
     must_pass: true
 
   - id: VS-044
@@ -1236,6 +1353,8 @@ scenarios:
     expected: "ID=0x4158_494C and VERSION=0x0001_0000 before and after; writes return
       SLVERR; no neighbour affects the constants."
     pass_criteria: "4/4 reads correct; 4/4 writes SLVERR; 0 value change."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-044.log"
     must_pass: true
 
   - id: VS-045
@@ -1250,6 +1369,8 @@ scenarios:
       request when not stalled); no second request is accepted early."
     pass_criteria: "3/3 stall lengths: 0 early acceptance, exactly 1 response, next
       request accepted one cycle after handshake."
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-045.log"
     must_pass: true
 
 regression:
@@ -1270,8 +1391,8 @@ regression:
     full:
       content: "全部 45 个场景 + seed 1001..1120 + 30 个 formal + lint + synth +
         覆盖率收集 + model self-test。"
-      budget: "分阶段串行：仿真 <= 25 分钟、formal <= 90 分钟、lint/synth <= 10 分钟；
-        总计 <= 2 小时 5 分钟。"
+      budget: "分阶段串行：仿真 <= 25 分钟、formal <= 60 分钟、lint/synth <= 10 分钟；
+        总计 <= 1 小时 35 分钟。"
       parallelism: "仿真 4 workers；formal 1 个 proof 串行；lint/synth 单线程。"
   timeout_policy: "任何超时都按失败计入；不得把超时标成 skip。"
   skip_policy: "未豁免 skip 一律失败；waiver 必须有人批准并记录 review point。"

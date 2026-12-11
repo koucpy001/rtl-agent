@@ -84,6 +84,36 @@ class Checker:
             if not PATH_RE.match(clean):
                 self.fail(f"{owner}: invalid evidence path syntax: {path}")
 
+    @staticmethod
+    def clean_path(path: str) -> str:
+        return path.split("#", 1)[0]
+
+    def check_item_evidence(
+        self, owner: str, paths: Any, expected: str | None
+    ) -> list[str]:
+        """Validate per-item VS/FP evidence or a VF's aggregated list."""
+        if not isinstance(paths, list) or not paths:
+            self.fail(f"{owner}: missing evidence list")
+            return []
+        cleaned: list[str] = []
+        for path in paths:
+            if not isinstance(path, str) or not path:
+                self.fail(f"{owner}: evidence path is not a string")
+                continue
+            if " " in path or "\\" in path:
+                self.fail(f"{owner}: evidence path contains space/backslash: {path}")
+            clean = self.clean_path(path)
+            if not clean.startswith("flow/tasks/AXI_LITE_REGFILE/"):
+                self.fail(f"{owner}: evidence path not under the task tree: {path}")
+            if clean.endswith("full_summary.log") or clean.endswith("formal_summary.log"):
+                self.fail(f"{owner}: aggregate summary cannot be per-item evidence: {path}")
+            cleaned.append(clean)
+        if len(set(cleaned)) != len(cleaned):
+            self.fail(f"{owner}: duplicate evidence path")
+        if expected is not None and expected not in cleaned:
+            self.fail(f"{owner}: missing required per-item evidence {expected}")
+        return cleaned
+
     def run(self) -> None:
         vplan = self.load("vplan.yaml")
         coverage = self.load("coverage.yaml")
@@ -117,6 +147,14 @@ class Checker:
         expected_f = {f"F-{n:03d}" for n in range(1, 58)}
         mapped_f: set[str] = set()
         vf_set = set(f_ids)
+        vs_paths = {
+            sid: f"flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/{sid}.log"
+            for sid in s_ids
+        }
+        fp_paths = {
+            fid: f"flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/{fid}.log"
+            for fid in fp_ids
+        }
 
         for feature in features:
             fid = str(feature.get("id", ""))
@@ -148,7 +186,17 @@ class Checker:
                 self.fail(f"{fid}: scenarios must be a list")
             if fp_refs is not None and not isinstance(fp_refs, list):
                 self.fail(f"{fid}: formal_properties must be a list")
-            self.check_evidence(fid, feature.get("evidence"))
+            evidence = self.check_item_evidence(fid, feature.get("evidence"), None)
+            referenced: list[str] = []
+            for ref in scenario_refs or []:
+                if ref in vs_paths:
+                    referenced.append(vs_paths[ref])
+            for ref in fp_refs or []:
+                if ref in fp_paths:
+                    referenced.append(fp_paths[ref])
+            for ref in referenced:
+                if ref not in evidence:
+                    self.fail(f"{fid}: evidence is missing referenced item {ref}")
 
         missing = sorted(expected_f - mapped_f)
         if missing:
@@ -171,6 +219,7 @@ class Checker:
                 self.fail(f"{sid}: must_pass is not true")
             if "seed" not in scenario:
                 self.fail(f"{sid}: missing seed field")
+            self.check_item_evidence(sid, scenario.get("evidence"), vs_paths[sid])
 
         for feature in features:
             fid = str(feature.get("id", ""))
@@ -206,6 +255,15 @@ class Checker:
                 self.fail(f"{pid}: missing assumptions")
             if prop.get("must_pass") is not True:
                 self.fail(f"{pid}: must_pass is not true")
+            fp_ev = self.check_item_evidence(pid, prop.get("evidence"), fp_paths[pid])
+            if pid == "FP-026" and not any(
+                p.endswith("reference_functions_review.md") for p in fp_ev
+            ):
+                self.fail("FP-026: missing reference_functions_review.md evidence")
+            if pid == "FP-009" and not any(
+                p.endswith("monitor_independence_review.md") for p in fp_ev
+            ):
+                self.fail("FP-009: missing monitor_independence_review.md evidence")
 
         vf_has_fp = {
             str(f.get("id", ""))
@@ -303,7 +361,20 @@ class Checker:
         if coverage.get("waivers") not in ([], None):
             self.fail("coverage.waivers must be empty at G3 (no pre-approved waiver)")
 
-        # Formal-side counts.
+        # Evidence-index policy must be explicit and per-item authoritative.
+        ev_policy = vplan.get("evidence_policy")
+        if not isinstance(ev_policy, dict):
+            self.fail("vplan.evidence_policy is missing")
+        else:
+            for key in ("per_item_authoritative", "aggregate_indexes", "vf_rule"):
+                if not isinstance(ev_policy.get(key), str) or not ev_policy.get(key):
+                    self.fail(f"vplan.evidence_policy.{key} is missing")
+            blob = " ".join(str(v) for v in ev_policy.values())
+            for token in ("VS-xxx.log", "FP-xxx.log", "full_summary.log", "formal_summary.log"):
+                if token not in blob:
+                    self.fail(f"vplan.evidence_policy does not mention {token}")
+
+        # Formal-side counts and evidence policy.
         formal_counts = formal.get("counts") if isinstance(formal.get("counts"), dict) else {}
         if formal_counts.get("properties") != len(fps):
             self.fail(f"formal.counts.properties={formal_counts.get('properties')!r}, computed {len(fps)}")
@@ -311,6 +382,25 @@ class Checker:
             self.fail("formal.counts.must_pass mismatch")
         if formal.get("waivers") not in ([], None):
             self.fail("formal.waivers must be empty at G3")
+
+        ev_index = formal.get("evidence_index")
+        if not isinstance(ev_index, dict) or not isinstance(ev_index.get("per_item"), str):
+            self.fail("formal.evidence_index.per_item is missing")
+        ref_policy = formal.get("reference_function_policy")
+        if not isinstance(ref_policy, dict):
+            self.fail("formal.reference_function_policy is missing")
+        else:
+            for key in ("source", "independence", "review_evidence"):
+                if not isinstance(ref_policy.get(key), str) or not ref_policy.get(key):
+                    self.fail(f"formal.reference_function_policy.{key} is missing")
+        tool_budget = str(
+            (formal.get("toolchain") or {}).get("budget", "")
+            if isinstance(formal.get("toolchain"), dict)
+            else ""
+        )
+        for token in ("120 s", "60 分钟"):
+            if token not in tool_budget:
+                self.fail(f"formal.toolchain.budget must mention {token}")
 
         # Signoff hard gates and counts.
         for hg in hgs:
@@ -373,6 +463,14 @@ class Checker:
             self.fail("unexpected smoke seed range")
         if seeds.get("full") != "1001..1120（120 个）；每个 seed 跑全部 random 场景。":
             self.fail("unexpected full seed range")
+        full_budget = str(tiers.get("full", {}).get("budget", ""))
+        for token in ("60 分钟", "1 小时 35"):
+            if token not in full_budget:
+                self.fail(f"full tier budget must mention {token}")
+        budget_note = str(regression.get("budget_note", ""))
+        for token in ("120 s", "60 分钟"):
+            if token not in budget_note:
+                self.fail(f"regression.budget_note must mention {token}")
 
         # Waiver policy must stay non-pre-approved.
         closure = signoff.get("coverage_closure") if isinstance(signoff.get("coverage_closure"), dict) else {}
@@ -381,9 +479,36 @@ class Checker:
         if "open" not in str(closure.get("waiver_policy", "")):
             self.fail("waiver policy must keep unresolved waivers open")
 
+        formal_closure = (
+            signoff.get("formal_closure")
+            if isinstance(signoff.get("formal_closure"), dict)
+            else {}
+        )
+        if formal_closure.get("per_proof_budget_s") != 120:
+            self.fail("signoff.formal_closure.per_proof_budget_s must be 120")
+        if formal_closure.get("tier_budget_min") != 60:
+            self.fail("signoff.formal_closure.tier_budget_min must be 60")
+        for key in ("reference_functions", "monitor_independence", "evidence_index"):
+            if not isinstance(formal_closure.get(key), str) or not formal_closure.get(key):
+                self.fail(f"signoff.formal_closure.{key} is missing")
+        risk_ids = {
+            str(r.get("id", "")): r
+            for r in self.items(signoff, "residual_risks")
+            if isinstance(r, dict)
+        }
+        r006 = risk_ids.get("R-006")
+        if not isinstance(r006, dict):
+            self.fail("signoff.residual_risks R-006 is missing")
+        else:
+            text = str(r006.get("text", ""))
+            for token in ("120 s", "60 分钟"):
+                if token not in text:
+                    self.fail(f"R-006 must mention {token}")
+
         # Grill closure.
         question_ids: list[str] = []
         statuses: list[str] = []
+        gq01_text = ""
         if grill.is_file():
             for line in grill.read_text(encoding="utf-8").splitlines():
                 if not line.startswith("| GQ-S4-"):
@@ -396,6 +521,8 @@ class Checker:
                 # Status/owner are always the last two cells; escaped `\|` may
                 # still split inside a formula, so do not use a fixed index.
                 statuses.append(cells[-2].lower())
+                if cells[0] == "GQ-S4-01":
+                    gq01_text = " ".join(cells)
         if len(question_ids) < 20:
             self.fail(f"grill has {len(question_ids)} GQ-S4 rows, need at least 20")
         if len(set(question_ids)) != len(question_ids):
@@ -403,6 +530,9 @@ class Checker:
         for qid, status in zip(question_ids, statuses):
             if status not in GRILL_OK:
                 self.fail(f"{qid}: unresolved grill status {status!r}")
+        for token in ("VS-018", "FP-011", "FP-012"):
+            if token not in gq01_text:
+                self.fail(f"GQ-S4-01 must mention {token} after the evidence-index fix")
 
         self.counts = {
             "requirements": len(expected_f),
@@ -415,6 +545,11 @@ class Checker:
             "formal_properties": len(fps),
             "hard_gates": len(hgs),
             "grill_questions": len(question_ids),
+            "vs_evidence": len(s_ids),
+            "fp_evidence": len(fp_ids),
+            "vf_evidence_links": sum(
+                len(f.get("evidence", [])) for f in features if isinstance(f.get("evidence"), list)
+            ),
         }
 
     def report(self) -> str:
@@ -434,6 +569,9 @@ class Checker:
             ("formal_properties", "FP"),
             ("hard_gates", "HG"),
             ("grill_questions", "GQ-S4"),
+            ("vs_evidence", "VS per-item evidence"),
+            ("fp_evidence", "FP per-item evidence"),
+            ("vf_evidence_links", "VF evidence links"),
         ]
         for key, label in labels:
             lines.append(f"count.{key}: {self.counts.get(key, 0)}")

@@ -3,9 +3,9 @@ stage: S4_vplan
 owner: verif-planner
 status: ready_for_review
 gate: G3
-version: 3
+version: 6
 created_at: '2026-12-10T12:49:52+00:00'
-updated_at: '2026-12-11T04:36:24+00:00'
+updated_at: '2026-12-11T05:07:43+00:00'
 inputs:
 - path: ../S0_intake/task_brief.md
   sha256: ec92b34e8fe3bb61c869b027310a8fa363a54be4c2d2f0b04e9f41bc4e18f8fd
@@ -50,21 +50,24 @@ context:
 - path: ../gates.yaml
 outputs:
 - path: vplan.yaml
-  sha256: b1878b45ccba1901ffb6997d5085c7c927bd12bbafec6d2ed719678959c2570c
-  description: 31 个 verification feature 覆盖 F-001..F-057；45 个场景含激励、预期和 pass/fail 判据；oracle、method_policy、timing
-    hook map 和 smoke/full 回归分层。
+  sha256: 91911192b39ddc3ee0f4f28223d07bb3f3855f19650aa3d6acc1ef01a57f8a8b
+  description: 31 个 verification feature 覆盖 F-001..F-057；45 个场景每个都有 per-item VS-xxx.log
+    evidence；top-level evidence_policy 明确 per-item 权威、 full_summary/formal_summary
+    仅为聚合索引；oracle、method_policy、timing hook map 和 smoke/full 回归分层。
 - path: coverage.yaml
   sha256: ce3ba5ecfe707ad2ec800bc2bca6257e73c857f8a955e73b51db0af9733271f6
   description: 35 个 functional coverpoint（154 bins）、12 个 cross coverpoint （102 bins）、code
     coverage 目标与 waiver 政策；无预批 waiver。
 - path: formal.yaml
-  sha256: 1cc8db0b7f40cead6ba63e3d404b3f9fff43868ec15310fa30251de446d1e78c
-  description: 30 个 falsifiable formal property，含 mode/depth/assumptions/ reset story/sby/fallback；覆盖
-    B/R 稳定性、响应计数、READY、T+2、pulse、 busy/T+3、RAW、W1C、arming、reset、错误优先级、PROT 和 IRQ mask。
+  sha256: c16c1858e93ba2bc1f8cbcbf8a201a41e944f7a7f95c12bf484b36f6302e858d
+  description: 30 个 falsifiable formal property，每个都有 per-item FP-xxx.log； FP-020 增加
+    armed 后保持、FP-023 增加第一个释放沿 rst_n 仍低、FP-026 增加 reference-function 独立性政策、FP-027 增加
+    rresp 只允许 OKAY/DECERR； formal tier 预算 120 s/proof、60 分钟。
 - path: signoff.yaml
-  sha256: 1003937f3ce63ec0ab21ffa028403c47f7d5b7d65a13f61a7d919455b5489aa9
-  description: 16 个 hard gate、smoke/full 回归分层、覆盖/形式闭合规则、残余风险、 交付检查和 G3/ACCEPT human-only
-    命令。
+  sha256: 7d47443ae1df49a8d5035101d6a48ef09badbacf0de594aa88371e133e0bbced
+  description: 16 个 hard gate；full tier 1 小时 35 分钟（仿真 25、formal 60、 lint/synth 10）；formal
+    单 proof 120 s；per-item evidence index、reference function 独立性和 monitor 独立性要求；R-006
+    与预算一致；G3/ACCEPT human-only。
 assumptions:
 - id: S4-A1
   text: S1 model.py 是事务级 scoreboard oracle，不是周期精确；T/T+1/T+2、反压、 同沿 set-wins、RAW 由
@@ -86,6 +89,10 @@ assumptions:
 - id: S4-A6
   text: S4 evidence 中的 S6/S8 路径是 planned path；G3 审计划，ACCEPT 审真实存在 的证据文件。
   status: accepted
+- id: S4-A7
+  text: 每个 VS-xxx 以 VS-xxx.log、每个 FP-xxx 以 FP-xxx.log 为权威 per-item 证据；full_summary.log/formal_summary.log
+    只是聚合索引，不能替代 per-item。
+  status: accepted
 open_questions: []
 evidence:
 - kind: document
@@ -94,10 +101,11 @@ evidence:
     预算、2-cycle off-by-one、RAW、4-core 预算和非法状态。
 - kind: check
   path: evidence/check_plan.py
-  note: 确定性检查器；检查 F 映射、ID 唯一性、VS/FP 关联、bin 计数、formal/signoff 计数、evidence 路径语法和 grill
-    闭合。
+  note: 确定性检查器；检查 F 映射、ID 唯一性、VS/FP 关联、per-item evidence 完整性、VF evidence 引用闭包、bin
+    计数、formal/signoff 计数、evidence 路径 语法、formal 预算和 grill 闭合。
 - kind: log
   path: evidence/plan_check.log
   note: 'PASS: all deterministic S4 plan checks；counts F=57, VF=31, VS=45, VC=35/154
-    bins, CX=12/102 bins, FP=30, HG=16, GQ=28.'
+    bins, CX=12/102 bins, FP=30, HG=16, GQ=28, VS evidence=45, FP evidence=30, VF
+    evidence links=96.'
 blockers: []

@@ -12,5 +12,8 @@ count.cross_bins: 102
 count.formal_properties: 30
 count.hard_gates: 16
 count.grill_questions: 28
+count.vs_evidence: 45
+count.fp_evidence: 30
+count.vf_evidence_links: 96
 
 PASS: all deterministic S4 plan checks

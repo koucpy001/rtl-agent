@@ -13,9 +13,10 @@ toolchain:
   tools: "OSS CAD Suite：Yosys + SymbiYosys (sby)；engine smtbmc（bmc）与 abc pdr
     （小状态空间 prove）。"
   version_policy: "每个 proof log 记录 yosys/sby 版本；不允许联网或安装包。"
-  budget: "4 cores / 3 GB 上一次一个 proof；单属性 10 分钟超时；formal 不与 4 个
-    仿真 worker 并行。"
-  timeout_policy: "超时不是 pass；降级必须记录 residual risk 并由 G3/ACCEPT 人审。"
+  budget: "4 cores / 3 GB 上一次一个 proof；单属性 120 s 超时；formal tier 总计
+    60 分钟；formal 不与 4 个仿真 worker 并行。"
+  timeout_policy: "120 s 超时不是 pass；降级必须记录 residual risk 并由 G3/ACCEPT
+    人审；不得静默删属性。"
 
 harness:
   top: formal_axi_lite_regfile_top
@@ -80,6 +81,20 @@ harness:
   sv_subset: >
     使用 |->、|=>、$past、$stable、disable iff 和简单 boolean；避免 inside、
     动态数组和 class。若工具不支持 $stable，用显式 $past 比较并在属性注释说明。
+reference_function_policy:
+  source: "../S1_spec/spec.md §3/§4 与 ../S1_spec/regmap.yaml 的表格；不是
+    rtl/core/reg_block.sv 的 decode 代码。"
+  independence: "f_wr_resp/f_rd_data/f_rd_resp 由 S6 独立编写；禁止从 RTL 复制、
+    例化或参数化调用 RTL decode。"
+  review_evidence: "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/reference_functions_review.md"
+  checks:
+    - "逐项对照 spec 地址/错误/读 mux 表，不引用 RTL 文件。"
+    - "PROT 不在任何 reference function 的参数中。"
+    - "reviewer 在 S8 evidence.md 引用该 review。"
+
+evidence_index:
+  per_item: "每个 property 的 evidence 是 S6_tb/formal/FP-xxx.log；
+    formal_summary.log 只是聚合索引，不能替代 per-item 日志。"
 
 properties:
   - id: FP-001
@@ -105,6 +120,8 @@ properties:
       - "cover(!rst_n && awready == 0)"
     fallback: "若 prove 超时，bmc depth 12 加仿真 VS-003/VS-004；residual risk 记录
       未闭合的无界性。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-001.log"
     must_pass: true
 
   - id: FP-002
@@ -129,12 +146,16 @@ properties:
     cover:
       - "cover(awready && wready && arready)"
     fallback: "保留为仿真断言 A-AXI-02；若 formal 不可用，记录 residual risk。"
+    redundancy_note: "FP-002 证明实现与逐通道 READY 方程一致；它不是
+      no-VALID-dependency 的 cutpoint 证明。后者由 FP-003 的独立 cutpoint 覆盖。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-002.log"
     must_pass: true
 
   - id: FP-003
     requirements: [F-010]
     verifies: VF-007
-    title: "READY 不组合依赖 VALID"
+    title: "READY 不组合依赖 VALID（cutpoint 证明）"
     kind: safety
     mode: prove
     depth: 6
@@ -155,6 +176,14 @@ properties:
     cover:
       - "cover(awvalid && !awready)"
     fallback: "用 lint 结构检查和 A-AXI-03 断言替代；residual risk 记录。"
+    cutpoint: "S6 harness 用 cutpoint 冻结 rst_n/aw_pending_q/w_pending_q/wr_busy_q/
+      rd_busy_q，只驱动两组独立 valid 输入，比较同一 state 下的 ready 值。若工具
+      不支持双副本 cutpoint，则降级为结构 lint + A-AXI-03，并在 S8 evidence.md
+      记录 residual risk；不得改写成重复的方程断言。"
+    redundancy_note: "FP-002 与 FP-003 共享方程文本是刻意的：FP-002 证明方程本身
+      成立，FP-003 证明同一 state 下 ready 不随 valid 变化。两者测的是不同 cutpoint。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-003.log"
     must_pass: true
 
   - id: FP-004
@@ -181,6 +210,8 @@ properties:
       - "cover(wr_fire_t)"
       - "cover(ar_hs)"
     fallback: "bmc depth 12 加定向 VS-012/VS-017；不得弱化为“响应可以晚到”。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-004.log"
     must_pass: true
 
   - id: FP-005
@@ -204,6 +235,8 @@ properties:
     cover:
       - "cover(bvalid && bready)"
     fallback: "bmc depth 12；若超时，保留 T+2 断言并记录 bounded 证据。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-005.log"
     must_pass: true
 
   - id: FP-006
@@ -225,6 +258,8 @@ properties:
     cover:
       - "cover(rvalid && rready)"
     fallback: "bmc depth 12 加 VS-017。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-006.log"
     must_pass: true
 
   - id: FP-007
@@ -249,6 +284,8 @@ properties:
     cover:
       - "cover(bvalid && !bready)"
     fallback: "bmc depth 12；A-AXI-04 断言保留。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-007.log"
     must_pass: true
 
   - id: FP-008
@@ -272,6 +309,8 @@ properties:
     cover:
       - "cover(rvalid && !rready)"
     fallback: "bmc depth 12；A-AXI-05 断言保留。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-008.log"
     must_pass: true
 
   - id: FP-009
@@ -293,12 +332,19 @@ properties:
       响应。"
     assumptions:
       - "b_accepted_count/r_accepted_count 只统计 T 周期 fire，不假设响应时间。"
+      - "write_outstanding_q/read_outstanding_q 是 S6 harness 的独立 fire-to-handshake
+        monitor：在请求 fire 沿置 1，在对应 B/R 握手沿清 0；不得由 b_count/
+        b_accepted_count 或 r_count/r_accepted_count 组合派生。"
+    monitor_independence: "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/monitor_independence_review.md"
     reset: "disable iff !rst_n；计数器随复位清 0。"
     sby: "mode prove, depth 16."
     cover:
       - "cover(b_count == 1)"
       - "cover(r_count == 1)"
     fallback: "若计数器抽象导致 prove 过大，改为 depth 16 bmc + 仿真 VS-011。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-009.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/monitor_independence_review.md"
     must_pass: true
 
   - id: FP-010
@@ -323,6 +369,8 @@ properties:
     cover:
       - "cover(!bvalid && !rvalid)"
     fallback: "bmc depth 8 加断言。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-010.log"
     must_pass: true
 
   - id: FP-011
@@ -345,6 +393,8 @@ properties:
     cover:
       - "cover(bvalid_d1_q)"
     fallback: "A-AXI-13 断言 + VS-018。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-011.log"
     must_pass: true
 
   - id: FP-012
@@ -366,6 +416,8 @@ properties:
     cover:
       - "cover(rvalid_s1_q)"
     fallback: "A-AXI-13 断言 + VS-018。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-012.log"
     must_pass: true
 
   - id: FP-013
@@ -390,6 +442,8 @@ properties:
     cover:
       - "cover(bvalid_d1_q && !bvalid)"
     fallback: "结构检查 + A-AXI-12。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-013.log"
     must_pass: true
 
   - id: FP-014
@@ -419,6 +473,8 @@ properties:
       - "cover(wr_busy_q && !awready && !wready)"
       - "cover(rd_busy_q && !arready)"
     fallback: "bmc depth 12；VS-016/VS-045 提供吞吐证据。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-014.log"
     must_pass: true
 
   - id: FP-015
@@ -445,6 +501,8 @@ properties:
       - "cover(aw_pending_q && !w_pending_q)"
       - "cover(w_pending_q && !aw_pending_q)"
     fallback: "bmc depth 10 + VS-013/VS-014。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-015.log"
     must_pass: true
 
   - id: FP-016
@@ -470,6 +528,8 @@ properties:
     cover:
       - "cover(wr_fire_t && ar_hs && wr_addr == araddr)"
     fallback: "若 bmc 12 超时，降到 depth 8 并保留定向 VS-019。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-016.log"
     must_pass: true
 
   - id: FP-017
@@ -493,6 +553,8 @@ properties:
     cover:
       - "cover(ar_hs ##1 wr_fire_t)"
     fallback: "定向 VS-020 保留；bmc depth 8。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-017.log"
     must_pass: true
 
   - id: FP-018
@@ -515,6 +577,8 @@ properties:
     cover:
       - "cover(irq_rising[0] && irq_clear[0])"
     fallback: "bmc depth 12 + VS-033。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-018.log"
     must_pass: true
 
   - id: FP-019
@@ -539,12 +603,14 @@ properties:
     cover:
       - "cover(irq_clear != 0)"
     fallback: "bmc depth 12 + VS-032。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-019.log"
     must_pass: true
 
   - id: FP-020
     requirements: [F-053]
     verifies: VF-028
-    title: "per-bit arming：第三个沿、current ff2、高穿复位只阻止该 bit"
+    title: "per-bit arming：第三个沿、current ff2、高穿复位只阻止该 bit、armed 后保持"
     kind: safety
     mode: prove
     depth: 16
@@ -557,17 +623,23 @@ properties:
       assert property (@(posedge aclk) disable iff (!rst_n)
         (!armed_q[i] && ff2_q[i]) |=> !armed_q[i]);
       assert property (@(posedge aclk) disable iff (!rst_n)
+        armed_q[i] |=> armed_q[i]);
+      assert property (@(posedge aclk) disable iff (!rst_n)
         !armed_q[i] |-> !irq_rising[i]);
     counterexample_meaning: "第三个沿前 armed，或 high-through-reset bit 被错误
       armed/置位，或 arming 使用 next-state ff2。"
     assumptions:
       - "ff2_q 是 current 同步值；arm_count_q 是全局计数器。"
+      - "armed_q[i] 一旦置 1，在复位前保持 1；`armed_q[i] |=> armed_q[i]` 直接
+        证明该 stickiness，不依赖 VS-034/VS-036 的仿真观察。"
     reset: "从复位释放开始；arm_count_q/armed_q 复位为 0。"
     sby: "mode prove, depth 16."
     cover:
       - "cover(arm_count_q == 2)"
       - "cover(!armed_q[3] && ff2_q[3])"
     fallback: "bmc depth 16 + VS-036；不得把 arming 规则弱化为“最终 armed”。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-020.log"
     must_pass: true
 
   - id: FP-021
@@ -599,6 +671,8 @@ properties:
     cover:
       - "cover(irq_sync_i && !ff2_q)"
     fallback: "bmc depth 12 + VS-034；结构检查 VS-002 保留。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-021.log"
     must_pass: true
 
   - id: FP-022
@@ -623,12 +697,14 @@ properties:
       - "cover(irq_o)"
       - "cover(!irq_o && irq_status_q != 0)"
     fallback: "A-REG-07/A-IRQ-04 断言 + VS-037。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-022.log"
     must_pass: true
 
   - id: FP-023
     requirements: [F-003, F-052]
     verifies: VF-003
-    title: "reset_sync 异步置位、释放恰好 2 个 aclk 沿"
+    title: "reset_sync 异步置位、第一个释放沿 rst_n 仍为低、第二个沿释放"
     kind: safety
     mode: prove
     depth: 8
@@ -638,12 +714,14 @@ properties:
         (!arst_ni) |-> !rst_n);
       assert property (@(posedge aclk)
         (!arst_ni) |=> (!rst_n && $past(!arst_ni)));
-      // 释放：q1 在第一个沿后为 1，q2/rst_n 在第二个沿后为 1。
+      // 释放：q1 在第一个沿后为 1，但 rst_n 必须仍为 0；q2/rst_n 在第二个沿
+      // 后为 1。`##1 (!rst_n && q1_q)` 排除“一个沿就释放”的实现。
       assert property (@(posedge aclk) disable iff (!arst_ni)
-        ($rose(arst_ni)) |-> ##1 q1_q);
+        ($rose(arst_ni)) |-> ##1 (!rst_n && q1_q));
       assert property (@(posedge aclk) disable iff (!arst_ni)
         ($rose(arst_ni)) |-> ##2 rst_n);
-    counterexample_meaning: "复位释放早一拍/晚一拍，或异步置位依赖 aclk。"
+    counterexample_meaning: "复位释放早一拍/晚一拍，或异步置位依赖 aclk；若第一个
+      沿后 rst_n 已为 1，则 2FF reset synchronizer 退化。"
     assumptions:
       - "arst_ni 可在任意周期变化；不假设 aclk 在置位时翻转。"
     reset: "从 aresetn=0 开始；本属性不 disable 复位。"
@@ -651,7 +729,10 @@ properties:
     cover:
       - "cover(!arst_ni)"
       - "cover(rst_n)"
-    fallback: "bmc depth 8 + VS-003/VS-004。"
+    fallback: "bmc depth 8 + VS-003/VS-004；VS-004 提供 exact-two-edge 的仿真
+      逐沿证据。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-023.log"
     must_pass: true
 
   - id: FP-024
@@ -678,6 +759,8 @@ properties:
     cover:
       - "cover(!wr_mapped && wr_ro)"
     fallback: "VS-026/VS-027 定向证据保留。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-024.log"
     must_pass: true
 
   - id: FP-025
@@ -704,6 +787,8 @@ properties:
     cover:
       - "cover(wr_mapped)"
     fallback: "地址扫描 VS-023 保留。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-025.log"
     must_pass: true
 
   - id: FP-026
@@ -723,27 +808,41 @@ properties:
         (rd_resp == f_rd_resp(rd_addr)));
     counterexample_meaning: "PROT 被译码进错误响应或访问检查，违反 F-008。"
     assumptions:
-      - "f_* 是不含 prot 的参考函数；这是敏感列表证明，不是假设结论。"
+      - "f_wr_resp/f_rd_data/f_rd_resp 是由 S1 spec §3/§4 和 regmap 独立编写的
+        reference functions，参数中不含 prot；它们不是 RTL decode 的复制。"
+      - "这是敏感列表证明，不是假设结论；S6 必须产出
+        reference_functions_review.md 并由 reviewer 确认独立性。"
+    reference_function_policy: "source=../S1_spec/spec.md §3/§4 + ../S1_spec/regmap.yaml；
+      independence=不得从 rtl/core/reg_block.sv 复制或调用；review_evidence=
+      flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/reference_functions_review.md。"
+    notes: "错误读 rdata=0 由 VS-024/VS-025 的仿真直接覆盖；FP-026 只证明 PROT
+      不影响 wr_resp/rd_data/rd_resp，不单独宣称证明 DECERR rdata=0。"
     reset: "disable iff !rst_n。"
     sby: "mode prove, depth 8; 若函数抽象不支持，使用两个组合副本比较。"
     cover:
       - "cover(awprot != 0)"
       - "cover(arprot != 0)"
     fallback: "结构检查（unused_prot 唯一消费者）+ VS-008。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-026.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/reference_functions_review.md"
     must_pass: true
 
   - id: FP-027
     requirements: [F-026]
     verifies: VF-019
-    title: "B/R 响应编码只出现 OKAY/SLVERR/DECERR，不出现 2'b01"
+    title: "B 不出现 2'b01；R 只出现 OKAY/DECERR，不出现 SLVERR 或 2'b01"
     kind: safety
     mode: prove
     depth: 6
     engine: smtbmc
     property: |
       assert property (@(posedge aclk) disable iff (!rst_n)
-        (bresp != 2'b01) && (rresp != 2'b01));
-    counterexample_meaning: "非法编码 2'b01 被驱动，主机行为未定义。"
+        (bresp != 2'b01) &&
+        (rresp == 2'b00 || rresp == 2'b11) &&
+        (rresp != 2'b01));
+    counterexample_meaning: "B 驱动 2'b01，或 R 驱动 SLVERR/2'b01；读错误必须只有
+      DECERR，主机行为才与 spec 6.1 一致。"
     assumptions:
       - "无；所有拍检查。"
     reset: "disable iff !rst_n；复位载荷为 0。"
@@ -751,7 +850,10 @@ properties:
     cover:
       - "cover(bresp == 2'b10)"
       - "cover(bresp == 2'b11)"
-    fallback: "A-REG-02/03 + VS-043。"
+      - "cover(rresp == 2'b11)"
+    fallback: "A-REG-02/03 + VS-043（VS-043 显式检查 rresp 不出现 SLVERR）。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-027.log"
     must_pass: true
 
   - id: FP-028
@@ -780,6 +882,8 @@ properties:
     cover:
       - "cover(!rst_n && bvalid_q == 0)"
     fallback: "方向性复位注入 VS-006/VS-007/VS-041 保留。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-028.log"
     must_pass: true
 
   - id: FP-029
@@ -807,6 +911,8 @@ properties:
     cover:
       - "cover(ar_hs && araddr == STATUS_ADDR)"
     fallback: "定向 VS-021/VS-031 保留。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-029.log"
     must_pass: true
 
   - id: FP-030
@@ -835,6 +941,8 @@ properties:
       - "cover(wr_valid && !wr_mapped)"
       - "cover(wr_valid && wr_ro)"
     fallback: "VS-039 快照证据保留。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-030.log"
     must_pass: true
 
 cover_traces:
@@ -856,7 +964,8 @@ cover_traces:
 
 downgrade_policy:
   order:
-    - "先减小深度到仍能覆盖一次完整 T/T+1/T+2 事务（>= 8）。"
+    - "单 proof 120 s 超时后，先减小深度到仍能覆盖一次完整 T/T+1/T+2 事务
+      （>= 8）。"
     - "再换 engine（smtbmc -> abc pdr 或反之），不改属性。"
     - "最后降级为 bmc + 仿真断言，并在 S8 evidence.md 记录未闭合的无界性和
       residual risk。"
@@ -864,6 +973,7 @@ downgrade_policy:
     - "不得增加假设来让证明通过。"
     - "不得把 T+2、pulse 宽度、set-wins 或 arming 规则弱化为“最终可能”。"
     - "不得用 cover-only 结果声称 prove。"
+    - "不得静默删除属性或把单个 proof 的 120 s 超时改成 aggregate 通过。"
   escalation: "任何降级都需要 G3 reviewer 在 G3 记录，或 ACCEPT reviewer 在 S8
     风险表中确认；agent 不得自行批准。"
 
