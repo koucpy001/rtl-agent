@@ -24,13 +24,16 @@ gates:
       reopened_at: '2026-12-11T01:33:21+00:00'
       reopen_reason: 2-cycle read/write response and read-after-write timing change
   G2:
-    status: pending
-    approved_by: null
-    approved_at: null
-    note: null
-    manifest_sha256: null
-    review_report: null
-    review_sha256: null
+    status: approved
+    approved_by: AXI_LITE G2 reviewer
+    approved_at: '2026-12-11T04:10:47+00:00'
+    note: Accept 2-cycle write/read responses, 5/3-state pipeline, one-cycle stage-1
+      pulses, busy coverage to T+3, read-after-write at AR edge, and per-channel READY
+      equations
+    manifest_sha256: 81e8bfb7b44559266be6eff59736e9b8ca0a5fd3b972d7d2172bc76e2658b25d
+    review_report: flow/tasks/AXI_LITE_REGFILE/reviews/G2-review.md
+    review_sha256: cd2a3c33c2b5b812db3ab140630063c864192381e1de481c0d0f60cdc67103e1
+    review_exception: null
   G3:
     status: pending
     approved_by: null

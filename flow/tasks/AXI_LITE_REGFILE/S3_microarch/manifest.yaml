@@ -1,11 +1,11 @@
 task: AXI_LITE_REGFILE
 stage: S3_microarch
 owner: microarchitect
-status: ready_for_review
+status: approved
 gate: G2
-version: 4
+version: 5
 created_at: '2026-12-10T12:49:52+00:00'
-updated_at: '2026-12-11T03:01:55+00:00'
+updated_at: '2026-12-11T04:10:47+00:00'
 inputs:
 - path: ../S1_spec/spec.md
   sha256: 2138cf589c05a3954b931e6324c68352659e68bd0bdd4d532b9bc0e3e843d4bf
@@ -32,33 +32,74 @@ outputs:
 - path: coding_plan.md
   sha256: 33c22ddacf450fff08dd1ecbeabd4b6542bc948e922a25feb8e5da71ab368da3
 assumptions:
-- 'G1 was reopened and re-approved for fixed 2-cycle responses with read-after-write at the AR edge; S2 option B was re-baselined with a 2-stage write response pipeline and a 2-stage read pipeline.'
-- 'Write: the later AW/W handshake is T; the register side effect occurs at T; bresp_d1_q/bvalid_d1_q are stage-1 at T (bvalid_d1_q is a one-cycle pulse cleared at T+1); bresp_q/bvalid_q are loaded at T+1; BVALID is high at T+2 and stays high until BREADY; the next write is accepted no earlier than T+3.'
-- 'Read: AR handshake is T; araddr_q captures the address at T; rvalid_s1_q is a one-cycle pulse set at T and cleared at T+1; rd_valid=rvalid_s1_q is high at T+1 and rd_addr=araddr_q; rdata_s1/rresp_s1 are combinational T+1 samples; rdata_q/rresp_q/rvalid_q are loaded at T+1; RVALID is high at T+2; the next read is accepted no earlier than T+3.'
-- 'bvalid_d1_q and rvalid_s1_q are internal one-cycle pulses, not held and never aliased to the top-level BVALID/RVALID; bvalid and rvalid are driven only by bvalid_q and rvalid_q.'
-- 'wr_busy_q covers T through the B handshake and rd_busy_q covers T through the R handshake; together they force T+1/T+2 READY low and prevent a second same-channel request before T+3.'
-- 'Read-after-write: at the AR edge T, a write with side effect at T is visible to the T+1 read data sample; a write at T+1 is not visible because T+1 is the data sample edge and the read returns the pre-edge old value. W1C clear and IRQ set use the same T/T+1 visibility.'
-- 'Each channel uses one-deep AW/W capture plus a fixed 2-stage B/R pipeline; there is no FIFO or skid buffer. Throughput is about 3 cycles per transaction per channel (0.333 each, 0.667 aggregate with 1W+1R), with no extra wait states.'
-- 'All pipeline, stage-1, output-stage, busy, pending and IRQ registers are asynchronously cleared by rst_ni; rdata_s1/rresp_s1 are combinational samples and are not flops. Internal reset drives READY=0 and B/R=0; after release idle channels drive READY=1 with no stale B/R.'
-- 'W1C uses set-priority irq_status <= (irq_status & ~clear) | rising; when set=1 and clear=1 the next status is 1, so a same-edge synchronized set wins over a W1C clear. IRQ_ENABLE only masks irq_o and does not block status set.'
-- 'Per-bit arming uses a global 2-bit saturating arm_count; after reset the first two aclk edges only increment it, and from the third edge each bit with current ff2 low is armed. A bit held high through reset only blocks that bit.'
-- 'aresetn asynchronously asserts rst_ni and reset_sync releases it after two aclk edges; the only CDC paths are sync2_ff #(4) for irq_src_i and reset_sync for aresetn.'
-- 'The read mux depends only on rd_addr=araddr_q and current register state, never on wr_valid/wr_data/wr_strb, preserving read-after-write at the AR edge (F-018).'
-- 'irq_o is combinational and gated by rst_ni: irq_o = rst_ni & |(irq_status & irq_enable); STATUS is sampled at T+1, so T updates are visible and T+1 updates are pre-edge.'
-- 'awprot and arprot are ignored; they only feed documented lint sinks and never affect responses or state.'
-- 'No hard clock-frequency, area, or power target is set (S1 A13); timing.md numbers are pre-synthesis estimates with a 100 MHz illustrative sanity check, not STA closure. The S2 area budget is 201 FF / 340 LUT4.'
+- G1 was reopened and re-approved for fixed 2-cycle responses with read-after-write
+  at the AR edge; S2 option B was re-baselined with a 2-stage write response pipeline
+  and a 2-stage read pipeline.
+- 'Write: the later AW/W handshake is T; the register side effect occurs at T; bresp_d1_q/bvalid_d1_q
+  are stage-1 at T (bvalid_d1_q is a one-cycle pulse cleared at T+1); bresp_q/bvalid_q
+  are loaded at T+1; BVALID is high at T+2 and stays high until BREADY; the next write
+  is accepted no earlier than T+3.'
+- 'Read: AR handshake is T; araddr_q captures the address at T; rvalid_s1_q is a one-cycle
+  pulse set at T and cleared at T+1; rd_valid=rvalid_s1_q is high at T+1 and rd_addr=araddr_q;
+  rdata_s1/rresp_s1 are combinational T+1 samples; rdata_q/rresp_q/rvalid_q are loaded
+  at T+1; RVALID is high at T+2; the next read is accepted no earlier than T+3.'
+- bvalid_d1_q and rvalid_s1_q are internal one-cycle pulses, not held and never aliased
+  to the top-level BVALID/RVALID; bvalid and rvalid are driven only by bvalid_q and
+  rvalid_q.
+- wr_busy_q covers T through the B handshake and rd_busy_q covers T through the R
+  handshake; together they force T+1/T+2 READY low and prevent a second same-channel
+  request before T+3.
+- 'Read-after-write: at the AR edge T, a write with side effect at T is visible to
+  the T+1 read data sample; a write at T+1 is not visible because T+1 is the data
+  sample edge and the read returns the pre-edge old value. W1C clear and IRQ set use
+  the same T/T+1 visibility.'
+- Each channel uses one-deep AW/W capture plus a fixed 2-stage B/R pipeline; there
+  is no FIFO or skid buffer. Throughput is about 3 cycles per transaction per channel
+  (0.333 each, 0.667 aggregate with 1W+1R), with no extra wait states.
+- All pipeline, stage-1, output-stage, busy, pending and IRQ registers are asynchronously
+  cleared by rst_ni; rdata_s1/rresp_s1 are combinational samples and are not flops.
+  Internal reset drives READY=0 and B/R=0; after release idle channels drive READY=1
+  with no stale B/R.
+- W1C uses set-priority irq_status <= (irq_status & ~clear) | rising; when set=1 and
+  clear=1 the next status is 1, so a same-edge synchronized set wins over a W1C clear.
+  IRQ_ENABLE only masks irq_o and does not block status set.
+- Per-bit arming uses a global 2-bit saturating arm_count; after reset the first two
+  aclk edges only increment it, and from the third edge each bit with current ff2
+  low is armed. A bit held high through reset only blocks that bit.
+- 'aresetn asynchronously asserts rst_ni and reset_sync releases it after two aclk
+  edges; the only CDC paths are sync2_ff #(4) for irq_src_i and reset_sync for aresetn.'
+- The read mux depends only on rd_addr=araddr_q and current register state, never
+  on wr_valid/wr_data/wr_strb, preserving read-after-write at the AR edge (F-018).
+- 'irq_o is combinational and gated by rst_ni: irq_o = rst_ni & |(irq_status & irq_enable);
+  STATUS is sampled at T+1, so T updates are visible and T+1 updates are pre-edge.'
+- awprot and arprot are ignored; they only feed documented lint sinks and never affect
+  responses or state.
+- No hard clock-frequency, area, or power target is set (S1 A13); timing.md numbers
+  are pre-synthesis estimates with a 100 MHz illustrative sanity check, not STA closure.
+  The S2 area budget is 201 FF / 340 LUT4.
 open_questions: []
 evidence:
 - kind: grill
   path: grill.md
-  note: 'S3 design grilling record with 24 questions covering flags vs FSM, 2-cycle off-by-one, one-cycle pulse flops, no alias, same-cycle AW+W, AW-first/W-first, T+1 read sample, read-after-write T/T+1, W1C set-wins, per-bit arming, busy coverage, T+3 next request, pipeline reset, throughput loss, READY pending selection, unused PROT, lint/synth, and formal hooks. All 24 are resolved.'
+  note: S3 design grilling record with 24 questions covering flags vs FSM, 2-cycle
+    off-by-one, one-cycle pulse flops, no alias, same-cycle AW+W, AW-first/W-first,
+    T+1 read sample, read-after-write T/T+1, W1C set-wins, per-bit arming, busy coverage,
+    T+3 next request, pipeline reset, throughput loss, READY pending selection, unused
+    PROT, lint/synth, and formal hooks. All 24 are resolved.
 - kind: traceability
   path: microarch.md
-  note: 'Section 13 maps every F-001 through F-057 to at least one module and one verification hook; no orphans. Section 10 argues read-after-write at the AR edge structurally.'
+  note: Section 13 maps every F-001 through F-057 to at least one module and one verification
+    hook; no orphans. Section 10 argues read-after-write at the AR edge structurally.
 - kind: timing
   path: timing.md
-  note: '2-cycle critical-path table, T/T+1/T+2 response argument, 3-cycle transaction cadence (0.333/0.667), pipeline-stage decisions, CDC/RDC constraints, and estimate boundaries. All numbers are labeled pre-synthesis estimates.'
+  note: 2-cycle critical-path table, T/T+1/T+2 response argument, 3-cycle transaction
+    cadence (0.333/0.667), pipeline-stage decisions, CDC/RDC constraints, and estimate
+    boundaries. All numbers are labeled pre-synthesis estimates.
 - kind: coding-plan
   path: coding_plan.md
-  note: 'File order, module parameters and port lists, 2-cycle pipeline register map, one-cycle pulse/no-alias rules, busy/T+3 rules, coding rules, Verilator/Yosys checks, hook IDs, assertion/coverage candidates, and ownership boundaries.'
+  note: File order, module parameters and port lists, 2-cycle pipeline register map,
+    one-cycle pulse/no-alias rules, busy/T+3 rules, coding rules, Verilator/Yosys
+    checks, hook IDs, assertion/coverage candidates, and ownership boundaries.
 blockers: []
+approved_by: AXI_LITE G2 reviewer
+approved_at: '2026-12-11T04:10:47+00:00'
