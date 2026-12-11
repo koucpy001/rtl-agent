@@ -1,15 +1,189 @@
 task: AXI_LITE_REGFILE
 stage: S5_rtl
 owner: rtl-designer
-status: draft
+status: ready_for_review
 gate: null
-version: 1
+version: 5
 created_at: '2026-12-10T12:49:52+00:00'
-updated_at: '2026-12-10T12:49:52+00:00'
-inputs: []
-context: []
-outputs: []
-assumptions: []
+updated_at: '2026-12-11T10:00:14+00:00'
+inputs:
+- path: ../task.yaml
+  sha256: f45d1165a559fa947a31a4b338eff88fb54db36d91de15d1777404386b024719
+- path: ../gates.yaml
+  sha256: e52e8be6b78605bd7cd1c848cb8b41568d01cb1b8d5f120a9f2b542db4f572ac
+- path: ../S0_intake/task_brief.md
+  sha256: ec92b34e8fe3bb61c869b027310a8fa363a54be4c2d2f0b04e9f41bc4e18f8fd
+- path: ../S1_spec/spec.md
+  sha256: 2138cf589c05a3954b931e6324c68352659e68bd0bdd4d532b9bc0e3e843d4bf
+- path: ../S1_spec/regmap.yaml
+  sha256: e472b32db6d13bb2b7e26fd35307a65509d8dcee892a0888cdae02e1c851e27e
+- path: ../S1_spec/model.py
+  sha256: 5701f3f30456a8de934ea576efdddbd3ca83dd506ab2a89ac13d766f6cb9b6d0
+- path: ../S1_spec/open_questions.md
+  sha256: 98a3cc906c4d732be95d9ef80088a3bdad3dfdd0e4d10853582449d7083ba2cf
+- path: ../S2_arch/architecture.md
+  sha256: 625ea6a930d6e2d190df133cdb7bced5a7991118a5aed1bb980f7dee05f32ce0
+- path: ../S2_arch/decision.md
+  sha256: eb22a317f1e0f3a0abc0535c2d2516e18fd65cdbc2fdba15ad05e02876efbe56
+- path: ../S2_arch/perf_model.py
+  sha256: 22e5d343a260a402f96dcb78259bf1fe137f6d7b34b57ff009071aa1e4efb3d9
+- path: ../S3_microarch/microarch.md
+  sha256: 41911c85b8e8b3e0cb96bfdb6a23bbd0bd616c399e387c360a41355d507b33e2
+- path: ../S3_microarch/fsm.md
+  sha256: fbe54af7de5fc605bc74fb20de6a64ba444cc40182b608254495b550d7814be8
+- path: ../S3_microarch/timing.md
+  sha256: 7401c9c3db11859611658879b0f123bb4601e4ee05fa49861e40f22af8e919d0
+- path: ../S3_microarch/coding_plan.md
+  sha256: 33c22ddacf450fff08dd1ecbeabd4b6542bc948e922a25feb8e5da71ab368da3
+- path: ../S4_vplan/vplan.yaml
+  sha256: 91911192b39ddc3ee0f4f28223d07bb3f3855f19650aa3d6acc1ef01a57f8a8b
+- path: ../S4_vplan/coverage.yaml
+  sha256: ce3ba5ecfe707ad2ec800bc2bca6257e73c857f8a955e73b51db0af9733271f6
+- path: ../S4_vplan/formal.yaml
+  sha256: c16c1858e93ba2bc1f8cbcbf8a201a41e944f7a7f95c12bf484b36f6302e858d
+- path: ../S4_vplan/signoff.yaml
+  sha256: 7d47443ae1df49a8d5035101d6a48ef09badbacf0de594aa88371e133e0bbced
+- path: ../reviews/G3-review.md
+  sha256: 385f5464e9738c7c34ebcefb80ef9ed630d254d79fd045e9238fc4b2d483e65d
+outputs:
+- path: rtl/core
+  description: RTL core directory containing the five deliverable SystemVerilog files.
+- path: rtl/core/sync2_ff.sv
+  sha256: 0ba66f80a3554821dfa63ae218912fd71ee05bf8450b72d6a23c4586f3f849aa
+  description: Parameterized two-flop data synchronizer with ASYNC_REG attributes,
+    asynchronous active-low reset, no logic between stages, and q_o driven by the
+    second stage.
+- path: rtl/core/reset_sync.sv
+  sha256: c413f124c65ea77bbadb897993d1ad18718632276dce4698d9c6b8f7672c8a66
+  description: Two-flop reset synchronizer, asynchronous assert from arst_ni and synchronous
+    release on the second aclk edge; does not instantiate sync2_ff.
+- path: rtl/core/axi_lite_slave.sv
+  sha256: 2ac543791ff64acdac81004062e971f61ad474df6f8b0e0df0378fb8a36104eb
+  description: AXI4-Lite five-channel slave with independent AW/W capture, fixed two-cycle
+    B/R pipeline, one-cycle stage-1 pulses, explicit output flops, wr_busy_q/rd_busy_q
+    coverage, per-channel READY, and no combinational VALID/READY path.
+- path: rtl/core/reg_block.sv
+  sha256: 92b42ac5249f0f1664ba775751b6b75feb3b3c13f8d8ace8543b2845eea3f972
+  description: Address decode, eight-register file, read mux, byte merge, W1C set-priority,
+    IRQ second-stage edge detect, per-bit reset arming, and combinational irq_o.
+- path: rtl/core/axi_lite_regfile.sv
+  sha256: 13d54c5653dc01f2f3a8fc1be5964dd149c8cc998bc65b55ef844eb133bdc948
+  description: G1-frozen top-level port list, wiring only; instances reset_sync, sync2_ff,
+    axi_lite_slave, and reg_block with no functional always_ff/always_comb.
+assumptions:
+- id: S5-A1
+  text: Local Verilator UNUSEDSIGNAL pragmas wrap the documented sink declarations
+    and assignments only. axi_lite_slave sinks awprot/arprot (XOR reduction) and rd_ready;
+    reg_block sinks rd_valid. There is no global -Wno and no blanket waiver; Verilator
+    -Wall reported zero warnings.
+  status: accepted
+- id: S5-A2
+  text: reset_sync is implemented as its own two-flop shift structure and does not
+    instantiate sync2_ff, as required by G1/S3. Both flops carry ASYNC_REG and share
+    only the arst_ni asynchronous clear and the aclk shift.
+  status: accepted
+- id: S5-A3
+  text: arm_count_q is a 2-bit saturating startup counter. Values 0 and 1 increment;
+    values 2 and the unreachable 3 execute the arming branch, matching the fsm.md
+    illegal-state recovery policy.
+  status: accepted
+- id: S5-A4
+  text: merge_bytes is an automatic function with a constant STRB_W loop and a single
+    combinational result; Yosys maps it to byte-select muxes with no latch.
+  status: accepted
+- id: S5-A5
+  text: The manual Yosys check was executed through a make recipe using the absolute
+    /data/opencode/tools/oss-cad-suite/bin/yosys binary because the interactive shell
+    PATH does not include the OSS CAD Suite bin; rtlctl toolcheck selects the same
+    Yosys 0.71+218 binary.
+  status: accepted
+- id: S5-A6
+  text: LUT4 is measured with abc -lut 4 after dffunmap -ce-only so the flop enable
+    muxes are exposed instead of hidden inside DFFE cells. That flow reports 346 LUT4
+    and 199 DFF, within the S2 340 +/-20% budget (272..408) at +1.8%. The simpler
+    abc -lut 4 count without dffunmap is 220 $lut because the 175 DFFE cells embed
+    their enable muxes; that raw count is not used for the budget comparison.
+  status: accepted
 open_questions: []
-evidence: []
+evidence:
+- kind: command
+  path: null
+  command: python3 -m rtlctl lint AXI_LITE_REGFILE --top axi_lite_regfile
+  note: 'Result: pass (exit 0). Verilator 5.055 devel (v5.054-573-g822dc1e5a) -Wall
+    --lint-only reported 0 errors and 0 warnings. The only suppressions are the documented
+    local UNUSEDSIGNAL pragmas for the awprot/arprot, rd_ready, and rd_valid sinks;
+    no LATCH, MULTIDRIVEN, UNDRIVEN, WIDTH, CASEINCOMPLETE, BLKSEQ, COMBDLY, or SYNCASYNCNET
+    warning was reported.'
+- kind: command
+  path: null
+  command: python3 -m rtlctl synth AXI_LITE_REGFILE --top axi_lite_regfile
+  note: 'Result: pass (exit 0). Yosys 0.71+218 synth flow reported check 0 problems
+    (no latch, multi-driver, undriven net, or combinational loop). Flip-flops: 199
+    total = 173 $_DFFE_PN0P_ + 2 $_DFFE_PN0N_ + 24 $_DFF_PN0_. This matches the S2
+    199-FF baseline and is within the 201 FF budget (-1.0%, inside +/-20%). Generic
+    cells: 548 total, including 142 AND, 45 NAND, 21 NOR, 47 OR, 48 MUX, 25 ANDNOT,
+    16 NOT, 4 ORNOT, 1 XOR. Triage: the only Yosys/ABC warnings are repeated ABC "The
+    network is combinational" mapping notes for purely combinational subnetworks;
+    there are no Yosys attribute, latch, width, or multiple-driver warnings, and check
+    reports 0 problems.'
+- kind: command
+  path: null
+  command: /data/opencode/tools/oss-cad-suite/bin/yosys -p "read_verilog -sv rtl/core/sync2_ff.sv
+    rtl/core/reset_sync.sv rtl/core/axi_lite_slave.sv rtl/core/reg_block.sv rtl/core/axi_lite_regfile.sv;
+    synth -top axi_lite_regfile; check -assert"
+  note: 'Result: exit 0 (executed via a make recipe from the repo root because the
+    interactive PATH lacks the OSS CAD Suite bin; S5_rtl-relative source paths are
+    shown here). Three CHECK passes each reported Found and reported 0 problems; check
+    -assert did not abort. This confirms no latch, multi-driver, undriven net, or
+    combinational loop in the elaborated top.'
+- kind: command
+  path: null
+  command: /data/opencode/tools/oss-cad-suite/bin/yosys -p "read_verilog -sv rtl/core/sync2_ff.sv
+    rtl/core/reset_sync.sv rtl/core/axi_lite_slave.sv rtl/core/reg_block.sv rtl/core/axi_lite_regfile.sv;
+    synth -top axi_lite_regfile; dffunmap -ce-only; abc -lut 4; stat"
+  note: 'Result: exit 0. After dffunmap -ce-only exposes the flop enable muxes, abc
+    -lut 4 reports 346 $lut cells and 199 $_DFF_PN0_ flops. This is within the S2
+    budget of 340 LUT4 +/-20% (272..408), at +1.8% versus the 340 estimate. Without
+    dffunmap, abc -lut 4 reports 220 $lut because the 175 DFFE cells embed their enable
+    muxes; that raw count is not directly comparable to the LUT4 budget.'
+- kind: check
+  path: rtl/core/axi_lite_regfile.sv
+  note: Top-level port list, directions, and widths match G1 spec 2.1 exactly (aclk,
+    aresetn, 12-bit awaddr/araddr, 3-bit awprot/arprot, 32-bit wdata/rdata, 4-bit
+    wstrb, five AXI channels, irq_src_i[3:0], irq_o). aresetn fans out only to u_reset_sync.arst_ni;
+    irq_src_i fans out only to u_irq_sync.d_i; rst_n is driven only by u_reset_sync;
+    the top contains only the four instances and wires, with no functional always_ff/always_comb.
+- kind: check
+  path: rtl/core/axi_lite_slave.sv
+  note: awready/wready/arready depend only on rst_ni and the busy/pending flags, never
+    on VALID. wr_valid is the same-cycle T write request. bvalid_q/rvalid_q are loaded
+    only from bvalid_d1_q/rvalid_s1_q at the T+1 edge; the stage-1 pulses are one-cycle
+    values assigned every clock and are never aliased to bvalid/rvalid. busy covers
+    T through the B/R handshake. rdata_s1/rresp_s1 are combinational samples, not
+    flops.
+- kind: check
+  path: rtl/core/reg_block.sv
+  note: Write and read have independent decodes; address error has priority over RO-write
+    SLVERR. wr_resp depends only on wr_addr; rd_data/rd_resp depend only on rd_addr
+    and register state; rd_valid is a sink only. irq_status_q is updated by (irq_status_q
+    & ~irq_clear) | irq_rising, giving set priority for the same-edge W1C race. irq_rising
+    = irq_sync_i & ~ff2_q & armed_q. ff2_q updates every edge; arm_count_q increments
+    for the first two edges and then arms each bit whose current irq_sync_i is low.
+    irq_o = rst_ni && |(irq_status_q & irq_enable_q).
+- kind: check
+  path: rtl/core/sync2_ff.sv
+  note: Two ASYNC_REG flops, d_i -> ff1_q -> ff2_q -> q_o, asynchronous active-low
+    reset, no combinational logic between stages, no edge detect or arming inside
+    the synchronizer.
+- kind: check
+  path: rtl/core/reset_sync.sv
+  note: Two ASYNC_REG flops cleared asynchronously by arst_ni; q1_q loads 1 on the
+    first aclk edge and q2_q follows on the second edge; rst_ni is driven only by
+    q2_q; sync2_ff is not reused.
+- kind: command
+  path: null
+  command: python3 -m rtlctl validate AXI_LITE_REGFILE
+  note: 'Result: AXI_LITE_REGFILE: contract valid (exit 0). All declared inputs and
+    outputs exist, the five output file SHA-256 values match the manifest, and the
+    S5 stage has zero open questions and zero blockers.'
 blockers: []
