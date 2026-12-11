@@ -1,0 +1,13 @@
+FULL: Phase 2 placeholder - running the directed suite only
+FULL: random scenarios and seeds 1001..1120 are Phase 2
+==================================================================
+AXI_LITE_REGFILE Phase 1 smoke: directed suite, seed 1
+Command: make -C /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S6_tb/sim smoke
+Verilator: Verilator 5.055 devel rev v5.054-573-g822dc1e5a (mod)
+==================================================================
+SMOKE SIM: PASS (seed 1)
+TOTAL: 40 tests, 40 passed, 0 failed
+assertions: 72 elaborated checks, 0 failures
+coverage: collected (coverage_summary.log present)
+SMOKE: PASS (directed suite; per-VS logs in results)
+FULL: PLACEHOLDER DONE (directed subset only; 120-seed random + formal are Phase 2)
