@@ -1,0 +1,326 @@
+# 签核契约：AXI_LITE_REGFILE
+# 本文件定义 G3 与 ACCEPT 的硬门槛、回归分层、覆盖/形式闭合规则和证据路径。
+# G3 与 ACCEPT 只能由人批准；agent 只能把阶段置为 ready_for_review。
+block: AXI_LITE_REGFILE
+version: 1
+status: ready_for_review
+gate: G3
+owner: verif-planner
+
+approval:
+  policy: "G3 和 ACCEPT 是 human-only。agent 不得运行 rtlctl gate，不得改
+    gates.yaml，也不得把任何 gate 标成 approved。"
+  g3_command: "python3 -m rtlctl gate AXI_LITE_REGFILE G3 --by <reviewer> --review-report reviews/G3-review.md"
+  accept_command: "python3 -m rtlctl gate AXI_LITE_REGFILE ACCEPT --by <reviewer> --review-report reviews/ACCEPT-review.md"
+  forbidden: "不得由 agent 预填 approved_by/approved_at，不得跳过 review report。"
+  review_inputs:
+    - "vplan.yaml"
+    - "coverage.yaml"
+    - "formal.yaml"
+    - "signoff.yaml"
+    - "../S1_spec/spec.md and ../S1_spec/regmap.yaml"
+    - "../S3_microarch/microarch.md, fsm.md, timing.md, coding_plan.md"
+    - "../reviews/G2-review.md"
+
+counts:
+  requirements: 57
+  features: 31
+  scenarios: 45
+  functional_coverpoints: 35
+  functional_bins: 154
+  cross_coverpoints: 12
+  cross_bins: 102
+  formal_properties: 30
+  hard_gates: 16
+
+hard_gates:
+  - id: HG-001
+    name: "Regression failures"
+    criterion: "Smoke 和 full regression 都是 0 failures、0 timeouts、0 unwaived
+      skips；任何超时按 failure 计。"
+    measurement: "解析 regression summary YAML；失败/超时/未豁免 skip 任一非零即
+      FAIL。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/smoke_summary.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/full_summary.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/regression_counts.yaml"
+    owner: tb-engineer
+    must_pass: true
+
+  - id: HG-002
+    name: "Assertion failures"
+    criterion: "所有 SVA/协议 checker 在 smoke 和 full 中 0 failures；断言 disabled
+      的拍必须由 reset 条件解释。"
+    measurement: "断言 failure counter 和 per-assertion summary；任一 failure 即 FAIL。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/assertions.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence.md#assertions"
+    owner: tb-engineer
+    must_pass: true
+
+  - id: HG-003
+    name: "Functional coverage closure"
+    criterion: "35 个 functional coverpoints 的 154 个 bin 全部命中，或有经人批准
+      的 waiver；未命中项必须列出能闭合它的场景。"
+    measurement: "Full regression 固定 seed 集合的 functional coverage 报告，按
+      VC-001..VC-035 汇总。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/coverage_functional.txt"
+      - "flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence.md#coverage-holes"
+    owner: tb-engineer
+    must_pass: true
+
+  - id: HG-004
+    name: "Cross coverage closure"
+    criterion: "12 个 cross coverpoints 的 102 个 bin 全部命中，或有经人批准的
+      waiver；不可达 bin 必须有书面解释和 owner。"
+    measurement: "Full regression 固定 seed 集合的 cross coverage 报告，按
+      CX-001..CX-012 汇总。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/coverage_cross.txt"
+      - "flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence.md#cross-coverage"
+    owner: tb-engineer
+    must_pass: true
+
+  - id: HG-005
+    name: "Code coverage targets"
+    criterion: "Line coverage >= 95%，toggle coverage >= 85%；branch 只报告，不设
+      数字门禁。低于目标必须有书面解释和人批准。"
+    measurement: "Verilator --coverage line+toggle 的 per-file 表；从 full seed
+      集合收集。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/coverage_line_toggle.txt"
+      - "flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence.md#code-coverage"
+    owner: tb-engineer
+    must_pass: true
+
+  - id: HG-006
+    name: "Formal closure"
+    criterion: "30 个 must-pass formal property 全部在记录的深度 prove/bmc PASS；
+      cover trace 命中；任何降级都有 G3/ACCEPT 人审的 residual risk。"
+    measurement: "sby pass/fail 逐属性；cover-only 不算 proof；超时不算 pass。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/formal_summary.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-001.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence.md#formal"
+    owner: tb-engineer
+    must_pass: true
+
+  - id: HG-007
+    name: "Lint errors"
+    criterion: "Verilator --lint-only -Wall 为 0 errors；每个 warning 有 triage 结论；
+      waiver 只能覆盖文档化的 unused PROT/rd_ready/rd_valid sink。"
+    measurement: "lint exit status + warning 列表；LATCH/MULTIDRIVEN/UNDRIVEN/WIDTH/
+      CASEINCOMPLETE/BLKSEQ/COMBDLY 不得 waive。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/lint.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S8_signoff/tool_report.md#lint"
+    owner: signoff-auditor
+    must_pass: true
+
+  - id: HG-008
+    name: "Synthesis structural checks"
+    criterion: "Yosys synth + check 无 latch、无 multi-driver、无 undriven、无组合环；
+      FF/LUT 与 S2 预算（201 FF / 340 LUT4，±20%）对照并记录偏差。"
+    measurement: "Yosys check 输出、stat 和 netlist 检查。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/synth.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S8_signoff/tool_report.md#synthesis"
+    owner: signoff-auditor
+    must_pass: true
+
+  - id: HG-009
+    name: "CDC/RDC and 2FF structure"
+    criterion: "只有 aclk；irq_src_i 只进 u_irq_sync.d_i；aresetn 只进
+      u_reset_sync.arst_ni；rst_n 只由 u_reset_sync 驱动；两条 2FF 路径级间无组合
+      逻辑；无其他同步器/异步 FIFO。"
+    measurement: "结构扫描脚本或 lint 规则，7/7 S3 §9.5 检查 PASS。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/evidence/cdc_structure.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence.md#cdc"
+    owner: signoff-auditor
+    must_pass: true
+
+  - id: HG-010
+    name: "Reset, abort, and 2FF release"
+    criterion: "aresetn 异步置位无需 aclk；释放恰好 2 个 aclk 沿；内部复位 READY=0、
+      B/R=0、载荷 0、irq_o=0；事务中复位无 B/R 且重试成功；复位清流水线。"
+    measurement: "VS-003/VS-004/VS-006/VS-007/VS-041 与 FP-001/FP-023/FP-028。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-003.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-041.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-023.log"
+    owner: tb-engineer
+    must_pass: true
+
+  - id: HG-011
+    name: "Fixed 2-cycle response and no alias"
+    criterion: "写副作用 T、T+1 无 BVALID、T+2 BVALID/B 握手、T+3 下一写；读 AR T、
+      T+1 数据采样/RVALID=0、T+2 RVALID/R 握手、T+3 下一读；stage-1 pulse 恰好
+      1 拍且不 alias 到顶层。"
+    measurement: "VS-012/VS-017/VS-018 与 FP-004/FP-005/FP-006/FP-011/FP-012/
+      FP-013。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-012.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-018.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-005.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-006.log"
+    owner: tb-engineer
+    must_pass: true
+
+  - id: HG-012
+    name: "Read-after-write at the AR edge"
+    criterion: "T 的写/W1C/IRQ set 对 T+1 数据采样可见；T+1 的更新与采样同沿时读
+      返回 pre-edge 旧值；STATUS[0]/STATUS[1] 遵循同一规则。"
+    measurement: "VS-019/VS-020/VS-021 与 FP-016/FP-017/FP-029。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-019.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-020.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-016.log"
+    owner: tb-engineer
+    must_pass: true
+
+  - id: HG-013
+    name: "Error responses and side-effect freedom"
+    criterion: "非对齐/未映射 DECERR 且 rdata=0；RO 写 SLVERR；地址错误优先；错误
+      和读访问不改变任何寄存器、IRQ_STATUS、IRQ_ENABLE 或 irq_o；不驱动 2'b01。"
+    measurement: "VS-024/VS-025/VS-026/VS-027/VS-039/VS-043 与 FP-024/FP-025/
+      FP-027/FP-030。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-039.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-027.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-024.log"
+    owner: tb-engineer
+    must_pass: true
+
+  - id: HG-014
+    name: "PROT ignored and CTRL.ENABLE non-gating"
+    criterion: "8 个 awprot/arprot 值不改变响应/数据/状态；CTRL.ENABLE=0/1 下 AXI
+      访问、W1C、IRQ 置位/清除行为一致，只有 STATUS[0] 跟随 ENABLE。"
+    measurement: "VS-008/VS-038、FP-026 和 A-EN-01 断言；结构上 unused_prot 是 PROT
+      唯一消费者。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-008.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-038.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-026.log"
+    owner: tb-engineer
+    must_pass: true
+
+  - id: HG-015
+    name: "Must-pass evidence, traceability, and waivers"
+    criterion: "57/57 F 映射到 31 个 VF；每个 must-pass VF 有 evidence 路径；每个
+      must-pass 项有回归/formal/coverage/分析证据；任何 waiver 有人批准、理由、
+      impact 和 review point；无 must-pass 整体豁免。"
+    measurement: "从 vplan/coverage/signoff 生成 evidence index，与 S6/S8 产物逐项
+      对照。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence.md#traceability"
+      - "flow/tasks/AXI_LITE_REGFILE/S4_vplan/manifest.yaml"
+      - "flow/tasks/AXI_LITE_REGFILE/S4_vplan/coverage.yaml#waivers"
+    owner: signoff-auditor
+    must_pass: true
+
+  - id: HG-016
+    name: "Delivery view, hashes, and gate order"
+    criterion: "G1/G2/G3 均 approved 后 ACCEPT 才是 human-approved；deliver/<TASK>/
+      自包含，SHA256SUMS 全部匹配；无 open blocker；无未解决 waiver。"
+    measurement: "gates.yaml 顺序、manifest blocker、deliver/ 清单、SHA256SUMS -c。"
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/gates.yaml"
+      - "flow/tasks/AXI_LITE_REGFILE/S8_signoff/signoff.md"
+      - "deliver/AXI_LITE_REGFILE/SHA256SUMS"
+    owner: signoff-auditor
+    must_pass: true
+
+regression:
+  machine: "4 cores / 3 GB；单个 aclk 域；Verilator 为主，Icarus 只做兼容性检查。"
+  seed_files:
+    smoke: "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/seeds_smoke.txt"
+    full: "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/seeds_full.txt"
+  seeds:
+    smoke: "1..10（10 个）"
+    full: "1001..1120（120 个）；每个 seed 跑全部 random 场景。"
+  tiers:
+    smoke:
+      content: "定向核心 VS-001..VS-010 + seed 1..10 + 断言；不含 formal/lint/synth。"
+      budget: "< 2 分钟墙钟；4 个 cocotb worker；单 worker 内存 < 700 MB。"
+      parallelism: "4 workers。"
+    full:
+      content: "全部 45 个场景 + seed 1001..1120 + 30 个 formal + lint + synth +
+        coverage + model self-test。"
+      budget: "分阶段串行：仿真 <= 25 分钟、formal <= 90 分钟、lint/synth <= 10
+        分钟；总计 <= 2 小时 5 分钟。"
+      parallelism: "仿真 4 workers；formal 1 个 proof 串行；lint/synth 单线程。"
+  reproduction: "失败保存 seed、命令、日志、波形；复现命令形如
+    make -C flow/tasks/AXI_LITE_REGFILE/S6_tb sim SEED=<seed> TEST=<VS-id>。"
+  timeout: "超时按 failure；不得标 skip 或降低 seed 数。"
+  budget_note: "4 cores / 3 GB 下仿真 4 workers 约 2.4 GB 峰值；formal 单进程约
+    1.5 GB。两者并行会超过 3 GB，因此 full tier 必须串行执行。30 个 proof 的
+    10 分钟 worst-case 为 300 分钟，超过预算；实际按 FP 深度 6..16 估算通常远低，
+    若单个 proof > 10 分钟按 formal.yaml downgrade_policy 处理并记录风险。"
+
+coverage_closure:
+  functional: "154/154 functional bins 命中或有人批准的 waiver；未命中项列出闭合
+    场景和 owner。"
+  cross: "102/102 cross bins 命中或有人批准的 waiver；不可达 bin 必须有解释。"
+  code:
+    line: ">= 95%"
+    toggle: ">= 85%"
+    branch: "只报告；低于 90% 时在 S8 evidence.md 解释。"
+  waivers: []
+  waiver_policy: "S4 不预批 waiver；未闭合项保持 open，记录 proposed_waiver、impact、
+    owner、review point；只有人能批准，批准记录写入 S8 evidence.md。"
+
+formal_closure:
+  must_pass_properties: 30
+  mode_policy: "prove 用于控制不变量；bmc 用于 32-bit 数据路径（FP-016/FP-017/
+    FP-029）；cover 只做可达性，不算 proof。"
+  depth_policy: "控制属性 depth 6..16；数据路径 bmc depth 12。深度只增不减来掩盖
+    失败；不得为通过而降低深度。"
+  downgrade: "按 formal.yaml downgrade_policy；记录 residual risk 并由 G3/ACCEPT
+    人审。"
+  evidence: "每个 FP 一个 sby log；formal_summary.log 汇总 30/30。"
+
+residual_risks:
+  - id: R-001
+    text: "RTL 可能在 S5 把 stage-1 pulse 保持或 alias；仿真/formal 必须按 T+2 和
+      1 拍 pulse 证明，而不是只看功能值。"
+    owner: tb-engineer
+    review_point: "G3 / S6 formal / ACCEPT"
+  - id: R-002
+    text: "read-after-write 采样沿可能偏移；FP-016/FP-017/FP-029 只证明结构版本，
+      S6 需在真实 RTL 上复跑并保留 VS-019/VS-020/VS-021。"
+    owner: tb-engineer
+    review_point: "S6 / ACCEPT"
+  - id: R-003
+    text: "S1 model.py 不是周期精确；scoreboard 只比较事务边界，AXI 时序由 TB
+      checker 和 formal 负责。"
+    owner: tb-engineer
+    review_point: "G3 / ACCEPT"
+  - id: R-004
+    text: "G2 OBS-01/OBS-02 的非法状态（pulse+output、both-pending）是故障注入
+      路径，不在合法回归中；S4 不把它们当功能路径，但记录为残余风险。"
+    owner: rtl-designer
+    review_point: "G3 / ACCEPT"
+  - id: R-005
+    text: "irq_src_i 真实异步相位和亚稳态不在形式/仿真中完全建模；2FF 结构和
+      边沿语义可证，物理 MTBF 不在 block 范围。"
+    owner: signoff-auditor
+    review_point: "ACCEPT"
+  - id: R-006
+    text: "30 个 formal proof 的串行 worst-case 超过 4-core/3GB 的单次预算；若实际
+      超时，按 downgrade_policy 降级并记录，不得静默删属性。"
+    owner: verif-planner
+    review_point: "G3 / S8"
+
+signoff_checklist:
+  - "G1 approved；G2 approved；G3 human-approved；顺序正确。"
+  - "57/57 F 有 VF；31/31 VF 有场景或 formal；must-pass evidence 索引完整。"
+  - "Smoke < 2 分钟；full 0 failures / 0 timeouts / 0 unwaived skips。"
+  - "154/154 functional bins、102/102 cross bins 或人批准 waiver。"
+  - "line >= 95%、toggle >= 85%；branch 已报告。"
+  - "30/30 formal PASS 或人批准 downgrade + residual risk。"
+  - "lint 0 error；synth 无 latch/multi-driver/undriven；CDC 7/7。"
+  - "2-cycle、T+1 无响应、T+3 不重拉、read-after-write T/T+1 有仿真和 formal 证据。"
+  - "错误响应/优先级/无副作用、PROT 忽略、ENABLE 不门控有证据。"
+  - "deliver/AXI_LITE_REGFILE/ 自包含；SHA256SUMS -c 通过。"

@@ -1,0 +1,709 @@
+# 覆盖模型：AXI_LITE_REGFILE
+# 覆盖点从 F-001..F-057 和冻结的寄存器/协议契约派生，不从 RTL 结构派生。
+# 每个 functional/cross coverpoint 映射到 VF-xxx；code coverage 只作为辅助信号。
+block: AXI_LITE_REGFILE
+version: 1
+status: ready_for_review
+source_vplan: vplan.yaml
+source_spec: ../S1_spec/spec.md
+source_regmap: ../S1_spec/regmap.yaml
+
+summary:
+  functional_coverpoints: 35
+  functional_bins: 154
+  cross_coverpoints: 12
+  cross_bins: 102
+  total_bins: 256
+
+policy:
+  functional_priority: "功能和交叉覆盖决定闭合；代码覆盖只作为辅助信号，不用
+    100% line coverage 代替行为覆盖。"
+  closure_rule: "所有 must_close 的 functional 和 cross bin 必须在 full regression
+    的固定 seed 集合上命中；未命中项保持 open，列出能闭合它的场景。"
+  illegal_bins: "不可达或非法的 bin 必须解释原因并记录 owner，不得静默删除。"
+  waiver_policy: "S4 不预批 waiver。未闭合项保持 open，记录 proposed_waiver、
+    impact、owner 和 review point；只有人能批准，批准后写入 S8 signoff。"
+  sampling_point: "在 aclk 上升沿后、NBA 更新完成的稳定点采样功能覆盖；组合
+    irq_o 在更新沿之后采样。"
+  coverage_source: "只使用 full regression 的固定 seed 集合收集覆盖，不使用
+    手挑的单次运行。"
+
+functional_coverpoints:
+  - id: VC-001
+    feature: VF-004
+    requirements: [F-004]
+    description: "复位后 8 个寄存器的复位值。"
+    bins:
+      - reset_id
+      - reset_scratch
+      - reset_ctrl
+      - reset_status
+      - reset_irq_status
+      - reset_irq_enable
+      - reset_scratch2
+      - reset_version
+    target: "8 of 8"
+    must_close: true
+
+  - id: VC-002
+    feature: VF-003
+    requirements: [F-005]
+    description: "内部复位窗口的 AXI 输出和 irq_o。"
+    bins:
+      - reset_ready_zero
+      - reset_bvalid_rvalid_zero
+      - reset_bresp_rresp_rdata_zero
+      - reset_irq_o_zero
+    target: "4 of 4"
+    must_close: true
+
+  - id: VC-003
+    feature: VF-003
+    requirements: [F-003, F-052]
+    description: "异步置位和 2FF 同步释放的观察点。"
+    bins:
+      - async_assert_without_aclk
+      - release_edge_1
+      - release_edge_2_ready
+    target: "3 of 3"
+    must_close: true
+
+  - id: VC-004
+    feature: VF-002
+    requirements: [F-002, F-009, F-050]
+    description: "两条受控 CDC 路径的结构存在性。"
+    bins:
+      - irq_2ff_path
+      - reset_release_2ff_path
+    target: "2 of 2"
+    must_close: true
+
+  - id: VC-005
+    feature: VF-006
+    requirements: [F-008]
+    description: "awprot/arprot 8 个值分别被读写访问覆盖。"
+    bins:
+      - awprot_0
+      - awprot_1
+      - awprot_2
+      - awprot_3
+      - awprot_4
+      - awprot_5
+      - awprot_6
+      - awprot_7
+      - arprot_0
+      - arprot_1
+      - arprot_2
+      - arprot_3
+      - arprot_4
+      - arprot_5
+      - arprot_6
+      - arprot_7
+    target: "16 of 16"
+    must_close: true
+
+  - id: VC-006
+    feature: VF-007
+    requirements: [F-010]
+    description: "READY 在空闲、pending、busy 和内部复位状态下的取值。"
+    bins:
+      - ready_idle
+      - ready_aw_pending
+      - ready_w_pending
+      - ready_write_busy
+      - ready_read_busy
+      - ready_internal_reset
+    target: "6 of 6"
+    must_close: true
+
+  - id: VC-007
+    feature: VF-008
+    requirements: [F-011, F-012]
+    description: "B/R 反压持续 1 拍和多拍。"
+    bins:
+      - b_stall_1_cycle
+      - b_stall_multi_cycle
+      - r_stall_1_cycle
+      - r_stall_multi_cycle
+    target: "4 of 4"
+    must_close: true
+
+  - id: VC-008
+    feature: VF-009
+    requirements: [F-014]
+    description: "响应计数：恰好一个 B、恰好一个 R、无孤儿响应。"
+    bins:
+      - exactly_one_b
+      - exactly_one_r
+      - zero_orphan_response
+    target: "3 of 3"
+    must_close: true
+
+  - id: VC-009
+    feature: VF-011
+    requirements: [F-016]
+    description: "AW/W 到达顺序。"
+    bins:
+      - aw_w_same_cycle
+      - aw_first
+      - w_first
+    target: "3 of 3"
+    must_close: true
+
+  - id: VC-010
+    feature: VF-012
+    requirements: [F-017, F-056]
+    description: "写响应 T/T+1/T+2/T+3 观察点。"
+    bins:
+      - write_side_effect_at_t
+      - no_bvalid_at_t1
+      - bvalid_at_t2
+      - ready_at_t3
+    target: "4 of 4"
+    must_close: true
+
+  - id: VC-011
+    feature: VF-012
+    requirements: [F-055]
+    description: "读响应 T/T+1/T+2/T+3 观察点。"
+    bins:
+      - araddr_capture_at_t
+      - rd_valid_only_t1
+      - rvalid_at_t2
+      - arready_at_t3
+    target: "4 of 4"
+    must_close: true
+
+  - id: VC-012
+    feature: VF-012
+    requirements: [F-055, F-056]
+    description: "stage-1 pulse 宽度。"
+    bins:
+      - bvalid_d1_pulse_1_cycle
+      - rvalid_s1_pulse_1_cycle
+    target: "2 of 2"
+    must_close: true
+
+  - id: VC-013
+    feature: VF-010
+    requirements: [F-057]
+    description: "背靠背吞吐。"
+    bins:
+      - write_0333_per_cycle
+      - read_0333_per_cycle
+      - aggregate_0667
+    target: "3 of 3"
+    must_close: true
+
+  - id: VC-014
+    feature: VF-013
+    requirements: [F-018]
+    description: "T 的写/W1C/IRQ 更新对 T 读的 T+1 采样可见。"
+    bins:
+      - raw_t_scratch
+      - raw_t_ctrl_status0
+      - raw_t_irq_status_w1c
+      - raw_t_irq_enable_status1
+      - raw_t_sync_irq_set
+    target: "5 of 5"
+    must_close: true
+
+  - id: VC-015
+    feature: VF-013
+    requirements: [F-018]
+    description: "T+1 的更新与采样同沿，读返回 pre-edge 旧值。"
+    bins:
+      - raw_t1_scratch
+      - raw_t1_ctrl_status0
+      - raw_t1_irq_status_w1c
+      - raw_t1_irq_enable_status1
+      - raw_t1_sync_irq_set
+    target: "5 of 5"
+    must_close: true
+
+  - id: VC-016
+    feature: VF-018
+    requirements: [F-025]
+    description: "8 个映射偏移的读响应和数据。"
+    bins:
+      - read_id
+      - read_scratch
+      - read_ctrl
+      - read_status
+      - read_irq_status
+      - read_irq_enable
+      - read_scratch2
+      - read_version
+    target: "8 of 8"
+    must_close: true
+
+  - id: VC-017
+    feature: VF-017
+    features: [VF-017, VF-016]
+    requirements: [F-024, F-023]
+    description: "8 个映射偏移的写响应（OKAY/SLVERR）。"
+    bins:
+      - write_id_slverr
+      - write_scratch_okay
+      - write_ctrl_okay
+      - write_status_slverr
+      - write_irq_status_okay
+      - write_irq_enable_okay
+      - write_scratch2_okay
+      - write_version_slverr
+    target: "8 of 8"
+    must_close: true
+
+  - id: VC-018
+    feature: VF-015
+    requirements: [F-021]
+    description: "非对齐地址的 4 种形式。"
+    bins:
+      - misaligned_01
+      - misaligned_10
+      - misaligned_11
+      - misaligned_upper_match
+    target: "4 of 4"
+    must_close: true
+
+  - id: VC-019
+    feature: VF-015
+    requirements: [F-022]
+    description: "未映射边界地址。"
+    bins:
+      - unmapped_0x020
+      - unmapped_0x0fc
+      - unmapped_0xffc
+      - unmapped_0xfff
+    target: "4 of 4"
+    must_close: true
+
+  - id: VC-020
+    feature: VF-016
+    requirements: [F-023]
+    description: "RO 写返回 SLVERR 的三类寄存器。"
+    bins:
+      - ro_write_id
+      - ro_write_status
+      - ro_write_version
+    target: "3 of 3"
+    must_close: true
+
+  - id: VC-021
+    feature: VF-016
+    requirements: [F-027]
+    description: "地址错误优先于 RO 写错误。"
+    bins:
+      - priority_unaligned_ro
+      - priority_unmapped_ro
+    target: "2 of 2"
+    must_close: true
+
+  - id: VC-022
+    feature: VF-019
+    requirements: [F-026]
+    description: "响应编码。"
+    bins:
+      - enc_okay
+      - enc_slverr
+      - enc_decerr
+    target: "3 of 3"
+    must_close: true
+
+  - id: VC-023
+    feature: VF-021
+    requirements: [F-036]
+    description: "16 种 wstrb 组合。"
+    bins:
+      - strb_0000
+      - strb_0001
+      - strb_0010
+      - strb_0011
+      - strb_0100
+      - strb_0101
+      - strb_0110
+      - strb_0111
+      - strb_1000
+      - strb_1001
+      - strb_1010
+      - strb_1011
+      - strb_1100
+      - strb_1101
+      - strb_1110
+      - strb_1111
+    target: "16 of 16"
+    must_close: true
+
+  - id: VC-024
+    feature: VF-022
+    requirements: [F-031]
+    description: "CTRL.ENABLE 的 0/1 值。"
+    bins:
+      - ctrl_enable_0
+      - ctrl_enable_1
+    target: "2 of 2"
+    must_close: true
+
+  - id: VC-025
+    feature: VF-022
+    requirements: [F-034, F-037]
+    description: "IRQ_ENABLE 的 lane 0 写和 upper lane 写。"
+    bins:
+      - irq_enable_lane0_write
+      - irq_enable_upper_lane_noop
+    target: "2 of 2"
+    must_close: true
+
+  - id: VC-026
+    feature: VF-023
+    requirements: [F-032]
+    description: "STATUS 的 ENABLE x irq_o 组合。"
+    bins:
+      - status_en0_irq0
+      - status_en1_irq0
+      - status_en0_irq1
+      - status_en1_irq1
+    target: "4 of 4"
+    must_close: true
+
+  - id: VC-027
+    feature: VF-024
+    requirements: [F-033, F-038]
+    description: "IRQ_STATUS 的置位、保持、读不清除和 W1C 写 0。"
+    bins:
+      - irq_status_set
+      - irq_status_hold
+      - irq_status_read_no_clear
+      - irq_status_w1c_zero
+    target: "4 of 4"
+    must_close: true
+
+  - id: VC-028
+    feature: VF-025
+    requirements: [F-039]
+    description: "同沿 set/clear 竞争。"
+    bins:
+      - set_only
+      - set_and_clear_same_bit
+    target: "2 of 2"
+    must_close: true
+
+  - id: VC-029
+    feature: VF-026
+    requirements: [F-051]
+    description: "2FF 同步延迟和保持高不重复置位。"
+    bins:
+      - sync_latency_2_samples
+      - sync_latency_3_samples
+      - held_high_no_second_set
+    target: "3 of 3"
+    must_close: true
+
+  - id: VC-030
+    feature: VF-027
+    requirements: [F-042]
+    description: "清除后源保持高的行为。"
+    bins:
+      - held_high_no_reset_20_cycles
+      - low_then_high_resets
+    target: "2 of 2"
+    must_close: true
+
+  - id: VC-031
+    feature: VF-028
+    requirements: [F-053]
+    description: "per-bit arming 的 4 个边界。"
+    bins:
+      - arm_all_low
+      - arm_one_high_through_reset
+      - arm_bit_later_when_low
+      - third_edge_timing
+    target: "4 of 4"
+    must_close: true
+
+  - id: VC-032
+    feature: VF-029
+    requirements: [F-054]
+    description: "屏蔽状态仍置位且 irq_o 被屏蔽。"
+    bins:
+      - masked_status_sets
+      - masked_irq_o_zero
+    target: "2 of 2"
+    must_close: true
+
+  - id: VC-033
+    feature: VF-030
+    requirements: [F-040]
+    description: "CTRL.ENABLE=0 下的访问/W1C/IRQ 行为。"
+    bins:
+      - enable0_mapped_rw
+      - enable0_w1c
+      - enable0_irq_set
+      - enable0_irq_clear
+    target: "4 of 4"
+    must_close: true
+
+  - id: VC-034
+    feature: VF-031
+    requirements: [F-047]
+    description: "错误访问前后状态快照。"
+    bins:
+      - snapshot_decerr_read
+      - snapshot_decerr_write
+      - snapshot_slverr_write
+    target: "3 of 3"
+    must_close: true
+
+  - id: VC-035
+    feature: VF-020
+    requirements: [F-028, F-029]
+    description: "ID/VERSION 常量。"
+    bins:
+      - id_constant
+      - version_constant
+    target: "2 of 2"
+    must_close: true
+
+cross_coverpoints:
+  - id: CX-001
+    features: [VF-011, VF-008]
+    requirements: [F-016, F-011]
+    description: "AW/W 顺序 x BREADY 反压。"
+    hypothesis: "AW-first/W-first 配对只在 BREADY=1 时被测过，反压可能把 pending
+      与 busy 状态组合成丢请求或提前 B。"
+    bins: 6
+    bin_list:
+      - same_bready1
+      - same_bready0
+      - awfirst_bready1
+      - awfirst_bready0
+      - wfirst_bready1
+      - wfirst_bready0
+    target: "6 of 6"
+    must_close: true
+
+  - id: CX-002
+    features: [VF-010]
+    requirements: [F-015, F-016]
+    description: "读写并发 x B/R 完成顺序。"
+    hypothesis: "共享地址解码/寄存器状态可能让一个通道的响应清除另一个通道的
+      busy，造成丢响应或 2 outstanding。"
+    bins: 4
+    bin_list:
+      - concurrent_b_then_r
+      - concurrent_r_then_b
+      - write_only
+      - read_only
+    target: "4 of 4"
+    must_close: true
+
+  - id: CX-003
+    features: [VF-012, VF-008]
+    requirements: [F-017, F-011, F-012]
+    description: "B/R 反压释放时刻 x 通道。"
+    hypothesis: "T+2 立即握手和 T+3 之后握手可能让 output stage 与下一请求的
+      READY 重叠，产生提前接受或 T+3 重拉 VALID。"
+    bins: 4
+    bin_list:
+      - b_ready_at_t2
+      - b_ready_late
+      - r_ready_at_t2
+      - r_ready_late
+    target: "4 of 4"
+    must_close: true
+
+  - id: CX-004
+    features: [VF-015, VF-016]
+    requirements: [F-021, F-022, F-023]
+    description: "错误类型 x wstrb 类别（写路径）。"
+    hypothesis: "全零 strobe 的错误写可能被误判为 OKAY 或漏掉 DECERR/SLVERR。"
+    bins: 6
+    bin_list:
+      - misaligned_zero_strobe
+      - misaligned_full_strobe
+      - unmapped_zero_strobe
+      - unmapped_full_strobe
+      - ro_zero_strobe
+      - ro_full_strobe
+    target: "6 of 6"
+    must_close: true
+
+  - id: CX-005
+    features: [VF-006]
+    requirements: [F-008]
+    description: "PROT 8 值 x 访问类别。"
+    hypothesis: "PROT 可能只在某个访问类别上被意外译码成错误响应或副作用。"
+    bins: 24
+    bin_list:
+      - prot0_mapped_read
+      - prot0_mapped_write
+      - prot0_error
+      - prot1_mapped_read
+      - prot1_mapped_write
+      - prot1_error
+      - prot2_mapped_read
+      - prot2_mapped_write
+      - prot2_error
+      - prot3_mapped_read
+      - prot3_mapped_write
+      - prot3_error
+      - prot4_mapped_read
+      - prot4_mapped_write
+      - prot4_error
+      - prot5_mapped_read
+      - prot5_mapped_write
+      - prot5_error
+      - prot6_mapped_read
+      - prot6_mapped_write
+      - prot6_error
+      - prot7_mapped_read
+      - prot7_mapped_write
+      - prot7_error
+    target: "24 of 24"
+    must_close: true
+
+  - id: CX-006
+    features: [VF-030, VF-029]
+    requirements: [F-040, F-054]
+    description: "CTRL.ENABLE x IRQ 状态。"
+    hypothesis: "ENABLE 可能被错误地串进 IRQ 置位或掩码路径，只在某个
+      ENABLE/status/enable 组合下暴露。"
+    bins: 8
+    bin_list:
+      - enable0_status0_en0
+      - enable0_status1_en0
+      - enable0_status0_en1
+      - enable0_status1_en1
+      - enable1_status0_en0
+      - enable1_status1_en0
+      - enable1_status0_en1
+      - enable1_status1_en1
+    target: "8 of 8"
+    must_close: true
+
+  - id: CX-007
+    features: [VF-025]
+    requirements: [F-039]
+    description: "W1C clear x 同步 set 同沿。"
+    hypothesis: "clear-priority 实现只在同 bit 同沿 set=1/clear=1 时暴露，普通
+      顺序测试看不到。"
+    bins: 4
+    bin_list:
+      - no_set_no_clear
+      - set_only
+      - clear_only
+      - set_and_clear_same_bit
+    target: "4 of 4"
+    must_close: true
+
+  - id: CX-008
+    features: [VF-005]
+    requirements: [F-006]
+    description: "复位 x 流水阶段。"
+    hypothesis: "某些阶段（T+1 stage-1、B/R pending）复位后可能残留 pulse 或
+      output stage，产生陈旧响应。"
+    bins: 8
+    bin_list:
+      - assert_at_write_t
+      - assert_at_write_t1
+      - assert_at_read_t
+      - assert_at_read_t1
+      - assert_at_b_pending
+      - assert_at_r_pending
+      - release_then_write
+      - release_then_read
+    target: "8 of 8"
+    must_close: true
+
+  - id: CX-009
+    features: [VF-012]
+    requirements: [F-055, F-056]
+    description: "通道 x T+1/T+2 观察。"
+    hypothesis: "读和写的 stage-1 名字不同，可能在其中一个通道上把 T+1 当响应
+      或把 T+2 当数据采样。"
+    bins: 4
+    bin_list:
+      - write_t1_no_bvalid
+      - write_t2_bvalid
+      - read_t1_no_rvalid
+      - read_t2_rvalid
+    target: "4 of 4"
+    must_close: true
+
+  - id: CX-010
+    features: [VF-022, VF-021]
+    requirements: [F-031, F-034, F-037]
+    description: "wstrb 类别 x 子字寄存器。"
+    hypothesis: "CTRL/IRQ_STATUS/IRQ_ENABLE 的已实现位都在 byte 0；upper-lane
+      写可能被误当成有效更新。"
+    bins: 12
+    bin_list:
+      - ctrl_zero_strobe
+      - ctrl_lane0_strobe
+      - ctrl_upper_only_strobe
+      - ctrl_all_strobe
+      - irq_status_zero_strobe
+      - irq_status_lane0_strobe
+      - irq_status_upper_only_strobe
+      - irq_status_all_strobe
+      - irq_enable_zero_strobe
+      - irq_enable_lane0_strobe
+      - irq_enable_upper_only_strobe
+      - irq_enable_all_strobe
+    target: "12 of 12"
+    must_close: true
+
+  - id: CX-011
+    features: [VF-014, VF-015, VF-016]
+    requirements: [F-020, F-021, F-022, F-023]
+    description: "地址类别 x 访问方向。"
+    hypothesis: "解码可能只对一个方向正确；写路径可能把未映射地址别名到读路径
+      的映射表。"
+    bins: 8
+    bin_list:
+      - mapped_read
+      - mapped_write
+      - misaligned_read
+      - misaligned_write
+      - unmapped_read
+      - unmapped_write
+      - boundary_read
+      - boundary_write
+    target: "8 of 8"
+    must_close: true
+
+  - id: CX-012
+    features: [VF-013]
+    requirements: [F-018]
+    description: "RAW 时刻 x 可写寄存器类别。"
+    hypothesis: "read-after-write 可能只对 SCRATCH 正确；W1C/IRQ/STATUS 的组合
+      读路径可能绕过 T+1 采样规则。"
+    bins: 14
+    bin_list:
+      - t_visible_scratch
+      - t_visible_scratch2
+      - t_visible_ctrl_status0
+      - t_visible_irq_status
+      - t_visible_irq_enable_status1
+      - t_visible_irq_o_status1
+      - t_visible_w1c_clear
+      - t1_preedge_scratch
+      - t1_preedge_scratch2
+      - t1_preedge_ctrl_status0
+      - t1_preedge_irq_status
+      - t1_preedge_irq_enable_status1
+      - t1_preedge_irq_o_status1
+      - t1_preedge_w1c_clear
+    target: "14 of 14"
+    must_close: true
+
+code_coverage:
+  line: ">= 95%"
+  toggle: ">= 85%"
+  branch: "只报告，不设硬门禁；低于 90% 时在 S8 evidence.md 解释原因。"
+  measurement: "Verilator --coverage line+toggle 在 full regression 的固定 seed
+    集合上收集；按文件报告。"
+  limits: "代码覆盖不证明协议时序、W1C set-wins、RAW 或 CDC；这些由 VC/CX/FP
+    证明。"
+
+waivers: []

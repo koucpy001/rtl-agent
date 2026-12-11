@@ -1,0 +1,16 @@
+AXI_LITE_REGFILE S4 plan check
+stage: flow/tasks/AXI_LITE_REGFILE/S4_vplan
+inputs: vplan.yaml coverage.yaml formal.yaml signoff.yaml grill.md
+
+count.requirements: 57
+count.features: 31
+count.scenarios: 45
+count.functional_coverpoints: 35
+count.functional_bins: 154
+count.cross_coverpoints: 12
+count.cross_bins: 102
+count.formal_properties: 30
+count.hard_gates: 16
+count.grill_questions: 28
+
+PASS: all deterministic S4 plan checks

@@ -1,0 +1,1283 @@
+# 验证计划：AXI_LITE_REGFILE
+# 从冻结的 G1 需求（F-001..F-057）和 G2 批准的 S3 微架构派生；本文件只做计划，
+# 不包含 RTL 或 TB。YAML 键、稳定 ID、信号名和文件路径保持 English。
+block: AXI_LITE_REGFILE
+version: 1
+status: ready_for_review
+gate: G3
+owner: verif-planner
+created_at: "2026-12-11T00:00:00+00:00"
+
+sources:
+  task: ../task.yaml
+  task_brief: ../S0_intake/task_brief.md
+  spec: ../S1_spec/spec.md
+  regmap: ../S1_spec/regmap.yaml
+  reference_model: ../S1_spec/model.py
+  open_questions: ../S1_spec/open_questions.md
+  architecture: ../S2_arch/architecture.md
+  architecture_decision: ../S2_arch/decision.md
+  microarch: ../S3_microarch/microarch.md
+  fsm: ../S3_microarch/fsm.md
+  timing: ../S3_microarch/timing.md
+  coding_plan: ../S3_microarch/coding_plan.md
+  g2_review: ../reviews/G2-review.md
+
+oracle:
+  model: ../S1_spec/model.py
+  role: "寄存器事务级 scoreboard oracle：寄存器状态、地址解码、字节选通、W1C、粘滞
+    IRQ、使能掩码和 irq_o。"
+  api:
+    - "reset()"
+    - "read(addr) -> (data, resp)"
+    - "write(addr, data, strb=0xF) -> resp"
+    - "sample_irq_src(raw) -> rising_mask"
+    - "irq_o() -> int"
+    - "status() -> int"
+    - "read_reg(name) / write_reg(name, data, strb=0xF)"
+  constants:
+    OKAY: 0
+    SLVERR: 2
+    DECERR: 3
+    WRITE_LATENCY: 2
+    READ_LATENCY: 2
+  cycle_accuracy_limits:
+    - "模型是事务级；不产生 AXI 握手、BVALID/RVALID 或 T/T+1/T+2 波形。"
+    - "模型按调用顺序应用同一沿的事件；不内建 W1C set-wins、read-after-write 或
+      T+1 pre-edge 仲裁。"
+    - "模型不建模亚稳态、X 传播、异步输入相对 aclk 的建立/保持，也不建模 2FF reset
+      synchronizer 的释放窗口。"
+    - "模型不建模 bready/rready 反压下的周期级停顿。"
+  tb_cycle_checks:
+    - "T/T+1/T+2 响应阶段、T+3 下一请求、T+1 无 B/R。"
+    - "bvalid_d1_q/rvalid_s1_q one-cycle pulse、output-flop 装载、无 alias。"
+    - "同沿 read-after-write：T 写/W1C/IRQ set 对 T+1 数据采样可见；T+1 更新为 pre-edge。"
+    - "W1C set-wins：同一 bit 同沿 set=1、clear=1 时下一拍 status=1。"
+    - "per-bit arming：第三个 aclk 沿、current ff2、高穿复位只阻止该 bit。"
+  tb_call_order_for_model:
+    - "同沿 T 写对 T 读可见：先 write()，再 read()。"
+    - "T 读后 T+1 写：先 read()，再 write()，读返回 pre-edge 旧值。"
+    - "同沿 W1C clear 与同步 set：先 write() 清除，再 sample_irq_src()。"
+  model_health: "S1_spec/evidence/model_selftest.log 必须为 PASS；模型自检失败时
+    scoreboard 证据无效。"
+
+method_policy:
+  selection_order: [directed, assertion, formal, random, analysis]
+  rule: "选择能因该需求失败原因而失败的最便宜手段；random 不替代定向边界，formal
+    不替代端到端 scoreboard，分析不替代可执行检查。"
+  all_features_must_pass: true
+  must_pass_rule: "31 个 VF 全部 must_pass；任何 must_pass 失败都阻断 G3/ACCEPT。"
+  evidence_rule: "每个 must_pass VF 至少有一个 planned evidence 路径；路径必须位于
+    flow/tasks/AXI_LITE_REGFILE/ 下，且由 S6/S8 生成。"
+  waiver_rule: "S4 不预批 waiver；未闭合项保持 open，记录 owner 与 review point，
+    由人在 G3/ACCEPT 决定。"
+  no_reverse_derivation: "覆盖和场景从 F-001..F-057 派生，不从 RTL 结构反向派生。"
+
+timing_hook_map:
+  VH-AXI-06:
+    features: [VF-012]
+    scenarios: [VS-012, VS-017, VS-018]
+    formal: [FP-004, FP-005, FP-006]
+    description: "写 T→T+2、读 T→T+1 数据→T+2 RVALID；T+1 无 B/R；T+3 不是响应周期。"
+  VH-AXI-07:
+    features: [VF-012]
+    scenarios: [VS-018]
+    formal: [FP-011, FP-012, FP-013]
+    description: "bvalid_d1_q/rvalid_s1_q one-cycle pulse；bvalid_q/rvalid_q 才是
+      output stage；禁止 alias。"
+  VH-AXI-08:
+    features: [VF-013]
+    scenarios: [VS-019, VS-020, VS-021]
+    formal: [FP-016, FP-017, FP-029]
+    description: "T 写/W1C/IRQ set 对 T+1 采样可见；T+1 更新为 pre-edge；STATUS 同理。"
+  VH-AXI-09:
+    features: [VF-010]
+    scenarios: [VS-016, VS-045]
+    formal: [FP-014]
+    description: "wr_busy_q/rd_busy_q 覆盖 T→B/R 握手；T+1/T+2 READY=0；T+3 接受
+      下一请求；每通道 0.333、聚合 0.667。"
+  VH-RST-01:
+    features: [VF-003]
+    scenarios: [VS-003, VS-004]
+    formal: [FP-001, FP-023, FP-028]
+    description: "aresetn 异步置低 rst_n；释放恰好 2 个 aclk 沿；复位窗口 READY=0、
+      B/R=0；流水线清 0。"
+  VH-IRQ-01:
+    features: [VF-026]
+    scenarios: [VS-034]
+    formal: [FP-021]
+    description: "irq_src_i -> ff1 -> ff2；ff2/ff2_q 0→1 边沿检测；raw/ff1 不直接置位。"
+  VH-IRQ-02:
+    features: [VF-028]
+    scenarios: [VS-036]
+    formal: [FP-020]
+    description: "arm_count 全局 2 拍 startup；第三个沿起 current ff2 为低才 armed；
+      高穿复位只阻止该 bit。"
+  VH-ERR-01:
+    features: [VF-031]
+    scenarios: [VS-039]
+    formal: [FP-030]
+    description: "DECERR/SLVERR 读/写前后全状态快照一致；IRQ_STATUS/IRQ_ENABLE/irq_o
+      不变。"
+  VH-PROT-01:
+    features: [VF-006]
+    scenarios: [VS-008]
+    formal: [FP-026]
+    description: "awprot/arprot 8 值 × 读/写 × mapped/RO/unmapped；响应、数据、状态不变。"
+  VH-EN-01:
+    features: [VF-030]
+    scenarios: [VS-038]
+    formal: []
+    assertions: [A-EN-01]
+    description: "CTRL.ENABLE=0/1 下 AXI 访问、寄存器读写、W1C、IRQ set/clear 行为一致；
+      只有 STATUS[0] 跟随 ENABLE。"
+
+features:
+  - id: VF-001
+    requirement: F-001
+    requirements: [F-001]
+    description: "AXI4-Lite 从端端口集合、方向、位宽和参数与 G1 F-001 完全一致；
+      不增加 ID、burst、QoS、Region 或写应答依赖端口。"
+    method: analysis
+    supporting_methods: [directed]
+    method_rationale: "端口契约是静态结构；lint/elaboration 的显式端口比较比任何
+      仿真都直接，且不会因测试未触发而漏检。"
+    must_pass: true
+    scenarios: [VS-001]
+    formal_properties: []
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/evidence/interface_check.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/lint.log"
+    notes: "端口检查同时核对 ADDR_W=12、DATA_W=32、STRB_W=4；参数覆盖不算接口变更。"
+
+  - id: VF-002
+    requirement: F-002
+    requirements: [F-002, F-009, F-050]
+    description: "只有 aclk 一个时钟；只存在 irq_src_i 2FF 和 reset 释放 2FF 两条
+      CDC；无异步 FIFO、第二同步器或第二时钟；CTRL.ENABLE 不门控寄存器/中断。"
+    method: analysis
+    supporting_methods: []
+    method_rationale: "CDC 数量和位置是结构属性；脚本扫描实例、时钟/复位 fanout
+      和 always_ff 敏感表可以证伪，仿真无法证明不存在。"
+    must_pass: true
+    scenarios: [VS-002]
+    formal_properties: []
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/evidence/cdc_structure.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S8_signoff/evidence/lint.log"
+    notes: "结构检查清单见 S3 architecture.md §9.5 与 coding_plan.md §4.3。"
+
+  - id: VF-003
+    requirement: F-003
+    requirements: [F-003, F-005, F-007, F-052]
+    description: "aresetn 异步置低内部 rst_n；2FF reset synchronizer 在 2 个 aclk
+      沿后同步释放；内部复位期间 READY=0、B/R=0、载荷 0、irq_o=0；释放后空闲
+      READY=1 且无陈旧响应。"
+    method: formal
+    supporting_methods: [directed]
+    method_rationale: "复位释放窗口和异步置位的时序不适合纯随机仿真；小状态空间的
+      formal 能覆盖任意复位时刻，定向测试校准波形。"
+    must_pass: true
+    scenarios: [VS-003, VS-004]
+    formal_properties: [FP-001, FP-023, FP-028]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-003.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-004.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-001.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-023.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-028.log"
+    notes: "VS-003 在 aclk 停止时拉低 aresetn，检查 rst_n 立即为 0；VS-004 数沿。"
+
+  - id: VF-004
+    requirement: F-004
+    requirements: [F-004]
+    description: "复位后 8 个寄存器取冻结值：ID=0x4158_494C、VERSION=0x0001_0000、
+      SCRATCH/SCRATCH2/CTRL/STATUS/IRQ_STATUS/IRQ_ENABLE=0。"
+    method: directed
+    supporting_methods: [assertion]
+    method_rationale: "复位值集合有限且逐项可读；定向读回是最直接的证据。"
+    must_pass: true
+    scenarios: [VS-005]
+    formal_properties: []
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-005.log"
+    notes: "STATUS 是组合读；复位后 STATUS=0。"
+
+  - id: VF-005
+    requirement: F-006
+    requirements: [F-006]
+    description: "事务处理中 aresetn 拉低时放弃事务：不产生 B/R，不保留部分
+      AW/W/AR 或流水线状态，已发生的副作用被复位值覆盖；释放后重试成功。"
+    method: directed
+    supporting_methods: [formal]
+    method_rationale: "复位注入点可枚举（AW/W pending、T、T+1、T+2、读 T/T+1/T+2）；
+      定向注入加复位不变量 formal 覆盖有限状态。"
+    must_pass: true
+    scenarios: [VS-006, VS-007, VS-041]
+    formal_properties: [FP-028]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-006.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-007.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-041.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-028.log"
+    notes: "VS-041 在写/读流水每个阶段注入复位；每个用例都检查无 B/R 且重试成功。"
+
+  - id: VF-006
+    requirement: F-008
+    requirements: [F-008]
+    description: "awprot/arprot 被忽略：8 个 PROT 值不改变响应、读数据或寄存器
+      状态；不因保护属性产生 SLVERR/DECERR。"
+    method: directed
+    supporting_methods: [assertion]
+    method_rationale: "PROT 空间只有 8 值，可穷举；与访问类型交叉后仍很小。"
+    must_pass: true
+    scenarios: [VS-008]
+    formal_properties: [FP-026]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-008.log"
+    notes: "结构上 awprot/arprot 只进 lint sink，不进入功能路径。"
+
+  - id: VF-007
+    requirement: F-010
+    requirements: [F-010]
+    description: "内部复位释放后空闲通道 READY=1；READY 不组合依赖对应 VALID；
+      READY=1 后保持到握手（内部复位可覆盖）；内部复位期间 READY=0。"
+    method: assertion
+    supporting_methods: [formal]
+    method_rationale: "READY 方程是每拍局部不变量；SVA 可在所有仿真中持续检查，
+      formal 证明无 VALID 依赖且覆盖任意输入序列。"
+    must_pass: true
+    scenarios: [VS-009]
+    formal_properties: [FP-002, FP-003]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-009.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/assertions.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-002.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-003.log"
+    notes: "逐通道方程：awready 只看 aw_pending_q；wready 只看 w_pending_q。"
+
+  - id: VF-008
+    requirement: F-011
+    requirements: [F-011, F-012]
+    description: "BVALID/RVALID 不组合依赖 BREADY/RREADY；VALID=1 且 READY=0 时
+      VALID 保持、BRESP/RDATA/RRESP 稳定。"
+    method: assertion
+    supporting_methods: [formal, stress]
+    method_rationale: "稳定性是协议不变量；断言在长反压下持续检查，formal 排除
+      组合依赖和任意反压序列。"
+    must_pass: true
+    scenarios: [VS-010]
+    formal_properties: [FP-007, FP-008]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-010.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/assertions.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-007.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-008.log"
+    notes: "反压包括 1 拍、连续多拍、T+2 释放和 T+3 后释放。"
+
+  - id: VF-009
+    requirement: F-013
+    requirements: [F-013, F-014, F-019, F-046]
+    description: "不得在 AW+W 或 AR 握手前给出 B/R；每个被接受事务恰好一个响应；
+      无请求不响应；载荷只在 VALID=1 时有效。"
+    method: formal
+    supporting_methods: [assertion, random]
+    method_rationale: "响应计数和“无提前/无重复”是典型控制不变量；formal 覆盖
+      任意握手交错，随机回归提供端到端交叉检查。"
+    must_pass: true
+    scenarios: [VS-011]
+    formal_properties: [FP-009, FP-010]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-011.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/assertions.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-009.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-010.log"
+    notes: "响应计数以 accepted request 与 handshake 计数为准。"
+
+  - id: VF-010
+    requirement: F-015
+    requirements: [F-015, F-057]
+    description: "同通道最多 1 outstanding；1W+1R 可并发；响应完成前不接受同通道
+      第二个请求；bready/rready=1 时每通道 0.333 txn/cycle、聚合 0.667；下一请求
+      不早于 T+3。"
+    method: formal
+    supporting_methods: [stress]
+    method_rationale: "busy 覆盖和 T+3 是周期级控制属性；压力测试给吞吐和死锁
+      提供可测证据，formal 证明任意反压下的互斥。"
+    must_pass: true
+    scenarios: [VS-015, VS-016, VS-045]
+    formal_properties: [FP-014]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-016.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-045.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-014.log"
+    notes: "吞吐按 300 个背靠背周期统计；不把 AW-W skew 算进从设备服务率。"
+
+  - id: VF-011
+    requirement: F-016
+    requirements: [F-016]
+    description: "AW 与 W 可任意顺序、任意间隔到达；模块正确配对同一写事务；
+      AR 与写事务独立；B/R 无顺序保证。"
+    method: directed
+    supporting_methods: [random]
+    method_rationale: "顺序空间只有同沿/AW 先/W 先三类，定向 skew 扫描最直接；
+      随机回归覆盖长间隔和并发。"
+    must_pass: true
+    scenarios: [VS-012, VS-013, VS-014]
+    formal_properties: [FP-015]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-013.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-014.log"
+    notes: "AW-first/W-first 分别扫描 1、2、5、17 拍 skew。"
+
+  - id: VF-012
+    requirement: F-017
+    requirements: [F-017, F-055, F-056]
+    description: "固定 2-cycle 响应：写副作用在较晚 AW/W 握手沿 T，BVALID 在 T+2；
+      读地址 T 采样、数据 T+1 采样、RVALID 在 T+2；T+1 无 B/R，T+3 不重新拉高；
+      不得增加或减少流水级。"
+    method: formal
+    supporting_methods: [assertion, directed]
+    method_rationale: "T/T+1/T+2 是硬周期契约，仿真只能采样有限序列；formal 对
+      one-cycle pulse 和 output stage 装载做精确证明。"
+    must_pass: true
+    scenarios: [VS-012, VS-017, VS-018]
+    formal_properties: [FP-004, FP-005, FP-006, FP-011, FP-012, FP-013]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-012.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-017.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-004.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-005.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-006.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-013.log"
+    notes: "关键反例语义：BVALID/RVALID 早到 T+1、晚到 T+3、pulse 保持或 alias。"
+
+  - id: VF-013
+    requirement: F-018
+    requirements: [F-018]
+    description: "read-after-write at the AR edge：T 的写副作用、W1C 清除或 IRQ
+      置位对 AR 在 T、数据在 T+1 采样的读可见；T+1 的更新与采样同沿，读返回
+      pre-edge 旧值；STATUS 遵循同一规则。"
+    method: formal
+    supporting_methods: [directed]
+    method_rationale: "T/T+1 可见性是采样沿的精确关系，定向波形可校准，formal
+      在任意写/读地址组合下证明读 mux 不依赖写请求。"
+    must_pass: true
+    scenarios: [VS-019, VS-020, VS-021]
+    formal_properties: [FP-016, FP-017, FP-029]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-019.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-020.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-016.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-017.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-029.log"
+    notes: "覆盖 SCRATCH、CTRL→STATUS[0]、IRQ_STATUS、IRQ_ENABLE、irq_o→STATUS[1]。"
+
+  - id: VF-014
+    requirement: F-020
+    requirements: [F-020, F-049]
+    description: "12 位字节地址只映射 8 个 word offset；不对地址做别名；
+      0x000..0x01C 之外不返回 OKAY。"
+    method: directed
+    supporting_methods: [formal]
+    method_rationale: "映射空间有限；8 个偏移加边界/别名扫描可穷举，formal 证明
+      one-hot 解码和未映射不 OKAY。"
+    must_pass: true
+    scenarios: [VS-022, VS-023]
+    formal_properties: [FP-025]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-023.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-025.log"
+    notes: "扫描 0x01C/0x020/0x03C/0x0FC/0xFFC/0xFFF 与 addr[11:5]!=0 的别名样例。"
+
+  - id: VF-015
+    requirement: F-021
+    requirements: [F-021, F-022]
+    description: "非对齐或未映射读/写返回 DECERR；错误读 rdata=0；写无任何寄存器
+      副作用。"
+    method: directed
+    supporting_methods: [formal, assertion]
+    method_rationale: "错误地址可枚举；前后状态快照能直接证明无副作用，formal
+      排除解码漏网。"
+    must_pass: true
+    scenarios: [VS-024, VS-025]
+    formal_properties: [FP-024, FP-025, FP-030]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-024.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-025.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-024.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-030.log"
+    notes: "非对齐扫描 addr[1:0]=01/10/11 且高位命中映射寄存器；未映射扫描对齐地址。"
+
+  - id: VF-016
+    requirement: F-023
+    requirements: [F-023, F-027]
+    description: "对 ID/STATUS/VERSION 的写返回 SLVERR 且无副作用；地址解码错误
+      优先于 RO 写错误：非对齐或未映射即使落在 RO 范围也返回 DECERR。"
+    method: directed
+    supporting_methods: [formal]
+    method_rationale: "优先级是有限组合；定向构造“RO 地址 + 非对齐/未映射”即可
+      证伪，formal 证明解码优先级。"
+    must_pass: true
+    scenarios: [VS-026, VS-027]
+    formal_properties: [FP-024]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-026.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-027.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-024.log"
+    notes: "全零 wstrb 的 RO 写仍为 SLVERR；响应由地址和访问类型决定。"
+
+  - id: VF-017
+    requirement: F-024
+    requirements: [F-024]
+    description: "对 SCRATCH/SCRATCH2/CTRL/IRQ_ENABLE/IRQ_STATUS 的映射写返回
+      OKAY，并按 4.4 节执行副作用。"
+    method: directed
+    supporting_methods: [random]
+    method_rationale: "每个寄存器的写语义不同，定向矩阵能定位具体字段；随机
+      scoreboard 覆盖组合序列。"
+    must_pass: true
+    scenarios: [VS-028]
+    formal_properties: []
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-028.log"
+    notes: "包括零 strobe、upper-lane-only、保留位写。"
+
+  - id: VF-018
+    requirement: F-025
+    requirements: [F-025]
+    description: "所有映射读返回 OKAY 和 4.4 节定义的数据；不得对映射读返回
+      SLVERR。"
+    method: random
+    supporting_methods: [directed]
+    method_rationale: "映射读数据依赖当前状态；随机读写序列配合 model.py
+      scoreboard 比逐条定向更能发现状态相关错误。"
+    must_pass: true
+    scenarios: [VS-022, VS-040]
+    formal_properties: []
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-022.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-040.log"
+    notes: "scoreboard 比较每个映射读的 (data, resp) 与 model.py。"
+
+  - id: VF-019
+    requirement: F-026
+    requirements: [F-026]
+    description: "响应编码为 OKAY=2'b00、SLVERR=2'b10、DECERR=2'b11；模块不得
+      驱动 2'b01。"
+    method: assertion
+    supporting_methods: [formal]
+    method_rationale: "编码是每拍局部不变量；断言覆盖所有 B/R，formal 排除任意
+      状态下的非法编码。"
+    must_pass: true
+    scenarios: [VS-043]
+    formal_properties: [FP-027]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-043.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-027.log"
+    notes: "rresp 不出现 SLVERR；检查 B/R 的所有 VALID 拍。"
+
+  - id: VF-020
+    requirement: F-028
+    requirements: [F-028, F-029]
+    description: "ID 恒为 0x4158_494C，VERSION 恒为 0x0001_0000；两者 RO，写返回
+      SLVERR 且值不变。"
+    method: directed
+    supporting_methods: [random]
+    method_rationale: "常量只有两个；定向读后写再读即可证明，随机回归防止间接
+      状态污染。"
+    must_pass: true
+    scenarios: [VS-044]
+    formal_properties: []
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-044.log"
+    notes: "写 0xFFFF_FFFF 和 0x0000_0000 都不得改变常量。"
+
+  - id: VF-021
+    requirement: F-030
+    requirements: [F-030, F-036]
+    description: "SCRATCH 和 SCRATCH2 是 32 位 RW；写按 wstrb 逐字节合并，16 种
+      strobe 组合下未选中字节保持不变。"
+    method: directed
+    supporting_methods: [random]
+    method_rationale: "16 种 strobe 可穷举；定向矩阵能唯一确定字节 lane 映射。"
+    must_pass: true
+    scenarios: [VS-029]
+    formal_properties: []
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-029.log"
+    notes: "每个 strobe 用唯一字节图案（0x11/0x22/0x33/0x44）避免掩码歧义。"
+
+  - id: VF-022
+    requirement: F-031
+    requirements: [F-031, F-034, F-037]
+    description: "CTRL.ENABLE 和 IRQ_ENABLE[3:0] 只由 wstrb[0] 更新；保留位读 0、
+      写忽略；CTRL/IRQ_STATUS/IRQ_ENABLE 的 upper lane 写不改变已实现位。"
+    method: directed
+    supporting_methods: [assertion]
+    method_rationale: "字段位置和 lane 组合有限；定向写保留位和 upper lane 是
+      最直接的证伪。"
+    must_pass: true
+    scenarios: [VS-030, VS-042]
+    formal_properties: []
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-030.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-042.log"
+    notes: "写 0xFFFF_FFFF 后 CTRL 读回 0x1、IRQ_ENABLE 读回 0xF。"
+
+  - id: VF-023
+    requirement: F-032
+    requirements: [F-032, F-043, F-044]
+    description: "STATUS 为组合读：bit0=CTRL.ENABLE、bit1=当前 irq_o、高位 0；
+      irq_o=|(IRQ_STATUS & IRQ_ENABLE) 是组合输出；更新沿后立即反映；STATUS 读
+      在 T+1 采样，T 更新可见、T+1 更新 pre-edge。"
+    method: assertion
+    supporting_methods: [directed, formal]
+    method_rationale: "公式和可见性是每拍关系；断言覆盖所有拍，定向扫描 4 种
+      ENABLE×irq_o 组合，formal 证明组合性和 T/T+1 规则。"
+    must_pass: true
+    scenarios: [VS-031]
+    formal_properties: [FP-022, FP-029]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-031.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/assertions.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-022.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-029.log"
+    notes: "STATUS 不存储；不得用粘滞副本代替 bit1。"
+
+  - id: VF-024
+    requirement: F-033
+    requirements: [F-033, F-035, F-038, F-048]
+    description: "IRQ_STATUS[3:0] 为粘滞状态；高位读 0、写忽略；读不清除；W1C
+      只能清除不能置位；W1C 写 0 保持、非 lane 0 无效；已屏蔽源不得驱动 irq_o。"
+    method: directed
+    supporting_methods: [formal]
+    method_rationale: "W1C 方向（清零/保持/不能置位）可用有限写序列穷举；formal
+      证明状态转移不产生 0→1。"
+    must_pass: true
+    scenarios: [VS-032]
+    formal_properties: [FP-019]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-032.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-019.log"
+    notes: "写 0x0000_0000、0x0000_000F、0xFFFF_FFFF 和 wstrb=0xE 四种情况。"
+
+  - id: VF-025
+    requirement: F-039
+    requirements: [F-039]
+    description: "同一 aclk 沿同一 bit 既有同步 0→1 置位又有 W1C 清除时，置位
+      优先，IRQ_STATUS[i] 在该沿后保持 1。"
+    method: formal
+    supporting_methods: [directed]
+    method_rationale: "同沿竞争是周期精确关系；formal 对任意 ff2/ff2_q/clear
+      组合证伪 clear-wins 实现；定向波形校准。"
+    must_pass: true
+    scenarios: [VS-033]
+    formal_properties: [FP-018]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-033.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-018.log"
+    notes: "bit 级独立；不同 bit 的 set/clear 不互相影响。"
+
+  - id: VF-026
+    requirement: F-041
+    requirements: [F-041, F-045, F-051]
+    description: "irq_src_i 每 bit 经 ff1->ff2 两级同步；在 ff2 相对 ff2_q 的
+      0→1 且该 bit armed 时置位 IRQ_STATUS；ff2 在输入高后 2 个 aclk 采样变高；
+      原始输入和 ff1 不直接置位。"
+    method: formal
+    supporting_methods: [directed, random]
+    method_rationale: "边沿检测的时序和“不得旁路”是结构+周期属性；formal 证明
+      ff2_q 关系，随机异步相位扫描覆盖无最小脉宽。"
+    must_pass: true
+    scenarios: [VS-034]
+    formal_properties: [FP-021]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-034.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-021.log"
+    notes: "VH-IRQ-01；输入按 level-sensitive 建模：TB 在采样沿附近保持电平至少
+      1 个 aclk 周期；亚周期脉冲不在保证范围。"
+
+  - id: VF-027
+    requirement: F-042
+    requirements: [F-042]
+    description: "W1C 清除后若同步后的 irq_src_i 仍为高，IRQ_STATUS[i] 保持 0，
+      直到同步输入先回低再发生新的 0→1。"
+    method: directed
+    supporting_methods: [formal]
+    method_rationale: "这是“清除后保持高”的边界状态机；定向序列可精确构造，
+      formal 证明不存在自行重设。"
+    must_pass: true
+    scenarios: [VS-035]
+    formal_properties: [FP-019, FP-021]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-035.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-019.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-021.log"
+    notes: "清除后保持高至少 20 拍，再拉低 3 拍，再拉高。"
+
+  - id: VF-028
+    requirement: F-053
+    requirements: [F-053]
+    description: "复位后每 bit 独立 unarmed；arm_count 从 0 开始，前两个 aclk 沿
+      只递增；第三个沿起 current ff2 为低的 bit 才 armed；高穿复位的 bit 只阻止
+      该 bit，其他 bit 正常 armed；该 bit 先低后高才可置位。"
+    method: formal
+    supporting_methods: [directed]
+    method_rationale: "arming 是复位后有限拍的状态机；formal 覆盖任意 ff2 初值，
+      定向测试给出可读波形证据。"
+    must_pass: true
+    scenarios: [VS-036]
+    formal_properties: [FP-020]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-036.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-020.log"
+    notes: "VH-IRQ-02；覆盖 bit3 高穿复位、bits0-2 低。"
+
+  - id: VF-029
+    requirement: F-054
+    requirements: [F-054]
+    description: "IRQ_ENABLE[i]=0 不阻止 IRQ_STATUS[i] 置位；使能位只屏蔽 irq_o；
+      sticky、W1C 和读取行为与使能无关。"
+    method: assertion
+    supporting_methods: [directed, formal]
+    method_rationale: "屏蔽只影响输出组合，不影响状态置位；断言持续检查，
+      formal 证明屏蔽下 set 仍发生。"
+    must_pass: true
+    scenarios: [VS-037]
+    formal_properties: [FP-022]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-037.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-022.log"
+    notes: "masked 状态下 set 后读 IRQ_STATUS=1、irq_o=0；使能后 irq_o=1。"
+
+  - id: VF-030
+    requirement: F-040
+    requirements: [F-040]
+    description: "CTRL.ENABLE 只是软件可见状态位；ENABLE=0/1 不门控 AXI 访问、
+      寄存器读写、IRQ_STATUS 置位/清除或 irq_o；只有 STATUS[0] 变化。"
+    method: assertion
+    supporting_methods: [directed]
+    method_rationale: "门控 bug 会在任意访问中改变行为；定向 ENABLE×访问矩阵
+      加持续断言最直接。"
+    must_pass: true
+    scenarios: [VS-038]
+    formal_properties: []
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-038.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/assertions.log"
+    notes: "VH-EN-01；ENABLE=0/1 各跑一遍 RW 读写、W1C、IRQ set/clear。"
+
+  - id: VF-031
+    requirement: F-047
+    requirements: [F-047]
+    description: "读操作、DECERR、SLVERR、非对齐和未映射访问不得改变任何寄存器、
+      粘滞位或 irq_o；错误响应与中断块隔离。"
+    method: directed
+    supporting_methods: [formal]
+    method_rationale: "副作用缺失用全状态前后快照直接证明；formal 排除隐藏的
+      写使能路径。"
+    must_pass: true
+    scenarios: [VS-039]
+    formal_properties: [FP-030]
+    evidence:
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/sim/results/VS-039.log"
+      - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/FP-030.log"
+    notes: "VH-ERR-01；快照含 8 寄存器、IRQ_STATUS、IRQ_ENABLE、irq_o。"
+
+scenarios:
+  - id: VS-001
+    feature: VF-001
+    kind: directed
+    seed: null
+    description: "Elaborate/read the top ports and compare to G1 F-001: 23 ports,
+      aclk/aresetn, awaddr[11:0], awprot[2:0], wdata[31:0], wstrb[3:0], araddr[11:0],
+      arprot[2:0], rdata[31:0], irq_src_i[3:0], irq_o; no ID/burst/QoS/Region port."
+    expected: "Port set, direction and width match exactly; ADDR_W=12, DATA_W=32,
+      STRB_W=4; no extra AXI port."
+    pass_criteria: "Interface check log reports 23/23 ports and 0 mismatches; lint
+      has no PINMISSING/PINCONNECT error."
+    must_pass: true
+
+  - id: VS-002
+    feature: VF-002
+    kind: directed
+    seed: null
+    description: "Run the structural CDC/RDC scan on the elaborated design: clock
+      ports, always_ff sensitivity, irq_src_i fanout, aresetn fanout, rst_n driver,
+      sync2_ff/reset_sync instance count, and combination between synchronizer stages."
+    expected: "One clock (aclk); irq_src_i only to u_irq_sync.d_i; aresetn only to
+      u_reset_sync.arst_ni; rst_n only from u_reset_sync; exactly two 2FF paths;
+      no comb logic between stages; no asynchronous FIFO."
+    pass_criteria: "7/7 S3 §9.5 checks PASS; any extra synchronizer or clock is a
+      failure."
+    must_pass: true
+
+  - id: VS-003
+    feature: VF-003
+    kind: reset
+    seed: null
+    description: "Assert aresetn low while aclk is stopped for 20 time units, then
+      hold aresetn low for several cycles; observe internal rst_n and all outputs."
+    expected: "rst_n goes low asynchronously without any aclk edge; awready/wready/
+      arready=0, bvalid/rvalid=0, bresp/rresp=0, rdata=0, irq_o=0."
+    pass_criteria: "Waveform shows rst_n low before the first aclk edge after
+      assertion; every output matches the reset table; 0 protocol responses."
+    must_pass: true
+
+  - id: VS-004
+    feature: VF-003
+    kind: reset
+    seed: null
+    description: "Release aresetn and count aclk edges: check reset_sync.q1_q at
+      edge 1, q2_q/rst_n at edge 2, then idle READY at the following cycle."
+    expected: "rst_n releases exactly on the second aclk edge; awready/wready/
+      arready=1 in the next cycle; bvalid/rvalid=0; no stale response."
+    pass_criteria: "Cycle-accurate check: rst_n=0 after edge 1, rst_n=1 after edge 2,
+      READY=1 one cycle after release; 0 unexpected B/R."
+    must_pass: true
+
+  - id: VS-005
+    feature: VF-004
+    kind: reset
+    seed: null
+    description: "After internal reset release, read all 8 registers with OKAY
+      expected: ID, SCRATCH, CTRL, STATUS, IRQ_STATUS, IRQ_ENABLE, SCRATCH2, VERSION."
+    expected: "ID=0x4158_494C, VERSION=0x0001_0000, all other registers 0; all reads
+      OKAY."
+    pass_criteria: "8/8 read values and responses match model.py reset(); 0 mismatches."
+    must_pass: true
+
+  - id: VS-006
+    feature: VF-005
+    kind: reset
+    seed: null
+    description: "Start a write and assert aresetn at each stage: after AW-only,
+      after W-only, at the T fire cycle, at T+1 (bvalid_d1_q stage), and at T+2
+      (BVALID pending, bready=0)."
+    expected: "No B response for any aborted write; pending/busy/pipeline cleared;
+      register side effect (if any) overwritten by reset; after release, a retried
+      write completes with exactly one B."
+    pass_criteria: "5/5 injection points show 0 B responses before release, reset
+      values after release, and a successful retry; no timeout."
+    must_pass: true
+
+  - id: VS-007
+    feature: VF-005
+    kind: reset
+    seed: null
+    description: "Start a read and assert aresetn at AR T, at T+1 (rvalid_s1_q/
+      rd_valid stage), and at T+2 (RVALID pending, rready=0)."
+    expected: "No R response for any aborted read; araddr_q/rvalid_s1_q/rdata_q/
+      rresp_q/rvalid_q cleared; after release a retried read returns the correct
+      value."
+    pass_criteria: "3/3 injection points show 0 R responses before release and a
+      correct retry; no timeout."
+    must_pass: true
+
+  - id: VS-008
+    feature: VF-006
+    kind: directed
+    seed: null
+    description: "Sweep awprot/arprot over 0..7 for mapped read, mapped RW write,
+      RO write, misaligned address and unmapped address; use a fixed data/address
+      set and compare against PROT=0."
+    expected: "Response, rdata and register state are identical for all 8 PROT
+      values; no SLVERR/DECERR caused by PROT."
+    pass_criteria: "8x2x5 matrix matches PROT=0 baseline; 0 differences; state
+      snapshot unchanged except the intended write."
+    must_pass: true
+
+  - id: VS-009
+    feature: VF-007
+    kind: directed
+    seed: null
+    description: "Hold each channel in idle, AW-pending, W-pending, write-busy and
+      read-busy states; toggle the corresponding VALID while READY is observed, and
+      also drive VALID during internal reset."
+    expected: "READY depends only on rst_n/pending/busy: awready=1 iff idle AW,
+      wready=1 iff idle W, arready=1 iff idle R; READY does not change when only
+      VALID toggles; READY=0 during internal reset."
+    pass_criteria: "Truth table matches 100%; assertion A-AXI-02/03 never fires;
+      READY holds until handshake."
+    must_pass: true
+
+  - id: VS-010
+    feature: VF-008
+    kind: stress
+    seed: null
+    description: "Apply BREADY=0 for 1, 2, 8 and 32 cycles at T+2, and RREADY=0 for
+      the same durations; toggle unrelated inputs and the other channel during the
+      stall."
+    expected: "BVALID/RVALID stay 1; BRESP/RDATA/RRESP stay stable; the other
+      channel still makes progress; after READY rises exactly one handshake occurs."
+    pass_criteria: "No payload change while stalled; exactly one B/R per request;
+      0 deadlock/timeout; assertion A-AXI-04/05 never fires."
+    must_pass: true
+
+  - id: VS-011
+    feature: VF-009
+    kind: random
+    seed: "1001-1120"
+    description: "Constrained-random legal AXI traffic with random AW/W/AR arrival
+      order, random gaps, random BREADY/RREADY, and a response counter per channel."
+    expected: "Every accepted write produces exactly one B; every accepted read
+      exactly one R; no B/R before the corresponding handshake; no response without
+      a request; payload ignored when VALID=0."
+    pass_criteria: "Counters match accepted requests for all 120 seeds; 0 early,
+      0 duplicate, 0 orphan responses; assertion A-AXI-06/07 never fires."
+    must_pass: true
+
+  - id: VS-012
+    feature: VF-012
+    kind: directed
+    seed: null
+    description: "Drive AWVALID and WVALID together at T with READY=1 and BREADY=1;
+      record the side effect, bvalid_d1_q, BVALID, BRESP and READY for T..T+4."
+    expected: "Side effect at T; bvalid=0 at T+1; bvalid=1 at T+2 with stable BRESP;
+      B handshake at T+2; READY=1 at T+3; no BVALID at T+3."
+    pass_criteria: "Cycle-by-cycle table matches exactly; 0 off-by-one; assertion
+      A-AXI-08 passes."
+    must_pass: true
+
+  - id: VS-013
+    feature: VF-011
+    kind: directed
+    seed: null
+    description: "AW first, then W after 1, 2, 5 and 17 cycles; hold AW payload
+      stable until AWREADY; use both mapped and RO addresses."
+    expected: "AW captured with awready=0 afterwards; W accepted with wready=1;
+      write fires at the W handshake T; BVALID at T+2; next write at T+3."
+    pass_criteria: "4/4 skews produce exactly one write with the captured AW address;
+      no premature B; 0 duplicate AW/W acceptance."
+    must_pass: true
+
+  - id: VS-014
+    feature: VF-011
+    kind: directed
+    seed: null
+    description: "W first, then AW after 1, 2, 5 and 17 cycles; hold W payload and
+      strobe stable; use a full-word and a byte-strobe write."
+    expected: "W captured with wready=0 afterwards; AW accepted; write fires at the
+      AW handshake T with captured W data/strb; BVALID at T+2."
+    pass_criteria: "4/4 skews produce exactly one write with the captured W payload;
+      0 lost bytes; no premature B."
+    must_pass: true
+
+  - id: VS-015
+    feature: VF-010
+    kind: random
+    seed: "1001-1120"
+    description: "Issue one write and one read concurrently with random relative
+      arrival, random addresses, and random BREADY/RREADY; allow B and R in either
+      order and with overlapping stalls."
+    expected: "Both complete independently; neither channel blocks the other;
+      exactly one B and one R; order is arbitrary and both orders occur."
+    pass_criteria: "All 120 seeds complete with 0 deadlock; 2/2 B/R order bins hit;
+      no second same-channel request accepted before its response."
+    must_pass: true
+
+  - id: VS-016
+    feature: VF-010
+    kind: stress
+    seed: null
+    description: "Run 300 back-to-back writes with BREADY=1, then 300 back-to-back
+      reads with RREADY=1, then 300 cycles of concurrent 1W+1R."
+    expected: "Write throughput 0.333/cycle, read 0.333/cycle, aggregate 0.667/cycle;
+      each transaction completes in 3 cycles with no extra wait state."
+    pass_criteria: "Measured counts within 300 transactions +/-1; no timeout; assertion
+      A-AXI-11 passes."
+    must_pass: true
+
+  - id: VS-017
+    feature: VF-012
+    kind: directed
+    seed: null
+    description: "AR at T with RREADY=1; sample rdata/rresp at T+1, RVALID at T+2,
+      R handshake at T+2, and ARREADY at T+3; repeat for ID, STATUS, IRQ_STATUS and
+      an error address."
+    expected: "araddr_q captured at T; rd_valid=1 only at T+1; rdata sampled at T+1;
+      rvalid=1 at T+2; R handshake at T+2; next AR at T+3."
+    pass_criteria: "Cycle table matches exactly for 4/4 addresses; no RVALID at T+1
+      or T+3; assertion A-AXI-09 passes."
+    must_pass: true
+
+  - id: VS-018
+    feature: VF-012
+    kind: directed
+    seed: null
+    description: "Probe bvalid_d1_q and rvalid_s1_q over back-to-back requests:
+      check pulse width, output-flop load, T+3 non-assertion, and that top BVALID/
+      RVALID are never driven by the stage-1 pulses."
+    expected: "Each stage-1 pulse is exactly 1 cycle; BVALID/RVALID only at T+2;
+      no re-assertion at T+3; no alias from bvalid_d1_q/rvalid_s1_q to the top ports."
+    pass_criteria: "Assertions A-AXI-12/13/14 pass for 100 requests; waveform shows
+      1-cycle pulses and output-flop-only drives."
+    must_pass: true
+
+  - id: VS-019
+    feature: VF-013
+    kind: directed
+    seed: null
+    description: "At cycle T, write SCRATCH then launch AR to SCRATCH at the same
+      edge (read-after-write at the AR edge); BREADY/RREADY=1."
+    expected: "The read returns the newly written value at T+2; the write side
+      effect is visible to the T+1 data sample."
+    pass_criteria: "Read data equals the T write data; 0 stale value; both B and R
+      responses OKAY."
+    must_pass: true
+
+  - id: VS-020
+    feature: VF-013
+    kind: directed
+    seed: null
+    description: "Launch AR at T, then write SCRATCH at T+1 (the data sample edge);
+      compare the read value against the pre-edge old value."
+    expected: "The read returns the old SCRATCH value; the T+1 write is not visible
+      to this read but is visible to the next read."
+    pass_criteria: "Read data equals the pre-edge snapshot; next read returns the new
+      value; 0 ordering violation."
+    must_pass: true
+
+  - id: VS-021
+    feature: VF-013
+    kind: directed
+    seed: null
+    description: "Repeat the T-visible and T+1-pre-edge cases for CTRL->STATUS[0],
+      IRQ_STATUS W1C, IRQ_ENABLE->STATUS[1] and a synchronized IRQ set; read STATUS
+      and IRQ_STATUS at T with the update at T and at T+1."
+    expected: "T update visible to the T read's T+1 sample; T+1 update pre-edge;
+      STATUS[1] follows irq_o; IRQ_STATUS clear/set follows the same rule."
+    pass_criteria: "8/8 T/T+1 cases match the model with explicit call order; 0
+      visibility mismatch."
+    must_pass: true
+
+  - id: VS-022
+    feature: VF-018
+    kind: directed
+    seed: null
+    description: "Read and write all 8 mapped offsets with distinct data patterns
+      and full strobes; read back after each write; include STATUS live value."
+    expected: "All mapped accesses return OKAY; RO reads return constants/current
+      status; RW/W1C values follow the register semantics."
+    pass_criteria: "8/8 offsets and 16/16 read-back checks match model.py; 0 SLVERR
+      on mapped reads."
+    must_pass: true
+
+  - id: VS-023
+    feature: VF-014
+    kind: directed
+    seed: null
+    description: "Sweep word-aligned addresses 0x000..0xFFF at boundaries and
+      aliasing candidates: 0x01C, 0x020, 0x03C, 0x0FC, 0x7FC, 0xFFC, 0xFFF, plus
+      0x120/0x820 to test addr[11:5] decode."
+    expected: "Only the 8 mapped offsets return OKAY; every other aligned address
+      returns DECERR with rdata=0; no access aliases to a mapped register."
+    pass_criteria: "Address sweep 100% classified; 0 alias; 0 OKAY outside
+      0x000..0x01C."
+    must_pass: true
+
+  - id: VS-024
+    feature: VF-015
+    kind: error
+    seed: null
+    description: "For 4 representative mapped offsets (ID, SCRATCH, IRQ_STATUS,
+      VERSION), issue reads and writes with addr[1:0]= 01, 10, 11 and several upper
+      address patterns."
+    expected: "DECERR for every misaligned access; rdata=0 for reads; no register
+      change for writes."
+    pass_criteria: "4 offsets x 3 alignments x 2 directions = 24/24 DECERR; state
+      snapshot identical before/after."
+    must_pass: true
+
+  - id: VS-025
+    feature: VF-015
+    kind: error
+    seed: null
+    description: "Issue reads and writes to unmapped aligned addresses 0x020, 0x024,
+      0x0FC, 0x100, 0xFFC and 0xFFF with full and zero strobes."
+    expected: "DECERR for every access; rdata=0 on reads; no register, IRQ_STATUS,
+      IRQ_ENABLE or irq_o change on writes."
+    pass_criteria: "6 addresses x 2 directions x 2 strobes = 24/24 DECERR; state
+      snapshot identical."
+    must_pass: true
+
+  - id: VS-026
+    feature: VF-016
+    kind: error
+    seed: null
+    description: "Write ID, STATUS and VERSION with 0xFFFF_FFFF, 0x0000_0000 and
+      wstrb=0x0; read back each constant/status after every write."
+    expected: "SLVERR for every RO write, including zero strobe; ID/VERSION remain
+      constants; STATUS unchanged except live CTRL/irq_o."
+    pass_criteria: "3 registers x 3 patterns = 9/9 SLVERR; 0 value change; state
+      snapshot identical."
+    must_pass: true
+
+  - id: VS-027
+    feature: VF-016
+    kind: error
+    seed: null
+    description: "Construct address-error-plus-RO combinations: 0x001 (ID+1),
+      0x003 (ID+3), 0x00D (STATUS+1), 0x01D (VERSION+1), 0x020 (unmapped RO-range
+      lookalike) and write them."
+    expected: "DECERR for all, not SLVERR; no side effect."
+    pass_criteria: "6/6 return DECERR; 0 SLVERR; state snapshot identical."
+    must_pass: true
+
+  - id: VS-028
+    feature: VF-017
+    kind: directed
+    seed: null
+    description: "Write SCRATCH, SCRATCH2, CTRL and IRQ_ENABLE with full, partial
+      and zero strobes; write IRQ_STATUS with set/clear patterns; read back."
+    expected: "OKAY for every mapped RW/W1C write; side effects follow wstrb and
+      the field rules; zero strobe is OKAY with no change."
+    pass_criteria: "All write responses OKAY; read-back matches model.py; 0 unexpected
+      change on zero strobe."
+    must_pass: true
+
+  - id: VS-029
+    feature: VF-021
+    kind: directed
+    seed: null
+    description: "For SCRATCH and SCRATCH2, preload 0x0000_0000, then write unique
+      per-byte data with each of the 16 wstrb combinations; read back after each."
+    expected: "Each selected byte updates to its unique value; unselected bytes
+      keep the old value."
+    pass_criteria: "2 registers x 16 strobes = 32/32 byte-exact; 0 lane swap."
+    must_pass: true
+
+  - id: VS-030
+    feature: VF-022
+    kind: directed
+    seed: null
+    description: "Write CTRL and IRQ_ENABLE with 0xFFFF_FFFF, 0x0000_000F,
+      wstrb=0xE (upper lanes only), wstrb=0x1, and wstrb=0x0; read back and check
+      reserved bits."
+    expected: "Only bit0 of CTRL and bits3:0 of IRQ_ENABLE are writable with
+      wstrb[0]=1; upper lanes and reserved bits read 0 and ignore writes; all
+      responses OKAY."
+    pass_criteria: "CTRL reads 0x0000_0001 after 0xFFFF_FFFF; IRQ_ENABLE reads
+      0x0000_000F; 0 reserved-bit set; 0 upper-lane effect."
+    must_pass: true
+
+  - id: VS-031
+    feature: VF-023
+    kind: directed
+    seed: null
+    description: "Sweep CTRL.ENABLE in {0,1} and irq_o in {0,1} by setting
+      IRQ_STATUS/IRQ_ENABLE; read STATUS and check bit0/bit1/high bits; also sample
+      irq_o combinationally after each updating edge."
+    expected: "STATUS={30'b0, irq_o, ENABLE}; irq_o=|(IRQ_STATUS[3:0] &
+      IRQ_ENABLE[3:0]); no registered or filtered irq_o."
+    pass_criteria: "4/4 combinations match; 0 high-bit set; irq_o changes in the same
+      cycle as the updating edge."
+    must_pass: true
+
+  - id: VS-032
+    feature: VF-024
+    kind: directed
+    seed: null
+    description: "Set IRQ_STATUS bits via synchronized edges, read twice, write
+      0x0000_0000, 0x0000_000F, 0xFFFF_FFFF and wstrb=0xE; check sticky behavior,
+      read-no-clear, and W1C only-clears."
+    expected: "Read does not clear; W1C 1 clears selected bits; W1C 0 keeps; upper
+      lanes and reserved bits ignored; W1C never sets a bit."
+    pass_criteria: "All transitions match model.py; 0 spurious set; 0 read side
+      effect."
+    must_pass: true
+
+  - id: VS-033
+    feature: VF-025
+    kind: directed
+    seed: null
+    description: "Arm bit i, drive irq_src_i[i] so the synchronized 0->1 lands on the
+      same aclk edge as a W1C write of 1 to bit i; repeat for bits 0..3 and for a
+      different-bit clear."
+    expected: "Same-bit set wins: IRQ_STATUS[i]=1 after the edge; different-bit
+      clear only clears its own bit."
+    pass_criteria: "4/4 same-bit races keep the bit at 1; 1/1 different-bit case
+      matches; assertion set-wins never fails."
+    must_pass: true
+
+  - id: VS-034
+    feature: VF-026
+    kind: random
+    seed: "1001-1120"
+    description: "After arming, drive irq_src_i with random asynchronous phase and
+      random level duration of at least one full aclk period (including long highs
+      and per-bit patterns); sample ff1/ff2 each aclk."
+    expected: "ff1 samples the raw input; ff2 is ff1 delayed one cycle; IRQ_STATUS
+      sets only on ff2 & ~ff2_q while armed; raw/ff1 edges never set directly; a
+      held high level sets once."
+    pass_criteria: "Every sampled rising level sets with 2-3 cycle latency; 0 direct
+      raw/ff1 sets; 0 duplicate sets on a held high; sub-cycle pulses are outside
+      the level-sensitive guarantee and are not counted as misses."
+    must_pass: true
+
+  - id: VS-035
+    feature: VF-027
+    kind: directed
+    seed: null
+    description: "Set bit0, keep irq_src_i[0] high, W1C clear bit0, hold high for 20
+      cycles, then drive low for 3 cycles and high again."
+    expected: "After clear the bit stays 0 while the source is high; it sets again
+      only after the synchronized input goes low and a new 0->1 occurs."
+    pass_criteria: "0 re-set during 20 high cycles; exactly 1 set after low-then-high;
+      latency matches 2FF + edge detect."
+    must_pass: true
+
+  - id: VS-036
+    feature: VF-028
+    kind: reset
+    seed: null
+    description: "Hold irq_src_i[3] high through reset, keep bits0-2 low; release
+      reset; count arm_count edges; pulse bits0-2 after arming; then drive bit3 low
+      for 3 cycles and high."
+    expected: "arm_count 0->1->2 with no arming in the first two edges; bits0-2 arm
+      on/after the third edge and set on pulses; bit3 stays unarmed until ff2 low,
+      then arms and sets on a new 0->1."
+    pass_criteria: "bits0-2 set normally; bit3 has 0 sets until low-then-high; arm
+      timing matches the third-edge rule exactly."
+    must_pass: true
+
+  - id: VS-037
+    feature: VF-029
+    kind: directed
+    seed: null
+    description: "Set IRQ_ENABLE=0, generate a synchronized IRQ set on bit1, read
+      IRQ_STATUS and irq_o; then enable bit1 and read again; finally mask again."
+    expected: "IRQ_STATUS[1]=1 while masked; irq_o=0 while masked; after enabling,
+      irq_o=1; after masking again, status stays 1 and irq_o=0."
+    pass_criteria: "Status and irq_o match the mask equation in all 3 phases; 0
+      blocked sets."
+    must_pass: true
+
+  - id: VS-038
+    feature: VF-030
+    kind: directed
+    seed: null
+    description: "With CTRL.ENABLE=0 and =1, run the same matrix: SCRATCH read/write,
+      IRQ_STATUS W1C, IRQ_ENABLE write, synchronized IRQ set, STATUS read."
+    expected: "All accesses and IRQ behavior are identical in both ENABLE states;
+      only STATUS[0] differs."
+    pass_criteria: "Matrix diff is exactly STATUS[0]; 0 access/IRQ difference; 0
+      blocked W1C or set."
+    must_pass: true
+
+  - id: VS-039
+    feature: VF-031
+    kind: error
+    seed: null
+    description: "Snapshot all 8 registers, IRQ_STATUS, IRQ_ENABLE and irq_o; issue
+      DECERR read/write, SLVERR write, misaligned read/write and unmapped read/write;
+      snapshot again after each."
+    expected: "No state change for any read or error access; irq_o unchanged;
+      responses are DECERR/SLVERR as specified."
+    pass_criteria: "6/6 snapshots identical; 0 side effect; 0 IRQ change."
+    must_pass: true
+
+  - id: VS-040
+    feature: VF-018
+    kind: random
+    seed: "1001-1120"
+    description: "Constrained-random AXI traffic mixing mapped/RO/error addresses,
+      random strobes, random W1C writes, random irq_src_i levels, and random
+      BREADY/RREADY; compare every transaction against model.py."
+    expected: "Every read data/response and every write response matches the model;
+      register state converges to the model after each transaction."
+    pass_criteria: "120/120 seeds match; 0 scoreboard mismatch; model self-test PASS;
+      failures reproduce with the recorded seed."
+    must_pass: true
+
+  - id: VS-041
+    feature: VF-005
+    kind: reset
+    seed: null
+    description: "Enumerate reset injection at W_AW_PENDING, W_W_PENDING, W_B_DELAY,
+      W_B_PENDING, R_SAMPLE and R_PENDING, plus a reset during a concurrent 1W+1R."
+    expected: "All pending/busy/stage-1/output state clears; no B/R after assertion;
+      after release the DUT is idle and both channels retry successfully."
+    pass_criteria: "6/6 states plus concurrent case: 0 responses during reset, 0 stale
+      response after release, retry succeeds."
+    must_pass: true
+
+  - id: VS-042
+    feature: VF-022
+    kind: directed
+    seed: null
+    description: "Write reserved bits of CTRL (31:1), IRQ_STATUS (31:4) and
+      IRQ_ENABLE (31:4) with walking-1 patterns and all-ones; read back."
+    expected: "Reserved bits read 0; implemented bits are unaffected except the
+      intended lane-0 write; responses OKAY."
+    pass_criteria: "0 reserved bit set; implemented bits match the intended write;
+      3/3 registers."
+    must_pass: true
+
+  - id: VS-043
+    feature: VF-019
+    kind: directed
+    seed: null
+    description: "Collect every B and R response from a mixed run (OKAY, SLVERR,
+      DECERR) and check the 2-bit encodings; also force all decode paths."
+    expected: "Only 2'b00, 2'b10 and 2'b11 appear; 2'b01 never appears; rresp never
+      SLVERR."
+    pass_criteria: "0 occurrence of 2'b01 across all responses; encoding histogram
+      matches the expected set."
+    must_pass: true
+
+  - id: VS-044
+    feature: VF-020
+    kind: directed
+    seed: null
+    description: "Read ID and VERSION, write 0xFFFF_FFFF and 0x0000_0000 to each
+      (SLVERR expected), read again; access neighbours to test no indirect change."
+    expected: "ID=0x4158_494C and VERSION=0x0001_0000 before and after; writes return
+      SLVERR; no neighbour affects the constants."
+    pass_criteria: "4/4 reads correct; 4/4 writes SLVERR; 0 value change."
+    must_pass: true
+
+  - id: VS-045
+    feature: VF-010
+    kind: stress
+    seed: null
+    description: "For write and read separately, hold BREADY/RREADY low at T+2 for
+      1, 3 and 10 cycles, then release; monitor AWREADY/WREADY/ARREADY at T+3 and
+      the next accepted request."
+    expected: "READY stays 0 while the response is pending; after the response
+      handshake, READY returns 1 in the next cycle (T+3 relative to the original
+      request when not stalled); no second request is accepted early."
+    pass_criteria: "3/3 stall lengths: 0 early acceptance, exactly 1 response, next
+      request accepted one cycle after handshake."
+    must_pass: true
+
+regression:
+  compute_budget: "4 cores / 3 GB；cocotb 最多 4 个 worker；formal 串行；lint/synth
+    单独阶段。仿真与 formal 不并行，避免 3 GB 上限被击穿。"
+  seed_handling:
+    smoke: "固定种子文件 S6_tb/sim/seeds_smoke.txt，内容 1..10；每个测试打印 seed。"
+    full: "固定种子文件 S6_tb/sim/seeds_full.txt，内容 1001..1120（120 个）；每个
+      seed 跑全部 random 场景。"
+    failure_reproduction: "失败必须保存 seed、完整命令、日志和波形；复现命令形如
+      make -C flow/tasks/AXI_LITE_REGFILE/S6_tb sim SEED=<seed> TEST=<VS-id>。"
+    no_reseeding: "失败后不得换 seed 或缩小随机范围来变绿；修复后必须用原 seed 复跑。"
+  tiers:
+    smoke:
+      content: "定向核心 VS-001..VS-010 + 10 个 seed（1..10）+ 断言；不含 formal。"
+      budget: "< 2 分钟，4 workers；超时按失败处理。"
+      parallelism: "4 个 cocotb worker，单 worker 内存 < 700 MB。"
+    full:
+      content: "全部 45 个场景 + seed 1001..1120 + 30 个 formal + lint + synth +
+        覆盖率收集 + model self-test。"
+      budget: "分阶段串行：仿真 <= 25 分钟、formal <= 90 分钟、lint/synth <= 10 分钟；
+        总计 <= 2 小时 5 分钟。"
+      parallelism: "仿真 4 workers；formal 1 个 proof 串行；lint/synth 单线程。"
+  timeout_policy: "任何超时都按失败计入；不得把超时标成 skip。"
+  skip_policy: "未豁免 skip 一律失败；waiver 必须有人批准并记录 review point。"
+
+counts:
+  requirements: 57
+  features: 31
+  scenarios: 45
+  formal_properties: 30

@@ -1,15 +1,103 @@
 task: AXI_LITE_REGFILE
 stage: S4_vplan
 owner: verif-planner
-status: draft
+status: ready_for_review
 gate: G3
-version: 1
+version: 3
 created_at: '2026-12-10T12:49:52+00:00'
-updated_at: '2026-12-10T12:49:52+00:00'
-inputs: []
-context: []
-outputs: []
-assumptions: []
+updated_at: '2026-12-11T04:36:24+00:00'
+inputs:
+- path: ../S0_intake/task_brief.md
+  sha256: ec92b34e8fe3bb61c869b027310a8fa363a54be4c2d2f0b04e9f41bc4e18f8fd
+- path: ../S0_intake/manifest.yaml
+  sha256: e13ccd2fa1747783b5d32a4877ce6e922f407a924660fca9b4382226801830e4
+- path: ../S1_spec/spec.md
+  sha256: 2138cf589c05a3954b931e6324c68352659e68bd0bdd4d532b9bc0e3e843d4bf
+- path: ../S1_spec/regmap.yaml
+  sha256: e472b32db6d13bb2b7e26fd35307a65509d8dcee892a0888cdae02e1c851e27e
+- path: ../S1_spec/model.py
+  sha256: 5701f3f30456a8de934ea576efdddbd3ca83dd506ab2a89ac13d766f6cb9b6d0
+- path: ../S1_spec/open_questions.md
+  sha256: 98a3cc906c4d732be95d9ef80088a3bdad3dfdd0e4d10853582449d7083ba2cf
+- path: ../S1_spec/manifest.yaml
+  sha256: 780e7ed40654fcd237ee467a22b83bb1b10e545a1652c86622dc934efbd0e67a
+- path: ../S2_arch/architecture.md
+  sha256: 625ea6a930d6e2d190df133cdb7bced5a7991118a5aed1bb980f7dee05f32ce0
+- path: ../S2_arch/decision.md
+  sha256: eb22a317f1e0f3a0abc0535c2d2516e18fd65cdbc2fdba15ad05e02876efbe56
+- path: ../S2_arch/perf_model.py
+  sha256: 22e5d343a260a402f96dcb78259bf1fe137f6d7b34b57ff009071aa1e4efb3d9
+- path: ../S2_arch/grill.md
+  sha256: 30cd1e621afde46ebbbd10454a8320b997edd838f65aa1e12bab75acc36e3d97
+- path: ../S2_arch/manifest.yaml
+  sha256: 2d5251751a8695046d9b05f5c9e9950bf0ea6c5bca8d66ea428d2fa95bb030a7
+- path: ../S3_microarch/microarch.md
+  sha256: 41911c85b8e8b3e0cb96bfdb6a23bbd0bd616c399e387c360a41355d507b33e2
+- path: ../S3_microarch/fsm.md
+  sha256: fbe54af7de5fc605bc74fb20de6a64ba444cc40182b608254495b550d7814be8
+- path: ../S3_microarch/timing.md
+  sha256: 7401c9c3db11859611658879b0f123bb4601e4ee05fa49861e40f22af8e919d0
+- path: ../S3_microarch/coding_plan.md
+  sha256: 33c22ddacf450fff08dd1ecbeabd4b6542bc948e922a25feb8e5da71ab368da3
+- path: ../S3_microarch/grill.md
+  sha256: 35092ca392766f9c568465489b5a5b76ed656966f09b0daa0c343cbe51ec61f8
+- path: ../S3_microarch/manifest.yaml
+  sha256: 81e8bfb7b44559266be6eff59736e9b8ca0a5fd3b972d7d2172bc76e2658b25d
+- path: ../reviews/G2-review.md
+  sha256: cd2a3c33c2b5b812db3ab140630063c864192381e1de481c0d0f60cdc67103e1
+context:
+- path: ../task.yaml
+- path: ../gates.yaml
+outputs:
+- path: vplan.yaml
+  sha256: b1878b45ccba1901ffb6997d5085c7c927bd12bbafec6d2ed719678959c2570c
+  description: 31 个 verification feature 覆盖 F-001..F-057；45 个场景含激励、预期和 pass/fail 判据；oracle、method_policy、timing
+    hook map 和 smoke/full 回归分层。
+- path: coverage.yaml
+  sha256: ce3ba5ecfe707ad2ec800bc2bca6257e73c857f8a955e73b51db0af9733271f6
+  description: 35 个 functional coverpoint（154 bins）、12 个 cross coverpoint （102 bins）、code
+    coverage 目标与 waiver 政策；无预批 waiver。
+- path: formal.yaml
+  sha256: 1cc8db0b7f40cead6ba63e3d404b3f9fff43868ec15310fa30251de446d1e78c
+  description: 30 个 falsifiable formal property，含 mode/depth/assumptions/ reset story/sby/fallback；覆盖
+    B/R 稳定性、响应计数、READY、T+2、pulse、 busy/T+3、RAW、W1C、arming、reset、错误优先级、PROT 和 IRQ mask。
+- path: signoff.yaml
+  sha256: 1003937f3ce63ec0ab21ffa028403c47f7d5b7d65a13f61a7d919455b5489aa9
+  description: 16 个 hard gate、smoke/full 回归分层、覆盖/形式闭合规则、残余风险、 交付检查和 G3/ACCEPT human-only
+    命令。
+assumptions:
+- id: S4-A1
+  text: S1 model.py 是事务级 scoreboard oracle，不是周期精确；T/T+1/T+2、反压、 同沿 set-wins、RAW 由
+    TB checker 与 formal 负责。
+  status: accepted
+- id: S4-A2
+  text: 31 个 VF 全部 must-pass；57 个 F 全部映射；S4 不预批 waiver，未闭合项保持 open 并由 G3/ACCEPT 人审。
+  status: accepted
+- id: S4-A3
+  text: seed 为固定列表（smoke 1..10，full 1001..1120）；full tier 串行执行仿真、 formal、lint、synth，避免
+    4-core/3 GB 超限。
+  status: accepted
+- id: S4-A4
+  text: G2 OBS-01/OBS-02 的非法状态是故障注入路径，不纳入 must-pass；记录为 residual risk R-004。
+  status: accepted
+- id: S4-A5
+  text: Verilator 是主签核仿真器；Icarus 只做兼容性检查，不作为任何 must-pass 项的 唯一证据。
+  status: accepted
+- id: S4-A6
+  text: S4 evidence 中的 S6/S8 路径是 planned path；G3 审计划，ACCEPT 审真实存在 的证据文件。
+  status: accepted
 open_questions: []
-evidence: []
+evidence:
+- kind: document
+  path: grill.md
+  note: S4 checklist 的 28 个问题全部 resolved，覆盖 must-pass 范围、最弱证据、 覆盖 bin、formal 假设、reset/error/backpressure/concurrency、waiver、seed
+    预算、2-cycle off-by-one、RAW、4-core 预算和非法状态。
+- kind: check
+  path: evidence/check_plan.py
+  note: 确定性检查器；检查 F 映射、ID 唯一性、VS/FP 关联、bin 计数、formal/signoff 计数、evidence 路径语法和 grill
+    闭合。
+- kind: log
+  path: evidence/plan_check.log
+  note: 'PASS: all deterministic S4 plan checks；counts F=57, VF=31, VS=45, VC=35/154
+    bins, CX=12/102 bins, FP=30, HG=16, GQ=28.'
 blockers: []

@@ -1,0 +1,874 @@
+# 形式验证计划：AXI_LITE_REGFILE
+# 属性是仿真覆盖较差的控制不变量。每条属性都可被反例推翻，带 reset story、
+# 最小假设、深度和 fallback。YAML 键、ID 和信号名保持 English。
+block: AXI_LITE_REGFILE
+version: 1
+status: ready_for_review
+source_vplan: vplan.yaml
+source_microarch: ../S3_microarch/microarch.md
+source_fsm: ../S3_microarch/fsm.md
+source_coding_plan: ../S3_microarch/coding_plan.md
+
+toolchain:
+  tools: "OSS CAD Suite：Yosys + SymbiYosys (sby)；engine smtbmc（bmc）与 abc pdr
+    （小状态空间 prove）。"
+  version_policy: "每个 proof log 记录 yosys/sby 版本；不允许联网或安装包。"
+  budget: "4 cores / 3 GB 上一次一个 proof；单属性 10 分钟超时；formal 不与 4 个
+    仿真 worker 并行。"
+  timeout_policy: "超时不是 pass；降级必须记录 residual risk 并由 G3/ACCEPT 人审。"
+
+harness:
+  top: formal_axi_lite_regfile_top
+  files:
+    - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/formal_axi_lite_regfile_top.sv"
+    - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/axi_lite_regfile_props.sv"
+    - "flow/tasks/AXI_LITE_REGFILE/S6_tb/formal/axi_lite_regfile_cover.sv"
+    - "flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_regfile.sv"
+    - "flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv"
+    - "flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv"
+    - "flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/sync2_ff.sv"
+    - "flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reset_sync.sv"
+  clock: "aclk；posedge aclk；formal 时间是周期计数，不设频率。"
+  reset: >
+    所有 proof 从 aresetn=0 开始至少 3 个周期，再释放；断言在 !rst_n 时 disable 或在
+    antecedent 中排除。reset_sync 的释放属性例外：它从异步置位开始，不假设 rst_n。
+  harness_signals: >
+    层次化引用 dut.u_axi_slave.{aw_pending_q,w_pending_q,wr_busy_q,bvalid_d1_q,
+    bvalid_q,rd_busy_q,araddr_q,rvalid_s1_q,rvalid_q,bresp_q,rdata_q,rresp_q}、
+    dut.u_reg_block.{ff2_q,armed_q,arm_count_q,irq_status_q,irq_enable_q,
+    ctrl_enable_q,scratch_q,scratch2_q,irq_o}、dut.u_reset_sync.q1_q/q2_q 和
+    dut.u_irq_sync.ff1_q/ff2_q。S5/S6 可调整层次名，但必须保留等价观测点。
+  helper_signals:
+    wr_fire_t: "较晚 AW/W 握手沿 T 的 wr_valid；单拍请求。"
+    ar_hs: "arvalid && arready。"
+    b_hs: "bvalid && bready。"
+    r_hs: "rvalid && rready。"
+    wr_resp_at_t: "T 周期 reg_block 的组合 wr_resp 采样。"
+    prev_read_addr: "T 周期 AR 捕获的 araddr。"
+    expected_new_value: "T 写按 wstrb 合并后的寄存器期望值。"
+    old_value_before_t1_write: "T+1 写沿之前的寄存器快照。"
+    write_outstanding_q: "从写 fire 到 B 握手为 1。"
+    read_outstanding_q: "从 AR 握手到 R 握手为 1。"
+    irq_rising: "irq_sync_i & ~ff2_q & armed_q，4-bit。"
+    irq_clear: "wr_ok && wr_addr==IRQ_STATUS && wr_strb[0] ? wr_data[3:0] : 4'd0。"
+    irq_status_next: "(irq_status_q & ~irq_clear) | irq_rising。"
+    irq_o_at_sample: "T+1 采样沿的 irq_o 值。"
+    ctrl_enable_at_sample: "T+1 采样沿的 ctrl_enable_q 值。"
+    wr_decode_onehot: "wr_addr[4:2] 的 8-bit one-hot 解码。"
+    state: "{scratch_q, scratch2_q, ctrl_enable_q, irq_status_q, irq_enable_q, irq_o} 的聚合。"
+    STATUS_ADDR: "12'h00C；CTRL_ADDR=12'h008。"
+  helper_functions:
+    f_awready: "f_awready(rst_n, aw_pending_q, wr_busy_q) = rst_n & ~aw_pending_q & ~wr_busy_q；不含 valid。"
+    f_wready: "f_wready(rst_n, w_pending_q, wr_busy_q) = rst_n & ~w_pending_q & ~wr_busy_q；不含 valid。"
+    f_arready: "f_arready(rst_n, rd_busy_q) = rst_n & ~rd_busy_q；不含 valid。"
+    f_wr_resp: "按 wr_addr 解码的 OKAY/SLVERR/DECERR；不含 prot。"
+    f_rd_resp: "rd_mapped ? OKAY : DECERR；不含 prot。"
+    f_rd_data: "rd_mapped ? 8:1 读 mux : 0；不含 prot 和 wr_*。"
+  environment_assumptions:
+    - "AXI4-Lite 主机合规（S1 A1）：VALID 与载荷在对应 READY 前稳定；VALID 一旦
+      置 1 不撤销；复位期间不驱动 VALID。"
+    - "aresetn 可以在任意周期异步置低；释放后至少 2 个 aclk 沿才开始事务。"
+    - "irq_src_i 是自由异步输入；不对其相对 aclk 的建立/保持或最小脉宽做假设。"
+    - "bready 和 rready 是自由输入；不对其概率、持续长度或相位做假设。"
+    - "输入是二进制 0/1，不建模 X/亚稳态；这是形式建模边界，不是功能假设。"
+    - "不假设 AW/W 的到达顺序，不假设同沿或不同沿，不假设 B/R 的返回顺序。"
+    - "不断言属性自己的结论：T+2、pulse 宽度、set-wins、arming 都是待证目标，不是
+      环境约束。"
+  justification: >
+    假设只覆盖合法 AXI 主机和异步输入的自由性，不限制被测设计状态、响应时刻、
+    反压或 IRQ 电平。任何额外约束必须写在该属性的 assumptions 中并说明理由。
+  sv_subset: >
+    使用 |->、|=>、$past、$stable、disable iff 和简单 boolean；避免 inside、
+    动态数组和 class。若工具不支持 $stable，用显式 $past 比较并在属性注释说明。
+
+properties:
+  - id: FP-001
+    requirements: [F-005, F-052]
+    verifies: VF-003
+    title: "内部复位期间 READY/B/R/载荷/irq_o 全为 0"
+    kind: safety
+    mode: prove
+    depth: 12
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (1'b0)
+        (!rst_n) |-> (awready == 0 && wready == 0 && arready == 0 &&
+                      bvalid == 0 && rvalid == 0 && bresp == 0 && rresp == 0 &&
+                      rdata == 0 && irq_o == 0));
+    counterexample_meaning: "复位窗口仍可能给出握手或响应，主机会看到虚假 B/R 或
+      非零 irq_o。"
+    assumptions:
+      - "仅全局主机合规和 reset 序列；不假设 rst_n 何时释放。"
+    reset: "从 aresetn=0 开始；异步置位路径不需要 aclk。"
+    sby: "mode prove, depth 12, engine smtbmc; reset aresetn low 3 cycles."
+    cover:
+      - "cover(!rst_n && awready == 0)"
+    fallback: "若 prove 超时，bmc depth 12 加仿真 VS-003/VS-004；residual risk 记录
+      未闭合的无界性。"
+    must_pass: true
+
+  - id: FP-002
+    requirements: [F-010]
+    verifies: VF-007
+    title: "READY 逐通道方程精确成立"
+    kind: safety
+    mode: prove
+    depth: 6
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (awready == (~aw_pending_q && ~wr_busy_q)) &&
+        (wready  == (~w_pending_q  && ~wr_busy_q)) &&
+        (arready == (~rd_busy_q)));
+    counterexample_meaning: "READY 多一个或少一个条件，会锁死 AW-first/W-first 或
+      在 busy 时接受第二个请求。"
+    assumptions:
+      - "全局主机合规；不假设 pending/busy 的具体值。"
+    reset: "断言在 !rst_n 时 disable；复位后先证明空闲 READY=1。"
+    sby: "mode prove, depth 6, smtbmc."
+    cover:
+      - "cover(awready && wready && arready)"
+    fallback: "保留为仿真断言 A-AXI-02；若 formal 不可用，记录 residual risk。"
+    must_pass: true
+
+  - id: FP-003
+    requirements: [F-010]
+    verifies: VF-007
+    title: "READY 不组合依赖 VALID"
+    kind: safety
+    mode: prove
+    depth: 6
+    engine: smtbmc
+    property: |
+      // 在相同 state/rst 下，仅改变 valid 不得改变 ready。
+      // harness 用两个组合副本或 cutpoint 比较；等价写法：
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (awready == f_awready(rst_n, aw_pending_q, wr_busy_q)) &&
+        (wready  == f_wready (rst_n, w_pending_q,  wr_busy_q)) &&
+        (arready == f_arready(rst_n, rd_busy_q)));
+    counterexample_meaning: "组合环或 VALID 前馈会让 READY 随 VALID 变化，可能造成
+      协议死锁或组合依赖。"
+    assumptions:
+      - "f_* 是只含 state 的参考函数；不引入 valid 参数。"
+    reset: "disable iff !rst_n。"
+    sby: "mode prove, depth 6; 若工具不支持函数抽象，用 cutpoint 复制 state 后比较。"
+    cover:
+      - "cover(awvalid && !awready)"
+    fallback: "用 lint 结构检查和 A-AXI-03 断言替代；residual risk 记录。"
+    must_pass: true
+
+  - id: FP-004
+    requirements: [F-013, F-017, F-055, F-056]
+    verifies: VF-012
+    title: "T+1 周期没有 BVALID/RVALID"
+    kind: safety
+    mode: prove
+    depth: 12
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (wr_fire_t |-> ##1 !bvalid));
+      // 读通道单独检查；不能用写 fire 去要求无关的 rvalid 为 0。
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (ar_hs |-> ##1 !rvalid));
+    counterexample_meaning: "响应提前到 T+1，违反固定 2-cycle 契约；常见于把
+      bvalid_d1_q/rvalid_s1_q 直接 alias 到输出。"
+    assumptions:
+      - "wr_fire_t 只表示 T 周期握手，不假设响应何时发生。"
+    reset: "disable iff !rst_n；复位后从 idle 开始。"
+    sby: "mode prove, depth 12."
+    cover:
+      - "cover(wr_fire_t)"
+      - "cover(ar_hs)"
+    fallback: "bmc depth 12 加定向 VS-012/VS-017；不得弱化为“响应可以晚到”。"
+    must_pass: true
+
+  - id: FP-005
+    requirements: [F-017, F-056]
+    verifies: VF-012
+    title: "写响应恰好出现在 T+2 周期"
+    kind: safety
+    mode: prove
+    depth: 12
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (wr_fire_t |-> ##2 (bvalid && (bresp == wr_resp_at_t))));
+    counterexample_meaning: "BVALID 晚到/早到或 BRESP 不是 T 周期的组合响应，违反
+      2-cycle 写契约。"
+    assumptions:
+      - "wr_resp_at_t 是 T 周期 reg_block 的组合响应采样。"
+      - "不假设 bready 的值；BVALID 与握手无关。"
+    reset: "disable iff !rst_n；复位清空 bvalid_d1_q/bvalid_q。"
+    sby: "mode prove, depth 12."
+    cover:
+      - "cover(bvalid && bready)"
+    fallback: "bmc depth 12；若超时，保留 T+2 断言并记录 bounded 证据。"
+    must_pass: true
+
+  - id: FP-006
+    requirements: [F-017, F-055]
+    verifies: VF-012
+    title: "读响应恰好出现在 T+2 周期"
+    kind: safety
+    mode: prove
+    depth: 12
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (ar_hs |-> ##2 rvalid));
+    counterexample_meaning: "RVALID 提前/延后，或读流水多一级/少一级。"
+    assumptions:
+      - "不假设 rready；RVALID 与 rready 无关。"
+    reset: "disable iff !rst_n；复位清空 rvalid_s1_q/rvalid_q/rdata_q。"
+    sby: "mode prove, depth 12."
+    cover:
+      - "cover(rvalid && rready)"
+    fallback: "bmc depth 12 加 VS-017。"
+    must_pass: true
+
+  - id: FP-007
+    requirements: [F-011]
+    verifies: VF-008
+    title: "BVALID/BRESP 在 BREADY 前稳定且 BVALID 不依赖 BREADY"
+    kind: safety
+    mode: prove
+    depth: 12
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (bvalid && !bready) |=> (bvalid && $stable(bresp)));
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (bvalid == bvalid_q));
+    counterexample_meaning: "反压时 B 响应改变或 bvalid 组合依赖 bready，造成
+      重复/丢失响应。"
+    assumptions:
+      - "不假设 bready 的值或持续时间。"
+    reset: "disable iff !rst_n。"
+    sby: "mode prove, depth 12."
+    cover:
+      - "cover(bvalid && !bready)"
+    fallback: "bmc depth 12；A-AXI-04 断言保留。"
+    must_pass: true
+
+  - id: FP-008
+    requirements: [F-012]
+    verifies: VF-008
+    title: "RVALID/RDATA/RRESP 在 RREADY 前稳定且 RVALID 不依赖 RREADY"
+    kind: safety
+    mode: prove
+    depth: 12
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (rvalid && !rready) |=> (rvalid && $stable(rdata) && $stable(rresp)));
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (rvalid == rvalid_q));
+    counterexample_meaning: "读数据在反压时变化，或 rvalid 组合依赖 rready。"
+    assumptions:
+      - "不假设 rready 的值或持续时间。"
+    reset: "disable iff !rst_n。"
+    sby: "mode prove, depth 12."
+    cover:
+      - "cover(rvalid && !rready)"
+    fallback: "bmc depth 12；A-AXI-05 断言保留。"
+    must_pass: true
+
+  - id: FP-009
+    requirements: [F-014]
+    verifies: VF-009
+    title: "每个被接受事务恰好一个响应"
+    kind: safety
+    mode: prove
+    depth: 16
+    engine: smtbmc
+    property: |
+      // b_count/r_count 为已完成的 B/R 握手计数；b_accepted_count/
+      // r_accepted_count 为已接受请求计数。1 outstanding 下两者之差就是
+      // outstanding 标志。
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (b_accepted_count == b_count + write_outstanding_q) &&
+        (r_accepted_count == r_count + read_outstanding_q));
+    counterexample_meaning: "一个请求得到 0 个或 2 个响应；主机可能挂死或看到重复
+      响应。"
+    assumptions:
+      - "b_accepted_count/r_accepted_count 只统计 T 周期 fire，不假设响应时间。"
+    reset: "disable iff !rst_n；计数器随复位清 0。"
+    sby: "mode prove, depth 16."
+    cover:
+      - "cover(b_count == 1)"
+      - "cover(r_count == 1)"
+    fallback: "若计数器抽象导致 prove 过大，改为 depth 16 bmc + 仿真 VS-011。"
+    must_pass: true
+
+  - id: FP-010
+    requirements: [F-014, F-046]
+    verifies: VF-009
+    title: "没有请求时不产生 B/R"
+    kind: safety
+    mode: prove
+    depth: 8
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        bvalid |-> write_outstanding_q);
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        rvalid |-> read_outstanding_q);
+    counterexample_meaning: "上电/复位/非法状态后出现孤儿响应。"
+    assumptions:
+      - "write_outstanding_q/read_outstanding_q 由 harness 从 accepted 事务和
+        handshake 维护，不在属性前提中假设 bvalid/rvalid。"
+    reset: "disable iff !rst_n。"
+    sby: "mode prove, depth 8."
+    cover:
+      - "cover(!bvalid && !rvalid)"
+    fallback: "bmc depth 8 加断言。"
+    must_pass: true
+
+  - id: FP-011
+    requirements: [F-056]
+    verifies: VF-012
+    title: "bvalid_d1_q 是 one-cycle pulse"
+    kind: safety
+    mode: prove
+    depth: 8
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        bvalid_d1_q |=> !bvalid_d1_q);
+    counterexample_meaning: "pulse 被保持，output stage 在 T+2 再次装载，BVALID
+      延伸到 T+3。"
+    assumptions:
+      - "不假设 wr_valid 何时发生。"
+    reset: "disable iff !rst_n；bvalid_d1_q 复位为 0。"
+    sby: "mode prove, depth 8."
+    cover:
+      - "cover(bvalid_d1_q)"
+    fallback: "A-AXI-13 断言 + VS-018。"
+    must_pass: true
+
+  - id: FP-012
+    requirements: [F-055]
+    verifies: VF-012
+    title: "rvalid_s1_q 是 one-cycle pulse"
+    kind: safety
+    mode: prove
+    depth: 8
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        rvalid_s1_q |=> !rvalid_s1_q);
+    counterexample_meaning: "pulse 保持导致 RVALID 在 T+3 重拉或数据被二次采样。"
+    assumptions:
+      - "不假设 ar_hs 何时发生。"
+    reset: "disable iff !rst_n；rvalid_s1_q 复位为 0。"
+    sby: "mode prove, depth 8."
+    cover:
+      - "cover(rvalid_s1_q)"
+    fallback: "A-AXI-13 断言 + VS-018。"
+    must_pass: true
+
+  - id: FP-013
+    requirements: [F-055, F-056]
+    verifies: VF-012
+    title: "顶层 B/R 只来自 output flop，stage-1 不 alias"
+    kind: safety
+    mode: prove
+    depth: 6
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (1'b0)
+        (bvalid == bvalid_q) && (rvalid == rvalid_q) &&
+        (bresp == bresp_q) && (rdata == rdata_q) && (rresp == rresp_q) &&
+        (rd_valid == rvalid_s1_q));
+    counterexample_meaning: "stage-1 pulse 直接驱动顶层输出，响应变成 T+1 或
+      T+3。"
+    assumptions:
+      - "层次化比较；不假设任何输出值。"
+    reset: "不 disable；复位期间也检查输出来自 output flop。"
+    sby: "mode prove, depth 6."
+    cover:
+      - "cover(bvalid_d1_q && !bvalid)"
+    fallback: "结构检查 + A-AXI-12。"
+    must_pass: true
+
+  - id: FP-014
+    requirements: [F-015, F-057]
+    verifies: VF-010
+    title: "busy 覆盖 T 到 B/R 握手，同通道无第二个请求，T+3 才可再接受"
+    kind: safety
+    mode: prove
+    depth: 12
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (wr_fire_t |-> ##1 (wr_busy_q && !awready && !wready)));
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (wr_fire_t |-> ##2 (wr_busy_q && !awready && !wready)));
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (b_hs |=> (!wr_busy_q && awready && wready)));
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (r_hs |=> (!rd_busy_q && arready)));
+    counterexample_meaning: "busy 窗口不完整，同通道出现 2 outstanding，或 READY
+      提前返回。"
+    assumptions:
+      - "wr_fire_t 是 T；不假设反压值；b_hs/r_hs 是响应握手。"
+    reset: "disable iff !rst_n。"
+    sby: "mode prove, depth 12."
+    cover:
+      - "cover(wr_busy_q && !awready && !wready)"
+      - "cover(rd_busy_q && !arready)"
+    fallback: "bmc depth 12；VS-016/VS-045 提供吞吐证据。"
+    must_pass: true
+
+  - id: FP-015
+    requirements: [F-016]
+    verifies: VF-011
+    title: "AW/W 任意顺序正确配对，同沿只产生一个写 fire"
+    kind: safety
+    mode: prove
+    depth: 10
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        wr_valid == (rst_n && aw_present && w_present && !wr_busy_q && wr_ready));
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (aw_hs && w_hs && !wr_busy_q) |-> (wr_valid && !aw_pending_next &&
+                                           !w_pending_next));
+    counterexample_meaning: "AW-first/W-first 被锁死，或同沿 AW+W 发两次写/留
+      pending。"
+    assumptions:
+      - "aw_present/w_present 由 harness 从 pending 与握手构造；不假设顺序。"
+    reset: "disable iff !rst_n。"
+    sby: "mode prove, depth 10."
+    cover:
+      - "cover(aw_pending_q && !w_pending_q)"
+      - "cover(w_pending_q && !aw_pending_q)"
+    fallback: "bmc depth 10 + VS-013/VS-014。"
+    must_pass: true
+
+  - id: FP-016
+    requirements: [F-018]
+    verifies: VF-013
+    title: "T 的写副作用对 AR 在 T 的读的 T+1 采样可见"
+    kind: safety
+    mode: bmc
+    depth: 12
+    engine: smtbmc
+    property: |
+      // 符号化 wr_addr/wr_data/wr_strb 与 araddr；若 T 写与 T 读同地址，
+      // T+2 的 rdata 必须等于写后的新值。
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (wr_fire_t && ar_hs && (wr_addr == araddr) && wr_ok)
+          |-> ##2 (rdata == expected_new_value));
+    counterexample_meaning: "读 mux 组合透传写请求或采样早于写更新，读到旧值。"
+    assumptions:
+      - "expected_new_value 由 harness 按字节合并函数计算，不在前提中假设 rdata。"
+      - "wr_ok 是 mapped 且非 RO 的写。"
+    reset: "disable iff !rst_n。"
+    sby: "mode bmc, depth 12; 32-bit 数据保持符号化以覆盖所有值。"
+    cover:
+      - "cover(wr_fire_t && ar_hs && wr_addr == araddr)"
+    fallback: "若 bmc 12 超时，降到 depth 8 并保留定向 VS-019。"
+    must_pass: true
+
+  - id: FP-017
+    requirements: [F-018]
+    verifies: VF-013
+    title: "T+1 的写与读采样同沿时返回 pre-edge 旧值"
+    kind: safety
+    mode: bmc
+    depth: 12
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (ar_hs && ##1 wr_fire_t && (prev_read_addr == wr_addr) && wr_ok)
+          |-> ##2 (rdata == old_value_before_t1_write));
+    counterexample_meaning: "读数据被同沿写更新，违反 read-after-write at the AR
+      edge 的 T+1 pre-edge 规则。"
+    assumptions:
+      - "old_value_before_t1_write 是 T+1 沿前的状态快照。"
+    reset: "disable iff !rst_n。"
+    sby: "mode bmc, depth 12."
+    cover:
+      - "cover(ar_hs ##1 wr_fire_t)"
+    fallback: "定向 VS-020 保留；bmc depth 8。"
+    must_pass: true
+
+  - id: FP-018
+    requirements: [F-039]
+    verifies: VF-025
+    title: "同沿同 bit 的同步 set 优先于 W1C clear"
+    kind: safety
+    mode: prove
+    depth: 12
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (irq_rising[i] && irq_clear[i]) |=> irq_status_q[i]);
+    counterexample_meaning: "clear-priority 实现会在同沿把该 bit 清 0，丢失中断
+      事件。"
+    assumptions:
+      - "irq_rising/irq_clear 是 bit 级内部信号；对所有 i=0..3 证明。"
+    reset: "disable iff !rst_n。"
+    sby: "mode prove, depth 12."
+    cover:
+      - "cover(irq_rising[0] && irq_clear[0])"
+    fallback: "bmc depth 12 + VS-033。"
+    must_pass: true
+
+  - id: FP-019
+    requirements: [F-033, F-038, F-042, F-048]
+    verifies: VF-024
+    title: "W1C 只能清除不能置位；读不清除；粘滞保持"
+    kind: safety
+    mode: prove
+    depth: 12
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (!irq_rising[i] && !(irq_status_q[i] && !irq_clear[i]))
+          |-> !irq_status_next[i]);
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (!wr_ok && !irq_rising) |=> $stable(irq_status_q));
+    counterexample_meaning: "W1C 写 0 或读操作意外改变 sticky 位，或 W1C 把 0 置 1。"
+    assumptions:
+      - "irq_status_next 是 next-state 表达式；不假设其值。"
+    reset: "disable iff !rst_n。"
+    sby: "mode prove, depth 12."
+    cover:
+      - "cover(irq_clear != 0)"
+    fallback: "bmc depth 12 + VS-032。"
+    must_pass: true
+
+  - id: FP-020
+    requirements: [F-053]
+    verifies: VF-028
+    title: "per-bit arming：第三个沿、current ff2、高穿复位只阻止该 bit"
+    kind: safety
+    mode: prove
+    depth: 16
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (arm_count_q < 2) |=> (armed_q == $past(armed_q)));
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (arm_count_q == 2 && !ff2_q[i]) |=> armed_q[i]);
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (!armed_q[i] && ff2_q[i]) |=> !armed_q[i]);
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        !armed_q[i] |-> !irq_rising[i]);
+    counterexample_meaning: "第三个沿前 armed，或 high-through-reset bit 被错误
+      armed/置位，或 arming 使用 next-state ff2。"
+    assumptions:
+      - "ff2_q 是 current 同步值；arm_count_q 是全局计数器。"
+    reset: "从复位释放开始；arm_count_q/armed_q 复位为 0。"
+    sby: "mode prove, depth 16."
+    cover:
+      - "cover(arm_count_q == 2)"
+      - "cover(!armed_q[3] && ff2_q[3])"
+    fallback: "bmc depth 16 + VS-036；不得把 arming 规则弱化为“最终 armed”。"
+    must_pass: true
+
+  - id: FP-021
+    requirements: [F-041, F-045, F-051]
+    verifies: VF-026
+    title: "IRQ 2FF 边沿检测：ff2 延迟、ff2/ff2_q 0→1、raw/ff1 不直接置位"
+    kind: safety
+    mode: prove
+    depth: 12
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (dut.u_irq_sync.ff1_q == $past(irq_src_i)));
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (dut.u_irq_sync.ff2_q == $past(dut.u_irq_sync.ff1_q)));
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (ff2_q == $past(irq_sync_i)));
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        irq_rising == (irq_sync_i & ~ff2_q & armed_q));
+      // raw/ff1 bypass is excluded by the 2FF chain and the equation above plus
+      // the structural check VS-002; a raw edge can legitimately differ from the
+      // synchronized value during 2FF latency.
+    counterexample_meaning: "边沿检测落在 raw/ff1 上，或 2FF 被旁路/加第三级，造成
+      漏中断或亚稳态传播。"
+    assumptions:
+      - "irq_src_i 自由异步；ff1/ff2 是层次化同步器寄存器。"
+    reset: "disable iff !rst_n；两级同步器复位为 0。"
+    sby: "mode prove, depth 12."
+    cover:
+      - "cover(irq_sync_i && !ff2_q)"
+    fallback: "bmc depth 12 + VS-034；结构检查 VS-002 保留。"
+    must_pass: true
+
+  - id: FP-022
+    requirements: [F-043, F-044, F-054]
+    verifies: VF-023
+    title: "irq_o 组合公式；屏蔽只影响 irq_o，不阻止 status 置位"
+    kind: safety
+    mode: prove
+    depth: 8
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (1'b0)
+        irq_o == (rst_n && ((irq_status_q & irq_enable_q) != 0)));
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (irq_enable_q == 0) |-> (irq_rising == (irq_sync_i & ~ff2_q & armed_q)));
+    counterexample_meaning: "irq_o 被寄存/过滤，或使能位被错误串进 status 置位路径。"
+    assumptions:
+      - "irq_status_q/irq_enable_q 是当前状态；不假设其值。"
+    reset: "第一条不 disable；复位期间 irq_o 必须为 0。"
+    sby: "mode prove, depth 8."
+    cover:
+      - "cover(irq_o)"
+      - "cover(!irq_o && irq_status_q != 0)"
+    fallback: "A-REG-07/A-IRQ-04 断言 + VS-037。"
+    must_pass: true
+
+  - id: FP-023
+    requirements: [F-003, F-052]
+    verifies: VF-003
+    title: "reset_sync 异步置位、释放恰好 2 个 aclk 沿"
+    kind: safety
+    mode: prove
+    depth: 8
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (1'b0)
+        (!arst_ni) |-> !rst_n);
+      assert property (@(posedge aclk)
+        (!arst_ni) |=> (!rst_n && $past(!arst_ni)));
+      // 释放：q1 在第一个沿后为 1，q2/rst_n 在第二个沿后为 1。
+      assert property (@(posedge aclk) disable iff (!arst_ni)
+        ($rose(arst_ni)) |-> ##1 q1_q);
+      assert property (@(posedge aclk) disable iff (!arst_ni)
+        ($rose(arst_ni)) |-> ##2 rst_n);
+    counterexample_meaning: "复位释放早一拍/晚一拍，或异步置位依赖 aclk。"
+    assumptions:
+      - "arst_ni 可在任意周期变化；不假设 aclk 在置位时翻转。"
+    reset: "从 aresetn=0 开始；本属性不 disable 复位。"
+    sby: "mode prove, depth 8; 允许 $rose 或等价的 $past 采样。"
+    cover:
+      - "cover(!arst_ni)"
+      - "cover(rst_n)"
+    fallback: "bmc depth 8 + VS-003/VS-004。"
+    must_pass: true
+
+  - id: FP-024
+    requirements: [F-023, F-027]
+    verifies: VF-016
+    title: "地址错误优先于 RO 写 SLVERR"
+    kind: safety
+    mode: prove
+    depth: 8
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (!wr_mapped) |-> (wr_resp == DECERR));
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (wr_mapped && wr_ro) |-> (wr_resp == SLVERR));
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (wr_mapped && !wr_ro) |-> (wr_resp == OKAY));
+    counterexample_meaning: "非对齐/未映射的 RO 地址返回 SLVERR，或映射 RW 写
+      返回错误响应。"
+    assumptions:
+      - "wr_mapped/wr_ro 是解码内部信号；不假设地址。"
+    reset: "disable iff !rst_n。"
+    sby: "mode prove, depth 8."
+    cover:
+      - "cover(!wr_mapped && wr_ro)"
+    fallback: "VS-026/VS-027 定向证据保留。"
+    must_pass: true
+
+  - id: FP-025
+    requirements: [F-020, F-049]
+    verifies: VF-014
+    title: "8 个映射偏移 one-hot，未映射不返回 OKAY，无别名"
+    kind: safety
+    mode: prove
+    depth: 8
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        $onehot0(wr_decode_onehot));
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (wr_addr[11:5] != 0 || wr_addr[1:0] != 0) |-> !wr_mapped);
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (rd_addr[11:5] != 0 || rd_addr[1:0] != 0) |-> !rd_mapped);
+    counterexample_meaning: "两个偏移同时命中，或高位地址别名到已映射寄存器，或
+      未映射读返回 OKAY。"
+    assumptions:
+      - "wr_decode_onehot 是 8 位 one-hot 解码向量。"
+    reset: "disable iff !rst_n。"
+    sby: "mode prove, depth 8."
+    cover:
+      - "cover(wr_mapped)"
+    fallback: "地址扫描 VS-023 保留。"
+    must_pass: true
+
+  - id: FP-026
+    requirements: [F-008]
+    verifies: VF-006
+    title: "awprot/arprot 不改变响应、数据或状态"
+    kind: safety
+    mode: prove
+    depth: 8
+    engine: smtbmc
+    property: |
+      // harness 将 prot 输入接到两个自由 3-bit 输入；两次相同事务只改 prot，
+      // 比较响应和数据。形式化为：prot 不在任何响应/状态方程的敏感列表。
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (wr_resp == f_wr_resp(wr_addr)) &&
+        (rd_data == f_rd_data(rd_addr, state)) &&
+        (rd_resp == f_rd_resp(rd_addr)));
+    counterexample_meaning: "PROT 被译码进错误响应或访问检查，违反 F-008。"
+    assumptions:
+      - "f_* 是不含 prot 的参考函数；这是敏感列表证明，不是假设结论。"
+    reset: "disable iff !rst_n。"
+    sby: "mode prove, depth 8; 若函数抽象不支持，使用两个组合副本比较。"
+    cover:
+      - "cover(awprot != 0)"
+      - "cover(arprot != 0)"
+    fallback: "结构检查（unused_prot 唯一消费者）+ VS-008。"
+    must_pass: true
+
+  - id: FP-027
+    requirements: [F-026]
+    verifies: VF-019
+    title: "B/R 响应编码只出现 OKAY/SLVERR/DECERR，不出现 2'b01"
+    kind: safety
+    mode: prove
+    depth: 6
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (bresp != 2'b01) && (rresp != 2'b01));
+    counterexample_meaning: "非法编码 2'b01 被驱动，主机行为未定义。"
+    assumptions:
+      - "无；所有拍检查。"
+    reset: "disable iff !rst_n；复位载荷为 0。"
+    sby: "mode prove, depth 6."
+    cover:
+      - "cover(bresp == 2'b10)"
+      - "cover(bresp == 2'b11)"
+    fallback: "A-REG-02/03 + VS-043。"
+    must_pass: true
+
+  - id: FP-028
+    requirements: [F-006, F-052]
+    verifies: VF-005
+    title: "复位清除 pending/busy/流水线，释放后无陈旧 B/R"
+    kind: safety
+    mode: prove
+    depth: 12
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (1'b0)
+        (!rst_n) |-> (!aw_pending_q && !w_pending_q && !wr_busy_q &&
+                       !bvalid_d1_q && !bvalid_q && !rd_busy_q &&
+                       !rvalid_s1_q && !rvalid_q && awaddr_q == 0 &&
+                       wdata_q == 0 && wstrb_q == 0 && bresp_d1_q == 0 &&
+                       bresp_q == 0 && araddr_q == 0 && rdata_q == 0 &&
+                       rresp_q == 0));
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        !bvalid || write_outstanding_q);
+    counterexample_meaning: "复位后残留 stage-1/output 状态，出现陈旧响应。"
+    assumptions:
+      - "复位可在任意周期置低；不假设事务阶段。"
+    reset: "本属性就是 reset story；不 disable 复位拍。"
+    sby: "mode prove, depth 12."
+    cover:
+      - "cover(!rst_n && bvalid_q == 0)"
+    fallback: "方向性复位注入 VS-006/VS-007/VS-041 保留。"
+    must_pass: true
+
+  - id: FP-029
+    requirements: [F-032, F-044]
+    verifies: VF-023
+    title: "STATUS 组合值在 T+1 采样，T 更新可见、T+1 pre-edge"
+    kind: safety
+    mode: bmc
+    depth: 12
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (ar_hs && araddr == STATUS_ADDR) |-> ##2
+          (rdata == {30'b0, irq_o_at_sample, ctrl_enable_at_sample}));
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (ar_hs && araddr == CTRL_ADDR &&
+         ##1 (wr_fire_t && wr_addr == CTRL_ADDR))
+          |-> ##2 (rdata[0] == $past(ctrl_enable_q, 2)));
+    counterexample_meaning: "STATUS 用粘滞副本或 T 周期值，导致 read-after-write
+      可见性错误。"
+    assumptions:
+      - "irq_o_at_sample/ctrl_enable_at_sample 是 T+1 采样沿的值快照。"
+    reset: "disable iff !rst_n。"
+    sby: "mode bmc, depth 12."
+    cover:
+      - "cover(ar_hs && araddr == STATUS_ADDR)"
+    fallback: "定向 VS-021/VS-031 保留。"
+    must_pass: true
+
+  - id: FP-030
+    requirements: [F-035, F-047]
+    verifies: VF-031
+    title: "读和错误访问不改变寄存器/IRQ 状态"
+    kind: safety
+    mode: prove
+    depth: 8
+    engine: smtbmc
+    property: |
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (!wr_valid && !irq_rising) |=> $stable({scratch_q, scratch2_q,
+                                                ctrl_enable_q, irq_status_q,
+                                                irq_enable_q}));
+      assert property (@(posedge aclk) disable iff (!rst_n)
+        (wr_valid && (!wr_mapped || wr_ro) && !irq_rising)
+          |=> $stable({scratch_q, scratch2_q, ctrl_enable_q, irq_status_q,
+                       irq_enable_q}));
+    counterexample_meaning: "读或错误写路径意外产生写使能，改变寄存器或粘滞位。"
+    assumptions:
+      - "不假设 wr_valid/wr_addr；覆盖任意读/错误访问。"
+    reset: "disable iff !rst_n。"
+    sby: "mode prove, depth 8."
+    cover:
+      - "cover(wr_valid && !wr_mapped)"
+      - "cover(wr_valid && wr_ro)"
+    fallback: "VS-039 快照证据保留。"
+    must_pass: true
+
+cover_traces:
+  - "cover(aw_hs && w_hs)"                      # same-cycle AW+W
+  - "cover(aw_pending_q && !w_pending_q)"       # AW-first
+  - "cover(w_pending_q && !aw_pending_q)"       # W-first
+  - "cover(bvalid && !bready)"                  # B backpressure
+  - "cover(rvalid && !rready)"                  # R backpressure
+  - "cover(bvalid && bready)"                   # B handshake at T+2
+  - "cover(rvalid && rready)"                   # R handshake at T+2
+  - "cover(bvalid_d1_q)"                        # write stage-1 pulse
+  - "cover(rvalid_s1_q)"                        # read stage-1 pulse
+  - "cover(wr_fire_t && ar_hs && (wr_addr == araddr))"  # RAW T
+  - "cover(irq_rising[0] && irq_clear[0])"      # W1C set-wins
+  - "cover(arm_count_q == 2)"                   # third-edge arming
+  - "cover(irq_status_q != 0 && irq_enable_q == 0)"  # masked status
+  - "cover(wr_resp == DECERR)"                  # error decode
+  - "cover(irq_o)"                              # combinational IRQ
+
+downgrade_policy:
+  order:
+    - "先减小深度到仍能覆盖一次完整 T/T+1/T+2 事务（>= 8）。"
+    - "再换 engine（smtbmc -> abc pdr 或反之），不改属性。"
+    - "最后降级为 bmc + 仿真断言，并在 S8 evidence.md 记录未闭合的无界性和
+      residual risk。"
+  forbidden:
+    - "不得增加假设来让证明通过。"
+    - "不得把 T+2、pulse 宽度、set-wins 或 arming 规则弱化为“最终可能”。"
+    - "不得用 cover-only 结果声称 prove。"
+  escalation: "任何降级都需要 G3 reviewer 在 G3 记录，或 ACCEPT reviewer 在 S8
+    风险表中确认；agent 不得自行批准。"
+
+counts:
+  properties: 30
+  must_pass: 30
+
+waivers: []
