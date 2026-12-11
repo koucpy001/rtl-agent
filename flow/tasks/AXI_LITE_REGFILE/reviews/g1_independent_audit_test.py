@@ -40,10 +40,10 @@ S0_BRIEF = TASK_DIR / "S0_intake" / "task_brief.md"
 S0_MANIFEST = TASK_DIR / "S0_intake" / "manifest.yaml"
 
 KNOWN = {
-    "spec.md": "c0ab07d6f477aeba1746cf7fd588a175fa46f16d157fc5711200ccfcf9a15e76",
-    "regmap.yaml": "9ec2f9142dcef8048eef18e578661f911204338684fb8b19d592b110f96b137d",
-    "model.py": "ec4890e0407a05f11194e72c711673b80cf9cf3003c7b3eb48146d47372fafc7",
-    "open_questions.md": "0025b973a62c95386cc644c774b4d0652c8dce27c857cb0d25054ccc18d7064e",
+    "spec.md": "2138cf589c05a3954b931e6324c68352659e68bd0bdd4d532b9bc0e3e843d4bf",
+    "regmap.yaml": "e472b32db6d13bb2b7e26fd35307a65509d8dcee892a0888cdae02e1c851e27e",
+    "model.py": "5701f3f30456a8de934ea576efdddbd3ca83dd506ab2a89ac13d766f6cb9b6d0",
+    "open_questions.md": "98a3cc906c4d732be95d9ef80088a3bdad3dfdd0e4d10853582449d7083ba2cf",
     "model_selftest.log": "00cf879c4e791ac362850f88770852e77df1b0410b35c950edda158dc3099a9c",
 }
 
@@ -117,7 +117,7 @@ class G1Audit(unittest.TestCase):
         self.assertEqual(self.manifest["owner"], "spec-modeler")
         self.assertEqual(self.manifest["status"], "ready_for_review")
         self.assertEqual(self.manifest["gate"], "G1")
-        self.assertEqual(self.manifest["version"], 15)
+        self.assertEqual(self.manifest["version"], 20)
         self.assertEqual(self.manifest["open_questions"], [])
         self.assertEqual(self.manifest["blockers"], [])
 
@@ -146,11 +146,11 @@ class G1Audit(unittest.TestCase):
             self.assertTrue((S1_DIR / item["path"]).exists(), item["path"])
 
         self.assertEqual(
-            sha256(S0_BRIEF), "eda56927d183ebd1789f4b892a1394371adb691253dfd0ca644742b1407d9eed"
+            sha256(S0_BRIEF), "ec92b34e8fe3bb61c869b027310a8fa363a54be4c2d2f0b04e9f41bc4e18f8fd"
         )
         self.assertEqual(
             sha256(S0_MANIFEST),
-            "f7056ba7b4cd05ad76aed9d539bce4b6f22a23a5693dfa25ccc300a19898bd63",
+            "e13ccd2fa1747783b5d32a4877ce6e922f407a924660fca9b4382226801830e4",
         )
 
     def test_02_gate_state_and_task_policy(self):
@@ -169,7 +169,7 @@ class G1Audit(unittest.TestCase):
             self.assertIsNone(gates["gates"][gate]["approved_by"], gate)
         s0 = load_yaml(S0_MANIFEST)
         self.assertEqual(s0["status"], "approved")
-        self.assertEqual(s0["version"], 4)
+        self.assertEqual(s0["version"], 6)
         self.assertTrue(any("2FF" in a for a in s0["assumptions"]))
         self.assertTrue(any("level-sensitive" in a for a in s0["assumptions"]))
 
@@ -201,7 +201,7 @@ class G1Audit(unittest.TestCase):
     # Requirement IDs and traceability
     # ------------------------------------------------------------------
     def test_04_requirement_ids_and_trace(self):
-        expected = [f"F-{i:03d}" for i in range(1, 55)]
+        expected = [f"F-{i:03d}" for i in range(1, 58)]
         ids = re.findall(r"\*\*(F-\d{3})\*\*[：:]", self.spec)
         self.assertEqual(sorted(ids), expected)
         self.assertEqual(len(ids), len(set(ids)), "duplicate requirement ID")
@@ -223,11 +223,11 @@ class G1Audit(unittest.TestCase):
             self.assertNotIn(token, self.spec, token)
 
         defs = re.findall(r"\*\*(F-\d{3})\*\*[：:]\s*(.+)", self.spec)
-        self.assertEqual(len(defs), 54)
+        self.assertEqual(len(defs), 57)
         for req_id, text in defs:
             self.assertGreater(len(text.strip()), 10, f"{req_id}: empty requirement")
 
-        # Section group counts: 9 + 10 + 8 + 13 + 5 + 5 + 4 = 54.
+        # Section group counts: 9 + 10 + 8 + 13 + 5 + 5 + 4 + 3 = 57.
         groups = [
             (1, 9),
             (10, 19),
@@ -236,6 +236,7 @@ class G1Audit(unittest.TestCase):
             (41, 45),
             (46, 50),
             (51, 54),
+            (55, 57),
         ]
         for lo, hi in groups:
             for num in range(lo, hi + 1):
@@ -243,10 +244,16 @@ class G1Audit(unittest.TestCase):
 
         # New G1-revision requirements must be present and substantive.
         for req_id, needles in {
+            "F-017": ("T+2", "T+1", "副作用"),
+            "F-018": ("read-after-write at the AR edge", "T+1", "pre-edge"),
+            "F-044": ("T+1", "read-after-write at the AR edge", "pre-edge"),
             "F-051": ("ff1 -> ff2", "ff2", "ff2_q", "2-3"),
             "F-052": ("2FF reset synchronizer", "awready=wready=arready=0", "READY=1"),
             "F-053": ("每个 IRQ bit", "当前"),  # per-bit arming
             "F-054": ("IRQ_ENABLE", "IRQ_STATUS"),
+            "F-055": ("AR", "T+1", "T+2"),
+            "F-056": ("bvalid", "T+2"),
+            "F-057": ("3 个 `aclk`", "写事务", "读事务"),
         }.items():
             text = self.spec.split(f"**{req_id}**", 1)[1].split("**F-", 1)[0]
             for needle in needles:
@@ -506,13 +513,55 @@ class G1Audit(unittest.TestCase):
             self.assertIn(offset, self.spec)
         self.assertIn("12 位字节地址", self.spec)
         self.assertIn("4 KB", self.spec)
-        self.assertIn("1 个 `aclk` 周期", self.spec)
-        self.assertIn("每 2 个 `aclk` 周期 1 次写", self.spec)
-        self.assertIn("每 2 个 `aclk` 周期 1 次读", self.spec)
-        self.assertIn("峰值每 `aclk` 周期 1 次事务", self.spec)
-        self.assertIn("| 等待状态 | 0 |", self.spec)
-        self.assertIn("内部复位释放 | 2 个 `aclk` 边沿", self.spec)
-        self.assertIn("内部复位期间 READY=0；释放后 READY=1", self.spec)
+
+        # 2-cycle response / read-after-write timing contract.
+        wt = self.regmap["write_timing"]
+        self.assertIn("edge T", wt["side_effect"])
+        self.assertIn("T+2", wt["response"])
+        self.assertIn("3 aclk cycles", wt["throughput"])
+        self.assertIn("T+3", wt["throughput"])
+        rt = self.regmap["read_timing"]
+        self.assertIn("T+1", rt["data_sample"])
+        self.assertIn("T+2", rt["response"])
+        self.assertIn("3 aclk cycles", rt["throughput"])
+        self.assertIn("T+3", rt["throughput"])
+        self.assertIn("read-after-write at the AR edge", self.regmap["same_edge_read_write"])
+        self.assertIn("T+1", self.regmap["same_edge_read_write"])
+        self.assertIn("pre-edge", self.regmap["same_edge_read_write"])
+        self.assertIn("Fixed 2 aclk cycles", self.regmap["response_latency"])
+        self.assertEqual(self.model.WRITE_LATENCY, 2)
+        self.assertEqual(self.model.READ_LATENCY, 2)
+
+        for needle in (
+            "| 写响应延迟 | 2 个 `aclk` 周期",
+            "| 读数据采样 | T+1",
+            "| 读响应延迟 | 2 个 `aclk` 周期",
+            "| 写吞吐 | 每 3 个 `aclk` 周期 1 次写",
+            "| 读吞吐 | 每 3 个 `aclk` 周期 1 次读",
+            "| 混合吞吐 | 1W+1R 并发；每通道约 3 周期/事务",
+            "| 等待状态 | 0 |",
+            "内部复位释放 | 2 个 `aclk` 边沿",
+            "内部复位期间 READY=0；释放后 READY=1",
+        ):
+            self.assertIn(needle, self.spec, needle)
+        self.assertIn("固定 2-cycle 读写响应", self.spec)
+        self.assertIn("read-after-write at the AR edge", self.spec)
+
+        # No residual 1-cycle or read-before-write timing claims in the
+        # authoritative spec/regmap/model.
+        for doc, text in (
+            ("spec", self.spec),
+            ("regmap", REGMAP_PATH.read_text(encoding="utf-8")),
+            ("model", MODEL_PATH.read_text(encoding="utf-8")),
+        ):
+            for stale in (
+                "read-before-write",
+                "1 个 `aclk` 周期",
+                "1 aclk cycle",
+                "每 2 个 `aclk` 周期",
+            ):
+                if stale in text:
+                    self.fail(f"stale timing text in {doc}: {stale}")
 
     # ------------------------------------------------------------------
     # Model behavior: reset, constants, decode, strobes
@@ -842,15 +891,28 @@ class G1Audit(unittest.TestCase):
         self.assertEqual(snap(), before)
 
     def test_16_model_same_edge_read_conventions(self):
+        """Model read-after-write at the AR edge via documented call order.
+
+        write() then read() models a T write visible to a T read whose data is
+        sampled at T+1. read() then write() models a T read followed by a T+1
+        write, which is pre-edge for that read.
+        """
         m = self.model.RegFileModel()
         m.write_reg("SCRATCH", 0x1111_1111)
-        observed = m.read_reg("SCRATCH")
+        # T write then T read: read-after-write, new value visible.
         m.write_reg("SCRATCH", 0x2222_2222)
-        self.assertEqual(observed, (0x1111_1111, self.model.OKAY))
         self.assertEqual(m.read_reg("SCRATCH"), (0x2222_2222, self.model.OKAY))
+        # T read then T+1 write: the read returns the pre-edge old value.
+        observed = m.read_reg("SCRATCH")
+        m.write_reg("SCRATCH", 0x3333_3333)
+        self.assertEqual(observed, (0x2222_2222, self.model.OKAY))
+        self.assertEqual(m.read_reg("SCRATCH"), (0x3333_3333, self.model.OKAY))
 
         m.reset()
+        # T CTRL write then T STATUS read: new value visible.
         m.write_reg("CTRL", 1, 0x1)
+        self.assertEqual(m.read_reg("STATUS"), (1, self.model.OKAY))
+        # T STATUS read then T+1 CTRL write: read returns the pre-edge value.
         observed = m.read_reg("STATUS")
         m.write_reg("CTRL", 0, 0x1)
         self.assertEqual(observed, (1, self.model.OKAY))
@@ -859,11 +921,25 @@ class G1Audit(unittest.TestCase):
         m.reset()
         arm_all(m)
         _ = sample_until_rising(m, 0x1)
+        # T IRQ_ENABLE write then T STATUS read: new irq_o visible.
         m.write_reg("IRQ_ENABLE", 0x1, 0x1)
+        self.assertEqual(m.read_reg("STATUS"), (0b10, self.model.OKAY))
+        # T STATUS read then T+1 IRQ_ENABLE write: pre-edge old value.
         observed = m.read_reg("STATUS")
         m.write_reg("IRQ_ENABLE", 0x0, 0x1)
         self.assertEqual(observed, (0b10, self.model.OKAY))
         self.assertEqual(m.read_reg("STATUS"), (0, self.model.OKAY))
+
+        # T IRQ set then T IRQ_STATUS read: set visible.
+        m.reset()
+        arm_all(m)
+        _ = sample_until_rising(m, 0x1)
+        self.assertEqual(m.read_reg("IRQ_STATUS"), (0b0001, self.model.OKAY))
+        # T IRQ_STATUS read then T+1 W1C clear: pre-edge old value.
+        observed = m.read_reg("IRQ_STATUS")
+        m.write_reg("IRQ_STATUS", 0x1, 0x1)
+        self.assertEqual(observed, (0b0001, self.model.OKAY))
+        self.assertEqual(m.read_reg("IRQ_STATUS"), (0, self.model.OKAY))
 
     # ------------------------------------------------------------------
     # Open questions / grilling records
@@ -876,7 +952,7 @@ class G1Audit(unittest.TestCase):
         self.assertIn("无。", grill)
 
         decisions = sorted(set(re.findall(r"\bD-\d{2}\b", oq)))
-        self.assertEqual(decisions, [f"D-{i:02d}" for i in range(1, 27)])
+        self.assertEqual(decisions, [f"D-{i:02d}" for i in range(1, 29)])
         for line in oq.splitlines():
             if line.startswith("| `D-"):
                 cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
@@ -884,8 +960,8 @@ class G1Audit(unittest.TestCase):
                 self.assertEqual(cells[4], "resolved", line)
 
         gqs = sorted(set(re.findall(r"GQ-S1-\d{2}", grill)))
-        self.assertEqual(gqs, [f"GQ-S1-{i:02d}" for i in range(1, 29)])
-        self.assertEqual(len(gqs), 28)
+        self.assertEqual(gqs, [f"GQ-S1-{i:02d}" for i in range(1, 34)])
+        self.assertEqual(len(gqs), 33)
         for line in grill.splitlines():
             if line.startswith("| GQ-S1-"):
                 cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
@@ -899,7 +975,7 @@ class G1Audit(unittest.TestCase):
                     line,
                 )
 
-        req_ids = {f"F-{i:03d}" for i in range(1, 55)}
+        req_ids = {f"F-{i:03d}" for i in range(1, 58)}
         for doc, text in (("open_questions", oq), ("grill", grill)):
             refs = set(re.findall(r"\bF-\d{3}\b", text))
             self.assertTrue(refs <= req_ids, f"{doc}: unknown requirements {refs - req_ids}")
@@ -909,7 +985,10 @@ class G1Audit(unittest.TestCase):
 
         for needle in (
             "set wins",
-            "read-before-write",
+            "read-after-write",
+            "T+1",
+            "T+2",
+            "2-cycle",
             "DECERR",
             "SLVERR",
             "一个写事务 + 一个读事务",
@@ -943,7 +1022,13 @@ class G1Audit(unittest.TestCase):
         self.assertIn("| IRQ 同步延迟 | 2FF + 第二级边沿检测", self.spec)
         self.assertIn("| 内部复位释放 | 2 个 `aclk` 边沿", self.spec)
         self.assertIn("| 复位恢复 | 内部复位期间 READY=0；释放后 READY=1", self.spec)
-        self.assertIn("固定 1 周期响应", self.spec)
+        self.assertIn("固定 2-cycle 读写响应", self.spec)
+        self.assertIn("| 写响应延迟 | 2 个 `aclk` 周期", self.spec)
+        self.assertIn("| 读数据采样 | T+1", self.spec)
+        self.assertIn("| 读响应延迟 | 2 个 `aclk` 周期", self.spec)
+        self.assertIn("| 写吞吐 | 每 3 个 `aclk` 周期 1 次写", self.spec)
+        self.assertIn("| 读吞吐 | 每 3 个 `aclk` 周期 1 次读", self.spec)
+        self.assertIn("| 等待状态 | 0 |", self.spec)
 
         spec_a = re.findall(r"^\| (A\d+) \|", self.spec, flags=re.MULTILINE)
         self.assertEqual(spec_a, [f"A{i}" for i in range(1, 21)])
@@ -968,11 +1053,13 @@ class G1Audit(unittest.TestCase):
         self.assertIn("ff2_q", self.spec)
         self.assertIn("每 bit", self.spec)
         self.assertIn("startup counter", self.spec)
+        self.assertEqual(self.model.WRITE_LATENCY, 2)
+        self.assertEqual(self.model.READ_LATENCY, 2)
 
     def test_19_manifest_evidence_and_metadata(self):
         evidence = {item["path"]: item for item in self.manifest["evidence"]}
         self.assertEqual(set(evidence), {"grill.md", "evidence/model_selftest.log"})
-        self.assertIn("28", evidence["grill.md"]["note"])
+        self.assertIn("33", evidence["grill.md"]["note"])
         self.assertIn("resolved", evidence["grill.md"]["note"].lower())
         self.assertIn("PASS", evidence["evidence/model_selftest.log"]["note"])
         self.assertIn("exit", evidence["evidence/model_selftest.log"]["note"])
@@ -1010,6 +1097,19 @@ class G1Audit(unittest.TestCase):
                 self.fail(f"old ID constant found in regmap: {old}")
             if old in MODEL_PATH.read_text(encoding="utf-8"):
                 self.fail(f"old ID constant found in model: {old}")
+        for doc, text in (
+            ("spec", self.spec),
+            ("regmap", REGMAP_PATH.read_text(encoding="utf-8")),
+            ("model", MODEL_PATH.read_text(encoding="utf-8")),
+        ):
+            for stale in (
+                "read-before-write",
+                "1 个 `aclk` 周期",
+                "1 aclk cycle",
+                "每 2 个 `aclk` 周期",
+            ):
+                if stale in text:
+                    self.fail(f"stale timing text in {doc}: {stale}")
 
     def test_21_assumption_table_mirror(self):
         # Spec §7 and manifest assumptions must agree on the full A1-A20 list.
@@ -1036,8 +1136,8 @@ class G1Audit(unittest.TestCase):
             "沿之后",
             "立即反映新值",
             "TB 在该沿之后采样",
-            "read-before-write",
-            "沿之前的 `irq_o`",
+            "read-after-write at the AR edge",
+            "T+1 为 pre-edge",
         ):
             self.assertIn(needle, f044, f"F-044: {needle}")
 
@@ -1052,7 +1152,8 @@ class G1Audit(unittest.TestCase):
         for needle in (
             "`irq_o` 观察点",
             "更新沿后立即反映新值",
-            "同沿 `STATUS` 读返回 pre-edge 值",
+            "`STATUS` 读在 T+1 采样",
+            "T+1 的更新为 pre-edge",
         ):
             self.assertIn(needle, self.spec, f"§5: {needle}")
 
@@ -1061,7 +1162,8 @@ class G1Audit(unittest.TestCase):
             "沿之后",
             "组合 `irq_o` 在同一周期",
             "TB 在沿后采样",
-            "同沿 `STATUS` 读为 read-before-write",
+            "read-after-write at the",
+            "T+1 的更新为 pre-edge",
         ):
             self.assertIn(needle, d16, f"D-16: {needle}")
 
@@ -1076,7 +1178,7 @@ class G1Audit(unittest.TestCase):
             self.assertIn(needle, d23, f"D-23: {needle}")
 
         d26 = oq.split("### D-26", 1)[1].split("---", 1)[0]
-        for needle in ("D-16", "沿后立即反映新值", "沿前值"):
+        for needle in ("D-16", "沿后立即反映新值", "T+1 的更新为 pre-edge"):
             self.assertIn(needle, d26, f"D-26: {needle}")
 
         man = {a.split(":", 1)[0]: a for a in self.manifest["assumptions"]}
@@ -1096,6 +1198,70 @@ class G1Audit(unittest.TestCase):
         a20_spec = self.spec.split("| A20 |", 1)[1].split("|", 1)[0]
         for needle in ("第三个沿起", "current `ff2`", "高穿复位"):
             self.assertIn(needle, a20_spec, f"spec A20: {needle}")
+
+    def test_23_timing_contract(self):
+        # F-017 defines T/T+2 write and T/T+1/T+2 read timing.
+        f017 = self.spec.split("**F-017**", 1)[1].split("**F-018**", 1)[0]
+        for needle in (
+            "握手沿 T",
+            "副作用",
+            "T+2",
+            "T+1",
+            "rvalid",
+            "bvalid",
+        ):
+            self.assertIn(needle, f017, f"F-017: {needle}")
+
+        # F-018 defines read-after-write at the AR edge.
+        f018 = self.spec.split("**F-018**", 1)[1].split("**F-019**", 1)[0]
+        for needle in (
+            "read-after-write at the AR edge",
+            "T+1",
+            "pre-edge",
+            "W1C",
+            "IRQ",
+        ):
+            self.assertIn(needle, f018, f"F-018: {needle}")
+
+        # New timing requirements.
+        f055 = self.spec.split("**F-055**", 1)[1].split("**F-056**", 1)[0]
+        for needle in ("AR", "T+1", "T+2", "rvalid", "rdata", "rresp"):
+            self.assertIn(needle, f055, f"F-055: {needle}")
+        f056 = self.spec.split("**F-056**", 1)[1].split("**F-057**", 1)[0]
+        for needle in ("T", "T+2", "bvalid", "bresp"):
+            self.assertIn(needle, f056, f"F-056: {needle}")
+        f057 = self.spec.split("**F-057**", 1)[1].split("---", 1)[0]
+        for needle in ("3 个 `aclk`", "T+3", "1 个", "写事务", "读事务"):
+            self.assertIn(needle, f057, f"F-057: {needle}")
+
+        # Regmap timing fields.
+        self.assertIn("T+2", self.regmap["write_timing"]["response"])
+        self.assertIn("T+1", self.regmap["read_timing"]["data_sample"])
+        self.assertIn("T+2", self.regmap["read_timing"]["response"])
+        self.assertIn("3 aclk cycles", self.regmap["write_timing"]["throughput"])
+        self.assertIn("3 aclk cycles", self.regmap["read_timing"]["throughput"])
+        self.assertIn("read-after-write at the AR edge", self.regmap["same_edge_read_write"])
+        self.assertIn("pre-edge", self.regmap["same_edge_read_write"])
+        self.assertIn("Fixed 2 aclk cycles", self.regmap["response_latency"])
+
+        # Model timing constants.
+        self.assertEqual(self.model.WRITE_LATENCY, 2)
+        self.assertEqual(self.model.READ_LATENCY, 2)
+
+        # No residual old timing claims in the authoritative artifacts.
+        for doc, text in (
+            ("spec", self.spec),
+            ("regmap", REGMAP_PATH.read_text(encoding="utf-8")),
+            ("model", MODEL_PATH.read_text(encoding="utf-8")),
+        ):
+            for stale in (
+                "read-before-write",
+                "1 个 `aclk` 周期",
+                "1 aclk cycle",
+                "每 2 个 `aclk` 周期",
+            ):
+                if stale in text:
+                    self.fail(f"stale timing text in {doc}: {stale}")
 
 
 if __name__ == "__main__":
