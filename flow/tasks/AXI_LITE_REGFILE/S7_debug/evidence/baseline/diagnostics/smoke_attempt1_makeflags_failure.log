@@ -1,0 +1,46 @@
+==================================================================
+AXI_LITE_REGFILE smoke: directed suite, seed 1
+Command: make -C /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S6_tb/sim smoke
+Verilator: Verilator 5.055 devel rev v5.054-573-g822dc1e5a (mod)
+==================================================================
+make --no-print-directory sim \
+	COCOTB_RESULTS_FILE=/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/smoke.xml \
+	COCOTB_RANDOM_SEED=1
+rm -f /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/smoke.xml
+mkdir -p /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/sim_build
+/data/opencode/tools/oss-cad-suite/bin/verilator -cc --exe -Mdir /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/sim_build --top-module axi_lite_regfile --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/libs -L/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator" --assert -Wno-DECLFILENAME  --timing -Wno-fatal /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/sync2_ff.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reset_sync.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_regfile.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S6_tb/tb/axi_lite_regfile_checker.sv /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-573-g822dc1e5a (mod)
+- Verilator: Built from 0.192 MB sources in 8 modules, into 0.493 MB in 6 C++ files needing 0.000 MB
+- Verilator: Walltime 1.373 s (elab=0.579, cvt=0.413, bld=0.000); cpu 0.068 s on 1 threads; allocated 25.086 MB
+make -C /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/sim_build  -f Vtop.mk
+make[5]: *** No rule to make target 'smoke'.  Stop.
+BASELINE_SMOKE_WALL_SECONDS=0
+rm -f /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/smoke.xml
+COCOTB_TEST_MODULES=test_axi_lite_regfile COCOTB_TESTCASE=  COCOTB_TOPLEVEL=axi_lite_regfile TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=1      \
+         /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/sim_build/Vtop  --timing -Wno-fatal   
+bash: line 1: /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/sim_build/Vtop: No such file or directory
+make[3]: [/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:73: /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/smoke.xml] Error 127 (ignored)
+make[3]: *** [/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:74: /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/smoke.xml] Error 1
+make[2]: *** [Makefile:128: smoke-sim] Error 2
+SMOKE SIM: FAIL (seed 1, rc=2)
+Re-running failing seed 1 with WAVES=1 for a waveform
+make --no-print-directory sim \
+	COCOTB_RESULTS_FILE=/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/smoke.xml \
+	COCOTB_RANDOM_SEED=1
+rm -f /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/smoke.xml
+mkdir -p sim_build_trace
+/data/opencode/tools/oss-cad-suite/bin/verilator -cc --exe -Mdir sim_build_trace --top-module axi_lite_regfile --timescale 1ns/1ps --vpi --public-flat-rw --prefix Vtop -o Vtop -LDFLAGS "-Wl,-rpath,/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/libs -L/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/libs -lcocotbvpi_verilator" --assert -Wno-DECLFILENAME  --trace --trace-structs --timing -Wno-fatal /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/sync2_ff.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reset_sync.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_slave.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/reg_block.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S5_rtl/rtl/core/axi_lite_regfile.sv /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S6_tb/tb/axi_lite_regfile_checker.sv /data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb/share/lib/verilator/verilator.cpp
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-573-g822dc1e5a (mod)
+- Verilator: Built from 0.192 MB sources in 8 modules, into 0.549 MB in 16 C++ files needing 0.000 MB
+- Verilator: Walltime 0.061 s (elab=0.005, cvt=0.040, bld=0.000); cpu 0.061 s on 1 threads; allocated 25.422 MB
+make -C sim_build_trace  -f Vtop.mk
+make[5]: *** No rule to make target 'smoke'.  Stop.
+BASELINE_SMOKE_WALL_SECONDS=0
+rm -f /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/smoke.xml
+COCOTB_TEST_MODULES=test_axi_lite_regfile COCOTB_TESTCASE=  COCOTB_TOPLEVEL=axi_lite_regfile TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=1      \
+         sim_build_trace/Vtop  --trace --timing -Wno-fatal   
+bash: line 1: sim_build_trace/Vtop: No such file or directory
+make[3]: [/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:73: /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/smoke.xml] Error 127 (ignored)
+make[3]: *** [/data/opencode/rtl-agent/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.verilator:74: /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/smoke.xml] Error 1
+make[2]: *** [Makefile:128: smoke-sim] Error 2
+Reproduce: make -C /data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S6_tb/sim run SEED=1 MODULE=test_axi_lite_regfile

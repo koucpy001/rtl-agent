@@ -1,0 +1,14 @@
+# AXI_LITE_REGFILE full regression counts
+tier: full
+directed_tests: 40
+random_seeds: 120
+random_tests_per_seed: 5
+tests: 640
+passed: 640
+failed: 0
+timeouts: 0
+skipped: 0
+waived: 0
+seed_min: 1001
+seed_max: 1120
+verdict: PASS

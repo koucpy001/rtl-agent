@@ -1,15 +1,215 @@
 task: AXI_LITE_REGFILE
 stage: S7_debug
 owner: debug-engineer
-status: draft
+status: ready_for_review
 gate: null
-version: 1
+version: 4
 created_at: '2026-12-10T12:49:52+00:00'
-updated_at: '2026-12-10T12:49:52+00:00'
-inputs: []
-context: []
-outputs: []
-assumptions: []
+updated_at: '2026-12-11T12:32:03+00:00'
+inputs:
+- path: ../task.yaml
+  sha256: f45d1165a559fa947a31a4b338eff88fb54db36d91de15d1777404386b024719
+- path: ../gates.yaml
+  sha256: e52e8be6b78605bd7cd1c848cb8b41568d01cb1b8d5f120a9f2b542db4f572ac
+- path: ../S1_spec/model.py
+  sha256: 5701f3f30456a8de934ea576efdddbd3ca83dd506ab2a89ac13d766f6cb9b6d0
+- path: ../S4_vplan/signoff.yaml
+  sha256: 7d47443ae1df49a8d5035101d6a48ef09badbacf0de594aa88371e133e0bbced
+- path: ../S4_vplan/vplan.yaml
+  sha256: 91911192b39ddc3ee0f4f28223d07bb3f3855f19650aa3d6acc1ef01a57f8a8b
+- path: ../S4_vplan/coverage.yaml
+  sha256: ce3ba5ecfe707ad2ec800bc2bca6257e73c857f8a955e73b51db0af9733271f6
+- path: ../S4_vplan/formal.yaml
+  sha256: c16c1858e93ba2bc1f8cbcbf8a201a41e944f7a7f95c12bf484b36f6302e858d
+- path: ../S5_rtl/manifest.yaml
+  sha256: ac2b3ac116ec3ae0abd86559a2235854a512983273cfadc2dccb2d3306ccf933
+- path: ../S5_rtl/rtl/core/sync2_ff.sv
+  sha256: 0ba66f80a3554821dfa63ae218912fd71ee05bf8450b72d6a23c4586f3f849aa
+- path: ../S5_rtl/rtl/core/reset_sync.sv
+  sha256: c413f124c65ea77bbadb897993d1ad18718632276dce4698d9c6b8f7672c8a66
+- path: ../S5_rtl/rtl/core/axi_lite_slave.sv
+  sha256: 2ac543791ff64acdac81004062e971f61ad474df6f8b0e0df0378fb8a36104eb
+- path: ../S5_rtl/rtl/core/reg_block.sv
+  sha256: 92b42ac5249f0f1664ba775751b6b75feb3b3c13f8d8ace8543b2845eea3f972
+- path: ../S5_rtl/rtl/core/axi_lite_regfile.sv
+  sha256: 13d54c5653dc01f2f3a8fc1be5964dd149c8cc998bc65b55ef844eb133bdc948
+- path: ../S6_tb/manifest.yaml
+  sha256: 6a3363e72e0c6c9576eff0c13961f7385e873d5fa754b287cb2698a3e79386c2
+- path: ../S6_tb/coverage_waivers_proposed.md
+  sha256: 1322dcfe1e85dd6dc606f7ab3913110c6fa3376cc8335d4c4b5388354dedc953
+- path: ../S6_tb/formal/formal_summary.log
+  sha256: 9740c3356faead4e6956aa316c6e37fa4a1520d6ffeab06bed01908bf838f53d
+- path: ../S6_tb/sim/results/full.log
+  sha256: 0167a493f7b9be1ee8ab7f25fd046b4a29c0f84f7f3d2ca484a2adb526e50c3f
+- path: ../S6_tb/sim/results/full_summary.log
+  sha256: 4dd53888ba9f95ba0101b3c6bdb0b9d4e6ff9f7a9f90a9e1effc83720c2ebfd0
+- path: ../S6_tb/sim/results/regression_counts.yaml
+  sha256: 4c0ab3ca8c798f8f2a9eba1ec9b8982eeb86703e3ccadaf110a1a6c006871fc6
+- path: ../S6_tb/sim/results/assertions.log
+  sha256: ae5f9561fe163062bfd28910cc70c2f17976fdc6334e70115cfdb06e04d69cbd
+- path: ../S6_tb/sim/results/coverage_functional.txt
+  sha256: e8ec24161b4082bfaa1c43a2a3711de85c176a030117bed72fb1d7306faa8720
+- path: ../S6_tb/sim/results/coverage_cross.txt
+  sha256: b20d15c8515b79090efda978d9428266624c95959cf1c557000b9e6c45bf8fd8
+- path: ../S6_tb/sim/results/coverage_summary.log
+  sha256: eca8b5378e4522acdabc17d4953b32c02b7c0ac8e940748be5f6f50e57865723
+- path: ../S6_tb/sim/results/coverage_code_summary.txt
+  sha256: ada512c881498136d0fed224a2ef5d567b48346dcd4a4aabceeeb6fb080b9bf7
+- path: ../S6_tb/sim/results/coverage_line_toggle.txt
+  sha256: 977ad725b3ea51d414e5abd6b89be7d0eb9b027067e6ad6594a4571c340e82fd
+context:
+- ../gates.yaml
+- ../S5_rtl/manifest.yaml
+- ../S6_tb/manifest.yaml
+outputs:
+- path: triage.md
+  sha256: ea1299eae271b13ab0a42208202162d10b68be91f92fc76af0ff7e2eeb393474
+  description: S7 baseline commands/results, 0-failure inventory, baseline bring-up
+    note, residual risks (VC-029 open, S6-only formal/coverage), input hashes, and
+    the S8 rerun recipe.
+- path: failures.yaml
+  sha256: 10ff669f6bbf5d42150358e2e4c2d7004674626bfdf96dec824a037acf232fc8
+  description: Machine-readable empty failure list; no S7 failure was triaged.
+- path: patches
+  description: Patch-only directory; no patch is required for the green baseline.
+- path: patches/README.md
+  sha256: ff5c6b20ab3e2319c30c17daeb8315e4350c596d7ae05ad63c690ff10dceb323
+  description: Patch-only rule, future failure-record schema, and the non-DUT baseline
+    bring-up note.
+assumptions:
+- id: S7-A1
+  text: The S7 baseline uses the frozen S5 RTL v5 and S6 TB v5. The five RTL hashes
+    match S5_rtl/manifest.yaml and the S6 manifest inputs; no RTL or TB file was edited
+    by S7.
+  status: accepted
+- id: S7-A2
+  text: All final S7 simulation logs, XMLs, coverage JSON and failure artifacts were
+    written under S7_debug/evidence/baseline/ by overriding RESULTS_DIR, ARTIFACTS_DIR,
+    SIM_BUILD, and S6_RESULTS_DIR. The final baseline left S6 unchanged. An initial
+    pass without S6_RESULTS_DIR overwrote three S6 coverage files with Phase-1 counts;
+    they were restored byte-for-byte and git status for S6_tb is clean. No S6 RTL,
+    TB, or evidence differs from its pre-S7 state.
+  status: accepted
+- id: S7-A3
+  text: The sandbox denied direct execution of S6_tb/run_harness.py. S7 used the repository-documented
+    equivalent scripts/tb_make.sh, which sources scripts/env.sh and invokes the same
+    make -C S6_tb/sim smoke|full targets; no test, seed, RTL, TB, or Makefile content
+    changed.
+  status: accepted
+- id: S7-A4
+  text: Wall time was measured with a make --eval wrapper recording whole seconds.
+    The wrapper starts a clean inner scripts/tb_make.sh with MAKEFLAGS= so --eval
+    does not propagate into cocotb's recursive Verilator build. Final warm build times
+    were 3 s smoke and 173 s full; the first cold pass measured 16 s and 188 s. These
+    are regression wall times, not performance/PPA measurements.
+  status: accepted
+- id: S7-A5
+  text: S7 re-ran only the simulation smoke/full tiers. Formal (30/30), code coverage
+    (line 96.43%, toggle 100%), lint, synthesis and Icarus are S6/S8 evidence and
+    were not re-run here; no S7 pass is claimed for them.
+  status: accepted
+- id: S7-A6
+  text: Functional coverage is 153/154 with only VC-029 sync_latency_2_samples unhit.
+    The S6 proposed waiver and S6-OQ1 remain open; S7 does not approve or close the
+    waiver. Cross coverage is 102/102.
+  status: accepted
+- id: S7-A7
+  text: The first smoke wrapper attempt failed before any test because --eval propagated
+    through MAKEFLAGS into recursive make. The failure is an S7 invocation/tool issue,
+    not a DUT failure; its log is retained under evidence/baseline/diagnostics/ and
+    the corrected MAKEFLAGS= run is green.
+  status: accepted
+- id: S7-A8
+  text: The S6 Makefile defaults S6_RESULTS_DIR to S6_tb/sim/results, and the TB coverage
+    model writes Phase-1 reports there. The initial S7 pass overwrote S6 coverage_functional.txt,
+    coverage_cross.txt, and coverage_summary.log; S7 restored the committed full-tier
+    content byte-for-byte and verified git status for S6_tb is clean. Final runs pass
+    S6_RESULTS_DIR under S7 evidence, so S6 remains unchanged. This is an S7 harness-path
+    issue, not a DUT or TB logic failure.
+  status: accepted
 open_questions: []
-evidence: []
+evidence:
+- kind: command
+  path: evidence/baseline/smoke.log
+  command: scripts/tb_make.sh AXI_LITE_REGFILE smoke RESULTS_DIR=/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline
+    ARTIFACTS_DIR=/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/artifacts
+    SIM_BUILD=/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/sim_build_smoke
+    S6_RESULTS_DIR=/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/smoke_tb_results
+  note: 'Result: PASS. 40/40 directed tests at seed 1; 72 elaborated checks, 0 assertion
+    failures; SMOKE: PASS; coverage collected. Timed wrapper ran the same targets
+    in 3 s warm (16 s on the first cold pass).'
+- kind: command
+  path: evidence/baseline/full.log
+  command: scripts/tb_make.sh AXI_LITE_REGFILE full RESULTS_DIR=/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline
+    ARTIFACTS_DIR=/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/artifacts
+    SIM_BUILD=/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/sim_build_full
+    S6_RESULTS_DIR=/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/full_tb_results
+  note: 'Result: PASS. Full aggregate 640/640 tests, 0 failed, 0 timeouts, 0 skipped;
+    FULL: PASS. Timed wrapper ran the same targets in 173 s warm (188 s on the first
+    cold pass).'
+- kind: command
+  path: evidence/baseline/full_directed.log
+  command: scripts/tb_make.sh AXI_LITE_REGFILE full RESULTS_DIR=/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline
+    ARTIFACTS_DIR=/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/artifacts
+    SIM_BUILD=/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/sim_build_full
+    S6_RESULTS_DIR=/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/full_tb_results
+  note: 'Result: PASS. 40/40 directed tests at seed 1; FULL DIRECTED: PASS.'
+- kind: command
+  path: evidence/baseline/full_seeds.log
+  command: scripts/tb_make.sh AXI_LITE_REGFILE full RESULTS_DIR=/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline
+    ARTIFACTS_DIR=/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/artifacts
+    SIM_BUILD=/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/sim_build_full
+    S6_RESULTS_DIR=/data/opencode/rtl-agent/flow/tasks/AXI_LITE_REGFILE/S7_debug/evidence/baseline/full_tb_results
+  note: 'Result: PASS. 120/120 fixed seeds (1001-1120), 5/5 tests per seed; FULL SEEDS:
+    PASS (120 seeds).'
+- kind: command
+  path: evidence/baseline/full_summary.log
+  command: python3 summarize_full.py --dir <S7 baseline dir> --directed full_directed.xml
+    --seeds seeds_full.txt --log full.log
+  note: 'Aggregate index: 640 tests, 640 passed, 0 failed, 0 timeouts, 0 skipped;
+    VERDICT: PASS. Per-VS logs are authoritative.'
+- kind: command
+  path: null
+  command: python3 -m rtlctl toolcheck
+  note: 'Baseline toolchain: Verilator 5.055 devel rev v5.054-573-g822dc1e5a (mod),
+    Yosys 0.71+218, SBY v0.71-7-gb21f778, Icarus 12.0 (not used), Python 3.12.3, GNU
+    Make 4.3.'
+- kind: check
+  path: evidence/baseline/diagnostics/smoke_attempt1_makeflags_failure.log
+  note: 'Non-DUT baseline bring-up failure: --eval propagated through MAKEFLAGS into
+    recursive make; no test ran. The separate S6_RESULTS_DIR coverage side effect
+    and its byte-for-byte restoration are documented in triage §5; git status for
+    S6_tb is clean. Corrected wrapper and redirected S6_RESULTS_DIR are green.'
+- kind: check
+  path: ../S6_tb/formal/formal_summary.log
+  note: 'S6 authoritative, not re-run in S7: 30/30 PASS, total wall 22.3 s, per-FP
+    logs are authoritative.'
+- kind: check
+  path: ../S6_tb/sim/results/coverage_code_summary.txt
+  note: 'S6 authoritative, not re-run in S7: DUT line 96.43% (54/56), toggle 100%
+    (1702/1702); targets met. The two uncovered lines are exhaustive-case defaults
+    in reg_block.sv.'
+- kind: check
+  path: ../S6_tb/sim/results/coverage_functional.txt
+  note: 'S6 authoritative: 153/154; only VC-029 sync_latency_2_samples unhit. The
+    proposed waiver is not approved; S6-OQ1 remains open.'
+- kind: check
+  path: ../S6_tb/sim/results/coverage_cross.txt
+  note: 'S6 authoritative: 102/102 cross bins hit.'
+- kind: check
+  path: ../S6_tb/sim/results/coverage_summary.log
+  note: 'S6 authoritative full-tier summary: 121 runs merged, 349395 cycles, 38 reset
+    cycles. The initial S7 pass overwrote this file with Phase-1 counts; it was restored
+    byte-for-byte and the S6_tb git status is clean.'
+- kind: check
+  path: ../S6_tb/coverage_waivers_proposed.md
+  note: Proposed, unapproved VC-029 waiver rationale tied to F-051 and the S1 model;
+    human approval is required at G3/ACCEPT.
+- kind: check
+  path: ../S5_rtl/manifest.yaml
+  note: The five S5 RTL hashes equal the current files and the S6 manifest input hashes;
+    S7 made no RTL edit.
+- kind: check
+  path: ../S6_tb/manifest.yaml
+  note: S6 manifest v5, status ready_for_review; S7 read it and did not edit S6.
 blockers: []

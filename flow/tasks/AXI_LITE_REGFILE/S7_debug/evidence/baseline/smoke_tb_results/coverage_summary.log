@@ -1,0 +1,5 @@
+# AXI_LITE_REGFILE coverage summary (Phase 1 directed suite)
+functional: 150/154
+cross: 102/102
+sampled cycles: 4634
+Full 154 functional + 102 cross closure is Phase 2 (random/stress).

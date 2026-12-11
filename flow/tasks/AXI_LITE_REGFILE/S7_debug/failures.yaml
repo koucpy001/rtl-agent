@@ -1,0 +1,8 @@
+# S7_debug failure ledger for AXI_LITE_REGFILE.
+# No failure was triaged in S7: the smoke and full baselines are green
+# (640/640 full tests, 0 failed / 0 timeout / 0 skipped), and no failure
+# record or patch is required. Add one record per triaged failure; do not
+# leave placeholder entries.
+# schema: id, category (spec|rtl|tb|tool|env), severity, status, repro,
+#         symptom, root_cause, patch, verification, owner
+failures: []
