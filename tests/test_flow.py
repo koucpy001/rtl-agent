@@ -16,6 +16,7 @@ from rtlctl.contract import (
     write_yaml,
 )
 from rtlctl.gates import approve_gate, inherit_gates, load_gates
+from rtlctl.interview import validate_interview
 from rtlctl.manifest import validate_task
 from rtlctl.review import write_review
 from rtlctl.tasks import init_task
@@ -37,6 +38,9 @@ class FlowTest(unittest.TestCase):
         self.tmp.cleanup()
 
     def _ready(self, task: str, stage: str, files: list[str]) -> None:
+        interview = task_dir(task, self.root) / "S0_intake" / "interview.md"
+        if not interview.exists():
+            self._write_interview(task)
         directory = stage_dir(task, stage, self.root)
         entries: list[dict[str, object]] = []
         for name in files:
@@ -67,6 +71,29 @@ class FlowTest(unittest.TestCase):
     def _init(self, task: str = "SPI_TEST", **kwargs: object) -> Path:
         kwargs.setdefault("doc_language", "zh-CN")
         return init_task(task, root=self.root, **kwargs)  # type: ignore[arg-type]
+
+    def _write_interview(
+        self, task: str, status: str = "resolved", count: int = 5
+    ) -> Path:
+        rows = []
+        for index in range(1, count + 1):
+            decision = "waived by human" if status == "waived" else f"decision {index}"
+            answer = "" if status == "open" else f"answer {index}"
+            rows.append(
+                f"| DI-{index:03d} | question {index}? | {answer} | {decision} | "
+                f"{status} | user | S1 |"
+            )
+        path = task_dir(task, self.root) / "S0_intake" / "interview.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            "# design interview\n\n"
+            "| ID | Question | Answer | Decision | Status | Owner | Affects |\n"
+            "|---|---|---|---|---|---|---|\n"
+            + "\n".join(rows)
+            + "\n",
+            encoding="utf-8",
+        )
+        return path
 
     def _set_inherits(self, task: str, source: str, gates: list[str]) -> None:
         path = task_dir(task, self.root) / "task.yaml"
@@ -109,6 +136,8 @@ class FlowTest(unittest.TestCase):
         )
         self.assertIn("gate 顺序", readme)
         self.assertTrue(data["review_policy"]["design_grilling"])
+        self.assertTrue(data["review_policy"]["design_interview"])
+        self.assertEqual(data["review_policy"]["design_interview_min_questions"], 5)
         self.assertTrue(data["review_policy"]["strict_evidence"])
         self.assertEqual(data["inherits"], [])
 
@@ -131,6 +160,83 @@ class FlowTest(unittest.TestCase):
         )
         _, result = write_review("SPI_TEST", "G1", root=self.root)
         self.assertEqual(result["recommendation"], "PASS")
+
+    def test_review_requires_design_interview(self) -> None:
+        self._init()
+        self._ready("SPI_TEST", "S1_spec", S1_FILES)
+        interview = task_dir("SPI_TEST", self.root) / "S0_intake" / "interview.md"
+        interview.unlink()
+
+        _, result = write_review("SPI_TEST", "G1", root=self.root)
+        self.assertEqual(result["recommendation"], "FAIL")
+        self.assertTrue(
+            any(
+                check["check"] == "design interview record"
+                and check["result"] == "FAIL"
+                for check in result["checks"]
+            )
+        )
+
+        self._write_interview("SPI_TEST")
+        (stage_dir("SPI_TEST", "S1_spec", self.root) / "grill.md").write_text(
+            "# grill\n", encoding="utf-8"
+        )
+        _, result = write_review("SPI_TEST", "G1", root=self.root)
+        self.assertEqual(result["recommendation"], "PASS")
+
+    def test_review_rejects_open_design_interview(self) -> None:
+        self._init()
+        self._ready("SPI_TEST", "S1_spec", S1_FILES)
+        self._write_interview("SPI_TEST", status="open")
+
+        _, result = write_review("SPI_TEST", "G1", root=self.root)
+        self.assertEqual(result["recommendation"], "FAIL")
+        detail = next(
+            check["detail"]
+            for check in result["checks"]
+            if check["check"] == "design interview record"
+        )
+        self.assertIn("must be resolved or waived", detail)
+
+    def test_interview_waiver_needs_human_owner_and_reason(self) -> None:
+        self._init()
+        path = self._write_interview("SPI_TEST", status="waived", count=1)
+        errors = validate_interview(path, min_questions=1)
+        self.assertEqual(errors, [])
+
+        path.write_text(
+            "# design interview\n\n"
+            "| ID | Question | Answer | Decision | Status | Owner | Affects |\n"
+            "|---|---|---|---|---|---|---|\n"
+            "| DI-001 | q? | a | none | waived | TBD | S1 |\n",
+            encoding="utf-8",
+        )
+        errors = validate_interview(path, min_questions=1)
+        self.assertTrue(any("human Owner" in error for error in errors))
+        self.assertTrue(any("waiver reason" in error for error in errors))
+
+    def test_review_skips_interview_for_legacy_task(self) -> None:
+        self._init()
+        task_path = task_dir("SPI_TEST", self.root) / "task.yaml"
+        task = load_yaml(task_path)
+        task["review_policy"].pop("design_interview")
+        task["review_policy"].pop("design_interview_min_questions")
+        write_yaml(task_path, task)
+
+        self._ready("SPI_TEST", "S1_spec", S1_FILES)
+        (task_dir("SPI_TEST", self.root) / "S0_intake" / "interview.md").unlink()
+        (stage_dir("SPI_TEST", "S1_spec", self.root) / "grill.md").write_text(
+            "# grill\n", encoding="utf-8"
+        )
+
+        _, result = write_review("SPI_TEST", "G1", root=self.root)
+        self.assertEqual(result["recommendation"], "PASS")
+        self.assertFalse(
+            any(
+                check["check"] == "design interview record"
+                for check in result["checks"]
+            )
+        )
 
     def test_init_can_select_english_design_language(self) -> None:
         init_task("SPI_TEST", doc_language="en", root=self.root)

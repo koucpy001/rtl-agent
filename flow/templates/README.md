@@ -14,6 +14,7 @@ English.
 | Stage | Required output | Template |
 |---|---|---|
 | S0 | task brief | `task_brief.md` |
+| S0 | design interview | `interview.md` |
 | S0 | `task.yaml` | `task.yaml` |
 | S1 | `spec.md` | `spec.md` |
 | S1 | `regmap.yaml` | `regmap.yaml` |
@@ -67,6 +68,11 @@ doc_language:
 New tasks set `review_policy.strict_evidence: true`; `validate` rejects
 `.log/.vcd/.fst/.xml/.sqlite/...` in `outputs`. Rerunning a test must not
 require refreshing output hashes.
+
+New tasks also set `review_policy.design_interview: true` and
+`design_interview_min_questions: 5`. `S0_intake/interview.md` must exist and
+contain at least that many rows, all `resolved` or `waived`, before G1/G2/G3
+can pass. Old tasks without the field are not re-checked.
 
 ## Gate inheritance
 

@@ -64,6 +64,8 @@ def init_task(
         },
         "review_policy": {
             "design_grilling": True,
+            "design_interview": True,
+            "design_interview_min_questions": 5,
             "strict_evidence": True,
         },
         "inherits": [],

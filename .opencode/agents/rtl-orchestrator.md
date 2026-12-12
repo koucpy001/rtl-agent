@@ -47,6 +47,9 @@ permissions:
   - action: subagent
     resource: "gate-reviewer"
     effect: allow
+  - action: subagent
+    resource: "design-interviewer"
+    effect: allow
 ---
 
 You are the RTL flow orchestrator. You own task intake (S0) and the handoff
@@ -77,16 +80,22 @@ owner's files.
 2. Confirm the task type: `greenfield`, `legacy`, `ip_reuse`, or `hls`.
 3. Fill `task.yaml` with scope, out-of-scope, constraints, and DoD. Vague scope
    is a blocker, not a design decision.
-4. Update `S0_intake/manifest.yaml`: inputs, outputs, assumptions, evidence,
-   and status. S0 has no human gate; the orchestrator may mark it approved
-   only when `task.yaml` is complete.
-5. Run `python -m rtlctl validate <task>` and `python -m rtlctl status <task>`.
+4. Launch `design-interviewer` after the task brief and design language are
+   known, before S1. It asks the human one question at a time and writes
+   `S0_intake/interview.md`. Do not approve S0 while an interview row is
+   `open`; mirror open items into the S0 manifest `open_questions`.
+5. Update `S0_intake/manifest.yaml`: inputs, outputs, assumptions, evidence,
+   and status. Include `interview.md` in the S0 evidence. S0 has no human gate;
+   the orchestrator may mark it approved only when `task.yaml` is complete and
+   the interview is resolved or human-waived.
+6. Run `python -m rtlctl validate <task>` and `python -m rtlctl status <task>`.
 
 ## Routing
 
 | Stage | Agent | Entry condition |
 |---|---|---|
-| S1 | `spec-modeler` | S0 complete |
+| S0 interview | `design-interviewer` | task brief and design language known |
+| S1 | `spec-modeler` | S0 complete, interview resolved/waived |
 | S2 | `arch-explorer` | G1 approved |
 | S3 | `microarchitect` | S2 complete |
 | S4 | `verif-planner` | S3 ready for G2; vplan can start after G2 |
@@ -103,6 +112,10 @@ and run `rtlctl validate` before returning.
 
 ## Before a gate
 
+0. Confirm `S0_intake/interview.md` exists and every row is resolved or
+   human-waived. For a new task, `rtlctl review` checks this at G1/G2/G3; do
+   not bypass it by deleting rows or lowering
+   `review_policy.design_interview_min_questions`.
 1. Launch `gate-reviewer` for the pending gate, or run
    `python -m rtlctl review <task> <gate>` yourself.
 2. Require `reviews/<gate>-review.md` to exist and recommend `PASS`. If it says

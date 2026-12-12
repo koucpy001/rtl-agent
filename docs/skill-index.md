@@ -1,6 +1,6 @@
 # Skill 索引
 
-共 27 个 task-level skills。Agent 的 prompt 只保留角色和硬规则；具体方法、检查单和模板在这里。
+共 28 个 task-level skills。Agent 的 prompt 只保留角色和硬规则；具体方法、检查单和模板在这里。交互式 `grilling` 是 OpenCode 内置 skill，不占 task-level 计数。
 
 | # | Skill ID | 主要使用 Agent | 触发时机 |
 |---:|---|---|---|
@@ -31,6 +31,7 @@
 | 25 | `rtl-ip-reuse` | ip-integrator | IP 复用 |
 | 26 | `rtl-signoff-report` | signoff-auditor | S8 签核报告 |
 | 27 | `rtl-design-grilling` | spec-modeler、arch-explorer、microarchitect、verif-planner | S1-S4 设计决策拷问；gate 前写 `grill.md` |
+| 28 | `rtl-design-interview` | design-interviewer | S0 用户意图访谈；使用 `grilling` + `rtl-design-grilling`，写 `S0_intake/interview.md` |
 
 ## 加载方式
 

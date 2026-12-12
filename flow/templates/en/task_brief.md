@@ -31,3 +31,9 @@ Testable evidence, regression tier, static checks, acceptance owner.
 
 If it changes the interface or deliverable, it is an S1 open question, not an
 S0 guess.
+
+## 8. Design interview
+
+The `design-interviewer` records questions and decisions in
+`S0_intake/interview.md`. S0 does not hand off to S1 until every row is resolved
+or waived.

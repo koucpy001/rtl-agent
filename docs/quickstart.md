@@ -18,7 +18,7 @@
 scripts/setup_python.sh          # 创建 .venv，安装 PyYAML 等
 scripts/fetch_oss_cad_suite.sh   # 下载并校验 OSS CAD Suite
 source scripts/env.sh
-make test                        # 18 个契约测试
+make test                        # 31 个契约测试
 python -m rtlctl toolcheck       # 确认 verilator/iverilog/yosys/sby
 ```
 
@@ -32,7 +32,8 @@ python -m rtlctl init MY_BLOCK --type greenfield \
 
 - `--doc-language` **必填**，可选 `zh-CN` 或 `en`；没有默认值。
 - 先问用户设计文档用哪种语言，再执行 init。
-- 新任务会生成 `doc_language`、`review_policy.design_grilling: true` 和 S0-S8 目录。
+- 新任务会生成 `doc_language`、`review_policy.design_grilling: true`、
+  `review_policy.design_interview: true` 和 S0-S8 目录。
 - 中文项目用 `flow/templates/`，英文项目用 `flow/templates/en/`。
 
 ## 4. 用 agent 推进
@@ -41,7 +42,7 @@ python -m rtlctl init MY_BLOCK --type greenfield \
 
 | 阶段 | Owner | 主要产物 | Gate |
 |---|---|---|---|
-| S0 | rtl-orchestrator | `task.yaml`、`task_brief.md` | 无 |
+| S0 | rtl-orchestrator + design-interviewer | `task.yaml`、`task_brief.md`、`interview.md` | 无 |
 | S1 | spec-modeler | `spec.md`、`regmap.yaml`、`model.py`、`open_questions.md`、`grill.md` | G1 |
 | S2 | arch-explorer | `architecture.md`、`decision.md`、`perf_model.py`、`grill.md` | 无 |
 | S3 | microarchitect | `microarch.md`、`fsm.md`、`timing.md`、`coding_plan.md`、`grill.md` | G2 |
@@ -52,6 +53,12 @@ python -m rtlctl init MY_BLOCK --type greenfield \
 | S8 | signoff-auditor | `signoff.md`、`evidence.md`、`tool_report.md`、`deliver/` | ACCEPT |
 
 每一步都以 `manifest.yaml` + 输出哈希交接；不要用聊天记录代替文件。
+
+S0 在 task brief 和设计语言确认后，orchestrator 会启动 `design-interviewer`。
+它用 `grilling` + `rtl-design-interview` 一次问一个问题，把回答写入
+`S0_intake/interview.md`；每行都要有 Decision。`open` 行必须进入 S0 manifest
+的 `open_questions`，`waived` 行必须有人和理由。G1/G2/G3 review 会检查访谈记录
+已 resolved/waived。
 
 ## 5. Gate
 

@@ -1,31 +1,35 @@
 # Workflow v0.3 Backlog
 
-Status: proposed for the next round. v0.2 P0 acceptance is complete.
+Status: design-interview slice implemented; carry-over items remain proposed.
+v0.2 P0 acceptance is complete.
 
-## 1. Interactive grilling integration ("grill me")
+## 1. Interactive design interview ("grill me")
+
+### Status
+
+**Implemented (v0.3 development).**
 
 ### Problem
 
-v0.2 requires `rtl-design-grilling` and a stage-local `grill.md` for S1-S4,
-but the deterministic check only verifies that the file exists. The built-in
-`grilling` skill is opt-in, and a chat transcript is not evidence.
+v0.2 required `rtl-design-grilling` and a stage-local `grill.md` for S1-S4,
+but the deterministic check only verified that the file exists. The built-in
+`grilling` skill was opt-in, and a chat transcript is not evidence.
 
-### Goals
+### Implementation
 
-- Define when the agent must ask the human to be grilled, and when a
-  self-grill with recorded assumptions is sufficient.
-- Persist interactive questions and answers into `grill.md` with stable IDs,
-  decision, status, and owner.
-- Add deterministic checks for `grill.md`:
-  - required table header;
-  - allowed status values;
-  - no `open` or `pending` status when the stage moves to `ready_for_review`;
-  - a minimum question count per stage;
-  - every unresolved item mirrored in the manifest `open_questions`.
-- Add a gate-review checklist item for grill quality so an empty or stubbed
-  `grill.md` cannot pass.
-- Keep backward compatibility: tasks without
-  `review_policy.design_grilling` are not re-checked or rewritten.
+- New subagent `design-interviewer`: asks the human one question at a time
+  with the built-in `grilling` skill and the `rtl-design-interview` question
+  bank; writes `S0_intake/interview.md`; never edits spec/architecture/RTL/TB.
+- New skill `rtl-design-interview`: combines `grilling` discipline with the
+  S1-S4 `rtl-design-grilling` question bank and the persisted decision table.
+- New template `interview.md` (zh-CN and en).
+- `rtlctl init` sets `review_policy.design_interview: true` and
+  `design_interview_min_questions: 5`.
+- `rtlctl review` checks the interview at G1/G2/G3: all rows must be
+  `resolved` or `waived`, with at least the configured minimum question count.
+- The orchestrator routes to the interviewer at S0 and re-interviews when the
+  interface, reset/error behavior, performance target, or must-pass scope
+  changes.
 
 ### Non-goals
 
@@ -35,10 +39,12 @@ but the deterministic check only verifies that the file exists. The built-in
 
 ### Acceptance
 
-- Unit tests cover missing, malformed, empty, and unresolved `grill.md`.
-- The AXI_LITE_REGFILE S1-S3 records (33, 18, and 24 questions) either remain
-  valid under the new checks or have a documented migration.
-- v0.2 fixture evidence and approved gates are not rewritten.
+- Unit tests cover missing, malformed, too-short, open, and waived interview
+  rows (`make test`: 31/31 PASS).
+- A new task cannot pass G1 without a resolved/waived interview record.
+- Existing tasks without `review_policy.design_interview` are not re-checked
+  or rewritten; AXI_LITE_REGFILE evidence is unchanged.
+- `scripts/verify_package.sh` passes on the committed core-only package.
 
 ## 2. Carry-over from v0.2
 

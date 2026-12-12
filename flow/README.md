@@ -9,7 +9,7 @@
 固定 S0-S8，每个阶段一个目录和一个 `manifest.yaml`：
 
 ```text
-S0_intake/     task.yaml, manifest.yaml
+S0_intake/     task.yaml, manifest.yaml, task_brief.md, interview.md
 S1_spec/       spec.md, regmap.yaml, model.py, open_questions.md
 S2_arch/       architecture.md, decision.md, perf_model.py (optional)
 S3_microarch/  microarch.md, fsm.md, timing.md, coding_plan.md
@@ -40,6 +40,7 @@ draft -> in_progress -> ready_for_review -> approved
 | 目录 | Owner |
 |---|---|
 | `S0_intake/`、`task.yaml` | rtl-orchestrator |
+| `S0_intake/interview.md` | design-interviewer |
 | `S1_spec/` | spec-modeler |
 | `S2_arch/` | arch-explorer |
 | `S3_microarch/` | microarchitect |

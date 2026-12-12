@@ -30,3 +30,8 @@
 ## 7. 第一个阻塞未知
 
 如果这个未知会改变接口或交付物，它就是 S1 的 open question，不是 S0 的猜测。
+
+## 8. 设计访谈
+
+`design-interviewer` 的问答与决策记录在 `S0_intake/interview.md`。访谈未
+resolved/waived 前，S0 不能进入 S1。

@@ -18,10 +18,14 @@ doc_language:
   user_facing: zh-CN      # README、验收结论、集成说明；跟随 design
 
 # 设计拷问。true 时 S1-S4 在 ready_for_review 前必须写 grill.md。
+# design_interview: true 时，S0 必须先由 design-interviewer 访谈用户，
+#   写 S0_intake/interview.md；G1/G2/G3 review 会检查所有行 resolved/waived。
 # strict_evidence: true 时，outputs 不允许出现 .log/.vcd/.fst/.xml 等易变文件；
 # 复跑日志放 evidence，避免每次复跑都要刷新哈希。
 review_policy:
   design_grilling: true
+  design_interview: true
+  design_interview_min_questions: 5
   strict_evidence: true
 
 # Gate 继承。仅适用于 G1/G2/G3；源任务 gate 必须已 approved。

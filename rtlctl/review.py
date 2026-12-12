@@ -22,6 +22,7 @@ from .contract import (
     task_dir,
 )
 from .gates import load_gates
+from .interview import INTERVIEW_REL, validate_interview
 from .manifest import (
     context_paths,
     inherited_gate_declarations,
@@ -308,6 +309,27 @@ def build_review(
             "design grilling record",
             grill.is_file(),
             "grill.md present" if grill.is_file() else "grill.md missing",
+        )
+
+    interview_required = bool(
+        isinstance(policy, dict) and policy.get("design_interview")
+    )
+    if interview_required and stage_id in {"S1_spec", "S3_microarch", "S4_vplan"}:
+        min_questions = policy.get("design_interview_min_questions", 5)
+        try:
+            min_questions = int(min_questions)
+        except (TypeError, ValueError):
+            min_questions = 5
+        interview_errors = validate_interview(
+            tdir / INTERVIEW_REL, min_questions=min_questions
+        )
+        _check(
+            checks,
+            "design interview record",
+            not interview_errors,
+            "; ".join(interview_errors)
+            if interview_errors
+            else "interview.md present, resolved, and complete",
         )
 
     evidence_rows: list[dict[str, Any]] = []

@@ -7,6 +7,7 @@ R = 负责产出；A = 最终批准；C = 需要评审；I = 知会。
 | 产物 | R | A | C | I |
 |---|---|---|---|---|
 | `task.yaml` | rtl-orchestrator | 人（S0 确认） | spec-modeler | 全体 |
+| `S0_intake/interview.md` | design-interviewer | 人（回答/豁免） | rtl-orchestrator、spec-modeler | 全体 |
 | `S1_spec/spec.md` | spec-modeler | 人（G1） | arch-explorer、verif-planner | rtl-designer |
 | `S1_spec/regmap.yaml` | spec-modeler | 人（G1） | microarchitect、tb-engineer | rtl-designer |
 | `S1_spec/model.py` | spec-modeler | 人（G1） | tb-engineer | verif-planner |
@@ -41,6 +42,7 @@ R = 负责产出；A = 最终批准；C = 需要评审；I = 知会。
 | Agent | 读 | 写 | 子 agent | 网络 | gate |
 |---|---|---|---|---|---|
 | rtl-orchestrator | 全工程 | `S0_intake/`、`task.yaml` | 可发起全部专业 agent | 禁止 | 禁止 |
+| design-interviewer | 全工程 | `S0_intake/interview.md` | 禁止 | 禁止 | 禁止 |
 | spec-modeler | 全工程 | `S1_spec/` | 禁止 | 禁止 | 禁止 |
 | arch-explorer | 全工程 | `S2_arch/` | 禁止 | 禁止 | 禁止 |
 | microarchitect | 全工程 | `S3_microarch/` | 禁止 | 禁止 | 禁止 |

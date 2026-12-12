@@ -30,7 +30,7 @@
 
 | 阶段 | 名称 | Owner | 核心产物 | Gate |
 |---|---|---|---|---|
-| S0 | 任务受理与分类 | rtl-orchestrator | 任务类型、范围、约束、DoD | 无 |
+| S0 | 任务受理与分类 | rtl-orchestrator | 任务类型、范围、约束、DoD、设计访谈 | 无 |
 | S1 | 规格建模 | spec-modeler | spec、regmap、行为模型、未决问题 | G1 |
 | S2 | 架构探索 | arch-explorer | 方案对比、性能预算、选型结论 | 无 |
 | S3 | 微架构设计 | microarchitect | 框图、FSM、时序预算、编码计划 | G2 |
@@ -49,6 +49,22 @@
 | 存量优化 | S0 分类为 `legacy` | debug-engineer 先建基线，再走 S1-S8 的增量修改 |
 
 v1 中 HLS/IP 旁路只到“契约 + 方法 + 模板”，不跑真实工具；SPI 样板走手写 RTL 主链。
+
+### S0 设计访谈
+
+新任务在 task brief 和设计文档语言确认后，由 `design-interviewer` 访谈用户：
+
+- 使用内置 `grilling` 的一次一个问题方式，以及 `rtl-design-interview` 的 RTL
+  意图问题库；
+- 所有回答写入 `S0_intake/interview.md`，稳定 ID 为 `DI-xxx`；
+- 每行必须有 Decision；`resolved` 才能进入 S1，未决项用 `open` 并同步到 S0
+  manifest 的 `open_questions`，豁免必须有人和理由；
+- 访谈不替代 S1-S4 的 `grill.md`；后者继续由各阶段 owner 维护；
+- `rtlctl review` 在 G1/G2/G3 检查访谈记录已 resolved/waived，且问题数不少于
+  `review_policy.design_interview_min_questions`（默认 5）。
+
+访谈的目标是确认“用户真正想要的设计方向”，不是审问实现细节；问题必须可能改变
+需求、假设、决策、风险或证据路径。
 
 ## 4. Gate 规则
 
@@ -186,6 +202,7 @@ draft -> in_progress -> ready_for_review -> approved
 | Agent | 阶段 | 写权限 | 关键约束 |
 |---|---|---|---|
 | rtl-orchestrator | S0、路由 | `S0_intake/`、`task.yaml` | 不写设计文件；不批 gate |
+| design-interviewer | S0 访谈 | `S0_intake/interview.md` | 只问不答；不改 spec/RTL/TB |
 | spec-modeler | S1 | `S1_spec/` | 不写 RTL/TB；接口变更走 G1 |
 | arch-explorer | S2 | `S2_arch/` | 不写 RTL；选型必须有量化依据 |
 | microarchitect | S3 | `S3_microarch/` | 不写 RTL；接口与 G1 一致 |
@@ -230,8 +247,11 @@ S1-S4 是设计讨论和方案确认阶段，也是最便宜的错误发现点�
 | S3 | FSM 非法态、FIFO 边界、同周期优先级、时序、验证钩子 | `grill.md` |
 | S4 | must-pass 范围、覆盖 bin、形式假设、证据路径、waiver | `grill.md` |
 
-`task.yaml` 的 `review_policy.design_grilling: true` 时，gate review 会检查
-`grill.md` 是否存在；未决问题必须同时进入 `open_questions`，不能静默选择。
+S0 的 `design_interview` 先确认用户意图；S1-S4 的 `grill.md` 再确认阶段技术
+决策。`task.yaml` 的 `review_policy.design_grilling: true` 时，gate review 会检查
+`grill.md` 是否存在；`review_policy.design_interview: true` 时，G1/G2/G3 还会
+检查 `S0_intake/interview.md` 的所有行已 resolved/waived。未决问题必须同时进入
+`open_questions`，不能静默选择。
 人工也可以在任何阶段说“grill me”，用内置 `grilling` skill 做交互式压力测试。
 
 ### 技术栈
@@ -313,8 +333,8 @@ PPA 作为背景记录，不作为流程效率的唯一考核，因为受工艺�
 
 ## 11. v1 范围
 
-- 全角色框架：12 个 agent（10 专业 + 1 gate-reviewer + 1 orchestrator）；
-- 27 个 task skills；
+- 全角色框架：13 个 agent（11 专业 + 1 gate-reviewer + 1 orchestrator）；
+- 28 个 task skills；
 - `rtlctl` 状态机、manifest 校验、gate、工具入口、报告；
 - SPI Master 单模块贯通：APB3、单 CS、8-bit、4 模式、16 深 FIFO、中断、内部 loopback；
 - HLS/IP/存量优化：契约 + 方法 + 模板，不跑真实工具。
