@@ -33,6 +33,7 @@ AGENT_PROFILES: dict[str, dict[str, Any]] = {
             "opencode-go/gpt-6-luna",
             "opencode-go/claude-haiku-5-5",
             "opencode-go/qwen4-max",
+            "opencode/deepseek-v4.1-flash-free",
         ],
     },
     "spec-modeler": {
@@ -42,6 +43,7 @@ AGENT_PROFILES: dict[str, dict[str, Any]] = {
             "opencode-go/qwen4-max",
             "opencode-go/gpt-6-luna",
             "opencode-go/claude-haiku-5-5",
+            "opencode/deepseek-v4.1-flash-free",
         ],
     },
     "arch-explorer": {
@@ -51,6 +53,7 @@ AGENT_PROFILES: dict[str, dict[str, Any]] = {
             "opencode-go/gpt-6-luna",
             "opencode-go/qwen4-max",
             "opencode-go/kimi-k3.1-pro",
+            "opencode/deepseek-v4.1-flash-free",
         ],
     },
     "microarchitect": {
@@ -60,6 +63,7 @@ AGENT_PROFILES: dict[str, dict[str, Any]] = {
             "opencode-go/gpt-6-luna",
             "opencode-go/deepseek-v4-pro",
             "opencode-go/qwen4-max",
+            "opencode/deepseek-v4.1-flash-free",
         ],
     },
     "verif-planner": {
@@ -69,6 +73,7 @@ AGENT_PROFILES: dict[str, dict[str, Any]] = {
             "opencode-go/qwen4-max",
             "opencode-go/gpt-6-luna",
             "opencode-go/claude-haiku-5-5",
+            "opencode/deepseek-v4.1-flash-free",
         ],
     },
     "rtl-designer": {
@@ -78,6 +83,7 @@ AGENT_PROFILES: dict[str, dict[str, Any]] = {
             "opencode-go/deepseek-v4-pro",
             "opencode-go/gpt-6-luna",
             "opencode-go/qwen4-max",
+            "opencode/deepseek-v4.1-flash-free",
         ],
     },
     "tb-engineer": {
@@ -87,6 +93,7 @@ AGENT_PROFILES: dict[str, dict[str, Any]] = {
             "opencode-go/deepseek-v4-pro",
             "opencode-go/gpt-6-luna",
             "opencode-go/qwen4-max",
+            "opencode/deepseek-v4.1-flash-free",
         ],
     },
     "debug-engineer": {
@@ -96,6 +103,7 @@ AGENT_PROFILES: dict[str, dict[str, Any]] = {
             "opencode-go/deepseek-v4-pro",
             "opencode-go/gpt-6-luna",
             "opencode-go/kimi-k3.1-pro",
+            "opencode/deepseek-v4.1-flash-free",
         ],
     },
     "signoff-auditor": {
@@ -105,6 +113,7 @@ AGENT_PROFILES: dict[str, dict[str, Any]] = {
             "opencode-go/claude-haiku-5-5",
             "opencode-go/gpt-6-luna",
             "opencode-go/qwen4-max",
+            "opencode/deepseek-v4.1-flash-free",
         ],
     },
     "gate-reviewer": {
@@ -114,6 +123,7 @@ AGENT_PROFILES: dict[str, dict[str, Any]] = {
             "opencode-go/qwen4-max",
             "opencode-go/gpt-6-luna",
             "opencode-go/kimi-k3.1-pro",
+            "opencode/deepseek-v4.1-flash-free",
         ],
     },
     "hls-engineer": {
@@ -123,6 +133,7 @@ AGENT_PROFILES: dict[str, dict[str, Any]] = {
             "opencode-go/glm-5.4",
             "opencode-go/qwen3.8-flash",
             "opencode-go/gpt-6-luna",
+            "opencode/deepseek-v4.1-flash-free",
         ],
     },
     "ip-integrator": {
@@ -132,6 +143,7 @@ AGENT_PROFILES: dict[str, dict[str, Any]] = {
             "opencode-go/glm-5.4",
             "opencode-go/qwen3.8-flash",
             "opencode-go/gpt-6-luna",
+            "opencode/deepseek-v4.1-flash-free",
         ],
     },
 }
