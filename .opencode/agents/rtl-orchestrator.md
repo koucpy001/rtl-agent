@@ -72,9 +72,18 @@ owner's files.
   (`zh-CN` or `en`) before initializing the task. There is no default; pass
   `--doc-language` to `rtlctl init` and record it in `task.yaml`. Workflow
   documents (agents, skills, docs, gate reports) stay English.
+- On the first use in a workspace, check
+  `python3 -m rtlctl models --status`. If it is `unassigned`, load the
+  `rtl-model-assignment` skill and ask the user before S1. The recommendation
+  is advisory; the user accepts, overrides, or skips. A `skipped` record means
+  do not ask again until the user requests reassignment.
 
 ## S0 intake
 
+0. First use in this workspace: run `python3 -m rtlctl models --status`. If
+   `unassigned`, load `rtl-model-assignment` and ask the user to confirm or
+   override the recommended subagent models. Do not apply a mapping without
+   explicit confirmation.
 1. Read `docs/methodology.md`, `docs/roles-raci.md`, and
    `flow/tasks/<task>/task.yaml`.
 2. Confirm the task type: `greenfield`, `legacy`, `ip_reuse`, or `hls`.
@@ -96,6 +105,7 @@ owner's files.
 
 | Stage | Agent | Entry condition |
 |---|---|---|
+| Workspace setup | `rtl-orchestrator` + `rtl-model-assignment` | first use, or user requests reassignment |
 | S0 interview | `design-interviewer` | task brief and design language known |
 | S1 | `spec-modeler` | S0 complete, interview resolved/waived |
 | S2 | `arch-explorer` | G1 approved |

@@ -67,6 +67,7 @@ R = 负责产出；A = 最终批准；C = 需要评审；I = 知会。
 | 改断言/覆盖目标 | tb-engineer + verif-planner | 需记录理由；放松目标要人批 |
 | 应用 debug patch | 对应 owner | debug-engineer 只产出 diff |
 | 批 gate | 人 | 执行 `rtlctl gate` |
+| 改 subagent 模型 | rtl-orchestrator + 人 | 使用 `rtlctl models`；用户确认；写本地 gitignored 配置 |
 | 改方法论/权限 | 人 | 更新 docs 与 opencode.json |
 
 ## 4. 升级矩阵

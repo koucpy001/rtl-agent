@@ -10,6 +10,15 @@ from pathlib import Path
 from .contract import STATUSES, STAGE_BY_ID, load_yaml, manifest_path, now_iso, write_yaml
 from .gates import approve_gate, block_stage, inherit_gates, load_gates, unblock_stage
 from .manifest import output_paths, stage_summary, validate_task
+from .models import (
+    AGENT_ORDER,
+    apply_assignments,
+    assignment_status,
+    discover_models,
+    recommend,
+    render_recommendations,
+    skip_assignments,
+)
 from .report import write_report
 from .review import write_review
 from .tasks import init_task
@@ -34,6 +43,12 @@ def cmd_init(args: argparse.Namespace) -> int:
         return 1
     print(f"created {path}")
     print(f"next: edit {path / 'S0_intake' / 'manifest.yaml'} and run status")
+    if not assignment_status()["assigned"]:
+        print(
+            "model assignment: unassigned; run "
+            "`python3 -m rtlctl models --status` and load the "
+            "`rtl-model-assignment` skill before S1"
+        )
     return 0
 
 
@@ -176,6 +191,94 @@ def cmd_toolcheck(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_models(args: argparse.Namespace) -> int:
+    if args.status:
+        status = assignment_status()
+        if args.json:
+            print(json.dumps(status, indent=2, ensure_ascii=False))
+        else:
+            print(f"model assignment: {status['status']}")
+            if status.get("models"):
+                for agent in AGENT_ORDER:
+                    if agent in status["models"]:
+                        print(f"  {agent:<20} {status['models'][agent]}")
+            print(f"  config: {status['config']}")
+        return 0
+
+    if args.skip:
+        record = skip_assignments()
+        print(json.dumps(record, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.apply:
+        path = Path(args.apply)
+        if not path.is_file():
+            _print_error(f"mapping file not found: {path}")
+            return 1
+        try:
+            payload = load_yaml(path)
+            raw = payload.get("models", payload) if isinstance(payload, dict) else None
+            if not isinstance(raw, dict):
+                raise ValueError("mapping must be an object or {models: {...}}")
+            mapping: dict[str, str | None] = {}
+            for agent, model in raw.items():
+                if model is not None and not isinstance(model, str):
+                    raise ValueError(f"{agent}: model must be a string or null")
+                mapping[str(agent)] = model
+            available: list[str] | None = None
+            try:
+                available = discover_models(args.models_file)
+            except ValueError:
+                available = None
+            if available:
+                missing = [
+                    f"{agent}={model}"
+                    for agent, model in mapping.items()
+                    if model and model not in available
+                ]
+                if missing:
+                    raise ValueError(
+                        "model(s) not currently available: " + ", ".join(missing)
+                    )
+            record = apply_assignments(mapping)
+        except (ValueError, OSError) as exc:
+            _print_error(str(exc))
+            return 1
+        print(json.dumps(record, indent=2, ensure_ascii=False))
+        return 0
+
+    try:
+        models = discover_models(args.models_file)
+    except ValueError as exc:
+        _print_error(str(exc))
+        return 1
+    recommendations = recommend(models)
+    if args.recommend:
+        payload = {
+            agent: recommendations[agent]["model"] for agent in AGENT_ORDER
+        }
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "available": models,
+                    "recommendations": recommendations,
+                    "status": assignment_status(),
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+        )
+        return 0
+    print(render_recommendations(models, recommendations))
+    print("")
+    print("apply: write a JSON/YAML mapping, then `python3 -m rtlctl models --apply <file>`")
+    print("skip:  `python3 -m rtlctl models --skip` (inherit the parent session model)")
+    return 0
+
+
 def _print_tool_result(result: dict) -> None:
     print(f"status: {result['status']} (exit {result['returncode']})")
     if result.get("stdout"):
@@ -315,6 +418,18 @@ def build_parser() -> argparse.ArgumentParser:
     check = sub.add_parser("toolcheck", help="show EDA tool availability")
     check.add_argument("--json", action="store_true")
     check.set_defaults(func=cmd_toolcheck)
+
+    models_p = sub.add_parser(
+        "models",
+        help="list available models and recommend/apply per-subagent assignments",
+    )
+    models_p.add_argument("--status", action="store_true", help="show the local assignment status")
+    models_p.add_argument("--recommend", action="store_true", help="print the recommended mapping as JSON")
+    models_p.add_argument("--apply", default=None, metavar="FILE", help="apply a user-confirmed JSON/YAML mapping")
+    models_p.add_argument("--skip", action="store_true", help="record that the user chose to inherit the parent model")
+    models_p.add_argument("--json", action="store_true", help="machine-readable output")
+    models_p.add_argument("--models-file", default=None, type=Path, help="read model IDs from a file instead of `opencode models`")
+    models_p.set_defaults(func=cmd_models)
 
     lint_p = sub.add_parser("lint", help="run verilator lint on S5_rtl/rtl")
     lint_p.add_argument("task")

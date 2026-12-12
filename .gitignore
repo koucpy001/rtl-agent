@@ -44,5 +44,9 @@ flow/tasks/*/S*/artifacts/
 deliver/*
 !deliver/.gitkeep
 
+# Per-user model assignment (provider access and budget are user-specific)
+.opencode/opencode.json
+.opencode/model-assignments.json
+
 # External toolchains
 tools/

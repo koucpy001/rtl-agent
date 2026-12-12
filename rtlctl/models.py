@@ -1,0 +1,336 @@
+"""Local per-user subagent model assignment.
+
+The assignment is advisory: the user confirms a mapping, then the CLI writes
+OpenCode's local project config and a small status record.  Both files live
+under ``.opencode/`` and are intentionally gitignored so model choices do not
+force one user's provider or budget on another.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import shlex
+import subprocess
+from pathlib import Path
+from typing import Any, Iterable
+
+from .contract import now_iso, project_root
+
+MODEL_RE = re.compile(r"^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+(?:#[A-Za-z0-9._-]+)?$")
+CONFIG_REL = ".opencode/opencode.json"
+ASSIGNMENT_REL = ".opencode/model-assignments.json"
+
+# Ordered preferences.  The first available model wins; the user can override
+# any row.  Keep IDs as ``provider/model`` because the same model can exist in
+# more than one provider.
+AGENT_PROFILES: dict[str, dict[str, Any]] = {
+    "design-interviewer": {
+        "profile": "balanced",
+        "rationale": "conversation quality and consistent one-question-at-a-time interviewing",
+        "preferences": [
+            "opencode-go/gpt-6-luna",
+            "opencode-go/claude-haiku-5-5",
+            "opencode-go/qwen4-max",
+        ],
+    },
+    "spec-modeler": {
+        "profile": "reasoning",
+        "rationale": "long-context requirement extraction, register precision, and model design",
+        "preferences": [
+            "opencode-go/qwen4-max",
+            "opencode-go/gpt-6-luna",
+            "opencode-go/claude-haiku-5-5",
+        ],
+    },
+    "arch-explorer": {
+        "profile": "reasoning",
+        "rationale": "architecture trade-off reasoning and quantitative comparison",
+        "preferences": [
+            "opencode-go/gpt-6-luna",
+            "opencode-go/qwen4-max",
+            "opencode-go/kimi-k3.1-pro",
+        ],
+    },
+    "microarchitect": {
+        "profile": "reasoning",
+        "rationale": "RTL microarchitecture, FSM, and timing reasoning",
+        "preferences": [
+            "opencode-go/gpt-6-luna",
+            "opencode-go/deepseek-v4-pro",
+            "opencode-go/qwen4-max",
+        ],
+    },
+    "verif-planner": {
+        "profile": "reasoning",
+        "rationale": "verification strategy, coverage, and formal planning",
+        "preferences": [
+            "opencode-go/qwen4-max",
+            "opencode-go/gpt-6-luna",
+            "opencode-go/claude-haiku-5-5",
+        ],
+    },
+    "rtl-designer": {
+        "profile": "coding",
+        "rationale": "synthesizable RTL coding, lint/synth triage, and systematic debug",
+        "preferences": [
+            "opencode-go/deepseek-v4-pro",
+            "opencode-go/gpt-6-luna",
+            "opencode-go/qwen4-max",
+        ],
+    },
+    "tb-engineer": {
+        "profile": "coding",
+        "rationale": "cocotb/Python/RTL debug, scoreboard, assertions, and coverage",
+        "preferences": [
+            "opencode-go/deepseek-v4-pro",
+            "opencode-go/gpt-6-luna",
+            "opencode-go/qwen4-max",
+        ],
+    },
+    "debug-engineer": {
+        "profile": "coding",
+        "rationale": "root-cause analysis, waveform triage, and minimal patches",
+        "preferences": [
+            "opencode-go/deepseek-v4-pro",
+            "opencode-go/gpt-6-luna",
+            "opencode-go/kimi-k3.1-pro",
+        ],
+    },
+    "signoff-auditor": {
+        "profile": "reasoning",
+        "rationale": "evidence audit, hash discipline, and signoff consistency",
+        "preferences": [
+            "opencode-go/claude-haiku-5-5",
+            "opencode-go/gpt-6-luna",
+            "opencode-go/qwen4-max",
+        ],
+    },
+    "gate-reviewer": {
+        "profile": "reasoning",
+        "rationale": "independent gate review and falsification of weak evidence",
+        "preferences": [
+            "opencode-go/qwen4-max",
+            "opencode-go/gpt-6-luna",
+            "opencode-go/kimi-k3.1-pro",
+        ],
+    },
+    "hls-engineer": {
+        "profile": "contract",
+        "rationale": "HLS contract and interface planning; cost-efficient model is sufficient",
+        "preferences": [
+            "opencode-go/glm-5.4",
+            "opencode-go/qwen3.8-flash",
+            "opencode-go/gpt-6-luna",
+        ],
+    },
+    "ip-integrator": {
+        "profile": "contract",
+        "rationale": "IP inventory and wrapper contract; cost-efficient model is sufficient",
+        "preferences": [
+            "opencode-go/glm-5.4",
+            "opencode-go/qwen3.8-flash",
+            "opencode-go/gpt-6-luna",
+        ],
+    },
+}
+
+AGENT_ORDER = list(AGENT_PROFILES)
+
+
+def _config_path(root: Path | None = None) -> Path:
+    return (root or project_root()) / CONFIG_REL
+
+
+def _assignment_path(root: Path | None = None) -> Path:
+    return (root or project_root()) / ASSIGNMENT_REL
+
+
+def discover_models(models_file: Path | None = None, command: str | None = None) -> list[str]:
+    """Return available model IDs from ``opencode models`` or a text file."""
+    if models_file is not None:
+        text = models_file.read_text(encoding="utf-8")
+    else:
+        cmd = command or os.environ.get("RTLCTL_MODELS_CMD", "opencode models")
+        try:
+            proc = subprocess.run(
+                shlex.split(cmd),
+                capture_output=True,
+                text=True,
+                timeout=30,
+                check=False,
+            )
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise ValueError(f"cannot run {cmd!r}: {exc}") from exc
+        if proc.returncode != 0:
+            raise ValueError(
+                f"{cmd!r} failed with exit {proc.returncode}: "
+                f"{(proc.stderr or proc.stdout).strip()[:500]}"
+            )
+        text = proc.stdout
+
+    models: list[str] = []
+    for line in text.splitlines():
+        value = line.strip()
+        if not value or value.startswith("#"):
+            continue
+        if MODEL_RE.match(value) and value not in models:
+            models.append(value)
+    if not models:
+        raise ValueError("no model IDs found; expected provider/model per line")
+    return models
+
+
+def recommend(models: Iterable[str]) -> dict[str, dict[str, Any]]:
+    """Return the recommended model for every subagent in AGENT_ORDER."""
+    available = list(dict.fromkeys(models))
+    result: dict[str, dict[str, Any]] = {}
+    for agent in AGENT_ORDER:
+        profile = AGENT_PROFILES[agent]
+        selected = next(
+            (model for model in profile["preferences"] if model in available),
+            None,
+        )
+        result[agent] = {
+            "model": selected,
+            "profile": profile["profile"],
+            "rationale": profile["rationale"],
+            "available": selected is not None,
+        }
+    return result
+
+
+def assignment_status(root: Path | None = None) -> dict[str, Any]:
+    """Return the local assignment status without changing any file."""
+    path = _assignment_path(root)
+    config = _config_path(root)
+    if not path.is_file():
+        return {
+            "status": "unassigned",
+            "assigned": False,
+            "models": {},
+            "config": str(config),
+        }
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return {
+            "status": "invalid",
+            "assigned": False,
+            "models": {},
+            "config": str(config),
+            "error": str(exc),
+        }
+    models = data.get("models") if isinstance(data.get("models"), dict) else {}
+    status = data.get("status", "unassigned")
+    assigned = status == "assigned" and bool(models) and config.is_file()
+    return {
+        "status": status,
+        "assigned": assigned,
+        "models": models,
+        "assigned_at": data.get("assigned_at"),
+        "source": data.get("source"),
+        "config": str(config),
+    }
+
+
+def _load_config(root: Path | None = None) -> dict[str, Any]:
+    path = _config_path(root)
+    if not path.is_file():
+        return {"$schema": "https://opencode.ai/config.json", "agents": {}}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"local OpenCode config is not valid JSON: {path}: {exc}") from exc
+    if not isinstance(data, dict):
+        raise ValueError(f"local OpenCode config must be a JSON object: {path}")
+    data.setdefault("$schema", "https://opencode.ai/config.json")
+    if not isinstance(data.get("agents"), dict):
+        data["agents"] = {}
+    return data
+
+
+def _write_json(path: Path, data: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def apply_assignments(
+    mapping: dict[str, str | None],
+    root: Path | None = None,
+    source: str = "rtlctl models",
+) -> dict[str, Any]:
+    """Validate and apply a user-confirmed agent -> model mapping."""
+    unknown = sorted(set(mapping) - set(AGENT_PROFILES))
+    if unknown:
+        raise ValueError("unknown agent(s): " + ", ".join(unknown))
+    invalid = [
+        f"{agent}={model!r}"
+        for agent, model in mapping.items()
+        if model is not None and not MODEL_RE.match(model)
+    ]
+    if invalid:
+        raise ValueError("invalid model ID(s): " + ", ".join(invalid))
+
+    config = _load_config(root)
+    agents = config["agents"]
+    for agent, model in mapping.items():
+        entry = agents.setdefault(agent, {})
+        if not isinstance(entry, dict):
+            raise ValueError(f"local config agents.{agent} must be an object")
+        if model is None:
+            entry.pop("model", None)
+        else:
+            entry["model"] = model
+    _write_json(_config_path(root), config)
+
+    models = {agent: model for agent, model in mapping.items() if model}
+    record = {
+        "version": 1,
+        "status": "assigned" if models else "skipped",
+        "assigned_at": now_iso(),
+        "source": source,
+        "models": models,
+        "note": "local-only; .opencode/opencode.json and this file are gitignored",
+    }
+    _write_json(_assignment_path(root), record)
+    return record
+
+
+def skip_assignments(root: Path | None = None) -> dict[str, Any]:
+    """Clear workflow agent models and record that the user chose to inherit."""
+    config = _load_config(root)
+    for agent in AGENT_ORDER:
+        entry = config["agents"].get(agent)
+        if isinstance(entry, dict):
+            entry.pop("model", None)
+            if not entry:
+                config["agents"].pop(agent, None)
+    _write_json(_config_path(root), config)
+    record = {
+        "version": 1,
+        "status": "skipped",
+        "assigned_at": now_iso(),
+        "source": "rtlctl models",
+        "models": {},
+        "note": "user chose to inherit the parent session model",
+    }
+    _write_json(_assignment_path(root), record)
+    return record
+
+
+def render_recommendations(models: list[str], recommendations: dict[str, dict[str, Any]]) -> str:
+    lines = [
+        f"available models: {len(models)}",
+        "",
+        f"{'agent':<20} {'profile':<10} {'model':<36} rationale",
+        f"{'-'*20} {'-'*10} {'-'*36} {'-'*40}",
+    ]
+    for agent in AGENT_ORDER:
+        row = recommendations[agent]
+        model = row["model"] or "CHOOSE MANUALLY"
+        lines.append(
+            f"{agent:<20} {row['profile']:<10} {model:<36} {row['rationale']}"
+        )
+    return "\n".join(lines)

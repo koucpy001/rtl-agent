@@ -65,6 +65,8 @@ python -m rtlctl unblock <TASK> <STAGE> --resolution "..."
 python -m rtlctl review <TASK> <GATE>
 python -m rtlctl inherit <TASK>
 python -m rtlctl report <TASK>
+python -m rtlctl models --status
+python -m rtlctl models --recommend
 ```
 
 人工 gate 批准时带上审核报告：

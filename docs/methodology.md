@@ -66,6 +66,22 @@ v1 中 HLS/IP 旁路只到“契约 + 方法 + 模板”，不跑真实工具；
 访谈的目标是确认“用户真正想要的设计方向”，不是审问实现细节；问题必须可能改变
 需求、假设、决策、风险或证据路径。
 
+### 首次使用：subagent 模型分配
+
+工作流不假设所有 subagent 都继承同一个模型。首次在一个工作区使用时：
+
+- `rtl-orchestrator` 检查 `python3 -m rtlctl models --status`；
+- 如果 `unassigned`，加载 `rtl-model-assignment` skill；
+- `rtlctl models` 从 `opencode models` 读取当前可用模型，按角色给出推荐
+  （reasoning / coding / balanced / contract）；
+- 用户确认、逐个修改或跳过；工具不会静默分配；
+- 选择写入本地 `.opencode/opencode.json` 的 `agents.<id>.model`，以及
+  `.opencode/model-assignments.json`；两者 gitignore，不提交；
+- 后续要换模型，用户说“reassign models”或再次加载该 skill 即可。
+
+模型分配是“用户决定、工具推荐”，不是自动选型。provider 访问、预算和可用性
+因机器而异，所以不把模型选择写进仓库或 gate 产物。
+
 ## 4. Gate 规则
 
 ### G1 规格冻结
@@ -334,7 +350,7 @@ PPA 作为背景记录，不作为流程效率的唯一考核，因为受工艺�
 ## 11. v1 范围
 
 - 全角色框架：13 个 agent（11 专业 + 1 gate-reviewer + 1 orchestrator）；
-- 28 个 task skills；
+- 29 个 task skills；
 - `rtlctl` 状态机、manifest 校验、gate、工具入口、报告；
 - SPI Master 单模块贯通：APB3、单 CS、8-bit、4 模式、16 深 FIFO、中断、内部 loopback；
 - HLS/IP/存量优化：契约 + 方法 + 模板，不跑真实工具。

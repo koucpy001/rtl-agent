@@ -181,3 +181,9 @@
 - **决策**：新增 `design-interviewer` subagent 和 `rtl-design-interview` skill。S0 在 task brief 与设计语言确认后，先由 interviewer 使用内置 `grilling` 和 `rtl-design-grilling` 问题库，一次问一个 RTL 设计意图问题，把问答与决策写入 `S0_intake/interview.md`。`review_policy.design_interview: true` 时，G1/G2/G3 review 检查所有行已 `resolved` 或 `waived`，且问题数不少于 `design_interview_min_questions`（默认 5）。
 - **理由**：S1-S4 的 `grill.md` 主要拷问设计与实现决策，但“用户真正想要什么”如果在前面没问清，后续 spec、架构和验证计划都可能方向错误。把访谈固定为 S0 的可审计产物，并在 gate 前强制检查，能减少返工。
 - **后果**：新任务默认开启；`S0_intake/interview.md` 由 interviewer 单点所有，orchestrator 只读并同步 open items；旧任务没有该字段时不检查、不重写；聊天记录仍不算证据；交互式 `grilling` 不得替代落盘记录。
+
+## D-031 v0.4 subagent 模型分配
+
+- **决策**：新增 `rtlctl models` 工具和 `rtl-model-assignment` skill。工具从 `opencode models` 读取当前可用模型，按 subagent 角色给出推荐；用户确认、修改或跳过后，写入本地 `.opencode/opencode.json` 的 `agents.<id>.model` 和 `.opencode/model-assignments.json`。首次使用由 orchestrator 检查 `unassigned` 并自动触发；后续通过 skill 重分配。
+- **理由**：interviewer、spec modeler、RTL coder、signoff auditor 的能力/成本需求不同；provider 访问和预算又是用户机器相关。把选择做成“工具推荐 + 用户决定 + 本地配置”，避免把某个用户的模型选择强加给其他人。
+- **后果**：两个本地文件 gitignore，不进入仓库、gate 证据或 release 包；模型 ID 必须匹配 `provider/model[#variant]`；用户跳过时记录 `skipped`，不再反复询问；agent 的 prompt/permissions 不受影响。

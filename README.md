@@ -12,7 +12,7 @@ S0 受理 -> S1 规格 -> G1 -> S2 架构 -> S3 微架构 -> G2
 ```
 
 - 11 个专业 subagent + 1 个 gate-reviewer + 1 个 orchestrator；
-- 28 个 task-level skills；
+- 29 个 task-level skills；
 - `rtlctl` 管理 manifest、gate、报告和 EDA 工具入口；
 - v1 样板：SPI Master（APB3、单 CS、8-bit、4 模式、16 深 FIFO、中断、loopback）。
 - v0.2 独立验证：AXI-Lite 寄存器文件（8 寄存器、W1C 中断、固定 2-cycle 响应）。
@@ -23,12 +23,13 @@ S0 受理 -> S1 规格 -> G1 -> S2 架构 -> S3 微架构 -> G2
 |---|---|
 | 流程/契约/模板 | 已建立 |
 | Agent 定义（13 个） | 已建立 |
-| Skills（28 个） | 已建立 |
-| `rtlctl` + 单元测试 | 已建立，31 个契约测试通过 |
+| Skills（29 个） | 已建立 |
+| `rtlctl` + 单元测试 | 已建立，38 个契约测试通过 |
 | 设计文档语言 | S0 必填，用户选择 `zh-CN` 或 `en`，无默认 |
 | 设计访谈 | S0 默认启用 `interview.md`；`design-interviewer` 用 grill-me 技能向用户确认意图 |
 | 设计拷问 | S1-S4 默认启用 `grill.md`，gate review 检查 |
 | v0.3 设计访谈 | `design-interviewer` + `rtl-design-interview`；G1/G2/G3 检查 resolved/waived |
+| v0.4 模型分配 | `rtlctl models` 列出/推荐；用户确认后写本地 `.opencode`，首次使用自动触发 |
 | v0.2 P0 验收 | **已完成**：AXI-Lite 全流程 ACCEPT approved（2026-12-11） |
 | AXI_LITE_REGFILE | 640/640 tests、30/30 formal、coverage 153/154 + 102/102、ACCEPT approved |
 | OSS CAD Suite | 已安装并校验（Verilator 5.055 / Icarus 14.0 / Yosys 0.71 / SBY 0.71） |
@@ -79,7 +80,7 @@ python -m rtlctl init MY_BLOCK --type greenfield --title "My block" \
 ```text
 .opencode/
   agents/            13 个 agent 定义
-  skills/            28 个 task-level skills
+  skills/            29 个 task-level skills
 docs/
   methodology.md     方法论主文档
   roles-raci.md      RACI 与权限矩阵

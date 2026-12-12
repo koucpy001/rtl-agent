@@ -18,9 +18,15 @@
 scripts/setup_python.sh          # 创建 .venv，安装 PyYAML 等
 scripts/fetch_oss_cad_suite.sh   # 下载并校验 OSS CAD Suite
 source scripts/env.sh
-make test                        # 31 个契约测试
+make test                        # 38 个契约测试
 python -m rtlctl toolcheck       # 确认 verilator/iverilog/yosys/sby
 ```
+
+首次使用 OpenCode 时，`rtl-orchestrator` 会自动检查
+`python3 -m rtlctl models --status`。如果是 `unassigned`，它会加载
+`rtl-model-assignment` skill，列出 `opencode models`、给出每个 subagent 的推荐，
+由你确认、修改或跳过。分配写入本地 `.opencode/opencode.json` 和
+`.opencode/model-assignments.json`，两者都 gitignore；不会提交到仓库。
 
 ## 3. 新建任务
 
