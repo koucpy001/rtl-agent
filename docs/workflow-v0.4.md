@@ -45,8 +45,12 @@ content/reasoning stages use a stronger model:
 - `rtl-designer` / `tb-engineer`: Flash by default; `minimax-m4` or
   `deepseek-v4-pro` for complex work.
 
-The user still chooses each row. Model pricing, quota, and availability are
-user-specific; see the skill's model-strength table for the practical hierarchy.
+The user still chooses each row. Every recommendation is rendered with the
+model's strongest known reasoning variant (`#max`, or `#xhigh` where that is
+the top setting), so the default is the high-effort configuration. The user may
+explicitly choose a lower variant for speed or cost. Model pricing, quota, and
+availability are user-specific; see the skill's model-strength table for the
+practical hierarchy.
 
 ### Local-only state
 
@@ -82,7 +86,7 @@ asks for a decision, and applies only the confirmed mapping.
 ## Acceptance
 
 - Unit tests cover discovery, recommendation fallback, apply, skip, status, and
-  invalid agent/model rejection (`make test`: 38/38 PASS).
+  invalid agent/model rejection (`make test`: 40/40 PASS).
 - `rtlctl models --status` reports `unassigned` before the first assignment.
 - `rtlctl models --apply` writes local config and preserves unrelated config.
 - `rtlctl models --skip` clears workflow model fields and records `skipped`.

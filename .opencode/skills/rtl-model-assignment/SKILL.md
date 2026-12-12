@@ -39,21 +39,23 @@ permissions, prompts, source code, specs, or gate state.
    choose a model for **each** agent. The recommendation is only the default
    value shown on that row; there is no "accept all" shortcut. Use the
    `question` tool with one question per agent, each offering:
-   - the recommended model;
+   - the recommended model, rendered with its strongest known reasoning
+     variant (e.g. `deepseek-v4.1-flash#max`, `qwen4-max#xhigh`);
    - two or three relevant alternatives for that role;
    - inherit the parent session model;
    - a custom `provider/model` answer.
    The user makes the final decision for every row. Do not apply a mapping
-   silently.
+   silently. If the user wants a cheaper/faster setting, they may choose a
+   lower variant explicitly (e.g. `#high` or `#medium`).
 4. **Apply a confirmed mapping.** Write a temporary JSON/YAML file outside the
    repo, for example:
    ```json
    {
      "models": {
-       "design-interviewer": "opencode-go/gpt-6-luna",
-       "spec-modeler": "opencode-go/qwen4-max",
-       "rtl-designer": "opencode-go/deepseek-v4-pro",
-       "hls-engineer": "opencode-go/glm-5.4"
+       "design-interviewer": "opencode-go/deepseek-v4.1-flash#max",
+       "spec-modeler": "opencode-go/step-5#max",
+       "rtl-designer": "opencode-go/deepseek-v4.1-flash#max",
+       "signoff-auditor": "opencode-go/claude-haiku-5-5#max"
      }
    }
    ```
@@ -88,6 +90,9 @@ them. Do not edit the tracked root `opencode.json` for model choices.
 
 - **User decides per subagent.** Listing and recommending is automatic, but
   every agent's model must be chosen by the user; there is no bulk-accept path.
+- **Strongest reasoning by default.** Every recommendation includes the
+  model's strongest known variant (`#max` or `#xhigh`); the user may explicitly
+  choose a lower variant for speed/cost.
 - **One assignment per subagent.** Do not assign the same model to every agent
   just to simplify; use the profile rationale and the user's per-row choice.
 - **Do not edit agent prompts/permissions.** This skill only writes the local
@@ -127,6 +132,9 @@ when the user prefers them). Use `deepseek-v4-pro` or `minimax-m4` for debug;
 use `gpt-6-luna` or `claude-haiku-5-5` for interview/audit.
 
 ## Suggested profiles
+
+`rtlctl models` renders the default with the strongest known variant. The
+table shows the base model; choose a lower variant explicitly if needed.
 
 | Agent | Default | Stronger / alternative |
 |---|---|---|

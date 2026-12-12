@@ -18,7 +18,7 @@
 scripts/setup_python.sh          # 创建 .venv，安装 PyYAML 等
 scripts/fetch_oss_cad_suite.sh   # 下载并校验 OSS CAD Suite
 source scripts/env.sh
-make test                        # 38 个契约测试
+make test                        # 40 个契约测试
 python -m rtlctl toolcheck       # 确认 verilator/iverilog/yosys/sby
 ```
 

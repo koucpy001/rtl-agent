@@ -234,7 +234,8 @@ def cmd_models(args: argparse.Namespace) -> int:
                 missing = [
                     f"{agent}={model}"
                     for agent, model in mapping.items()
-                    if model and model not in available
+                    if model
+                    and model.split("#", 1)[0] not in available
                 ]
                 if missing:
                     raise ValueError(

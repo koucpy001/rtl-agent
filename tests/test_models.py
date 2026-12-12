@@ -12,6 +12,7 @@ from rtlctl.models import (
     discover_models,
     recommend,
     skip_assignments,
+    with_strongest_variant,
 )
 
 MODELS = [
@@ -47,14 +48,22 @@ class ModelAssignmentTest(unittest.TestCase):
 
     def test_recommend_uses_ordered_preferences(self) -> None:
         rows = recommend(MODELS)
-        self.assertEqual(rows["design-interviewer"]["model"], "opencode-go/gpt-6-luna")
-        self.assertEqual(rows["spec-modeler"]["model"], "opencode-go/qwen4-max")
         self.assertEqual(
-            rows["rtl-designer"]["model"], "opencode-go/deepseek-v4.1-flash"
+            rows["design-interviewer"]["model"], "opencode-go/gpt-6-luna#max"
         )
-        self.assertEqual(rows["debug-engineer"]["model"], "opencode-go/deepseek-v4-pro")
         self.assertEqual(
-            rows["hls-engineer"]["model"], "opencode-go/deepseek-v4.1-flash"
+            rows["spec-modeler"]["model"], "opencode-go/qwen4-max#xhigh"
+        )
+        self.assertEqual(
+            rows["rtl-designer"]["model"],
+            "opencode-go/deepseek-v4.1-flash#max",
+        )
+        self.assertEqual(
+            rows["debug-engineer"]["model"], "opencode-go/deepseek-v4-pro#max"
+        )
+        self.assertEqual(
+            rows["hls-engineer"]["model"],
+            "opencode-go/deepseek-v4.1-flash#max",
         )
         self.assertTrue(rows["spec-modeler"]["available"])
 
@@ -62,6 +71,41 @@ class ModelAssignmentTest(unittest.TestCase):
         rows = recommend(["opencode-go/glm-5.4"])
         self.assertIsNone(rows["rtl-designer"]["model"])
         self.assertFalse(rows["rtl-designer"]["available"])
+
+    def test_strongest_variant_is_model_specific(self) -> None:
+        self.assertEqual(
+            with_strongest_variant("opencode-go/deepseek-v4.1-flash"),
+            "opencode-go/deepseek-v4.1-flash#max",
+        )
+        self.assertEqual(
+            with_strongest_variant("opencode-go/step-5"),
+            "opencode-go/step-5#max",
+        )
+        self.assertEqual(
+            with_strongest_variant("opencode-go/qwen4-max"),
+            "opencode-go/qwen4-max#xhigh",
+        )
+        self.assertEqual(
+            with_strongest_variant("unknown/model"), "unknown/model"
+        )
+
+    def test_apply_variant_and_reject_invalid_variant(self) -> None:
+        apply_assignments(
+            {"rtl-designer": "opencode-go/deepseek-v4.1-flash#max"},
+            root=self.root,
+        )
+        data = json.loads(
+            (self.root / ".opencode" / "opencode.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(
+            data["agents"]["rtl-designer"]["model"],
+            "opencode-go/deepseek-v4.1-flash#max",
+        )
+        with self.assertRaisesRegex(ValueError, "invalid reasoning variant"):
+            apply_assignments(
+                {"rtl-designer": "opencode-go/deepseek-v4.1-flash#ultra"},
+                root=self.root,
+            )
 
     def test_apply_writes_local_config_and_status(self) -> None:
         config = self.root / ".opencode" / "opencode.json"

@@ -24,12 +24,12 @@ S0 受理 -> S1 规格 -> G1 -> S2 架构 -> S3 微架构 -> G2
 | 流程/契约/模板 | 已建立 |
 | Agent 定义（13 个） | 已建立 |
 | Skills（29 个） | 已建立 |
-| `rtlctl` + 单元测试 | 已建立，38 个契约测试通过 |
+| `rtlctl` + 单元测试 | 已建立，40 个契约测试通过 |
 | 设计文档语言 | S0 必填，用户选择 `zh-CN` 或 `en`，无默认 |
 | 设计访谈 | S0 默认启用 `interview.md`；`design-interviewer` 用 grill-me 技能向用户确认意图 |
 | 设计拷问 | S1-S4 默认启用 `grill.md`，gate review 检查 |
 | v0.3 设计访谈 | `design-interviewer` + `rtl-design-interview`；G1/G2/G3 检查 resolved/waived |
-| v0.4 模型分配 | `rtlctl models` 列出/推荐；DS 4.1 Flash 为工作马，关键阶段推荐 Qwen4 Max；用户逐 agent 确认后写本地 `.opencode` |
+| v0.4 模型分配 | `rtlctl models` 列出/推荐；DS 4.1 Flash 为工作马，关键阶段推荐 Qwen4 Max；默认最强推理档位，用户逐 agent 确认后写本地 `.opencode` |
 | v0.2 P0 验收 | **已完成**：AXI-Lite 全流程 ACCEPT approved（2026-12-11） |
 | AXI_LITE_REGFILE | 640/640 tests、30/30 formal、coverage 153/154 + 102/102、ACCEPT approved |
 | OSS CAD Suite | 已安装并校验（Verilator 5.055 / Icarus 14.0 / Yosys 0.71 / SBY 0.71） |

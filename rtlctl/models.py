@@ -22,6 +22,42 @@ MODEL_RE = re.compile(r"^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+(?:#[A-Za-z0-9._-]+)?$")
 CONFIG_REL = ".opencode/opencode.json"
 ASSIGNMENT_REL = ".opencode/model-assignments.json"
 
+# Known reasoning variants.  The assignment tool defaults to the strongest
+# variant for every recommendation; a user may still choose a lower one.
+VARIANT_RANK = {
+    "minimal": 0,
+    "none": 1,
+    "low": 2,
+    "medium": 3,
+    "high": 4,
+    "xhigh": 5,
+    "max": 6,
+}
+MODEL_VARIANTS: dict[str, tuple[str, ...]] = {
+    "opencode-go/deepseek-v4.1-flash": ("none", "low", "medium", "high", "max"),
+    "opencode-go/step-5": ("low", "medium", "high", "xhigh", "max"),
+    "opencode-go/claude-haiku-5-5": ("none", "low", "medium", "high", "xhigh", "max"),
+    "opencode-go/gpt-6-luna": ("none", "low", "medium", "high", "xhigh", "max"),
+    "opencode-go/qwen4-max": ("none", "low", "high", "xhigh"),
+    "opencode-go/kimi-k3.1-pro": ("low", "high", "max"),
+    "opencode-go/deepseek-v4-pro": ("high", "max"),
+    "opencode-go/minimax-m4": ("low", "medium", "high", "xhigh", "max"),
+    "opencode-go/minimax-m3.1-flash": ("low", "medium", "high", "xhigh", "max"),
+    "opencode-go/glm-5.4": ("low", "high", "max"),
+    "opencode-go/qwen3.8-flash": ("none", "low", "medium", "xhigh"),
+    "opencode-go/grok-4.7": ("low", "medium", "high", "xhigh"),
+    "opencode-go/gemini-4-argon": ("low", "medium", "high"),
+    "opencode-go/hy4": ("none", "high"),
+    "opencode-go/hy4-flash": ("none", "high"),
+    "opencode-go/qwen3.7-plus": ("none", "high", "max"),
+    "opencode-go/glm-5.3-flash": ("low", "high", "max", "medium", "none"),
+    "opencode-go/muse-spark-1.3-contributor": ("minimal", "low", "medium", "high", "xhigh"),
+    "opencode/deepseek-v4.1-flash-free": ("low", "high", "max"),
+    "opencode/muse-ember-1.1-free": ("minimal", "low", "medium", "high", "xhigh", "max"),
+    "opencode/subq-savant-1.4-free": ("low", "high", "max"),
+}
+
+
 # Ordered preferences.  The first available model wins; the user can override
 # any row.  Keep IDs as ``provider/model`` because the same model can exist in
 # more than one provider.
@@ -194,18 +230,37 @@ def discover_models(models_file: Path | None = None, command: str | None = None)
     return models
 
 
+def strongest_variant(model: str) -> str | None:
+    """Return the strongest known reasoning variant for a base model."""
+    base = model.split("#", 1)[0]
+    variants = MODEL_VARIANTS.get(base)
+    if not variants:
+        return None
+    return max(variants, key=lambda value: VARIANT_RANK.get(value, -1))
+
+
+def with_strongest_variant(model: str) -> str:
+    """Return ``model#strongest`` when the variant is known, else ``model``."""
+    base = model.split("#", 1)[0]
+    variant = strongest_variant(base)
+    return f"{base}#{variant}" if variant else base
+
+
 def recommend(models: Iterable[str]) -> dict[str, dict[str, Any]]:
     """Return the recommended model for every subagent in AGENT_ORDER."""
     available = list(dict.fromkeys(models))
     result: dict[str, dict[str, Any]] = {}
     for agent in AGENT_ORDER:
         profile = AGENT_PROFILES[agent]
-        selected = next(
-            (model for model in profile["preferences"] if model in available),
+        base = next(
+            (model.split("#", 1)[0] for model in profile["preferences"]
+             if model.split("#", 1)[0] in available),
             None,
         )
+        selected = with_strongest_variant(base) if base else None
         result[agent] = {
             "model": selected,
+            "base_model": base,
             "profile": profile["profile"],
             "rationale": profile["rationale"],
             "available": selected is not None,
@@ -284,6 +339,18 @@ def apply_assignments(
     ]
     if invalid:
         raise ValueError("invalid model ID(s): " + ", ".join(invalid))
+    invalid_variants = []
+    for agent, model in mapping.items():
+        if not model or "#" not in model:
+            continue
+        base, variant = model.split("#", 1)
+        allowed = MODEL_VARIANTS.get(base)
+        if allowed is not None and variant not in allowed:
+            invalid_variants.append(f"{agent}={model!r}")
+    if invalid_variants:
+        raise ValueError(
+            "invalid reasoning variant(s): " + ", ".join(invalid_variants)
+        )
 
     config = _load_config(root)
     agents = config["agents"]
