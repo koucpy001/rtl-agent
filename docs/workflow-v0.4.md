@@ -30,6 +30,24 @@ recommendation uses a small ordered preference table per role, so it adapts
 when a preferred model is unavailable.  A model ID is always validated as
 `provider/model` with an optional `#variant`.
 
+### Default policy
+
+`deepseek-v4.1-flash` is the Go workhorse for high-volume execution:
+`rtl-designer`, `tb-engineer`, `hls-engineer`, and `ip-integrator`. The critical
+content/reasoning stages use a stronger model:
+
+- `spec-modeler`, `arch-explorer`, `microarchitect`, `verif-planner`,
+  `gate-reviewer`: `qwen4-max` by default, with `kimi-k3.1-pro` or `step-5` as
+  user-selectable alternatives.
+- `debug-engineer`: `deepseek-v4-pro`, with `minimax-m4` as the upgrade.
+- `design-interviewer`: `gpt-6-luna`, with `claude-haiku-5-5` as the alternative.
+- `signoff-auditor`: `claude-haiku-5-5`, with `gpt-6-luna` as the alternative.
+- `rtl-designer` / `tb-engineer`: Flash by default; `minimax-m4` or
+  `deepseek-v4-pro` for complex work.
+
+The user still chooses each row. Model pricing, quota, and availability are
+user-specific; see the skill's model-strength table for the practical hierarchy.
+
 ### Local-only state
 
 The tool writes:

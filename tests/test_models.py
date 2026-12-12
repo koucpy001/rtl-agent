@@ -16,7 +16,11 @@ from rtlctl.models import (
 
 MODELS = [
     "opencode-go/gpt-6-luna",
+    "opencode-go/deepseek-v4.1-flash",
     "opencode-go/deepseek-v4-pro",
+    "opencode-go/minimax-m4",
+    "opencode-go/qwen4-max",
+    "opencode-go/kimi-k3.1-pro",
     "opencode-go/claude-haiku-5-5",
     "opencode-go/glm-5.4",
 ]
@@ -44,8 +48,14 @@ class ModelAssignmentTest(unittest.TestCase):
     def test_recommend_uses_ordered_preferences(self) -> None:
         rows = recommend(MODELS)
         self.assertEqual(rows["design-interviewer"]["model"], "opencode-go/gpt-6-luna")
-        self.assertEqual(rows["rtl-designer"]["model"], "opencode-go/deepseek-v4-pro")
-        self.assertEqual(rows["hls-engineer"]["model"], "opencode-go/glm-5.4")
+        self.assertEqual(rows["spec-modeler"]["model"], "opencode-go/qwen4-max")
+        self.assertEqual(
+            rows["rtl-designer"]["model"], "opencode-go/deepseek-v4.1-flash"
+        )
+        self.assertEqual(rows["debug-engineer"]["model"], "opencode-go/deepseek-v4-pro")
+        self.assertEqual(
+            rows["hls-engineer"]["model"], "opencode-go/deepseek-v4.1-flash"
+        )
         self.assertTrue(rows["spec-modeler"]["available"])
 
     def test_recommend_marks_missing_preference(self) -> None:

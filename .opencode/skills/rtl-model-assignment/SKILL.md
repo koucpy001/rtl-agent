@@ -35,12 +35,16 @@ permissions, prompts, source code, specs, or gate state.
    - recommended model;
    - profile (`reasoning`, `coding`, `balanced`, `contract`);
    - one-line rationale.
-3. **Ask the user.** Use the `question` tool. Offer:
-   - accept all recommendations;
-   - customize one or more agents;
-   - skip/inherit the parent session model;
-   - cancel.
-   The user makes the final decision. Do not apply a mapping silently.
+3. **Ask per subagent.** Present one row per subagent and ask the user to
+   choose a model for **each** agent. The recommendation is only the default
+   value shown on that row; there is no "accept all" shortcut. Use the
+   `question` tool with one question per agent, each offering:
+   - the recommended model;
+   - two or three relevant alternatives for that role;
+   - inherit the parent session model;
+   - a custom `provider/model` answer.
+   The user makes the final decision for every row. Do not apply a mapping
+   silently.
 4. **Apply a confirmed mapping.** Write a temporary JSON/YAML file outside the
    repo, for example:
    ```json
@@ -82,10 +86,10 @@ them. Do not edit the tracked root `opencode.json` for model choices.
 
 ## Rules
 
-- **User decides.** Listing and recommending is automatic; applying requires
-  explicit confirmation.
+- **User decides per subagent.** Listing and recommending is automatic, but
+  every agent's model must be chosen by the user; there is no bulk-accept path.
 - **One assignment per subagent.** Do not assign the same model to every agent
-  just to simplify; use the profile rationale.
+  just to simplify; use the profile rationale and the user's per-row choice.
 - **Do not edit agent prompts/permissions.** This skill only writes the local
   `model` fields.
 - **No provider secrets.** Do not ask for or write API keys; OpenCode auth is
@@ -94,19 +98,47 @@ them. Do not edit the tracked root `opencode.json` for model choices.
 - **First-use only once.** A `skipped` record counts as a decision; do not nag
   on every session.
 
+## OpenCode Go model strengths
+
+Use this as a practical hierarchy, not a benchmark claim. Prices and Go request
+estimates come from the public OpenCode Go catalogue; benchmark details are from
+Artificial Analysis where available. Hosted speed and quota differ from a
+vendor's own API. The user decides per subagent.
+
+| Model | Practical strength | Cost / quota signal |
+|---|---|---|
+| `deepseek-v4.1-flash` | **Go workhorse**: fast, 1M context, good for routine RTL, TB, contract, and bulk edits; lower ceiling on hard reasoning | $0.15/$0.60, ~43k req/5h |
+| `gpt-6-luna` | cheap generalist; good conversational/SciCode utility, not the strongest coding model | $0.10/$0.50, ~4.2k req/5h |
+| `claude-haiku-5-5` | precise mid-tier; good for audit, review, and questioning | $0.10/$0.50, ~3.8k req/5h |
+| `deepseek-v4-pro` | coding/debug upgrade over Flash; good for root-cause work | $0.66/$1.98, ~1k req/5h |
+| `minimax-m4` | strong agentic/coding model; upgrade for complex RTL/TB/debug | $0.80/$3.10, ~790 req/5h |
+| `qwen4-max` | strong reasoning/long-context; good for spec, architecture, microarchitecture, verification, and gates | $1.50/$4.50, ~463 req/5h |
+| `kimi-k3.1-pro` | premium long-context/code reasoning; alternative to Qwen4 Max | $2.00/$10.00, ~588 req/5h |
+| `gemini-4-argon` | top-end reasoning, but very expensive; reserve for exceptional cases | $4.00/$20.00, ~142 req/5h |
+| `step-5` | strong mid-tier reasoning; cheaper than Qwen4 Max/Kimi | $1.00/$2.70, ~1.7k req/5h |
+| `glm-5.4` | capable but quota-expensive; not a default | $1.40/$4.40, ~198 req/5h |
+| `minimax-m3.1-flash` / `qwen3.8-flash` | cheap coding/utility alternatives | ~$0.15 input, several thousand req/5h |
+| free models | zero cost, variable quality/availability | use only if the user accepts the variance |
+
+**Default policy:** `deepseek-v4.1-flash` for high-volume execution
+(`rtl-designer`, `tb-engineer`, `hls-engineer`, `ip-integrator`). Upgrade the
+critical reasoning/content stages to `qwen4-max` (or `kimi-k3.1-pro` / `step-5`
+when the user prefers them). Use `deepseek-v4-pro` or `minimax-m4` for debug;
+use `gpt-6-luna` or `claude-haiku-5-5` for interview/audit.
+
 ## Suggested profiles
 
-| Agent | Profile | Reason |
+| Agent | Default | Stronger / alternative |
 |---|---|---|
-| `design-interviewer` | balanced | conversational questioning |
-| `spec-modeler` | reasoning | long-context requirements and register precision |
-| `arch-explorer` | reasoning | architecture trade-offs |
-| `microarchitect` | reasoning | FSM/timing/microarchitecture |
-| `verif-planner` | reasoning | coverage and formal strategy |
-| `rtl-designer` | coding | RTL implementation and debug |
-| `tb-engineer` | coding | cocotb/Python/RTL debug |
-| `debug-engineer` | coding | root-cause analysis |
-| `signoff-auditor` | reasoning | evidence and hash audit |
-| `gate-reviewer` | reasoning | independent review |
-| `hls-engineer` | contract | HLS contract, cost-efficient |
-| `ip-integrator` | contract | IP wrapper contract, cost-efficient |
+| `design-interviewer` | `gpt-6-luna` | `claude-haiku-5-5` |
+| `spec-modeler` | `qwen4-max` | `kimi-k3.1-pro` |
+| `arch-explorer` | `qwen4-max` | `kimi-k3.1-pro`, `step-5` |
+| `microarchitect` | `qwen4-max` | `kimi-k3.1-pro`, `deepseek-v4-pro` |
+| `verif-planner` | `qwen4-max` | `kimi-k3.1-pro`, `gpt-6-luna` |
+| `rtl-designer` | `deepseek-v4.1-flash` | `minimax-m4`, `deepseek-v4-pro` |
+| `tb-engineer` | `deepseek-v4.1-flash` | `minimax-m4`, `deepseek-v4-pro` |
+| `debug-engineer` | `deepseek-v4-pro` | `minimax-m4` |
+| `signoff-auditor` | `claude-haiku-5-5` | `gpt-6-luna` |
+| `gate-reviewer` | `qwen4-max` | `kimi-k3.1-pro`, `step-5` |
+| `hls-engineer` | `deepseek-v4.1-flash` | `glm-5.4`, `qwen3.8-flash` |
+| `ip-integrator` | `deepseek-v4.1-flash` | `glm-5.4`, `qwen3.8-flash` |
