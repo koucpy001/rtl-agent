@@ -175,3 +175,9 @@
 - **决策**：D-027 的“默认 `zh-CN`”改为“无默认”。S0 必须先询问用户 RTL 设计产物使用 `zh-CN` 还是 `en`，再执行 `rtlctl init --doc-language ...`；缺少该参数直接报错。
 - **理由**：静默默认会让用户在没有选择的情况下得到不合适的语言；工作流文档固定 English，设计产物语言是项目决策，必须由用户明确回答。
 - **后果**：`init_task` 在 `doc_language=None` 时抛错；测试覆盖“必须显式选择”；旧任务不改写；`grill.md` 等设计产物跟随 `doc_language.design`。
+
+## D-030 S0 设计访谈 subagent
+
+- **决策**：新增 `design-interviewer` subagent 和 `rtl-design-interview` skill。S0 在 task brief 与设计语言确认后，先由 interviewer 使用内置 `grilling` 和 `rtl-design-grilling` 问题库，一次问一个 RTL 设计意图问题，把问答与决策写入 `S0_intake/interview.md`。`review_policy.design_interview: true` 时，G1/G2/G3 review 检查所有行已 `resolved` 或 `waived`，且问题数不少于 `design_interview_min_questions`（默认 5）。
+- **理由**：S1-S4 的 `grill.md` 主要拷问设计与实现决策，但“用户真正想要什么”如果在前面没问清，后续 spec、架构和验证计划都可能方向错误。把访谈固定为 S0 的可审计产物，并在 gate 前强制检查，能减少返工。
+- **后果**：新任务默认开启；`S0_intake/interview.md` 由 interviewer 单点所有，orchestrator 只读并同步 open items；旧任务没有该字段时不检查、不重写；聊天记录仍不算证据；交互式 `grilling` 不得替代落盘记录。
