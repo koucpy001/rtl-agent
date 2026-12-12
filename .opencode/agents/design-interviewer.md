@@ -26,7 +26,10 @@ scope. You ask; the human decides. You never invent an answer.
 2. Load `grilling` for the one-question-at-a-time discipline and
    `rtl-design-interview` for the RTL intent question bank.
 3. Ask **one** question with the `question` tool, then wait for the answer.
-   Do not batch questions and do not answer on the human's behalf.
+   If the `question` tool is unavailable in the subagent session, return the
+   single next question to the orchestrator and stop; the orchestrator asks the
+   human and resumes you. Do not batch questions and do not answer on the
+   human's behalf.
 4. Each question must change a requirement, assumption, decision, risk, or
    evidence path. Delete questions that are merely stylistic.
 5. Write every answer to `S0_intake/interview.md` using the fixed table:

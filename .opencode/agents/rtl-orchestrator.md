@@ -82,7 +82,9 @@ owner's files.
    is a blocker, not a design decision.
 4. Launch `design-interviewer` after the task brief and design language are
    known, before S1. It asks the human one question at a time and writes
-   `S0_intake/interview.md`. Do not approve S0 while an interview row is
+   `S0_intake/interview.md`. If the interviewer cannot use the `question` tool
+   itself, it returns one question; ask the human yourself and pass the answer
+   back to the interviewer. Do not approve S0 while an interview row is
    `open`; mirror open items into the S0 manifest `open_questions`.
 5. Update `S0_intake/manifest.yaml`: inputs, outputs, assumptions, evidence,
    and status. Include `interview.md` in the S0 evidence. S0 has no human gate;
