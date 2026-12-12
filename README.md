@@ -15,6 +15,7 @@ S0 受理 -> S1 规格 -> G1 -> S2 架构 -> S3 微架构 -> G2
 - 27 个 task-level skills；
 - `rtlctl` 管理 manifest、gate、报告和 EDA 工具入口；
 - v1 样板：SPI Master（APB3、单 CS、8-bit、4 模式、16 深 FIFO、中断、loopback）。
+- v0.2 独立验证：AXI-Lite 寄存器文件（8 寄存器、W1C 中断、固定 2-cycle 响应）。
 
 ## 当前状态
 
@@ -23,15 +24,17 @@ S0 受理 -> S1 规格 -> G1 -> S2 架构 -> S3 微架构 -> G2
 | 流程/契约/模板 | 已建立 |
 | Agent 定义（12 个） | 已建立 |
 | Skills（27 个） | 已建立 |
-| `rtlctl` + 单元测试 | 已建立，18 个契约测试通过 |
+| `rtlctl` + 单元测试 | 已建立，27 个契约测试通过 |
 | 设计文档语言 | S0 必填，用户选择 `zh-CN` 或 `en`，无默认 |
 | 设计拷问 | S1-S4 默认启用 `grill.md`，gate review 检查 |
+| v0.2 P0 验收 | **已完成**：AXI-Lite 全流程 ACCEPT approved（2026-12-11） |
+| AXI_LITE_REGFILE | 640/640 tests、30/30 formal、coverage 153/154 + 102/102、ACCEPT approved |
 | OSS CAD Suite | 已安装并校验（Verilator 5.055 / Icarus 14.0 / Yosys 0.71 / SBY 0.71） |
 
 ## 核心与验证样本
 
 - **核心**：`.opencode/agents`、`.opencode/skills`、`docs/`、`rtlctl/`、`flow/templates/`、`scripts/`、`tests/`、`Makefile`、`pyproject.toml`。
-- **验证样本（fixtures）**：`flow/tasks/SPI_MASTER/`（greenfield，ACCEPT approved）、`flow/tasks/SPI_MASTER_VLG/`（Verilog-2001 派生，ACCEPT approved）、`deliver/`。
+- **验证样本（fixtures）**：`flow/tasks/SPI_MASTER/`（greenfield，ACCEPT approved）、`flow/tasks/SPI_MASTER_VLG/`（Verilog-2001 派生，ACCEPT approved）、`flow/tasks/AXI_LITE_REGFILE/`（v0.2 独立验证，固定 2-cycle，ACCEPT approved）、`deliver/`。
 - 核心不依赖任何 fixture；`scripts/package_flow.sh` 只打包核心，不包含 `flow/tasks/`。
 - 用核心设计新 RTL 项目时，从 `rtlctl init <TASK> --doc-language zh-CN|en` 开始，不需要 SPI 文件。
 
@@ -44,6 +47,10 @@ python -m rtlctl status SPI_MASTER
 python -m rtlctl validate SPI_MASTER
 python -m rtlctl review SPI_MASTER ACCEPT
 python -m rtlctl report SPI_MASTER
+
+# v0.2 独立验证样本
+python -m rtlctl status AXI_LITE_REGFILE
+python -m rtlctl validate AXI_LITE_REGFILE
 ```
 
 或使用 Makefile：
@@ -78,7 +85,8 @@ docs/
   decisions.md       ADR 决策记录
 flow/
   templates/         manifest/spec/regmap/microarch/vplan/signoff 模板
-  tasks/SPI_MASTER/  样板任务
+  tasks/SPI_MASTER/  样板任务（v1）
+  tasks/AXI_LITE_REGFILE/  v0.2 独立验证任务
 rtlctl/              状态机、manifest 校验、gate、工具入口、报告
 tests/               rtlctl 契约测试
 scripts/             env、工具链下载、Python 环境
